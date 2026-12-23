@@ -55,7 +55,7 @@ def author(program, subject, code, title, title_en, concepts, rows, paper_count,
                difficulty='advanced', syllabus_reference=REFERENCE+' — '+code) for i,(frt,ent,fr,en) in enumerate(concepts)]
     qs = []
     for i,line in enumerate(rows.strip().splitlines()):
-        ci, fr, en, opts, opts_en, why, why_en = line.split('|')
+        ci, fr, en, opts, opts_en, why, why_en = line.replace('¶', '\n').split('|')  # one question per line: ¶ is a line break inside a text
         choices, english = opts.split('~'), opts_en.split('~')
         assert len(choices)==len(english)==4
         c=cs[int(ci)-1]; shift=i%4
@@ -76,7 +76,4 @@ def author(program, subject, code, title, title_en, concepts, rows, paper_count,
               official_subject_format=dict(questions=paper_count, minutes=paper_minutes, pass_percent=75, source=FORMAT),
               sources=[dict(title='EASA — programme Part-FCL',url=AIRCREW+'?page=8'),dict(title='EASA — format de la matière, AMC1 ARA.FCL.300(b)',url=FORMAT)])
     meta['sources'].extend(extra_sources)
-    notice_fr=f'\n\n**Format de travail :** 15 QCM de chapitre, quatre choix et une réponse correcte. La matière {code} comporte {paper_count} questions en {paper_minutes} minutes dans le tableau EASA cité. Ce chapitre ne couvre qu’une partie de la matière ; il ne constitue pas une épreuve complète. Cadre EASA, même en anglais ou avec les unités US/britanniques.'
-    notice_en=f'\n\n**Practice format:** 15 chapter MCQs, four choices and one correct answer. Subject {code} has {paper_count} questions in {paper_minutes} minutes in the cited EASA table. This chapter covers only part of the subject and is not a full paper. EASA framework, including with English or US/British units.'
-    cs[-1]['content']+=notice_fr;cs[-1]['content_en']+=notice_en
     save(dict(metadata=meta,concepts=cs,questions=qs))

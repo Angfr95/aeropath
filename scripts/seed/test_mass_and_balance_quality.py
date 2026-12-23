@@ -51,7 +51,7 @@ class MassAndBalanceQuality(unittest.TestCase):
         excesses = [mass+1400-limit for mass, limit in zip(baseline, limits)]
         self.assertEqual([i for i, excess in enumerate(excesses) if excess > 0], [2])
         self.assert_bilingual_answer('ATPL_031_001', 5,
-                                     f'Atterrissage de {excesses[2]} kg', f'Landing by {excesses[2]} kg')
+                                     f'Atterrissage, de {excesses[2]} kg', f'Landing, by {excesses[2]} kg')
         zfm = 28000+6500
         takeoff = zfm+9000-150
         landing = takeoff-5500
@@ -73,9 +73,8 @@ class MassAndBalanceQuality(unittest.TestCase):
                                          f'{value:.3f}'.replace('.', ',')+' m', f'{value:.3f} m')
         mac = 100*(41400/9000-4)/2
         self.assertAlmostEqual(mac,30)
-        self.assert_bilingual_answer('ATPL_031_001', 15,
-            'CG 30 %MAC, dans les limites 17,5–35 % de cette masse',
-            "CG 30% MAC, within this mass's 17.5–35% limits")
+        self.assertTrue(15 + (9000-8000)/4000*10 <= mac <= 35)  # forward and aft limits at this mass
+        self.assert_bilingual_answer('ATPL_031_001', 15, 'CG 30 %MAC, dans les limites', 'CG 30% MAC, within the limits')
         q = LESSONS['ATPL_031_001']['questions'][9]
         for wrong in [(50000-6000)/9000, final_moment/10000, (50000+800-6000)/9000]:
             self.assertIn(f'{wrong:.3f} m', q['options_en'])

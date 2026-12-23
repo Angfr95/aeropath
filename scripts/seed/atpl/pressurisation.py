@@ -43,20 +43,20 @@ def build():
                   'illustration': {'src': '/illustrations/atpl-021-002.svg',
                                    'title': 'Trois indications pour une seule cabine',
                                    'title_en': 'Three indications for one cabin',
-                                   'subtitle': 'L’air entre par les moteurs ; la vanne de décharge règle ce '
-                                               'qui sort.',
+                                   'subtitle': 'L’air entre par les moteurs ; la vanne de décharge règle ce qui '
+                                               'sort.',
                                    'subtitle_en': 'Air comes in from the engines; the outflow valve sets what '
                                                   'leaves.',
-                                   'alt': 'Fuselage : 75 kPa en cabine, soit 8 000 ft, et 30 kPa dehors, soit '
-                                          '30 000 ft. Le différentiel vaut 45 kPa et pousse les parois vers '
+                                   'alt': 'Fuselage : 75 kPa en cabine, soit 8 000 ft, et 30 kPa dehors, soit 30 '
+                                          '000 ft. Le différentiel vaut 45 kPa et pousse les parois vers '
                                           'l’extérieur. L’air entre par les moteurs et sort par la vanne de '
                                           'décharge. Le variomètre cabine indique +300 ft/min quand l’altitude '
                                           'cabine augmente.',
-                                   'alt_en': 'Fuselage: 75 kPa in the cabin, i.e. 8,000 ft, and 30 kPa '
-                                             'outside, i.e. 30,000 ft. The differential is 45 kPa and pushes '
-                                             'the walls outwards. Air comes in from the engines and leaves '
-                                             'through the outflow valve. The cabin VSI shows +300 ft/min when '
-                                             'the cabin altitude increases.'}},
+                                   'alt_en': 'Fuselage: 75 kPa in the cabin, i.e. 8,000 ft, and 30 kPa outside, '
+                                             'i.e. 30,000 ft. The differential is 45 kPa and pushes the walls '
+                                             'outwards. Air comes in from the engines and leaves through the '
+                                             'outflow valve. The cabin VSI shows +300 ft/min when the cabin '
+                                             'altitude increases.'}},
      'concepts': [{'concept_id': 'ATPL_021_002_C01',
                    'title': 'Trois indications différentes',
                    'title_en': 'Three different indications',
@@ -114,14 +114,14 @@ def build():
                   {'concept_id': 'ATPL_021_002_C02',
                    'title': 'Réguler le débit de sortie',
                    'title_en': 'Regulate outflow',
-                   'content': 'Sur un système classique, les packs envoient dans la cabine de l’air prélevé sur '
-                              'les moteurs ; le régulateur agit sur la vanne de décharge (outflow valve) pour '
-                              'régler la pression cabine. À alimentation et conditions extérieures comparables, '
-                              'ouvrir davantage la sortie tend à réduire la pression cabine et à augmenter son '
-                              'altitude ; fermer la sortie produit la tendance inverse. Ce raisonnement suppose '
-                              'un débit entrant disponible et ne remplace pas le schéma propre à l’avion. '
-                              'Ventilation, température et pressurisation sont liées mais ne mesurent pas la '
-                              'même fonction.\n'
+                   'content': 'Sur un système classique, les packs (groupes de conditionnement d’air) envoient '
+                              'dans la cabine de l’air prélevé sur les moteurs ; le régulateur agit sur la vanne '
+                              'de décharge (outflow valve) pour régler la pression cabine. À alimentation et '
+                              'conditions extérieures comparables, ouvrir davantage la sortie tend à réduire la '
+                              'pression cabine et à augmenter son altitude ; fermer la sortie produit la '
+                              'tendance inverse. Ce raisonnement suppose un débit entrant disponible et ne '
+                              'remplace pas le schéma propre à l’avion. Ventilation, température et '
+                              'pressurisation sont liées mais ne mesurent pas la même fonction.\n'
                               '\n'
                               '### Le bilan d’air de la cabine\n'
                               'Sur un court intervalle, si volume et température cabine sont approximativement '
@@ -132,13 +132,14 @@ def build():
                               'La position commandée ne prouve pas la position réelle. Pour conclure à une vanne '
                               'défaillante, il faut des indices supplémentaires, notamment alimentation, '
                               'position réelle et étanchéité.',
-                   'content_en': 'In a conventional system, the packs send air bled from the engines into the '
-                                 'cabin; the pressure controller operates the outflow valve to regulate cabin '
-                                 'pressure. With comparable supply and external conditions, opening the outlet '
-                                 'further tends to reduce cabin pressure and increase cabin altitude; closing it '
-                                 'produces the opposite tendency. This reasoning assumes available inflow and '
-                                 'does not replace the aircraft-specific schematic. Ventilation, temperature and '
-                                 'pressurisation are related but are not the same function.\n'
+                   'content_en': 'In a conventional system, the packs (air conditioning units) send air bled '
+                                 'from the engines into the cabin; the pressure controller operates the outflow '
+                                 'valve to regulate cabin pressure. With comparable supply and external '
+                                 'conditions, opening the outlet further tends to reduce cabin pressure and '
+                                 'increase cabin altitude; closing it produces the opposite tendency. This '
+                                 'reasoning assumes available inflow and does not replace the aircraft-specific '
+                                 'schematic. Ventilation, temperature and pressurisation are related but are not '
+                                 'the same function.\n'
                                  '\n'
                                  '### The cabin air balance\n'
                                  'Over a short interval with approximately constant cabin volume and '
@@ -161,7 +162,7 @@ def build():
                               'différentiel positif excessif ; une protection de pression négative empêche la '
                               'pression extérieure de dépasser trop la pression intérieure. Les valeurs limites '
                               'sont propres au type : sur un avion de transport à réaction, le différentiel '
-                              'maximal est de l’ordre de 8 à 9 psi, soit 55 à 62 kPa.\n'
+                              'maximal est de l’ordre de 8 à 9,5 psi, soit 55 à 65 kPa.\n'
                               '\n'
                               '### Croiser les contraintes\n'
                               'Si le différentiel maximal vaut L, il faut p cabine ≤ p extérieure + L. Une '
@@ -182,7 +183,7 @@ def build():
                                  'excessive positive differential; negative-pressure protection prevents outside '
                                  'pressure from exceeding inside pressure by too much. Limit values are '
                                  'type-specific: on a jet transport aeroplane, the maximum differential is '
-                                 'around 8 to 9 psi, i.e. 55 to 62 kPa.\n'
+                                 'around 8 to 9.5 psi, i.e. 55 to 65 kPa.\n'
                                  '\n'
                                  '### Combine constraints\n'
                                  'If the maximum differential is L, cabin pressure must be ≤ outside pressure + '
@@ -223,12 +224,7 @@ def build():
                               'force nette = Δp × surface, avec 1 kPa = 1 000 Pa et 1 Pa = 1 N/m². Exemple : 0,9 '
                               'kPa sur 1,1 m² donnent 990 N vers l’extérieur. Cette force théorique ne décrit ni '
                               'les verrous ni l’effort d’ouverture d’une porte réelle ; l’autorisation '
-                              'd’ouverture suit la procédure du type.\n'
-                              '\n'
-                              '**Format de travail :** 15 QCM de chapitre, quatre choix et une réponse correcte. '
-                              'La matière 021 comporte 80 questions en 120 minutes dans le tableau EASA cité. Ce '
-                              'chapitre ne couvre qu’une partie de la matière ; il ne constitue pas une épreuve '
-                              'complète. Cadre EASA, même en anglais ou avec les unités US/britanniques.',
+                              'd’ouverture suit la procédure du type.',
                    'content_en': 'Loss of pressurisation can rapidly increase cabin altitude and cause hypoxia. '
                                  'The pilots first put on their oxygen masks and re-establish communication with '
                                  'each other, then run the checklist; if the cabin can no longer be held, they '
@@ -249,13 +245,7 @@ def build():
                                  'To understand residual ground pressure, a flat-panel model gives net force = '
                                  'Δp × area, with 1 kPa = 1,000 Pa and 1 Pa = 1 N/m². Example: 0.9 kPa over 1.1 '
                                  'm² gives 990 N outward. This theoretical force describes neither locks nor '
-                                 'actual door-opening effort; opening permission follows the aircraft '
-                                 'procedure.\n'
-                                 '\n'
-                                 '**Practice format:** 15 chapter MCQs, four choices and one correct answer. '
-                                 'Subject 021 has 80 questions in 120 minutes in the cited EASA table. This '
-                                 'chapter covers only part of the subject and is not a full paper. EASA '
-                                 'framework, including with English or US/British units.',
+                                 'actual door-opening effort; opening permission follows the aircraft procedure.',
                    'difficulty': 'advanced',
                    'syllabus_reference': 'Appendix to AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021',
                    'tags': ['ATPL']}],
@@ -271,10 +261,7 @@ def build():
                                 '−44 kPa, vers l’intérieur',
                                 '−44 kPa, vers l’extérieur',
                                 '+44 kPa, vers l’intérieur'],
-                    'options_en': ['+44 kPa, outward',
-                                   '−44 kPa, inward',
-                                   '−44 kPa, outward',
-                                   '+44 kPa, inward'],
+                    'options_en': ['+44 kPa, outward', '−44 kPa, inward', '−44 kPa, outward', '+44 kPa, inward'],
                     'correct_answer': '+44 kPa, vers l’extérieur',
                     'explanation': 'Δp = pression cabine − pression extérieure = 81 − 37 = +44 kPa. La pression '
                                    'est plus forte à l’intérieur : elle pousse le fuselage vers l’extérieur. '
@@ -393,8 +380,8 @@ def build():
                    {'concept_id': 'ATPL_021_002_C02',
                     'concept_title': 'Réguler le débit de sortie',
                     'level': 3,
-                    'question': 'La cabine reçoit 2,4 kg/s d’air et en perd 2,7 kg/s par l’outflow valve et les '
-                                'fuites ; son volume et sa température ne changent pas. Que se passe-t-il ?',
+                    'question': 'La cabine reçoit 2,4 kg/s d’air et en perd 2,7 kg/s par la vanne de décharge et '
+                                'les fuites ; son volume et sa température ne changent pas. Que se passe-t-il ?',
                     'question_en': 'The cabin receives 2.4 kg/s of air and loses 2.7 kg/s through the outflow '
                                    'valve and leaks; its volume and temperature do not change. What happens?',
                     'options': ['La pression en cabine baisse et l’altitude cabine augmente',
@@ -414,7 +401,8 @@ def build():
                     'explanation_en': 'Balance: 2.4 − 2.7 = −0.3 kg/s. The cabin loses air; at constant volume '
                                       'and temperature, its pressure falls, so cabin altitude rises. Pressure '
                                       'would rise if inflow exceeded outflow. It would be steady if inflow '
-                                      'equalled outflow: neither air from the packs nor a fixed volume is enough.',
+                                      'equalled outflow: neither air from the packs nor a fixed volume is '
+                                      'enough.',
                     'use_exercise_svg': False,
                     'tags': ['ATPL', 'exam-mcq', 'exam-subject:021'],
                     'practice_format': 'mcq',
@@ -425,11 +413,11 @@ def build():
                    {'concept_id': 'ATPL_021_002_C02',
                     'concept_title': 'Réguler le débit de sortie',
                     'level': 3,
-                    'question': 'Les deux packs sont en panne. L’outflow valve se ferme complètement, mais '
+                    'question': 'Les deux packs sont en panne. La vanne de décharge se ferme complètement, mais '
                                 'l’altitude cabine continue d’augmenter. Pourquoi ?',
                     'question_en': 'Both packs have failed. The outflow valve closes fully, but cabin altitude '
                                    'keeps rising. Why?',
-                    'options': ['Fermée, l’outflow valve laisse sortir autant d’air qu’ouverte',
+                    'options': ['La vanne de décharge, même fermée, laisse sortir autant d’air',
                                 'Le différentiel est trop faible pour retenir l’air dans la cabine',
                                 'La soupape de surpression s’ouvre et vide la cabine',
                                 'La cabine a des fuites et aucun air ne les compense plus'],
@@ -439,11 +427,11 @@ def build():
                                    'The cabin has leaks and no air makes up for them any more'],
                     'correct_answer': 'La cabine a des fuites et aucun air ne les compense plus',
                     'explanation': 'Une cabine n’est jamais étanche : les packs compensent ses fuites en '
-                                   'permanence. Sans eux, l’air continue de sortir, et fermer l’outflow valve ne '
-                                   'fait que ralentir la perte : cette vanne règle une sortie, elle ne fournit '
-                                   'pas d’air. La soupape de surpression ne s’ouvre que si le différentiel '
-                                   'devient trop fort. Un faible différentiel ralentit les fuites, il ne les '
-                                   'provoque pas.',
+                                   'permanence. Sans eux, l’air continue de sortir, et fermer la vanne de '
+                                   'décharge ne fait que ralentir la perte : cette vanne règle une sortie, elle '
+                                   'ne fournit pas d’air. La soupape de surpression ne s’ouvre que si le '
+                                   'différentiel devient trop fort. Un faible différentiel ralentit les fuites, '
+                                   'il ne les provoque pas.',
                     'explanation_en': 'A cabin is never airtight: the packs constantly make up for its leaks. '
                                       'Without them, air keeps escaping, and closing the outflow valve merely '
                                       'slows the loss: this valve controls an outlet, it does not supply air. '
@@ -460,32 +448,31 @@ def build():
                     'concept_title': 'Réguler le débit de sortie',
                     'level': 3,
                     'question': 'L’alarme d’altitude cabine retentit, mais la ventilation souffle et la '
-                                'température est agréable. Une fois les masques mis, quelles indications '
-                                'montrent l’état réel de la pressurisation ?',
+                                'température est agréable. Une fois les masques mis, quelles sont les deux '
+                                'indications qui mesurent l’état réel de la pressurisation ?',
                     'question_en': 'The cabin altitude warning sounds, but air is blowing and the temperature is '
-                                   'comfortable. Once your masks are on, which indications show the true state '
-                                   'of pressurisation?',
-                    'options': ['L’altitude de l’avion et celle affichée au pilote automatique',
-                                'La position commandée de l’outflow valve et le mode de régulation',
-                                'L’altitude cabine, le variomètre cabine et le différentiel',
-                                'Le débit des packs et la température de la cabine'],
-                    'options_en': ['Aircraft altitude and the altitude selected on the autopilot',
-                                   'The commanded outflow valve position and the control mode',
-                                   'Cabin altitude, cabin vertical speed and differential pressure',
-                                   'Pack flow and cabin temperature'],
-                    'correct_answer': 'L’altitude cabine, le variomètre cabine et le différentiel',
+                                   'comfortable. Once your masks are on, which two indications measure the true '
+                                   'state of pressurisation?',
+                    'options': ['Le débit des packs et la pression différentielle',
+                                'Le débit des packs et la commande de la vanne de décharge',
+                                'L’altitude cabine et la pression différentielle',
+                                'L’altitude cabine et la commande de la vanne de décharge'],
+                    'options_en': ['Pack flow and differential pressure',
+                                   'Pack flow and the commanded outflow valve position',
+                                   'Cabin altitude and differential pressure',
+                                   'Cabin altitude and the commanded outflow valve position'],
+                    'correct_answer': 'L’altitude cabine et la pression différentielle',
                     'explanation': 'L’altitude cabine donne la pression que respirent les occupants, le '
-                                   'variomètre cabine sa tendance et le différentiel la charge sur la structure '
-                                   ': ces trois lectures décrivent la pressurisation. De l’air qui souffle à '
-                                   'bonne température ne prouve pas que la cabine tient sa pression. L’altitude '
-                                   'de l’avion n’est pas celle de la cabine, et une position commandée ne dit '
-                                   'pas où se trouve vraiment la vanne.',
-                    'explanation_en': 'Cabin altitude gives the pressure the occupants are breathing, cabin '
-                                      'vertical speed its trend and the differential the load on the structure: '
-                                      'these three readings describe pressurisation. Air blowing at a pleasant '
-                                      'temperature does not prove that the cabin is holding its pressure. The '
-                                      'aircraft’s altitude is not that of the cabin, and a commanded position '
-                                      'does not say where the valve really is.',
+                                   'différentiel la charge sur la structure : ces deux lectures mesurent la '
+                                   'pressurisation, et le variomètre cabine en montre la tendance. Un débit de '
+                                   'packs normal ne prouve pas que la cabine tient sa pression : elle peut fuir '
+                                   'davantage. Une position commandée ne dit pas où se trouve vraiment la vanne.',
+                    'explanation_en': 'Cabin altitude gives the pressure the occupants are breathing, the '
+                                      'differential the load on the structure: these two readings measure '
+                                      'pressurisation, and cabin vertical speed shows its trend. A normal pack '
+                                      'flow does not prove that the cabin is holding its pressure: it may be '
+                                      'leaking more. A commanded position does not say where the valve really '
+                                      'is.',
                     'use_exercise_svg': False,
                     'tags': ['ATPL', 'exam-mcq', 'exam-subject:021'],
                     'practice_format': 'mcq',
@@ -499,19 +486,18 @@ def build():
                     'question': 'L’annexe donne quatre états de la cabine, numérotés de 1 à 4. La pression '
                                 'cabine doit être d’au moins 73 kPa et le différentiel d’au plus 48 kPa, ces '
                                 'valeurs étant admises. Quels états respectent les deux limites ?',
-                    'question_en': 'The annex gives four cabin states, numbered 1 to 4. Cabin pressure must be '
-                                   'at least 73 kPa and the differential at most 48 kPa, these values being '
+                    'question_en': 'The appendix gives four cabin states, numbered 1 to 4. Cabin pressure must '
+                                   'be at least 73 kPa and the differential at most 48 kPa, these values being '
                                    'allowed. Which states meet both limits?',
-                    'options': ['Les états 1 et 2 ; le 3 dépasse le différentiel, le 4 manque de pression cabine',
-                                'Les états 1, 2 et 3 ; le 4 manque de pression cabine',
-                                'Les états 1, 2 et 4 ; le 3 dépasse le différentiel',
-                                'Les quatre états ; le différentiel reste admissible'],
-                    'options_en': ['States 1 and 2; state 3 exceeds the differential, state 4 lacks cabin '
-                                   'pressure',
-                                   'States 1, 2 and 3; state 4 lacks cabin pressure',
-                                   'States 1, 2 and 4; state 3 exceeds the differential',
-                                   'All four states; the differential stays within limits'],
-                    'correct_answer': 'Les états 1, 2 et 3 ; le 4 manque de pression cabine',
+                    'options': ['Les états 1 et 2',
+                                'Les états 1, 2 et 3',
+                                'Les états 1, 2 et 4',
+                                'Les états 1, 2, 3 et 4'],
+                    'options_en': ['States 1 and 2',
+                                   'States 1, 2 and 3',
+                                   'States 1, 2 and 4',
+                                   'States 1, 2, 3 and 4'],
+                    'correct_answer': 'Les états 1, 2 et 3',
                     'explanation': 'Différentiels : 79 − 39 = 40 kPa dans l’état 1, 79 − 33 = 46 dans l’état 2, '
                                    '76 − 28 = 48 dans l’état 3, 72 − 28 = 44 dans l’état 4. Aucun ne dépasse 48, '
                                    'et l’état 3, juste à la limite, est admis. La pression cabine suffit dans '
@@ -535,24 +521,24 @@ def build():
                     'concept_title': 'Respecter les limites de structure',
                     'level': 3,
                     'question': 'Au niveau prévu, la pression extérieure est de 26 kPa. La pression cabine doit '
-                                'être d’au moins 73 kPa et le différentiel d’au plus 48 kPa. Quelles pressions '
-                                'cabine conviennent ?',
+                                'être d’au moins 73 kPa et le différentiel d’au plus 48 kPa. Quelle est la '
+                                'largeur de la plage de pressions cabine permises ?',
                     'question_en': 'At the planned level, outside pressure is 26 kPa. Cabin pressure must be at '
-                                   'least 73 kPa and the differential at most 48 kPa. Which cabin pressures are '
-                                   'suitable?',
-                    'options': ['73 à 74 kPa', '47 à 48 kPa', '73 à 99 kPa', '74 à 121 kPa'],
-                    'options_en': ['73 to 74 kPa', '47 to 48 kPa', '73 to 99 kPa', '74 to 121 kPa'],
-                    'correct_answer': '73 à 74 kPa',
+                                   'least 73 kPa and the differential at most 48 kPa. How wide is the range of '
+                                   'permitted cabin pressures?',
+                    'options': ['1 kPa', '22 kPa', '25 kPa', '47 kPa'],
+                    'options_en': ['1 kPa', '22 kPa', '25 kPa', '47 kPa'],
+                    'correct_answer': '1 kPa',
                     'explanation': 'Le différentiel limite la pression cabine à 26 + 48 = 74 kPa ; le minimum '
-                                   'exigé est de 73 kPa. Il reste donc 73 à 74 kPa. Répondre 47 à 48, c’est '
-                                   'donner les différentiels correspondants et non les pressions cabine. 99 '
-                                   'vient de 73 + 26 et 121 de 73 + 48 : c’est à la pression extérieure, et non '
-                                   'au minimum cabine, que s’ajoute la limite de différentiel.',
+                                   'exigé est de 73 kPa. La plage va donc de 73 à 74 kPa : 1 kPa. 22 vient de 48 '
+                                   '− 26, 25 de 73 − 48, qui est la pression extérieure la plus basse '
+                                   'acceptable, et 47 de 73 − 26, qui est le plus petit différentiel possible. '
+                                   'Un peu plus haut, aucun réglage ne conviendrait.',
                     'explanation_en': 'The differential limits cabin pressure to 26 + 48 = 74 kPa; the minimum '
-                                      'required is 73 kPa. That leaves 73 to 74 kPa. Answering 47 to 48 gives '
-                                      'the corresponding differentials, not the cabin pressures. 99 comes from '
-                                      '73 + 26 and 121 from 73 + 48: the differential limit is added to outside '
-                                      'pressure, not to the cabin minimum.',
+                                      'required is 73 kPa. The range therefore runs from 73 to 74 kPa: 1 kPa. 22 '
+                                      'comes from 48 − 26, 25 from 73 − 48, which is the lowest acceptable '
+                                      'outside pressure, and 47 from 73 − 26, which is the smallest possible '
+                                      'differential. A little higher, no setting would do.',
                     'use_exercise_svg': False,
                     'tags': ['ATPL', 'exam-mcq', 'exam-subject:021'],
                     'practice_format': 'mcq',
@@ -567,26 +553,26 @@ def build():
                                 's’ouvre. Que fait alors l’altitude cabine ?',
                     'question_en': 'In the cruise, the differential exceeds its limit and the positive pressure '
                                    'relief valve opens. What does cabin altitude then do?',
-                    'options': ['Elle diminue, car le différentiel redevient normal',
+                    'options': ['Elle diminue, car la cabine perd de l’air',
                                 'Elle diminue, car la soupape fait entrer de l’air',
-                                'Elle ne change pas, car la soupape protège la structure',
+                                'Elle augmente, car la soupape fait entrer de l’air',
                                 'Elle augmente, car la cabine perd de l’air'],
-                    'options_en': ['It falls, because the differential returns to normal',
+                    'options_en': ['It falls, because the cabin loses air',
                                    'It falls, because the valve lets air in',
-                                   'It does not change, because the valve protects the structure',
+                                   'It rises, because the valve lets air in',
                                    'It rises, because the cabin loses air'],
                     'correct_answer': 'Elle augmente, car la cabine perd de l’air',
-                    'explanation': 'La soupape laisse sortir de l’air : la pression cabine baisse, donc le '
-                                   'différentiel aussi, et l’altitude cabine augmente. Un différentiel qui '
-                                   'diminue ne veut pas dire que la cabine descend : c’est l’inverse ici. La '
-                                   'soupape protège bien la structure, mais au prix d’une cabine plus haute. Une '
-                                   'soupape qui fait entrer de l’air existe : c’est celle de pression négative.',
-                    'explanation_en': 'The valve lets air out: cabin pressure falls, so the differential does '
-                                      'too, and cabin altitude rises. A decreasing differential does not mean '
-                                      'that the cabin is descending: here it is the opposite. The valve does '
-                                      'protect the structure, but at the cost of a higher cabin altitude. A '
+                    'explanation': 'La soupape de surpression laisse sortir de l’air : la pression cabine '
+                                   'baisse, donc le différentiel aussi, et l’altitude cabine augmente. Conclure '
+                                   'à une baisse, c’est oublier que pression et altitude varient en sens '
+                                   'inverse. Une soupape qui fait entrer de l’air existe : c’est celle de '
+                                   'pression négative, qui agit quand la pression extérieure dépasse celle de la '
+                                   'cabine.',
+                    'explanation_en': 'The positive pressure relief valve lets air out: cabin pressure falls, so '
+                                      'the differential does too, and cabin altitude rises. Concluding that it '
+                                      'falls forgets that pressure and altitude vary in opposite directions. A '
                                       'valve that lets air in does exist: it is the negative pressure relief '
-                                      'valve.',
+                                      'valve, which acts when outside pressure exceeds cabin pressure.',
                     'use_exercise_svg': False,
                     'tags': ['ATPL', 'exam-mcq', 'exam-subject:021'],
                     'practice_format': 'mcq',
@@ -602,26 +588,27 @@ def build():
                                 'concluez-vous ?',
                     'question_en': 'After a rapid descent, the pressure is 62 kPa in the cabin and 67 kPa '
                                    'outside. The differential must not go below −3 kPa. What do you conclude?',
-                    'options': ['Δp = −5 kPa ; limite négative respectée, car −5 est inférieur à −3',
-                                'Δp = −2 kPa ; limite négative respectée, avec 1 kPa de marge',
-                                'Δp = −5 kPa ; limite négative dépassée de 2 kPa',
-                                'Δp = +5 kPa ; limite positive dépassée de 2 kPa'],
-                    'options_en': ['Δp = −5 kPa; negative limit respected, because −5 is less than −3',
-                                   'Δp = −2 kPa; negative limit respected, with a 1 kPa margin',
-                                   'Δp = −5 kPa; negative limit exceeded by 2 kPa',
-                                   'Δp = +5 kPa; positive limit exceeded by 2 kPa'],
-                    'correct_answer': 'Δp = −5 kPa ; limite négative dépassée de 2 kPa',
-                    'explanation': 'Δp = 62 − 67 = −5 kPa. La limite est un minimum de −3 kPa : −5 est en '
-                                   'dessous, elle est donc dépassée de 2 kPa, et la pression extérieure pousse '
-                                   'le fuselage vers l’intérieur. Trouver −2, c’est prendre l’écart à la limite '
-                                   'pour le différentiel ; +5 vient d’une soustraction dans l’autre sens. La '
-                                   'soupape de pression négative s’ouvre dans ce cas pour laisser entrer de '
-                                   'l’air.',
-                    'explanation_en': 'Δp = 62 − 67 = −5 kPa. The limit is a minimum of −3 kPa: −5 is below it, '
-                                      'so it is exceeded by 2 kPa, and outside pressure pushes the fuselage '
-                                      'inward. Finding −2 means taking the distance to the limit for the '
-                                      'differential; +5 comes from subtracting the other way round. In this case '
-                                      'the negative pressure relief valve opens to let air in.',
+                    'options': ['Δp = −5 kPa ; la limite est respectée',
+                                'Δp = +5 kPa ; la limite est respectée',
+                                'Δp = −5 kPa ; la limite est dépassée',
+                                'Δp = +5 kPa ; la limite est dépassée'],
+                    'options_en': ['Δp = −5 kPa; the limit is respected',
+                                   'Δp = +5 kPa; the limit is respected',
+                                   'Δp = −5 kPa; the limit is exceeded',
+                                   'Δp = +5 kPa; the limit is exceeded'],
+                    'correct_answer': 'Δp = −5 kPa ; la limite est dépassée',
+                    'explanation': 'Δp = pression cabine − pression extérieure = 62 − 67 = −5 kPa. La limite est '
+                                   'un minimum de −3 kPa : −5 est au-dessous, elle est donc dépassée de 2 kPa, '
+                                   'et la pression extérieure pousse le fuselage vers l’intérieur. Croire −5 '
+                                   'permis parce qu’il est « plus petit » que −3, c’est lire ce minimum comme un '
+                                   'maximum ; +5 vient d’une soustraction dans l’autre sens. La soupape de '
+                                   'pression négative s’ouvre dans ce cas pour laisser entrer de l’air.',
+                    'explanation_en': 'Δp = cabin pressure − outside pressure = 62 − 67 = −5 kPa. The limit is a '
+                                      'minimum of −3 kPa: −5 is below it, so it is exceeded by 2 kPa, and '
+                                      'outside pressure pushes the fuselage inward. Believing −5 to be allowed '
+                                      'because it is “smaller” than −3 means reading this minimum as a maximum; '
+                                      '+5 comes from subtracting the other way round. In this case the negative '
+                                      'pressure relief valve opens to let air in.',
                     'use_exercise_svg': False,
                     'tags': ['ATPL', 'exam-mcq', 'exam-subject:021'],
                     'practice_format': 'mcq',
@@ -632,33 +619,32 @@ def build():
                    {'concept_id': 'ATPL_021_002_C04',
                     'concept_title': 'Surveiller et réagir',
                     'level': 3,
-                    'question': 'Dans l’annexe, l’avion est en palier entre les états 3 et 4. Qu’est-ce qui peut '
-                                'expliquer l’évolution de la cabine ?',
-                    'question_en': 'In the annex, the aircraft is in level flight between states 3 and 4. What '
-                                   'can explain the change in the cabin?',
-                    'options': ['L’outflow valve est restée bloquée en position fermée',
-                                'La cabine fuit davantage, ou les packs fournissent moins d’air',
-                                'L’outflow valve évacue moins d’air que les packs n’en fournissent',
-                                'L’avion a rejoint une altitude où l’air extérieur est moins dense'],
-                    'options_en': ['The outflow valve has stayed stuck closed',
-                                   'The cabin is leaking more, or the packs are supplying less air',
-                                   'The outflow valve lets out less air than the packs supply',
-                                   'The aircraft has reached an altitude where the outside air is less dense'],
-                    'correct_answer': 'La cabine fuit davantage, ou les packs fournissent moins d’air',
+                    'question': 'Dans l’annexe, l’avion est en palier entre les états 3 et 4. Laquelle de ces '
+                                'causes est compatible avec l’évolution de la cabine ?',
+                    'question_en': 'In the appendix, the aircraft is in level flight between states 3 and 4. '
+                                   'Which of these causes is consistent with the change in the cabin?',
+                    'options': ['Une vanne de décharge bloquée en position fermée',
+                                'Une fuite de la cabine devenue plus importante',
+                                'Un débit des packs devenu plus important',
+                                'Une montée de l’avion vers un niveau supérieur'],
+                    'options_en': ['An outflow valve stuck in the closed position',
+                                   'A cabin leak that has become larger',
+                                   'A pack flow that has become larger',
+                                   'A climb of the aircraft to a higher level'],
+                    'correct_answer': 'Une fuite de la cabine devenue plus importante',
                     'explanation': 'De l’état 3 à l’état 4, la pression cabine passe de 76 à 72 kPa et la '
-                                   'pression extérieure reste à 28 kPa : la cabine perd de l’air, son altitude '
-                                   'augmente et le différentiel tombe de 48 à 44 kPa. Une fuite plus forte ou un '
-                                   'débit des packs réduit l’expliquent ; ces relevés ne disent pas lequel des '
-                                   'deux. Une vanne bloquée fermée, ou qui évacue trop peu, ferait au contraire '
-                                   'monter la pression. Et l’avion n’a pas changé d’altitude, puisque la '
-                                   'pression extérieure est constante.',
+                                   'pression extérieure reste à 28 kPa : la cabine perd de l’air, et le '
+                                   'différentiel tombe de 48 à 44 kPa. Une fuite plus forte l’explique ; des '
+                                   'packs qui faiblissent l’expliqueraient aussi. Une vanne bloquée fermée ou '
+                                   'des packs plus puissants feraient au contraire monter la pression. Et '
+                                   'l’avion n’a pas changé de niveau, puisque la pression extérieure est '
+                                   'constante.',
                     'explanation_en': 'From state 3 to state 4, cabin pressure goes from 76 to 72 kPa and '
-                                      'outside pressure stays at 28 kPa: the cabin is losing air, cabin altitude '
-                                      'rises and the differential falls from 48 to 44 kPa. A larger leak or a '
-                                      'lower pack flow explains it; these readings do not say which of the two. '
-                                      'A valve stuck closed, or letting out too little, would on the contrary '
-                                      'raise the pressure. And the aircraft has not changed altitude, since '
-                                      'outside pressure is constant.',
+                                      'outside pressure stays at 28 kPa: the cabin is losing air, and the '
+                                      'differential falls from 48 to 44 kPa. A larger leak explains it; '
+                                      'weakening packs would explain it too. A valve stuck closed or stronger '
+                                      'packs would on the contrary raise the pressure. And the aircraft has not '
+                                      'changed level, since outside pressure is constant.',
                     'use_exercise_svg': False,
                     'tags': ['ATPL', 'exam-mcq', 'exam-subject:021'],
                     'practice_format': 'mcq',
@@ -670,30 +656,30 @@ def build():
                     'concept_title': 'Surveiller et réagir',
                     'level': 3,
                     'question': 'En croisière au FL 350, l’alarme d’altitude cabine retentit et l’altitude '
-                                'cabine augmente. Que fait l’équipage en premier ?',
+                                'cabine augmente. Dans quel ordre l’équipage agit-il ?',
                     'question_en': 'In the cruise at FL 350, the cabin altitude warning sounds and cabin '
-                                   'altitude is rising. What does the crew do first?',
-                    'options': ['Mettre les masques à oxygène et rétablir la communication',
-                                'Contrôler les packs et l’outflow valve pour trouver la panne',
-                                'Commencer la descente d’urgence, puis mettre les masques',
-                                'Fermer l’outflow valve en manuel, puis relire l’altitude cabine'],
-                    'options_en': ['Put on the oxygen masks and re-establish communication',
-                                   'Check the packs and the outflow valve to find the fault',
-                                   'Start the emergency descent, then put on the masks',
-                                   'Close the outflow valve manually, then read cabin altitude again'],
-                    'correct_answer': 'Mettre les masques à oxygène et rétablir la communication',
+                                   'altitude is rising. In which order does the crew act?',
+                    'options': ['Masques, communication entre pilotes, check-list',
+                                'Masques, check-list, communication entre pilotes',
+                                'Check-list, masques, communication entre pilotes',
+                                'Communication entre pilotes, masques, check-list'],
+                    'options_en': ['Masks, communication between pilots, checklist',
+                                   'Masks, checklist, communication between pilots',
+                                   'Checklist, masks, communication between pilots',
+                                   'Communication between pilots, masks, checklist'],
+                    'correct_answer': 'Masques, communication entre pilotes, check-list',
                     'explanation': 'Les masques d’abord : à 35 000 ft, un pilote sans oxygène ne garde ses '
-                                   'moyens que 30 à 90 s, et l’hypoxie ne se sent pas venir. Une fois protégé et '
-                                   'en liaison avec l’autre pilote, l’équipage déroule la check-list : '
-                                   'régulation, outflow valve, puis descente d’urgence si la cabine ne tient '
-                                   'pas. Chercher la panne, agir sur la vanne ou descendre avant de respirer de '
-                                   'l’oxygène, c’est risquer de perdre connaissance en route.',
+                                   'moyens que 30 à 90 s, et l’hypoxie ne se sent pas venir. Parler ou lire la '
+                                   'check-list avant, c’est entamer ce délai. Le masque coupe la conversation '
+                                   'normale : on rétablit donc la communication avant la check-list, qui se fait '
+                                   'à deux. Viennent ensuite la régulation, la vanne de décharge, puis la '
+                                   'descente d’urgence si la cabine ne tient pas.',
                     'explanation_en': 'Masks first: at 35,000 ft, a pilot without oxygen stays effective for '
-                                      'just 30 to 90 s, and hypoxia comes on unnoticed. Once protected and in '
-                                      'contact with the other pilot, the crew runs the checklist: pressure '
-                                      'control, outflow valve, then emergency descent if the cabin cannot be '
-                                      'held. Looking for the fault, acting on the valve or descending before '
-                                      'breathing oxygen means risking loss of consciousness on the way.',
+                                      'just 30 to 90 s, and hypoxia comes on unnoticed. Talking or reading the '
+                                      'checklist beforehand uses up this time. The mask cuts off normal '
+                                      'conversation: communication is therefore re-established before the '
+                                      'checklist, which is done by both pilots. Then come pressure control, the '
+                                      'outflow valve, and an emergency descent if the cabin cannot be held.',
                     'use_exercise_svg': False,
                     'tags': ['ATPL', 'exam-mcq', 'exam-subject:021'],
                     'practice_format': 'mcq',
@@ -740,28 +726,24 @@ def build():
                     'concept_title': 'Surveiller et réagir',
                     'level': 3,
                     'question': 'Au sol, il reste un différentiel de +0,8 kPa. Quelle force s’exerce sur une '
-                                'porte de 1,6 m², et dans quel sens ?',
+                                'porte de 1,6 m² ?',
                     'question_en': 'On the ground, a differential of +0.8 kPa remains. What force acts on a 1.6 '
-                                   'm² door, and in which direction?',
-                    'options': ['1 280 N vers l’intérieur',
-                                '1,28 N vers l’intérieur',
-                                '1 280 N vers l’extérieur',
-                                '1,28 N vers l’extérieur'],
-                    'options_en': ['1,280 N inward',
-                                   '1.28 N inward',
-                                   '1,280 N outward',
-                                   '1.28 N outward'],
-                    'correct_answer': '1 280 N vers l’extérieur',
-                    'explanation': '0,8 kPa = 800 Pa ; force = pression × surface = 800 × 1,6 = 1 280 N. Le '
-                                   'différentiel est positif : la pression est plus forte en cabine et pousse la '
-                                   'porte vers l’extérieur. C’est le poids d’environ 130 kg : voilà pourquoi on '
-                                   'vérifie que la cabine est dépressurisée avant d’ouvrir. Trouver 1,28 N, '
-                                   'c’est oublier de convertir les kPa en Pa.',
-                    'explanation_en': '0.8 kPa = 800 Pa; force = pressure × area = 800 × 1.6 = 1,280 N. The '
-                                      'differential is positive: the pressure is higher in the cabin and pushes '
-                                      'the door outward. That is the weight of about 130 kg: this is why the '
-                                      'cabin is checked to be depressurised before opening. Finding 1.28 N means '
-                                      'forgetting to convert kPa to Pa.',
+                                   'm² door?',
+                    'options': ['800 N', '500 N', '1 280 N', '2 000 N'],
+                    'options_en': ['800 N', '500 N', '1,280 N', '2,000 N'],
+                    'correct_answer': '1 280 N',
+                    'explanation': '0,8 kPa = 800 Pa ; force = pression × surface = 800 × 1,6 = 1 280 N. C’est '
+                                   'le poids d’environ 130 kg, et le différentiel est positif : la porte est '
+                                   'poussée vers l’extérieur. Voilà pourquoi on vérifie que la cabine est '
+                                   'dépressurisée avant d’ouvrir. 800 N oublie la surface et 500 N divise par '
+                                   'elle. 2 000 N divise la surface par la pression (1,6/0,8 = 2) et prend le '
+                                   'résultat pour des kilonewtons.',
+                    'explanation_en': '0.8 kPa = 800 Pa; force = pressure × area = 800 × 1.6 = 1,280 N. That is '
+                                      'the weight of about 130 kg, and the differential is positive: the door is '
+                                      'pushed outward. This is why the cabin is checked to be depressurised '
+                                      'before opening. 800 N forgets the area and 500 N divides by it. 2,000 N '
+                                      'divides the area by the pressure (1.6/0.8 = 2) and takes the result for '
+                                      'kilonewtons.',
                     'use_exercise_svg': False,
                     'tags': ['ATPL', 'exam-mcq', 'exam-subject:021'],
                     'practice_format': 'mcq',

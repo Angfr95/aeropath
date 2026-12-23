@@ -42,14 +42,14 @@ def build():
                                    'title_en': 'Blocked static: too low above, too high below',
                                    'subtitle': 'Comparer l’avion à l’altitude du blocage, pas au sens de son '
                                                'mouvement.',
-                                   'subtitle_en': 'Compare the aircraft with the blockage altitude, not with '
-                                                  'its direction of travel.',
-                                   'alt': 'Statique bouchée à 6 000 ft et vitesse indiquée correcte de 120 kt '
-                                          ': à 6 300 ft l’anémomètre indique 94 kt, à 5 700 ft il indique 142 '
-                                          'kt ; l’altimètre reste figé et le variomètre à zéro.',
-                                   'alt_en': 'Static blocked at 6,000 ft and a correct indicated airspeed of '
-                                             '120 kt: at 6,300 ft the ASI reads 94 kt, at 5,700 ft it reads '
-                                             '142 kt; the altimeter is frozen and the VSI at zero.'}},
+                                   'subtitle_en': 'Compare the aircraft with the blockage altitude, not with its '
+                                                  'direction of travel.',
+                                   'alt': 'Statique bouchée à 6 000 ft et vitesse indiquée correcte de 120 kt : '
+                                          'à 6 300 ft l’anémomètre indique 94 kt, à 5 700 ft il indique 142 kt ; '
+                                          'l’altimètre reste figé et le variomètre à zéro.',
+                                   'alt_en': 'Static blocked at 6,000 ft and a correct indicated airspeed of 120 '
+                                             'kt: at 6,300 ft the ASI reads 94 kt, at 5,700 ft it reads 142 kt; '
+                                             'the altimeter is frozen and the VSI at zero.'}},
      'concepts': [{'concept_id': 'CPL_022_001_C01',
                    'title': 'Identifier les pressions',
                    'title_en': 'Identify the pressures',
@@ -130,9 +130,9 @@ def build():
                               'plusieurs indications.\n'
                               '\n'
                               '**Contre-exemple à retenir :** si Pt ET Ps sont toutes deux piégées, leur '
-                              'différence reste constante. L’IAS peut paraître stable alors que la vitesse '
-                              'réelle varie. Une indication immobile peut être une panne, pas une preuve de vol '
-                              'stabilisé.',
+                              'différence reste constante. L’IAS (vitesse indiquée) peut paraître stable alors '
+                              'que la vitesse réelle varie. Une indication immobile peut être une panne, pas une '
+                              'preuve de vol stabilisé.',
                    'content_en': 'If the pitot inlet is blocked but its drain remains open, the pressure in the '
                                  'tube escapes and the airspeed indication falls towards zero. If both the inlet '
                                  'and the drain are blocked, total pressure stays trapped. With an open static '
@@ -153,8 +153,9 @@ def build():
                                  'several indications.\n'
                                  '\n'
                                  '**Counterexample to remember:** if BOTH Pt and Ps are trapped, their '
-                                 'difference remains constant. IAS may appear stable while actual speed changes. '
-                                 'A stationary indication can be a fault, not evidence of steady flight.',
+                                 'difference remains constant. IAS (indicated airspeed) may appear stable while '
+                                 'actual speed changes. A stationary indication can be a fault, not evidence of '
+                                 'steady flight.',
                    'difficulty': 'advanced',
                    'syllabus_reference': 'Appendix to AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022',
                    'tags': ['CPL']},
@@ -235,10 +236,11 @@ def build():
                    'title_en': 'Cross-check before acting',
                    'content': 'Deux affichages utilisant le même capteur ne sont pas deux mesures indépendantes. '
                               'Recouper assiette, puissance, trajectoire et sources vraiment indépendantes, puis '
-                              'appliquer la procédure de vitesse non fiable de l’avion. La vitesse sol GNSS ne '
-                              'remplace pas la vitesse air, notamment avec du vent. Le chauffage pitot limite '
-                              'certains risques de givrage mais ne corrige ni toutes les obstructions ni toutes '
-                              'les pannes. Ne cherchez pas à suivre une indication douteuse par des corrections '
+                              'appliquer la procédure de vitesse non fiable de l’avion. La vitesse sol (GS) '
+                              'donnée par le GNSS (positionnement par satellites, dont le GPS) ne remplace pas '
+                              'la vitesse air, notamment avec du vent. Le chauffage pitot limite certains '
+                              'risques de givrage mais ne corrige ni toutes les obstructions ni toutes les '
+                              'pannes. Ne cherchez pas à suivre une indication douteuse par des corrections '
                               'brusques.\n'
                               '\n'
                               '### Vérifier l’indépendance en remontant la chaîne\n'
@@ -255,11 +257,12 @@ def build():
                               'indépendante, selon la procédure de l’avion. Cette source peut elle aussi être en '
                               'panne : elle sert de contrôle, pas de preuve.\n'
                               '\n'
-                              'Le GNSS fournit une vitesse par rapport au sol. L’écart avec l’IAS contient '
-                              'notamment les différences entre IAS et TAS ainsi que le vent. Une GS de 110 kt et '
-                              'une IAS de 90 kt ne prouvent donc pas une erreur instrumentale de 20 kt. Le '
-                              'recoupement cherche une cohérence d’ensemble, sans substituer arbitrairement une '
-                              'grandeur à une autre.\n'
+                              'Le GNSS fournit une vitesse par rapport au sol. L’écart avec l’IAS a deux causes '
+                              'normales. D’abord, la TAS (vitesse vraie, par rapport à l’air) dépasse l’IAS '
+                              'quand l’air est moins dense : d’environ 2 % par 1 000 ft. Ensuite, le vent '
+                              's’ajoute à la TAS ou s’en retranche. Une GS de 110 kt et une IAS de 90 kt ne '
+                              'prouvent donc pas une erreur instrumentale de 20 kt. Le recoupement cherche une '
+                              'cohérence d’ensemble, sans substituer arbitrairement une grandeur à une autre.\n'
                               '\n'
                               '**À expliquer sans le cours :** quelle pression arrive à l’instrument, laquelle '
                               'devrait y arriver et quels instruments partagent la prise en panne ? En vol, '
@@ -275,18 +278,14 @@ def build():
                               'fausser, puis comparez cette liste avec ce que vous voyez. En palier et à vitesse '
                               'constante, une prise bouchée peut passer inaperçue, car les pressions ne changent '
                               'pas : l’erreur apparaît quand l’avion change d’altitude ou de vitesse. Sur votre '
-                              'avion, partez de son schéma et de sa procédure.\n'
-                              '\n'
-                              '**Format de travail :** 15 QCM de chapitre, quatre choix et une réponse correcte. '
-                              'La matière 022 comporte 40 questions en 60 minutes dans le tableau EASA cité. Ce '
-                              'chapitre ne couvre qu’une partie de la matière ; il ne constitue pas une épreuve '
-                              'complète. Cadre EASA, même en anglais ou avec les unités US/britanniques.',
+                              'avion, partez de son schéma et de sa procédure.',
                    'content_en': 'Two displays using the same sensor are not two independent measurements. '
                                  'Cross-check attitude, power, flight path and genuinely independent sources, '
-                                 'then follow the aircraft’s unreliable-airspeed procedure. GNSS groundspeed '
-                                 'does not replace airspeed, particularly in wind. Pitot heat reduces some icing '
-                                 'risks but does not correct every blockage or failure. Do not chase a doubtful '
-                                 'indication with abrupt control inputs.\n'
+                                 'then follow the aircraft’s unreliable-airspeed procedure. The groundspeed (GS) '
+                                 'given by GNSS (satellite navigation, including GPS) does not replace airspeed, '
+                                 'particularly in wind. Pitot heat reduces some icing risks but does not correct '
+                                 'every blockage or failure. Do not chase a doubtful indication with abrupt '
+                                 'control inputs.\n'
                                  '\n'
                                  '### Trace the chain to establish independence\n'
                                  '\n'
@@ -302,8 +301,10 @@ def build():
                                  'source, following the aircraft’s procedure. That source may also have failed: '
                                  'it is a check, not proof.\n'
                                  '\n'
-                                 'GNSS supplies speed relative to the ground. Its difference from IAS includes '
-                                 'IAS-to-TAS differences and wind. GS 110 kt and IAS 90 kt therefore do not '
+                                 'GNSS supplies speed relative to the ground. Its difference from IAS has two '
+                                 'normal causes. First, TAS (true airspeed, relative to the air) exceeds IAS '
+                                 'when the air is less dense: by about 2% per 1,000 ft. Then the wind is added '
+                                 'to TAS or subtracted from it. GS 110 kt and IAS 90 kt therefore do not '
                                  'establish a 20 kt instrument error. Cross-checking seeks overall consistency '
                                  'without arbitrarily substituting one quantity for another.\n'
                                  '\n'
@@ -322,40 +323,36 @@ def build():
                                  'compare that list with what you see. In level flight at constant speed, a '
                                  'blocked port may go unnoticed because the pressures do not change: the error '
                                  'appears when the aircraft changes altitude or speed. On your aircraft, start '
-                                 'from its own diagram and procedure.\n'
-                                 '\n'
-                                 '**Practice format:** 15 chapter MCQs, four choices and one correct answer. '
-                                 'Subject 022 has 40 questions in 60 minutes in the cited EASA table. This '
-                                 'chapter covers only part of the subject and is not a full paper. EASA '
-                                 'framework, including with English or US/British units.',
+                                 'from its own diagram and procedure.',
                    'difficulty': 'advanced',
                    'syllabus_reference': 'Appendix to AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022',
                    'tags': ['CPL']}],
      'questions': [{'concept_id': 'CPL_022_001_C01',
                     'concept_title': 'Identifier les pressions',
                     'level': 3,
-                    'question': 'L’avion n’a qu’une prise statique, et elle se bouche. Quels instruments peuvent '
-                                'alors donner une indication fausse ?',
-                    'question_en': 'The aircraft has a single static port, and it becomes blocked. Which '
-                                   'instruments can then give a false indication?',
-                    'options': ['Anémomètre, altimètre et variomètre',
-                                'Altimètre et variomètre',
-                                'Anémomètre et variomètre',
-                                'Anémomètre et altimètre'],
-                    'options_en': ['Airspeed indicator, altimeter and VSI',
-                                   'Altimeter and VSI',
-                                   'Airspeed indicator and VSI',
-                                   'Airspeed indicator and altimeter'],
-                    'correct_answer': 'Anémomètre, altimètre et variomètre',
-                    'explanation': 'Les trois instruments utilisent la pression statique : l’anémomètre la '
-                                   'soustrait à la pression totale, l’altimètre la convertit en altitude, le '
-                                   'variomètre mesure la vitesse à laquelle elle change. Un pitot libre ne '
-                                   'suffit donc pas : sans bonne pression statique, l’anémomètre se trompe aussi.',
-                    'explanation_en': 'All three instruments use static pressure: the airspeed indicator '
-                                      'subtracts it from total pressure, the altimeter converts it to altitude '
-                                      'and the VSI measures how fast it changes. An open pitot is therefore not '
-                                      'enough: without correct static pressure, the airspeed indicator is wrong '
-                                      'too.',
+                    'question': 'La prise statique se bouche et le pitot reste libre. Pourquoi l’anémomètre '
+                                'peut-il quand même se tromper ?',
+                    'question_en': 'The static port becomes blocked and the pitot stays open. Why can the '
+                                   'airspeed indicator still be wrong?',
+                    'options': ['Il retranche la pression statique reçue de la pression totale',
+                                'Il retranche la pression totale reçue de la pression statique',
+                                'Il mesure la vitesse de variation de la pression statique',
+                                'Il convertit la pression statique reçue selon le calage'],
+                    'options_en': ['It subtracts the static pressure received from total pressure',
+                                   'It subtracts the total pressure received from static pressure',
+                                   'It measures how fast the static pressure received changes',
+                                   'It converts the static pressure received using the setting'],
+                    'correct_answer': 'Il retranche la pression statique reçue de la pression totale',
+                    'explanation': 'L’anémomètre mesure Pt − Ps : si la pression statique reçue est fausse, la '
+                                   'différence l’est aussi, même avec un pitot libre. La soustraction inverse '
+                                   'donnerait une valeur négative en vol. Mesurer la rapidité de variation de Ps '
+                                   'est le rôle du variomètre ; convertir Ps selon le calage, celui de '
+                                   'l’altimètre. Ces deux instruments se trompent donc eux aussi.',
+                    'explanation_en': 'The airspeed indicator measures Pt − Ps: if the static pressure received '
+                                      'is wrong, so is the difference, even with an open pitot. The reverse '
+                                      'subtraction would give a negative value in flight. Measuring how fast Ps '
+                                      'changes is the job of the VSI; converting Ps using the setting is that of '
+                                      'the altimeter. These two instruments are therefore wrong as well.',
                     'use_exercise_svg': False,
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:022'],
                     'practice_format': 'mcq',
@@ -366,19 +363,23 @@ def build():
                    {'concept_id': 'CPL_022_001_C01',
                     'concept_title': 'Identifier les pressions',
                     'level': 3,
-                    'question': 'La pression totale Pt est de 850 hPa et la pression statique Ps de 830 hPa. '
-                                'Quelle différence de pression l’anémomètre mesure-t-il ?',
-                    'question_en': 'Total pressure Pt is 850 hPa and static pressure Ps is 830 hPa. What '
-                                   'pressure difference does the airspeed indicator measure?',
-                    'options': ['1 680 hPa', '830 hPa', '−20 hPa', '20 hPa'],
-                    'options_en': ['1,680 hPa', '830 hPa', '−20 hPa', '20 hPa'],
-                    'correct_answer': '20 hPa',
-                    'explanation': 'Soustraire Ps de Pt : 850 − 830 = 20 hPa. Additionner donne 1 680 ; inverser '
-                                   'l’ordre donne −20 ; 830 est la référence statique seule. La réponse est une '
-                                   'pression et ne fournit pas directement une vitesse en kt.',
-                    'explanation_en': 'Subtract Ps from Pt: 850 − 830 = 20 hPa. Adding gives 1,680; reversing '
-                                      'the order gives −20; 830 is static pressure alone. The result is pressure '
-                                      'and does not directly give a speed in kt.',
+                    'question': 'La pression totale Pt est de 850 hPa et la pression statique Ps de 830 hPa. La '
+                                'pression statique reçue baisse ensuite de 8 hPa, et Pt ne change pas. Quelle '
+                                'différence de pression l’anémomètre mesure-t-il alors ?',
+                    'question_en': 'Total pressure Pt is 850 hPa and static pressure Ps is 830 hPa. The static '
+                                   'pressure received then falls by 8 hPa, and Pt does not change. What pressure '
+                                   'difference does the airspeed indicator then measure?',
+                    'options': ['12 hPa', '8 hPa', '20 hPa', '28 hPa'],
+                    'options_en': ['12 hPa', '8 hPa', '20 hPa', '28 hPa'],
+                    'correct_answer': '28 hPa',
+                    'explanation': 'Ps reçue vaut maintenant 822 hPa : 850 − 822 = 28 hPa. Quand Ps baisse, la '
+                                   'différence augmente. 12 hPa retranche les 8 hPa au lieu de les ajouter, 20 '
+                                   'hPa est la différence de départ et 8 hPa est seulement le changement de Ps. '
+                                   'Le résultat est une pression, pas une vitesse en kt.',
+                    'explanation_en': 'The Ps received is now 822 hPa: 850 − 822 = 28 hPa. When Ps falls, the '
+                                      'difference increases. 12 hPa subtracts the 8 hPa instead of adding them, '
+                                      '20 hPa is the starting difference and 8 hPa is just the change in Ps. The '
+                                      'result is a pressure, not a speed in kt.',
                     'use_exercise_svg': False,
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:022'],
                     'practice_format': 'mcq',
@@ -390,27 +391,28 @@ def build():
                     'concept_title': 'Identifier les pressions',
                     'level': 3,
                     'question': 'La prise statique est bouchée. Vous tournez le bouton de calage de l’altimètre '
-                                'et l’aiguille bouge. Que pouvez-vous en conclure ?',
+                                'et l’aiguille bouge. Qu’est-ce qui explique ce mouvement ?',
                     'question_en': 'The static port is blocked. You turn the altimeter setting knob and the '
-                                   'pointer moves. What can you conclude?',
-                    'options': ['L’avion a changé d’altitude depuis que la prise est bouchée',
-                                'Le nouveau calage corrige l’erreur due à la température',
-                                'Rien de nouveau : l’aiguille suit le calage, prise bouchée ou non',
-                                'La prise s’est débouchée et l’altimètre fonctionne de nouveau'],
-                    'options_en': ['The aircraft has changed altitude since the port blocked',
-                                   'The new setting corrects the temperature error',
-                                   'Nothing new: the pointer follows the setting either way',
-                                   'The port has cleared and the altimeter is working again'],
-                    'correct_answer': 'Rien de nouveau : l’aiguille suit le calage, prise bouchée ou non',
-                    'explanation': 'L’indication dépend de la pression reçue et du calage. En tournant le '
-                                   'bouton, vous déplacez l’aiguille alors que la pression piégée n’a pas '
-                                   'changé. Ce mouvement ne prouve donc ni que la prise est débouchée, ni que '
-                                   'l’avion a changé d’altitude, et il ne corrige pas l’erreur de température.',
+                                   'pointer moves. What explains this movement?',
+                    'options': ['La pression piégée dans le boîtier a augmenté',
+                                'La pression piégée dans le boîtier a diminué',
+                                'La pression de référence de l’affichage a changé',
+                                'La pression extérieure est de nouveau mesurée'],
+                    'options_en': ['The pressure trapped in the case has increased',
+                                   'The pressure trapped in the case has decreased',
+                                   'The reference pressure of the display has changed',
+                                   'The outside pressure is being measured again'],
+                    'correct_answer': 'La pression de référence de l’affichage a changé',
+                    'explanation': 'L’indication dépend de la pression reçue et du calage. Tourner le bouton '
+                                   'change la pression de référence, donc l’affichage, alors que la pression '
+                                   'piégée reste la même, sans hausse ni baisse. Ce mouvement ne prouve pas que '
+                                   'la prise est débouchée : la pression extérieure n’arrive toujours pas à '
+                                   'l’instrument.',
                     'explanation_en': 'The indication depends on the pressure received and on the setting. '
-                                      'Turning the knob moves the pointer although the trapped pressure has not '
-                                      'changed. This movement therefore proves neither that the port has cleared '
-                                      'nor that the aircraft has changed altitude, and it does not correct '
-                                      'temperature error.',
+                                      'Turning the knob changes the reference pressure, hence the display, while '
+                                      'the trapped pressure stays the same, neither rising nor falling. This '
+                                      'movement does not prove that the port has cleared: outside pressure still '
+                                      'does not reach the instrument.',
                     'use_exercise_svg': False,
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:022'],
                     'practice_format': 'mcq',
@@ -425,15 +427,15 @@ def build():
                                 'libres. Que devient l’indication de vitesse ?',
                     'question_en': 'In flight, ice blocks the pitot inlet but leaves the drain and the static '
                                    'port open. What happens to the airspeed indication?',
-                    'options': ['Valeur correcte, car la prise statique est libre',
-                                'Vers zéro, car la pression du tube s’échappe par le drainage',
-                                'Valeur figée, car la pression reste piégée malgré le drainage',
-                                'Hausse en montée, car la pression reste piégée dans le tube'],
-                    'options_en': ['It remains correct, because the static port is open',
-                                   'It falls towards zero, because the pressure escapes through the drain',
-                                   'It freezes, because the pressure stays trapped despite the drain',
-                                   'It rises in a climb, because the pressure stays trapped in the tube'],
-                    'correct_answer': 'Vers zéro, car la pression du tube s’échappe par le drainage',
+                    'options': ['Elle reste juste, car la pression statique est mesurée',
+                                'Elle tombe vers zéro, car la pression du tube s’échappe',
+                                'Elle se fige, car la pression du tube reste piégée',
+                                'Elle augmente en montée, car le tube garde sa pression'],
+                    'options_en': ['It stays correct, because static pressure is measured',
+                                   'It falls towards zero, because tube pressure escapes',
+                                   'It freezes, because the pressure in the tube is trapped',
+                                   'It rises in a climb, because the tube keeps its pressure'],
+                    'correct_answer': 'Elle tombe vers zéro, car la pression du tube s’échappe',
                     'explanation': 'Par le drainage resté libre, la pression du tube s’équilibre avec la '
                                    'pression extérieure : il n’y a presque plus de différence avec la statique, '
                                    'et l’indication tombe vers zéro. Elle ne se fige en palier, ou n’augmente en '
@@ -461,18 +463,22 @@ def build():
                     'question_en': 'The pitot inlet and drain are blocked, trapping 800 hPa. In the climb, '
                                    'static pressure falls from 780 to 760 hPa. How does the difference measured '
                                    'by the airspeed indicator change?',
-                    'options': ['De 20 à 40 hPa', 'De 20 à 0 hPa', 'Elle reste à 20 hPa', 'De 780 à 760 hPa'],
+                    'options': ['De 20 à 40 hPa', 'De 40 à 20 hPa', 'De 20 à 0 hPa', 'De 0 à 20 hPa'],
                     'options_en': ['From 20 to 40 hPa',
+                                   'From 40 to 20 hPa',
                                    'From 20 to 0 hPa',
-                                   'It remains at 20 hPa',
-                                   'From 780 to 760 hPa'],
+                                   'From 0 to 20 hPa'],
                     'correct_answer': 'De 20 à 40 hPa',
-                    'explanation': 'Au départ, 800 − 780 = 20 ; ensuite, 800 − 760 = 40 hPa. L’IAS tend à '
-                                   'augmenter car Ps diminue, malgré Pt constante. Les valeurs 780 et 760 sont '
-                                   'des pressions statiques, pas les différences mesurées.',
-                    'explanation_en': 'Initially 800 − 780 = 20; then 800 − 760 = 40 hPa. IAS tends to increase '
-                                      'as Ps falls despite constant Pt. The values 780 and 760 are static '
-                                      'pressures, not measured differences.',
+                    'explanation': 'Au départ, 800 − 780 = 20 ; ensuite, 800 − 760 = 40 hPa. L’IAS (vitesse '
+                                   'indiquée) augmente, car Ps diminue alors que Pt est constante. « De 40 à 20 '
+                                   '» est l’effet d’une descente. « De 20 à 0 » retranche les 20 hPa perdus par '
+                                   'Ps, et « de 0 à 20 » ne compte que ce changement, sans la pression totale '
+                                   'piégée.',
+                    'explanation_en': 'Initially 800 − 780 = 20; then 800 − 760 = 40 hPa. IAS (indicated '
+                                      'airspeed) increases, because Ps falls while Pt is constant. “From 40 to '
+                                      '20” is the effect of a descent. “From 20 to 0” subtracts the 20 hPa lost '
+                                      'by Ps, and “from 0 to 20” counts just this change, without the trapped '
+                                      'total pressure.',
                     'use_exercise_svg': False,
                     'explanation_illustration': '/illustrations/cpl-pitot-reasoning.svg',
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:022'],
@@ -491,20 +497,22 @@ def build():
                                    'static pressure rises from 760 to 790 hPa. What is the final difference, and '
                                    'what does the airspeed indication do?',
                     'options': ['10 hPa ; indication en hausse',
-                                '40 hPa ; indication constante',
+                                '30 hPa ; indication en hausse',
                                 '30 hPa ; indication en baisse',
                                 '10 hPa ; indication en baisse'],
                     'options_en': ['10 hPa; indication increases',
-                                   '40 hPa; indication remains constant',
+                                   '30 hPa; indication increases',
                                    '30 hPa; indication decreases',
                                    '10 hPa; indication decreases'],
                     'correct_answer': '10 hPa ; indication en baisse',
-                    'explanation': 'La différence passe de 800 − 760 = 40 à 800 − 790 = 10 hPa. Les 30 hPa '
-                                   'représentent sa diminution, pas sa valeur finale. Cette variation '
-                                   'instrumentale ne prouve pas un ralentissement réel.',
-                    'explanation_en': 'The difference changes from 800 − 760 = 40 to 800 − 790 = 10 hPa. The 30 '
-                                      'hPa is its decrease, not its final value. This instrument change does not '
-                                      'establish actual deceleration.',
+                    'explanation': 'La différence passe de 800 − 760 = 40 à 800 − 790 = 10 hPa : elle diminue, '
+                                   'donc l’indication baisse. Les 30 hPa sont la diminution, pas la valeur '
+                                   'finale. Croire à une hausse, c’est appliquer la règle de la montée. Cette '
+                                   'baisse ne prouve pas un ralentissement réel.',
+                    'explanation_en': 'The difference changes from 800 − 760 = 40 to 800 − 790 = 10 hPa: it '
+                                      'decreases, so the indication falls. The 30 hPa is the decrease, not the '
+                                      'final value. Expecting an increase means applying the rule for the climb. '
+                                      'This fall does not prove that the aircraft is really slowing down.',
                     'use_exercise_svg': False,
                     'explanation_illustration': '/illustrations/cpl-pitot-reasoning.svg',
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:022'],
@@ -522,23 +530,27 @@ def build():
                     'question_en': 'The pitot inlet and drain and the static port are all blocked, trapping 800 '
                                    'hPa on one side and 780 hPa on the other. The aircraft accelerates. What '
                                    'happens to the difference measured by the airspeed indicator?',
-                    'options': ['Elle tombe à 0 hPa',
-                                'Elle diminue quand la vitesse augmente',
-                                'Elle reste à 20 hPa',
-                                'Elle augmente avec la vitesse'],
-                    'options_en': ['It falls to 0 hPa',
-                                   'It decreases as speed increases',
-                                   'It remains at 20 hPa',
-                                   'It increases with speed'],
-                    'correct_answer': 'Elle reste à 20 hPa',
+                    'options': ['Elle tombe à 0 hPa : les deux pressions s’égalisent',
+                                'Elle diminue : la pression statique suit la vitesse',
+                                'Elle reste à 20 hPa : aucune pression reçue ne varie',
+                                'Elle augmente : la pression totale suit la vitesse'],
+                    'options_en': ['It falls to 0 hPa: the two pressures equalise',
+                                   'It decreases: static pressure follows the speed',
+                                   'It stays at 20 hPa: no pressure received changes',
+                                   'It increases: total pressure follows the speed'],
+                    'correct_answer': 'Elle reste à 20 hPa : aucune pression reçue ne varie',
                     'explanation': 'Les deux pressions reçues ne changent plus : 800 − 780 = 20 hPa, quelle que '
-                                   'soit la vitesse de l’avion. L’indication resterait figée même pendant '
-                                   'l’accélération : une vitesse indiquée parfaitement stable ne prouve pas un '
-                                   'vol stabilisé.',
+                                   'soit la vitesse de l’avion. La pression totale extérieure augmente bien '
+                                   'pendant l’accélération, mais elle n’arrive plus à l’instrument ; la pression '
+                                   'statique est piégée elle aussi. Les deux côtés restent séparés : rien ne les '
+                                   'égalise. Une vitesse indiquée parfaitement stable ne prouve donc pas un vol '
+                                   'stabilisé.',
                     'explanation_en': 'Neither received pressure changes any more: 800 − 780 = 20 hPa, whatever '
-                                      'the aircraft’s speed. The indication would stay frozen even during the '
-                                      'acceleration: a perfectly steady airspeed indication does not prove '
-                                      'steady flight.',
+                                      'the aircraft’s speed. Outside total pressure does rise during the '
+                                      'acceleration, but it no longer reaches the instrument; static pressure is '
+                                      'trapped as well. The two sides stay separate: nothing equalises them. A '
+                                      'perfectly steady airspeed indication therefore does not prove steady '
+                                      'flight.',
                     'use_exercise_svg': False,
                     'explanation_illustration': '/illustrations/cpl-pitot-reasoning.svg',
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:022'],
@@ -551,26 +563,24 @@ def build():
                     'concept_title': 'Analyser une obstruction statique',
                     'level': 3,
                     'question': 'La prise statique se bouche au moment où l’altimètre indique 5 000 ft. L’avion '
-                                'continue de monter et vous ne touchez pas au calage. Qu’indique l’altimètre ?',
-                    'question_en': 'The static port blocks as the altimeter shows 5,000 ft. The aircraft keeps '
-                                   'climbing and you leave the setting unchanged. What does the altimeter show?',
-                    'options': ['0 ft, après un court délai',
-                                'Environ 5 000 ft',
-                                'L’altitude réelle',
-                                'Plus que l’altitude réelle'],
-                    'options_en': ['0 ft, after a short delay',
-                                   'Approximately 5,000 ft',
-                                   'The actual altitude',
-                                   'More than the actual altitude'],
-                    'correct_answer': 'Environ 5 000 ft',
+                                'monte encore de 1 000 ft, puis redescend de 400 ft ; vous ne touchez pas au '
+                                'calage. Qu’indique l’altimètre ?',
+                    'question_en': 'The static port blocks as the altimeter shows 5,000 ft. The aircraft climbs '
+                                   'another 1,000 ft, then descends 400 ft; you leave the setting unchanged. '
+                                   'What does the altimeter show?',
+                    'options': ['4 600 ft', '5 000 ft', '5 600 ft', '6 000 ft'],
+                    'options_en': ['4,600 ft', '5,000 ft', '5,600 ft', '6,000 ft'],
+                    'correct_answer': '5 000 ft',
                     'explanation': 'L’altimètre reçoit toujours la pression piégée au moment du blocage : avec '
-                                   'le même calage, il reste vers 5 000 ft pendant que l’avion monte. Il indique '
-                                   'donc moins que l’altitude réelle. C’est le variomètre, et non l’altimètre, '
-                                   'qui revient à zéro.',
+                                   'le même calage, il reste à 5 000 ft quoi que fasse l’avion. 5 600 ft est '
+                                   'l’altitude à laquelle l’avion vole vraiment ; 6 000 ft suppose un blocage au '
+                                   'point le plus haut ; 4 600 ft suppose que l’aiguille recommence à suivre en '
+                                   'descente.',
                     'explanation_en': 'The altimeter still receives the pressure trapped when the port blocked: '
-                                      'with the same setting, it stays near 5,000 ft while the aircraft climbs. '
-                                      'It therefore reads less than the actual altitude. It is the VSI, not the '
-                                      'altimeter, that returns to zero.',
+                                      'with the same setting, it stays at 5,000 ft whatever the aircraft does. '
+                                      '5,600 ft is the altitude at which the aircraft is really flying; 6,000 ft '
+                                      'assumes a blockage at the highest point; 4,600 ft assumes that the '
+                                      'pointer starts following again in the descent.',
                     'use_exercise_svg': False,
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:022'],
                     'practice_format': 'mcq',
@@ -582,28 +592,31 @@ def build():
                     'concept_title': 'Analyser une obstruction statique',
                     'level': 3,
                     'question': 'L’avion monte à 500 ft/min quand la prise statique se bouche complètement, et '
-                                'il continue de monter à ce taux. Une fois l’aiguille stabilisée, qu’indique le '
-                                'variomètre ?',
+                                'il continue de monter à ce taux. Que fait l’aiguille du variomètre ?',
                     'question_en': 'The aircraft is climbing at 500 ft/min when the static port blocks '
-                                   'completely, and it keeps climbing at that rate. Once the pointer has '
-                                   'settled, what does the VSI show?',
-                    'options': ['Zéro',
-                                'Une montée à 500 ft/min',
-                                'Une montée à moins de 500 ft/min',
-                                'Une descente'],
-                    'options_en': ['Zero',
-                                   'A 500 ft/min climb',
-                                   'A climb at less than 500 ft/min',
-                                   'A descent'],
-                    'correct_answer': 'Zéro',
+                                   'completely, and it keeps climbing at that rate. What does the VSI pointer '
+                                   'do?',
+                    'options': ['Elle revient à 0 ft/min en quelques secondes',
+                                'Elle reste à +500 ft/min, comme avant le blocage',
+                                'Elle passe à −500 ft/min en quelques secondes',
+                                'Elle dépasse peu à peu +500 ft/min en montant'],
+                    'options_en': ['It returns to 0 ft/min within a few seconds',
+                                   'It stays at +500 ft/min, as before the blockage',
+                                   'It moves to −500 ft/min within a few seconds',
+                                   'It gradually goes above +500 ft/min in the climb'],
+                    'correct_answer': 'Elle revient à 0 ft/min en quelques secondes',
                     'explanation': 'La pression piégée ne change plus. Une fois les pressions internes '
-                                   'équilibrées, le variomètre revient à zéro et y reste, alors que l’avion '
-                                   'monte toujours à 500 ft/min. Un variomètre à zéro ne prouve donc pas que '
-                                   'l’avion est en palier.',
-                    'explanation_en': 'The trapped pressure no longer changes. Once the internal pressures have '
-                                      'equalised, the VSI returns to zero and stays there, although the aircraft '
-                                      'is still climbing at 500 ft/min. A VSI at zero therefore does not prove '
-                                      'level flight.',
+                                   'équilibrées par la fuite calibrée, l’aiguille revient à zéro et y reste, '
+                                   'alors que l’avion monte toujours. Rester à +500 suppose que l’instrument '
+                                   'mesure encore ; une hausse progressive est ce que fait l’anémomètre, pitot '
+                                   'et drainage bouchés ; rien n’imite une descente. Un variomètre à zéro ne '
+                                   'prouve donc pas que l’avion est en palier.',
+                    'explanation_en': 'The trapped pressure no longer changes. Once the calibrated leak has '
+                                      'equalised the internal pressures, the pointer returns to zero and stays '
+                                      'there, although the aircraft is still climbing. Staying at +500 assumes '
+                                      'that the instrument still measures; a gradual rise is what the airspeed '
+                                      'indicator does when pitot and drain are blocked; nothing imitates a '
+                                      'descent. A VSI at zero therefore does not prove level flight.',
                     'use_exercise_svg': False,
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:022'],
                     'practice_format': 'mcq',
@@ -621,20 +634,24 @@ def build():
                                    'but 840 hPa is trapped in the blocked static port. What does the airspeed '
                                    'indicator receive, and which way is it wrong?',
                     'options': ['40 hPa reçus contre 10 hPa corrects : surindication',
-                                '30 hPa reçus contre 40 hPa corrects : sous-indication',
+                                '40 hPa reçus contre 10 hPa corrects : sous-indication',
                                 '10 hPa reçus contre 40 hPa corrects : surindication',
                                 '10 hPa reçus contre 40 hPa corrects : sous-indication'],
                     'options_en': ['40 hPa received versus 10 hPa correct: overreading',
-                                   '30 hPa received versus 40 hPa correct: underreading',
+                                   '40 hPa received versus 10 hPa correct: underreading',
                                    '10 hPa received versus 40 hPa correct: overreading',
                                    '10 hPa received versus 40 hPa correct: underreading'],
                     'correct_answer': '10 hPa reçus contre 40 hPa corrects : sous-indication',
                     'explanation': 'L’instrument reçoit 850 − 840 = 10 hPa ; une statique correcte donnerait 850 '
-                                   '− 810 = 40 hPa. Soustraire une Ps trop forte diminue la différence. Les 30 '
-                                   'hPa sont l’écart entre les deux résultats, pas la pression reçue.',
+                                   '− 810 = 40 hPa. Il reçoit trop peu, donc il indique trop peu. Échanger 10 et '
+                                   '40, c’est confondre la pression piégée et la pression extérieure. Conclure à '
+                                   'une surindication, c’est oublier que retrancher une pression statique trop '
+                                   'forte diminue la différence.',
                     'explanation_en': 'The instrument receives 850 − 840 = 10 hPa; correct static pressure would '
-                                      'give 850 − 810 = 40 hPa. Subtracting excessive Ps reduces the difference. '
-                                      'The 30 hPa is the error between results, not the received difference.',
+                                      'give 850 − 810 = 40 hPa. It receives too little, so it reads too low. '
+                                      'Swapping 10 and 40 means confusing the trapped pressure with the outside '
+                                      'pressure. Concluding that it overreads forgets that subtracting too high '
+                                      'a static pressure reduces the difference.',
                     'use_exercise_svg': False,
                     'explanation_illustration': '/illustrations/cpl-pitot-reasoning.svg',
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:022'],
@@ -648,27 +665,29 @@ def build():
                     'level': 3,
                     'question': 'La prise statique se bouche à 4 000 ft ; le pitot reste libre. L’avion descend '
                                 'à 2 000 ft, puis remonte à 3 000 ft, en atmosphère standard. À 3 000 ft, quelle '
-                                'est l’erreur de l’anémomètre ?',
+                                'est l’erreur de l’anémomètre, et pourquoi ?',
                     'question_en': 'The static port blocks at 4,000 ft; the pitot stays open. The aircraft '
                                    'descends to 2,000 ft, then climbs back to 3,000 ft, in the standard '
-                                   'atmosphere. At 3,000 ft, what is the airspeed indicator’s error?',
-                    'options': ['Aucune, car l’avion remonte',
-                                'Indication figée, car la prise statique est bouchée',
-                                'Surindication, car l’avion reste sous l’altitude de blocage',
-                                'Sous-indication, car l’avion vient de remonter de 1 000 ft'],
-                    'options_en': ['None, because the aircraft is climbing again',
-                                   'Frozen indication, because the static port is blocked',
-                                   'Overreading, because the aircraft remains below the blockage altitude',
-                                   'Underreading, because the aircraft has just climbed 1,000 ft'],
-                    'correct_answer': 'Surindication, car l’avion reste sous l’altitude de blocage',
+                                   'atmosphere. At 3,000 ft, what is the airspeed indicator’s error, and why?',
+                    'options': ['Surindication, car l’avion est en train de remonter',
+                                'Sous-indication, car l’avion est en train de remonter',
+                                'Surindication, car l’avion est sous l’altitude du blocage',
+                                'Sous-indication, car l’avion est sous l’altitude du blocage'],
+                    'options_en': ['Overreading, because the aircraft is climbing again',
+                                   'Underreading, because the aircraft is climbing again',
+                                   'Overreading, because it is below the blockage altitude',
+                                   'Underreading, because it is below the blockage altitude'],
+                    'correct_answer': 'Surindication, car l’avion est sous l’altitude du blocage',
                     'explanation': 'À 3 000 ft, la pression extérieure est plus forte que celle restée piégée à '
                                    '4 000 ft : l’anémomètre soustrait trop peu et indique trop. Que l’avion '
-                                   'monte ou descende n’y change rien : tant qu’il est sous l’altitude de '
-                                   'blocage, l’anémomètre surindique.',
+                                   'monte ou descende n’y change rien : tant qu’il est sous l’altitude du '
+                                   'blocage, l’anémomètre surindique. La sous-indication apparaît au-dessus de '
+                                   'cette altitude.',
                     'explanation_en': 'At 3,000 ft, outside pressure is higher than the pressure trapped at '
                                       '4,000 ft: the airspeed indicator subtracts too little and reads too high. '
                                       'Climbing or descending makes no difference: as long as the aircraft is '
-                                      'below the blockage altitude, the airspeed indicator overreads.',
+                                      'below the blockage altitude, the airspeed indicator overreads. '
+                                      'Underreading occurs above that altitude.',
                     'use_exercise_svg': False,
                     'explanation_illustration': '/illustrations/cpl-pitot-reasoning.svg',
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:022'],
@@ -712,31 +731,32 @@ def build():
                     'level': 3,
                     'question': 'Les afficheurs de vitesse A et B ont chacun leur calculateur, mais la même '
                                 'prise statique ; C a ses propres prises. A et B indiquent 90 kt, C indique 120 '
-                                'kt. Que faites-vous ?',
+                                'kt. L’assiette et la puissance correspondent à 120 kt. Quelle panne unique '
+                                'explique ces indications ?',
                     'question_en': 'Airspeed displays A and B each have their own computer but share one static '
-                                   'port; C has its own ports. A and B show 90 kt, C shows 120 kt. What do you '
-                                   'do?',
-                    'options': ['Vous comparez à l’assiette et à la puissance : A et B peuvent être faux',
-                                'Vous gardez 90 kt : deux calculateurs différents donnent la même valeur',
-                                'Vous gardez 120 kt : l’afficheur C ne partage ses prises avec aucun autre',
-                                'Vous prenez la moyenne des trois indications, soit 100 kt'],
-                    'options_en': ['Compare with attitude and power: A and B may both be wrong',
-                                   'Keep 90 kt: two different computers give the same value',
-                                   'Keep 120 kt: display C shares its ports with no other display',
-                                   'Take the average of the three readings, 100 kt'],
-                    'correct_answer': 'Vous comparez à l’assiette et à la puissance : A et B peuvent être faux',
-                    'explanation': 'A et B reçoivent la même pression statique : si leur prise est bouchée, ils '
-                                   'affichent la même erreur, et leur accord ne fait pas une majorité. C est '
-                                   'indépendant, mais il peut lui aussi être en panne. Une moyenne mélange une '
-                                   'valeur juste et des valeurs fausses. L’assiette et la puissance ne dépendent '
-                                   'pas des prises de pression : elles disent quelle vitesse est plausible, puis '
-                                   'on applique la procédure de vitesse non fiable.',
-                    'explanation_en': 'A and B receive the same static pressure: if their port is blocked, they '
-                                      'show the same error, and their agreement is not a majority. C is '
-                                      'independent, but it may also have failed. An average mixes correct and '
-                                      'false values. Attitude and power do not depend on the pressure ports: '
-                                      'they show which speed is plausible, then the unreliable-airspeed '
-                                      'procedure is applied.',
+                                   'port; C has its own ports. A and B show 90 kt, C shows 120 kt. Attitude and '
+                                   'power correspond to 120 kt. Which single failure explains these readings?',
+                    'options': ['La statique de A et B, bouchée à une altitude plus basse',
+                                'La statique de A et B, bouchée à une altitude plus haute',
+                                'La statique de C, bouchée à une altitude plus basse',
+                                'La statique de C, bouchée à une altitude plus haute'],
+                    'options_en': ['The static port of A and B, blocked at a lower altitude',
+                                   'The static port of A and B, blocked at a higher altitude',
+                                   'The static port of C, blocked at a lower altitude',
+                                   'The static port of C, blocked at a higher altitude'],
+                    'correct_answer': 'La statique de A et B, bouchée à une altitude plus basse',
+                    'explanation': 'L’assiette et la puissance ne dépendent pas des prises de pression : elles '
+                                   'donnent raison à C. A et B, d’accord entre eux, reçoivent la même pression '
+                                   'statique et font la même erreur : leur accord n’est pas une majorité. Ils '
+                                   'indiquent trop peu, donc l’avion est au-dessus de l’altitude du blocage. Une '
+                                   'prise bouchée plus haut ferait indiquer trop. En vol, on applique d’abord la '
+                                   'procédure de vitesse non fiable.',
+                    'explanation_en': 'Attitude and power do not depend on the pressure ports: they agree with '
+                                      'C. A and B, which agree with each other, receive the same static pressure '
+                                      'and make the same error: their agreement is not a majority. They read too '
+                                      'low, so the aircraft is above the blockage altitude. A port blocked '
+                                      'higher up would make them read too high. In flight, the '
+                                      'unreliable-airspeed procedure is applied first.',
                     'use_exercise_svg': False,
                     'explanation_illustration': '/illustrations/cpl-sensor-independence.svg',
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:022'],
@@ -748,31 +768,29 @@ def build():
                    {'concept_id': 'CPL_022_001_C04',
                     'concept_title': 'Recouper avant d’agir',
                     'level': 3,
-                    'question': 'Le GPS indique une vitesse sol de 145 kt et l’anémomètre 120 kt. Avant de '
-                                'déclarer l’anémomètre en panne, que devez-vous prendre en compte ?',
-                    'question_en': 'The GPS shows a groundspeed of 145 kt and the airspeed indicator 120 kt. '
-                                   'Before declaring the airspeed indicator faulty, what must you take into '
-                                   'account?',
-                    'options': ['Le vent seulement : sans vent, l’IAS est égale à la vitesse sol',
-                                'Rien : le GPS est plus précis, c’est donc l’anémomètre qui se trompe',
-                                'Le calage de l’altimètre : il modifie aussi la vitesse indiquée',
-                                'La TAS et le vent : l’IAS ne se compare pas à la vitesse sol'],
-                    'options_en': ['Wind only: in still air, IAS equals groundspeed',
-                                   'Nothing: GPS is more accurate, so the airspeed indicator is wrong',
-                                   'The altimeter setting: it also changes the airspeed indication',
-                                   'TAS and wind: IAS cannot be compared directly with groundspeed'],
-                    'correct_answer': 'La TAS et le vent : l’IAS ne se compare pas à la vitesse sol',
-                    'explanation': 'L’anémomètre donne l’IAS, le GPS une vitesse par rapport au sol. Par '
-                                   'exemple, vers 5 000 ft, 120 kt d’IAS font déjà environ 130 kt de TAS ; avec '
-                                   '15 kt de vent arrière, la vitesse sol est de 145 kt sans aucune panne. Le '
-                                   'vent seul n’explique donc pas tout, un GPS précis ne mesure pas pour autant '
-                                   'une vitesse air, et le calage altimétrique n’agit pas sur l’anémomètre.',
-                    'explanation_en': 'The airspeed indicator gives IAS, GPS a speed relative to the ground. For '
-                                      'example, near 5,000 ft, 120 kt IAS is already about 130 kt TAS; with a 15 '
-                                      'kt tailwind, groundspeed is 145 kt with no fault at all. Wind alone '
-                                      'therefore does not explain everything, an accurate GPS still does not '
-                                      'measure airspeed, and the altimeter setting has no effect on the airspeed '
-                                      'indicator.',
+                    'question': 'À 5 000 ft, l’anémomètre indique 120 kt et le GPS une vitesse sol de 145 kt. '
+                                'Les deux fonctionnent. Quelle combinaison explique l’écart ?',
+                    'question_en': 'At 5,000 ft, the airspeed indicator shows 120 kt and the GPS a groundspeed '
+                                   'of 145 kt. Both are working. Which combination explains the difference?',
+                    'options': ['TAS de 110 kt et 35 kt de vent arrière',
+                                'TAS de 110 kt et 35 kt de vent de face',
+                                'TAS de 130 kt et 15 kt de vent de face',
+                                'TAS de 130 kt et 15 kt de vent arrière'],
+                    'options_en': ['TAS of 110 kt and a 35 kt tailwind',
+                                   'TAS of 110 kt and a 35 kt headwind',
+                                   'TAS of 130 kt and a 15 kt headwind',
+                                   'TAS of 130 kt and a 15 kt tailwind'],
+                    'correct_answer': 'TAS de 130 kt et 15 kt de vent arrière',
+                    'explanation': 'À 5 000 ft, l’air est moins dense qu’au niveau de la mer : la TAS dépasse '
+                                   'l’IAS d’environ 10 kt, soit 130 kt. Avec 15 kt de vent arrière, 130 + 15 = '
+                                   '145 kt. Une TAS de 110 kt, plus faible que l’IAS, n’est pas possible ici, '
+                                   'même si 110 + 35 donne aussi 145. Avec un vent de face, la vitesse sol '
+                                   'serait plus faible que la TAS : 115 ou 75 kt.',
+                    'explanation_en': 'At 5,000 ft, the air is less dense than at sea level: TAS exceeds IAS by '
+                                      'about 10 kt, i.e. 130 kt. With a 15 kt tailwind, 130 + 15 = 145 kt. A TAS '
+                                      'of 110 kt, lower than IAS, is not possible here, even though 110 + 35 '
+                                      'also gives 145. With a headwind, groundspeed would be lower than TAS: 115 '
+                                      'or 75 kt.',
                     'use_exercise_svg': False,
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:022'],
                     'practice_format': 'mcq',

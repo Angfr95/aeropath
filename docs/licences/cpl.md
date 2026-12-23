@@ -1,8 +1,8 @@
 # CPL(A) — cours disponibles
 
-**231 chapitres, 3839 questions**, en français et en anglais, avec SVG et variantes d’unités.
+**231 chapitres, 3970 questions**, en français et en anglais, avec SVG et variantes d’unités.
 
-3720 QCM à quatre choix sont marqués pour le format examen ; 119 questions sont réservées à la révision. Les chapitres comportent de 15 à 22 questions.
+3848 QCM à quatre choix sont marqués pour le format examen ; 122 questions sont réservées à la révision. Les chapitres comportent de 15 à 30 questions.
 
 3290 des 3290 objectifs d’apprentissage du programme AESA CPL(A) sont enseignés (`scripts/seed/professional_syllabus.json`). Un objectif enseigné n’est pas un objectif certifié : la relecture par un instructeur reste à faire.
 
@@ -10,13 +10,13 @@
 
 ### [Conventions et organisations internationales](http://localhost:3000/lessons/CPL/airlaw/1906b35f-0000-4000-8000-00001906b35f)
 
-`CPL_010_101` — 17 questions, dont 17 à quatre choix.
+`CPL_010_101` — 19 questions, dont 19 à quatre choix.
 
 Objectifs : La Convention de Chicago : à qui appartient le ciel ?, Survoler et desservir un autre État, L’OACI, ses annexes et l’IATA, Les libertés de l’air et la Convention de Tokyo, Le billet, les bagages et les droits du passager, L’AESA, EUROCONTROL et le ciel unique.
 
 ### [Navigabilité, immatriculation et licences professionnelles](http://localhost:3000/lessons/CPL/airlaw/1906b360-0000-4000-8000-00001906b360)
 
-`CPL_010_102` — 18 questions, dont 13 à quatre choix.
+`CPL_010_102` — 19 questions, dont 14 à quatre choix.
 
 Objectifs : Le certificat de navigabilité, Annexe 7 : définitions et marques, La CPL : obtenir, exercer, vieillir, (ATPL) L’ATPL et la MPL, Qualifications de classe, de type et autres.
 
@@ -46,7 +46,7 @@ Objectifs : Voir et éviter : les minimums VMC, Zone de contrôle, nuit, niveaux
 
 ### [Calage altimétrique : les règles de base](http://localhost:3000/lessons/CPL/airlaw/1906b37e-0000-4000-8000-00001906b37e)
 
-`CPL_010_111` — 15 questions, dont 15 à quatre choix.
+`CPL_010_111` — 16 questions, dont 16 à quatre choix.
 
 Objectifs : Pourquoi régler l’altimètre, Les niveaux de vol, L’altitude de transition, Niveau et couche de transition, Du départ à l’approche : qui dit quoi.
 
@@ -100,7 +100,7 @@ Objectifs : La tour : piste, pannes, retards et VFR, Ce que la tour vous annonce
 
 ### [Urgences, panne de communication et cas particuliers](http://localhost:3000/lessons/CPL/airlaw/1906b39d-0000-4000-8000-00001906b39d)
 
-`CPL_010_121` — 15 questions, dont 15 à quatre choix.
+`CPL_010_121` — 16 questions, dont 16 à quatre choix.
 
 Objectifs : Se signaler en urgence, et ce que l’on y gagne, Descente d’urgence et vidange de carburant, Quand la liaison radio est coupée, Avion égaré, avion non identifié, indicatif changé, L’AIRPROX et le compte rendu d’incident.
 
@@ -112,7 +112,7 @@ Objectifs : Le service d’information aéronautique, Les définitions à conna�
 
 ### [Aérodromes : données, piste et voies de circulation](http://localhost:3000/lessons/CPL/airlaw/1906b39f-0000-4000-8000-00001906b39f)
 
-`CPL_010_123` — 15 questions, dont 15 à quatre choix.
+`CPL_010_123` — 16 questions, dont 16 à quatre choix.
 
 Objectifs : Code et point de référence, La résistance des chaussées, Seuil, prolongements et distances déclarées, Bande de piste et aire de sécurité, L’état de l’aire de mouvement, Voies de circulation et points d’attente.
 
@@ -168,7 +168,7 @@ Objectifs : Pression, force et course, Le liquide hydraulique, Comment fonctionn
 
 ### [Hydraulique : circuits de transport et pannes](http://localhost:3000/lessons/CPL/aircraft_general/1ac9a382-0000-4000-8000-00001ac9a382)
 
-`CPL_021_104` — 15 questions, dont 15 à quatre choix.
+`CPL_021_104` — 16 questions, dont 16 à quatre choix.
 
 Objectifs : Basse pression, haute pression, Pompes et sources de pression, Les organes du circuit, Redondance et lecture d’un schéma, Surveiller le circuit et reconnaître une panne.
 
@@ -222,7 +222,7 @@ Objectifs : Empêcher ou enlever : que protège-t-on ?, Air chaud, électricité
 
 ### [Circuit de carburant](http://localhost:3000/lessons/CPL/aircraft_general/1ac9a3a0-0000-4000-8000-00001ac9a3a0)
 
-`CPL_021_113` — 20 questions, dont 20 à quatre choix.
+`CPL_021_113` — 26 questions, dont 26 à quatre choix.
 
 Objectifs : Choisir et reconnaître le carburant, Les réservoirs, Du réservoir au moteur, Lire un schéma : gavage et intercommunication, Surveiller, avitailler, larguer.
 
@@ -288,7 +288,7 @@ Objectifs : Moteur atmosphérique : ce qui change la puissance, Le turbocompress
 
 ### [Réacteur : poussée, types de moteurs, rendements et entrée d’air](http://localhost:3000/lessons/CPL/aircraft_general/1ac9a3c0-0000-4000-8000-00001ac9a3c0)
 
-`CPL_021_124` — 20 questions, dont 20 à quatre choix.
+`CPL_021_124` — 21 questions, dont 21 à quatre choix.
 
 Objectifs : La poussée et sa formule, Le trajet du gaz : pression, température, vitesse, Simple flux, double flux, turbopropulseur, Rendements et consommation spécifique, L’entrée d’air subsonique, Entrée d’air : ce qui la met en danger.
 
@@ -318,7 +318,7 @@ Objectifs : Allumer la flamme, Lancer le rotor : les démarreurs, La séquence d
 
 ### [Conduite et surveillance du réacteur](http://localhost:3000/lessons/CPL/aircraft_general/1ac9a3c5-0000-4000-8000-00001ac9a3c5)
 
-`CPL_021_129` — 18 questions, dont 18 à quatre choix.
+`CPL_021_129` — 19 questions, dont 19 à quatre choix.
 
 Objectifs : Quatre poussées et deux ralentis, Freiner avec le moteur : plage bêta et inversion, L’EGT, la tendance et les dommages, Huile, échangeur et grippage, Reconnaître un démarrage raté, Rallumer en vol.
 
@@ -374,7 +374,7 @@ Objectifs : Hauteurs, altitudes et calages, Principe, types et affichages de l�
 
 ### [Anémomètre : corrections, pannes et vitesse douteuse](http://localhost:3000/lessons/CPL/instrumentation/1ad7bb04-0000-4000-8000-00001ad7bb04)
 
-`CPL_022_105` — 15 questions, dont 15 à quatre choix.
+`CPL_022_105` — 16 questions, dont 16 à quatre choix.
 
 Objectifs : Principe, unités et affichages, De la vitesse indiquée à la vitesse propre, Les repères de couleur (CPL et ATPL), Blocages et fuites, Vitesse douteuse : reconnaître et agir.
 
@@ -386,7 +386,7 @@ Objectifs : Deux capteurs d’incidence, Emplois, affichages et indications faus
 
 ### [Magnétisme, compas et vanne de flux](http://localhost:3000/lessons/CPL/instrumentation/1ad7bb06-0000-4000-8000-00001ad7bb06)
 
-`CPL_022_107` — 15 questions, dont 15 à quatre choix.
+`CPL_022_107` — 16 questions, dont 16 à quatre choix.
 
 Objectifs : Le champ magnétique terrestre, Du cap vrai au cap compas, Le magnétisme de l’avion et la déviation, Le compas à lecture directe, La vanne de flux.
 
@@ -398,25 +398,25 @@ Objectifs : Ce que fait une toupie, Errance réelle, apparente et de transport, 
 
 ### [Indicateur de virage, compas gyromagnétique et AHRS](http://localhost:3000/lessons/CPL/instrumentation/1ad7bb08-0000-4000-8000-00001ad7bb08)
 
-`CPL_022_109` — 15 questions, dont 15 à quatre choix.
+`CPL_022_109` — 16 questions, dont 16 à quatre choix.
 
 Objectifs : L’indicateur de virage et le coordinateur de virage, La bille : symétrie du vol, Inclinaison, taux de virage et vitesse propre, Le compas gyromagnétique : comment il fonctionne, Compas gyromagnétique ou compas de secours ?, L’AHRS : assiette et cap sans pièce mobile.
 
 ### [Pilote automatique : fonctions, modes et pièges](http://localhost:3000/lessons/CPL/instrumentation/1ad7bb1f-0000-4000-8000-00001ad7bb1f)
 
-`CPL_022_111` — 15 questions, dont 15 à quatre choix.
+`CPL_022_111` — 17 questions, dont 17 à quatre choix.
 
 Objectifs : À quoi sert un système automatique de vol, Reprendre la main un instant ; un ou deux pilotes automatiques, Mode armé, mode engagé, et trois phases, Réversions de mode et pièges classiques, Quand un autre système tombe en panne, Débrayer le pilote automatique ; avion à compensateur manuel.
 
 ### [Directeur de vol, annonces de modes et protections](http://localhost:3000/lessons/CPL/instrumentation/1ad7bb20-0000-4000-8000-00001ad7bb20)
 
-`CPL_022_112` — 15 questions, dont 13 à quatre choix.
+`CPL_022_112` — 17 questions, dont 15 à quatre choix.
 
 Objectifs : Le directeur de vol : ce qu’il calcule, ce qu’il montre, Bien utiliser le directeur de vol, Les annonces de modes (FMA), L’atterrissage automatique : qui fait quoi (IR et ATPL), La protection du domaine de vol (FEP).
 
 ### [Pilote automatique : boucles, modes et limites](http://localhost:3000/lessons/CPL/instrumentation/1ad7bb21-0000-4000-8000-00001ad7bb21)
 
-`CPL_022_113` — 15 questions, dont 15 à quatre choix.
+`CPL_022_113` — 18 questions, dont 18 à quatre choix.
 
 Objectifs : Boucle ouverte, boucle fermée, Quand la boucle oscille, Axes, organes et manche mobile ou immobile, Les modes : ce que chacun commande, Doser, engager, piloter à travers le PA.
 
@@ -480,13 +480,13 @@ Objectifs : Masse et résistance de la structure, Masse et performances, Centrag
 
 ### [Masses et limites : les définitions](http://localhost:3000/lessons/CPL/mass_and_balance/1c7e7c1f-0000-4000-8000-00001c7e7c1f)
 
-`CPL_031_102` — 15 questions, dont 14 à quatre choix.
+`CPL_031_102` — 21 questions, dont 20 à quatre choix.
 
 Objectifs : Les masses, de l’avion vide à l’avion en vol, Charge marchande et carburant, Carburant : masse, volume et densité, Les limites de structure, Limites de performance et masses réglementées, Les limites du plancher.
 
 ### [Calculer les masses et la charge offerte](http://localhost:3000/lessons/CPL/mass_and_balance/1c7e7c20-0000-4000-8000-00001c7e7c20)
 
-`CPL_031_103` — 15 questions, dont 15 à quatre choix.
+`CPL_031_103` — 21 questions, dont 21 à quatre choix.
 
 Objectifs : Masses réglementées au décollage et à l’atterrissage, La masse autorisée au décollage, Charge offerte, carburant et sous-charge, Les masses forfaitaires.
 
@@ -504,13 +504,13 @@ Objectifs : Quand faut-il peser un avion ?, La pesée et son relevé, De la réa
 
 ### [Calculer le centre de gravité et remplir le devis](http://localhost:3000/lessons/CPL/mass_and_balance/1c7e7c23-0000-4000-8000-00001c7e7c23)
 
-`CPL_031_106` — 15 questions, dont 15 à quatre choix.
+`CPL_031_106` — 20 questions, dont 20 à quatre choix.
 
 Objectifs : La méthode arithmétique, Le devis de masse et de centrage, La méthode graphique, La méthode par indice, Contrôler le domaine et les derniers changements.
 
 ### [Déplacer, ajouter ou retirer une charge](http://localhost:3000/lessons/CPL/mass_and_balance/1c7e7c24-0000-4000-8000-00001c7e7c24)
 
-`CPL_031_107` — 15 questions, dont 15 à quatre choix.
+`CPL_031_107` — 17 questions, dont 17 à quatre choix.
 
 Objectifs : Déplacer une charge : la masse totale ne change pas, Ajouter ou retirer une charge : la masse totale change, Vérifier que le fret est à sa place, Mesurer l’effet d’une erreur de chargement.
 
@@ -538,19 +538,19 @@ Objectifs : CS-23 et CS-25 : deux niveaux de certification, Classes de performan
 
 ### [Les bases : pentes, distances, puissance et facteurs](http://localhost:3000/lessons/CPL/performance/1c8c93a0-0000-4000-8000-00001c8c93a0)
 
-`CPL_032_102` — 15 questions, dont 14 à quatre choix.
+`CPL_032_102` — 16 questions, dont 15 à quatre choix.
 
 Objectifs : Pentes, angles et plafond, Distances déclarées et hauteur de franchissement, Rayon d’action, autonomie et distance spécifique, Poussée et puissance, disponibles et nécessaires, Ce qui fait varier les performances.
 
 ### [Vol en palier, rayon d’action et autonomie](http://localhost:3000/lessons/CPL/performance/1c8c93a1-0000-4000-8000-00001c8c93a1)
 
-`CPL_032_103` — 20 questions, dont 14 à quatre choix.
+`CPL_032_103` — 21 questions, dont 14 à quatre choix.
 
 Objectifs : Lire les courbes du vol en palier, Choisir : aller loin, durer ou ralentir, Consommation spécifique et vitesse de rayon d’action maximal, Masse, centrage et altitude, Le vent et la vitesse optimale au sol, L’autonomie maximale.
 
 ### [Montée et descente : angle, taux et vitesses](http://localhost:3000/lessons/CPL/performance/1c8c93a2-0000-4000-8000-00001c8c93a2)
 
-`CPL_032_104` — 15 questions, dont 15 à quatre choix.
+`CPL_032_104` — 17 questions, dont 17 à quatre choix.
 
 Objectifs : Les forces en montée : angle, pente et taux, VX, VY et moteur critique, Ce qui change la montée, Les forces en descente et en plané, Ce qui change la descente.
 
@@ -586,7 +586,7 @@ Objectifs : Du taux de montée à la pente, Monter au-dessus d’un obstacle, LD
 
 ### [Pistes mouillées et contaminées](http://localhost:3000/lessons/CPL/performance/1c8c93bf-0000-4000-8000-00001c8c93bf)
 
-`CPL_032_112` — 15 questions, dont 8 à quatre choix.
+`CPL_032_112` — 16 questions, dont 9 à quatre choix.
 
 Objectifs : Sèche, mouillée ou contaminée ?, Le compte rendu de l’état de la piste, L’hydroplanage, Où trouver les consignes de l’exploitant, (ATPL) Décoller sur piste mouillée : la V1 mouillée, (ATPL) Traînée du contaminant, dangers et surveillance, (ATPL) Le décollage à poussée déclassée.
 
@@ -620,13 +620,13 @@ Objectifs : Trouver la vitesse propre, Dérive, correction et vitesse sol, Temps
 
 ### [Carburant : unités, autonomie et règles de base](http://localhost:3000/lessons/CPL/flight_planning/1c9aab27-0000-4000-8000-00001c9aab27)
 
-`CPL_033_108` — 20 questions, dont 18 à quatre choix.
+`CPL_033_108` — 25 questions, dont 22 à quatre choix.
 
 Objectifs : Volume, masse et densité, Lire le manuel de vol, Temps, distance et carburant, Milles air et milles sol, Carburant d’un vol selon la météo prévue, Ce qui doit rester à l’arrivée.
 
 ### [Politique de carburant : étape et réserve de route](http://localhost:3000/lessons/CPL/flight_planning/1c9aab28-0000-4000-8000-00001c9aab28)
 
-`CPL_033_109` — 15 questions, dont 15 à quatre choix.
+`CPL_033_109` — 16 questions, dont 16 à quatre choix.
 
 Objectifs : Le carburant de roulage, Le carburant d’étape, La réserve de route, Le carburant de dégagement.
 
@@ -638,13 +638,13 @@ Objectifs : La réserve finale, Le carburant additionnel, Supplémentaire et à 
 
 ### [NOTAM et disponibilité des moyens avant le vol](http://localhost:3000/lessons/CPL/flight_planning/1c9aab40-0000-4000-8000-00001c9aab40)
 
-`CPL_033_112` — 15 questions, dont 9 à quatre choix.
+`CPL_033_112` — 18 questions, dont 12 à quatre choix.
 
 Objectifs : Vérifier les moyens et lire un NOTAM, Aérodromes : horaires, travaux, obstacles, fréquences, En route : routes, zones et fréquences, Satellites et renforcements à l’heure d’arrivée, Faisabilité GNSS : RAIM, NOTAM et NANU, Avec ou sans renforcement, panne prévue ou non.
 
 ### [Dossier météo : mettre à jour le plan de vol](http://localhost:3000/lessons/CPL/flight_planning/1c9aab41-0000-4000-8000-00001c9aab41)
 
-`CPL_033_113` — 15 questions, dont 15 à quatre choix.
+`CPL_033_113` — 18 questions, dont 18 à quatre choix.
 
 Objectifs : Lire les cartes de vent et de temps significatif, Confirmer cap magnétique et vitesse sol, Confirmer les temps, Confirmer l’altitude vraie et la marge, Confirmer le niveau le plus économique, Mettre à jour le bilan carburant.
 
@@ -690,7 +690,7 @@ Objectifs : Ce qui fait un pilote compétent, Le modèle TEM et les menaces, Err
 
 ### [Respiration, circulation et tension artérielle](http://localhost:3000/lessons/CPL/human_performance/1e253d3d-0000-4000-8000-00001e253d3d)
 
-`CPL_040_102` — 15 questions, dont 15 à quatre choix.
+`CPL_040_102` — 17 questions, dont 17 à quatre choix.
 
 Objectifs : L’air et les poumons, Les échanges de gaz et la commande de la respiration, Le cœur et les vaisseaux, Le sang, l’hémoglobine et l’altitude, La tension artérielle, La maladie coronarienne.
 
@@ -708,7 +708,7 @@ Objectifs : La maladie de décompression : causes et signes, Prévenir, traiter,
 
 ### [Les sens, l’œil et la vision en vol](http://localhost:3000/lessons/CPL/human_performance/1e253d40-0000-4000-8000-00001e253d40)
 
-`CPL_040_105` — 15 questions, dont 15 à quatre choix.
+`CPL_040_105` — 16 questions, dont 16 à quatre choix.
 
 Objectifs : Les sens : seuil, sensibilité, adaptation, habituation, L’œil : parties, cônes et bâtonnets, Regarder dehors, de jour et de nuit, Couleurs, relief et distance, Défauts de la vue, lunettes et lentilles, Soleil, éblouissement et éclair.
 
@@ -786,7 +786,7 @@ Objectifs : Le stress, une affaire de perception, Ce qui se passe dans le corps,
 
 ### [Fatigue, gestion du stress et automatisation](http://localhost:3000/lessons/CPL/human_performance/1e253d62-0000-4000-8000-00001e253d62)
 
-`CPL_040_118` — 15 questions, dont 15 à quatre choix.
+`CPL_040_118` — 16 questions, dont 16 à quatre choix.
 
 Objectifs : La fatigue : reconnaître les deux types, Prévenir la fatigue : du pilote à l’exploitant, Gérer le stress : tout de suite et à long terme, Pilote et automate : à chacun ses forces, Les ironies de l’automatisation, Surveiller l’automate : les pièges, Choisir le bon niveau d’automatisation.
 
@@ -814,13 +814,13 @@ Objectifs : La pression : définition, unités et baromètres, Les isobares et l
 
 ### [Altimétrie : calages, altitude vraie et niveaux sûrs](http://localhost:3000/lessons/CPL/meteorology/1fda15de-0000-4000-8000-00001fda15de)
 
-`CPL_050_104` — 15 questions, dont 15 à quatre choix.
+`CPL_050_104` — 16 questions, dont 16 à quatre choix.
 
 Objectifs : Le vocabulaire et les calages, Procédures de calage et couche de transition, Calculer l’indication selon le calage, Température, pression et altitude vraie, Marge au-dessus du relief et niveau de vol utilisable.
 
 ### [Le vent : mesure, causes et frottement](http://localhost:3000/lessons/CPL/meteorology/1fda15df-0000-4000-8000-00001fda15df)
 
-`CPL_050_105` — 15 questions, dont 14 à quatre choix.
+`CPL_050_105` — 16 questions, dont 15 à quatre choix.
 
 Objectifs : Définir et mesurer le vent, Gradient de pression, force de Coriolis et vent géostrophique, Le vent du gradient autour des centres, Le vent dans la couche de frottement, Convergence et divergence.
 
@@ -838,7 +838,7 @@ Objectifs : Ondes orographiques : origine et conditions, Structure, indices et d
 
 ### [Courants-jets et effets de la turbulence](http://localhost:3000/lessons/CPL/meteorology/1fda15e2-0000-4000-8000-00001fda15e2)
 
-`CPL_050_108` — 15 questions, dont 15 à quatre choix.
+`CPL_050_108` — 16 questions, dont 16 à quatre choix.
 
 Objectifs : Le courant-jet : définition et dimensions, Les quatre courants-jets (CPL et ATPL), Le jet, la tropopause, les fronts et la CAT (CPL et ATPL), Intensité et effets de la turbulence, Éviter la turbulence.
 
@@ -892,13 +892,13 @@ Objectifs : Le secteur chaud, Derrière le front froid : la traîne, Les occlusi
 
 ### [Anticyclones, dorsales, dépressions sans front et thalwegs](http://localhost:3000/lessons/CPL/meteorology/1fda1600-0000-4000-8000-00001fda1600)
 
-`CPL_050_117` — 15 questions, dont 15 à quatre choix.
+`CPL_050_117` — 17 questions, dont 17 à quatre choix.
 
 Objectifs : L’altitude commande la pression au sol, Anticyclones froids et anticyclones chauds, La subsidence et le temps anticyclonique, Dorsales et anticyclones de blocage, Dépressions sans front et thalwegs.
 
 ### [Centres d’action, cyclones tropicaux, tornades et stratosphère](http://localhost:3000/lessons/CPL/meteorology/1fda1601-0000-4000-8000-00001fda1601)
 
-`CPL_050_118` — 15 questions, dont 13 à quatre choix.
+`CPL_050_118` — 18 questions, dont 15 à quatre choix.
 
 Objectifs : Les grands centres d’action du globe (ATPL), Le cyclone tropical : naissance, stades et structure, Trajectoires, régions, saisons et noms des cyclones, Tornades et tourbillons de poussière, Voler dans la basse stratosphère.
 
@@ -916,7 +916,7 @@ Objectifs : La mousson : définition, naissance et dangers, La mousson de l’In
 
 ### [Situations types et vents régionaux](http://localhost:3000/lessons/CPL/meteorology/1fda1619-0000-4000-8000-00001fda1619)
 
-`CPL_050_121` — 15 questions, dont 15 à quatre choix.
+`CPL_050_121` — 17 questions, dont 17 à quatre choix.
 
 Objectifs : Flux d’ouest et zones de haute pression, La goutte froide, Le foehn et le chinook, Mistral et bora, L’harmattan (CPL et ATPL).
 
@@ -970,13 +970,13 @@ Objectifs : Le radiosondage et son diagramme, Les satellites météorologiques e
 
 ### [Messages et avertissements pour préparer le vol](http://localhost:3000/lessons/CPL/meteorology/1fda1637-0000-4000-8000-00001fda1637)
 
-`CPL_050_130` — 20 questions, dont 20 à quatre choix.
+`CPL_050_130` — 22 questions, dont 22 à quatre choix.
 
 Objectifs : Lire un METAR groupe par groupe, SPECI, TREND, MET REPORT et état de piste, Le TAF, prévision d’aérodrome, SIGMET, AIRMET, GAMET et cendres volcaniques, S’informer avant et pendant le vol, Avertissements d’aérodrome et de cisaillement.
 
 ### [Cartes météorologiques et services](http://localhost:3000/lessons/CPL/meteorology/1fda1638-0000-4000-8000-00001fda1638)
 
-`CPL_050_131` — 17 questions, dont 15 à quatre choix.
+`CPL_050_131` — 18 questions, dont 16 à quatre choix.
 
 Objectifs : Décoder une carte de temps significatif, Décrire les conditions sur une route, Lire la carte de surface, Trouver le vent sur la carte de surface, Qui produit l’information météorologique, Les centres d’avis de cyclones tropicaux (ATPL).
 
@@ -1008,7 +1008,7 @@ Objectifs : Le mille marin, une minute d’arc, Convertir les unités de distanc
 
 ### [Vitesses : CAS, TAS, Mach, vitesse sol et pentes](http://localhost:3000/lessons/CPL/navigation/219d05fe-0000-4000-8000-0000219d05fe)
 
-`CPL_061_104` — 20 questions, dont 20 à quatre choix.
+`CPL_061_104` — 22 questions, dont 22 à quatre choix.
 
 Objectifs : Calculer la TAS : depuis la CAS, depuis le Mach, CAS, TAS et Mach en montée et en descente, Du vent à la vitesse sol, Temps, vitesse à tenir et journal de navigation, Pente et taux de montée ou de descente.
 
@@ -1020,7 +1020,7 @@ Objectifs : Trois vecteurs, six grandeurs, Construire le triangle, Cap et vitess
 
 ### [Navigation à l’estime](http://localhost:3000/lessons/CPL/navigation/219d0600-0000-4000-8000-0000219d0600)
 
-`CPL_061_106` — 20 questions, dont 20 à quatre choix.
+`CPL_061_106` — 21 questions, dont 21 à quatre choix.
 
 Objectifs : La position estimée, Le speed factor, ou facteur de vitesse, Corriger la dérive avec le facteur de vitesse, Comparer l’estime et le recalage.
 
@@ -1044,7 +1044,7 @@ Objectifs : Trouver le bon repère au bon moment, Estimer la distance d’un rep
 
 ### [Grands cercles et loxodromies](http://localhost:3000/lessons/CPL/navigation/219d0619-0000-4000-8000-0000219d0619)
 
-`CPL_061_110` — 20 questions, dont 20 à quatre choix.
+`CPL_061_110` — 25 questions, dont 25 à quatre choix.
 
 Objectifs : Grand cercle, petit cercle et vertex, Le plus court chemin, et une route qui change, La convergence terrestre, La loxodromie, L’écart de distance entre les deux routes, L’angle de conversion.
 
@@ -1062,13 +1062,13 @@ Objectifs : Trois familles de projections, La carte de Mercator directe et son q
 
 ### [Projections de Lambert et stéréographique polaire](http://localhost:3000/lessons/CPL/navigation/219d061c-0000-4000-8000-0000219d061c)
 
-`CPL_061_113` — 20 questions, dont 20 à quatre choix.
+`CPL_061_113` — 21 questions, dont 21 à quatre choix.
 
 Objectifs : La projection stéréographique polaire, Routes sur une carte polaire et route grille, La projection de Lambert : propriétés et échelle, Le changement de route d’une droite sur la carte de Lambert, Trouver la constante du cône et le parallèle d’origine, Route initiale, route finale et loxodromie entre deux positions.
 
 ### [Heures, fuseaux et soleil](http://localhost:3000/lessons/CPL/navigation/219d061d-0000-4000-8000-0000219d061d)
 
-`CPL_061_114` — 15 questions, dont 15 à quatre choix.
+`CPL_061_114` — 16 questions, dont 16 à quatre choix.
 
 Objectifs : Le jour solaire moyen et le temps moyen local, Passer du LMT à l’UTC, Heure normale et heure d’été, La ligne de changement de date, Lever, coucher et crépuscule civil, Ce qui fait varier les heures du soleil.
 
@@ -1100,7 +1100,7 @@ Objectifs : Lire les indicateurs ADF, Du compas au relèvement vrai, Voler avec 
 
 ### [VOR et VOR Doppler](http://localhost:3000/lessons/CPL/navigation/21ab1d80-0000-4000-8000-000021ab1d80)
 
-`CPL_062_105` — 20 questions, dont 20 à quatre choix.
+`CPL_062_105` — 22 questions, dont 22 à quatre choix.
 
 Objectifs : Principe : une différence de phase, La station : types, identification, surveillance, À bord : OBI et HSI, Le RMI et le relèvement vrai, Voler avec un VOR.
 
@@ -1112,25 +1112,25 @@ Objectifs : Mesurer une distance par le temps, Fréquences appariées et identif
 
 ### [Radar secondaire et transpondeur](http://localhost:3000/lessons/CPL/navigation/21ab1d9a-0000-4000-8000-000021ab1d9a)
 
-`CPL_062_110` — 20 questions, dont 20 à quatre choix.
+`CPL_062_110` — 30 questions, dont 30 à quatre choix.
 
 Objectifs : La technique des impulsions, Le radar secondaire : une question, une réponse, Modes A et C : le code et l’altitude, Mode S : interroger un seul avion, L’étiquette du contrôleur et le boîtier du pilote.
 
 ### [GNSS : constellations, segments et signaux](http://localhost:3000/lessons/CPL/navigation/21ab1d9b-0000-4000-8000-000021ab1d9b)
 
-`CPL_062_111` — 20 questions, dont 20 à quatre choix.
+`CPL_062_111` — 25 questions, dont 25 à quatre choix.
 
 Objectifs : Quatre constellations, Trois segments, Services et fréquences, Ce que transporte le signal, Horloges atomiques et modèle de l’ionosphère.
 
 ### [GNSS : calcul de la position, intégrité et erreurs](http://localhost:3000/lessons/CPL/navigation/21ab1d9c-0000-4000-8000-000021ab1d9c)
 
-`CPL_062_112` — 20 questions, dont 20 à quatre choix.
+`CPL_062_112` — 25 questions, dont 25 à quatre choix.
 
 Objectifs : Du temps à la distance, Quatre satellites pour quatre inconnues, Le RAIM : vérifier sans aide extérieure, Utiliser plusieurs systèmes ensemble, Les sources d’erreur, UERE et GDOP : estimer la précision.
 
 ### [GNSS : systèmes de renforcement GBAS, SBAS et ABAS](http://localhost:3000/lessons/CPL/navigation/21ab1d9d-0000-4000-8000-000021ab1d9d)
 
-`CPL_062_113` — 20 questions, dont 20 à quatre choix.
+`CPL_062_113` — 25 questions, dont 25 à quatre choix.
 
 Objectifs : Mesurer l’erreur au sol, la corriger à bord, GBAS : une station et une liaison VHF, Le volume d’approche du GBAS, SBAS : un réseau et des satellites géostationnaires, Ce que le SBAS permet : approches et alerte, ABAS : l’avion se contrôle lui-même.
 
@@ -1162,7 +1162,7 @@ Objectifs : Agrément, fusibles, pare-brise et éclairage, Instruments pour le V
 
 ### [Équipements de sécurité et de communication](http://localhost:3000/lessons/CPL/operational_procedures/2343c71e-0000-4000-8000-00002343c71e)
 
-`CPL_070_106` — 22 questions, dont 22 à quatre choix.
+`CPL_070_106` — 23 questions, dont 23 à quatre choix.
 
 Objectifs : Sièges, signaux et portes intérieures, Soigner : trousses et oxygène de premiers secours, Combattre le feu et la fumée, Évacuer la cabine, ELT, survol de l’eau et survie, Se parler à bord et appeler à l’aide, Équiper l’avion selon la route : VFR, IFR et RVSM.
 
@@ -1230,7 +1230,7 @@ Objectifs : Équilibrer un virage en palier, Relier charge et décrochage, Masse
 
 ### [Lois de l’air : unités, pressions et écoulement](http://localhost:3000/lessons/CPL/principles_of_flight/2506b739-0000-4000-8000-00002506b739)
 
-`CPL_081_101` — 17 questions, dont 17 à quatre choix.
+`CPL_081_101` — 18 questions, dont 18 à quatre choix.
 
 Objectifs : Unités, forces et lois de Newton, La masse volumique de l’air, Pressions statique, dynamique et totale, Écoulement, tube de courant et venturi, De la sonde Pitot à la vitesse vraie.
 
@@ -1254,13 +1254,13 @@ Objectifs : L’air autour du profil, Pressions, centre de poussée et foyer, Tr
 
 ### [L’air autour de l’avion et la traînée induite](http://localhost:3000/lessons/CPL/principles_of_flight/2506b73d-0000-4000-8000-00002506b73d)
 
-`CPL_081_105` — 18 questions, dont 18 à quatre choix.
+`CPL_081_105` — 19 questions, dont 19 à quatre choix.
 
 Objectifs : Angle d’attaque, assiette et pente, L’écoulement en trois dimensions, La turbulence de sillage, Le mécanisme de la traînée induite, Faire varier et réduire la traînée induite, La courbe de portance et la polaire de l’avion.
 
 ### [Traînée totale, effet de sol et vitesse en palier](http://localhost:3000/lessons/CPL/principles_of_flight/2506b73e-0000-4000-8000-00002506b73e)
 
-`CPL_081_106` — 20 questions, dont 20 à quatre choix.
+`CPL_081_106` — 21 questions, dont 21 à quatre choix.
 
 Objectifs : Les composantes de la traînée, La courbe de traînée totale, Effet de la masse et de l’altitude, La stabilité de vitesse, L’effet de sol, CL et vitesse en palier.
 
@@ -1278,13 +1278,13 @@ Objectifs : Les trois rôles des spoilers, Spoilers : courbe de portance et pola
 
 ### [Le décrochage : mécanisme et vitesse](http://localhost:3000/lessons/CPL/principles_of_flight/2506b758-0000-4000-8000-00002506b758)
 
-`CPL_081_111` — 20 questions, dont 20 à quatre choix.
+`CPL_081_111` — 21 questions, dont 21 à quatre choix.
 
 Objectifs : La couche limite, Du décollement à l’angle d’attaque critique, Ce que ressent le pilote, Les vitesses de décrochage, Le facteur de charge et le décrochage accéléré.
 
 ### [Décrochage : alarme, récupération et cas particuliers](http://localhost:3000/lessons/CPL/principles_of_flight/2506b759-0000-4000-8000-00002506b759)
 
-`CPL_081_112` — 20 questions, dont 20 à quatre choix.
+`CPL_081_112` — 21 questions, dont 21 à quatre choix.
 
 Objectifs : Où l’aile commence à décrocher, Prévenir le pilote à temps, Sortir du décrochage, Cabrage, super-décrochage et pousseur de manche, Givre en vol : décrocher sans alarme, Givre au sol et pluie tropicale.
 
@@ -1314,7 +1314,7 @@ Objectifs : Le dérapage et la stabilité de route, Lire la courbe Cn selon β, 
 
 ### [Contrôle en tangage, en lacet et en roulis](http://localhost:3000/lessons/CPL/principles_of_flight/2506b75e-0000-4000-8000-00002506b75e)
 
-`CPL_081_117` — 20 questions, dont 19 à quatre choix.
+`CPL_081_117` — 21 questions, dont 20 à quatre choix.
 
 Objectifs : Trois axes, trois angles, trois commandes, Comment une gouverne crée une force, Commander le tangage, Commander le lacet, Commander le roulis, Le lacet inverse et ses remèdes.
 
@@ -1326,7 +1326,7 @@ Objectifs : Les effets secondaires des commandes, Alléger la gouverne : l’éq
 
 ### [Limites de vol, manœuvres et rafales](http://localhost:3000/lessons/CPL/principles_of_flight/2506b760-0000-4000-8000-00002506b760)
 
-`CPL_081_119` — 20 questions, dont 17 à quatre choix.
+`CPL_081_119` — 21 questions, dont 18 à quatre choix.
 
 Objectifs : Le flottement, une vibration qui se nourrit de l’air, Train et volets : des vitesses plus basses, VNO, VNE et VMO : trois plafonds de vitesse, Le diagramme de manœuvre, VA : décrocher avant de casser, (ATPL) Haute altitude : quand le Mach commande, Rafales et turbulence.
 
@@ -1344,7 +1344,7 @@ Objectifs : Moteur en panne : moulinet ou drapeau, Absorber la puissance sans tr
 
 ### [Forces en palier, en montée, en descente et en plané](http://localhost:3000/lessons/CPL/principles_of_flight/2506b778-0000-4000-8000-00002506b778)
 
-`CPL_081_122` — 20 questions, dont 20 à quatre choix.
+`CPL_081_122` — 21 questions, dont 21 à quatre choix.
 
 Objectifs : Le palier : quatre forces en équilibre, La montée : la traction porte une part du poids, La descente au moteur : le poids aide à tirer, Le plané : la finesse fait la distance, Vent, masse, configuration : effets sur le plané, VMP ou VMD : durer ou aller loin.
 
@@ -1384,7 +1384,7 @@ Objectifs : L’alphabet d’épellation et son usage, Prononcer les nombres chi
 
 ### [Mots et expressions conventionnels](http://localhost:3000/lessons/CPL/communications/26ad7859-0000-4000-8000-000026ad7859)
 
-`CPL_090_103` — 20 questions, dont 20 à quatre choix.
+`CPL_090_103` — 22 questions, dont 22 à quatre choix.
 
 Objectifs : Les mots qui répondent, Les mots qui demandent ou ordonnent, Au sol et sur la piste, Le vol VFR et les types de stations, Le vol IFR et la navigation PBN, TCAS, SELCAL et ACARS.
 
@@ -1396,7 +1396,7 @@ Objectifs : L’indicatif d’une station au sol, Établir la communication, pui
 
 ### [Collationnement, transfert, essais et niveaux](http://localhost:3000/lessons/CPL/communications/26ad785b-0000-4000-8000-000026ad785b)
 
-`CPL_090_105` — 20 questions, dont 20 à quatre choix.
+`CPL_090_105` — 21 questions, dont 21 à quatre choix.
 
 Objectifs : Changer de fréquence et rappeler, Essayer la radio, Ce qui se collationne obligatoirement, Clairances conditionnelles et autres instructions, La phraséologie radar, Niveau de vol, altitude ou hauteur.
 
@@ -1408,7 +1408,7 @@ Objectifs : Ce que la liaison de données change, Les types de messages, Répond
 
 ### [Météo à la radio et code Morse](http://localhost:3000/lessons/CPL/communications/26ad785d-0000-4000-8000-000026ad785d)
 
-`CPL_090_107` — 20 questions, dont 20 à quatre choix.
+`CPL_090_107` — 24 questions, dont 24 à quatre choix.
 
 Objectifs : Le bulletin de l’aérodrome, élément par élément, ATIS, D-ATIS et VOLMET, Décoder un ATIS et un D-ATIS, Les observations faites par l’avion, Le code Morse, Trouver l’indicatif sur la carte.
 
@@ -1457,12 +1457,13 @@ Format de la matière dans le [tableau EASA cité](https://www.easa.europa.eu/en
 - [EUROCONTROL — guide ACAS](https://www.eurocontrol.int/publication/airborne-collision-avoidance-system-acas-guide)
 - [OACI — Annexe 11 : services de la circulation aérienne](https://www.bazl.admin.ch/dam/fr/sd-web/q5pNzgbPZhc4/an11_cons_fr.pdf)
 - [OACI — Annexe 10, volume V : fréquences aéronautiques](https://www.bazl.admin.ch/dam/fr/sd-web/7q9ZD3WSJVtX/an10_v5_cons_fr.pdf)
+- [SIA — AIP France](https://www.sia.aviation-civile.gouv.fr/)
+- [EUROCONTROL — What is a slot?](https://www.eurocontrol.int/article/what-is-a-slot)
 - [OACI — Annexe 3 : assistance météorologique](https://www.bazl.admin.ch/dam/fr/sd-web/3MhPJDEszhIT/an03_cons_fr.pdf)
 - [OACI — Annexe 15 : information aéronautique](https://www.bazl.admin.ch/dam/fr/sd-web/WbmhnD3CcfVn/an15_cons_fr.pdf)
 - [EASA — ATM/ANS : services de la circulation et de l’information aéronautiques](https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services)
 - [Règlement (UE) 2020/469 — information aéronautique et NOTAM](https://eur-lex.europa.eu/eli/reg_impl/2020/469/oj)
 - [OACI — Annexe 14, volume I : aérodromes](https://www.bazl.admin.ch/dam/fr/sd-web/PzvzqQpFptul/an14_v1_cons_fr.pdf)
-- [SIA — AIP France](https://www.sia.aviation-civile.gouv.fr/)
 - [OACI — Annexe 9 : facilitation](https://www.bazl.admin.ch/dam/fr/sd-web/f8zclZtfT7xc/an09_cons_fr.pdf)
 - [OACI — Annexe 17 : sûreté](https://www.bazl.admin.ch/dam/fr/sd-web/TCrMIRQLbTlK/icao_annex_17_security.pdf)
 - [Règlement (CE) n° 300/2008 — sûreté de l’aviation civile](https://eur-lex.europa.eu/eli/reg/2008/300/oj)
@@ -1487,11 +1488,11 @@ Format de la matière dans le [tableau EASA cité](https://www.easa.europa.eu/en
 - [DGAC — SERA et compléments français, version du 17 janvier 2026](https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf)
 - [EASA SERA — procédures vocales, indicatifs et corrections (section 14)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9832)
 - [OACI — Annexe 10, volume II : procédures de télécommunication](https://www.bazl.admin.ch/dam/fr/sd-web/S16bWUG7eTRQ/an10_v2_cons_fr.pdf)
+- [OACI — Annexe 10, volume I : aides radio à la navigation](https://www.bazl.admin.ch/dam/fr/sd-web/8uK1mTR6IvZh/an10_v1_cons_fr.pdf)
 - [FAA — Aeronautical Information Manual (notions générales)](https://www.faa.gov/air_traffic/publications/atpubs/aim_html/)
 - [FAA — PHAK, chapitre 16 : navigation](https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation)
 - [OACI — Annexe 4 : cartes aéronautiques](https://www.bazl.admin.ch/dam/fr/sd-web/CcuOn5AWypLl/icao_annex_4_aeronauticalcharts.pdf)
 - [EASA — Air Operations, Part-NCO](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596)
-- [OACI — Annexe 10, volume I : aides radio à la navigation](https://www.bazl.admin.ch/dam/fr/sd-web/8uK1mTR6IvZh/an10_v1_cons_fr.pdf)
 - [FAA — Instrument Flying Handbook](https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf)
 - [GPS.gov — le système GPS et ses performances](https://www.gps.gov/)
 - [Météo-France — Guide aviation](https://aviation.meteo.fr/documentation/guide_aviation.pdf)

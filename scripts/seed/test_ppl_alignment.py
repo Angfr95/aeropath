@@ -63,7 +63,7 @@ class PedagogyRegression(unittest.TestCase):
                 else:revision+=1;self.assertEqual(q['practice_format'],'true_false_revision')
         # 123 chapters of 15 questions or more. The 70 true/false
         # statements left are the revision part of PPL_AIRLAW_004 to 010.
-        self.assertEqual((mcq,revision),(1964,70))
+        self.assertEqual((mcq,revision),(1977,70))
 
     def test_priority_and_airspace_scenarios(self):
         self.assertEqual(self.answer('PPL_AIRLAW_012',5),'Votre avion')

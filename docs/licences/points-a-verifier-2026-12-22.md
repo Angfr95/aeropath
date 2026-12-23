@@ -11,6 +11,30 @@ connaissance. Ce sont les premiers à relire.
 Le règlement (UE) 2026/2758 modifie NCO.GEN.105, 110 et 135 : `PPL_AIRLAW_003` et
 `PPL_AIRLAW_010` sont concernés.
 
+## Contrôle de qualité du 23 décembre 2026
+
+Trois contrôles ont été faits sur toute la banque : le PPL relu contre les règlements (800 questions),
+les notions d’examen de chaque matière recherchées une à une dans les cours, et les questions ajoutées
+ou réécrites résolues sans la clé par un second relecteur. Aucune clé fausse. Il reste à confirmer :
+
+| Où | Ce qui est affirmé | Ce qui a été lu |
+|---|---|---|
+| OP_002 Q8, OP_003 Q5 et Q14, OP_004 Q5, Q9, Q10 et Q12 | Circulation d’aérodrome | un arrêté du 19/12/2025 pourrait modifier celui du 12/07/2019 ; Légifrance n’a pas pu être lu |
+| AIRLAW_003 | Trois mois pour demander le nouveau certificat après une vente | texte officiel non lu |
+| COM_004, NAV_017 | 130,000 MHz sur un altiport | texte officiel non lu |
+| AIRLAW_004 Q27, AIRLAW_009 Q17 | Questions sans référence réglementaire précise | raisonnement |
+| 010_101 Q19 | Refus d’embarquement et annulation : règlement 261/2004 | article 5 lu, article 9 non lu ; le règlement (UE) 2026/2202 le modifie au 23/10/2027 |
+| 022_107 Q16 | Compas en retard en virage vers le nord | calcul ; le manuel de la FAA se contredit d’un chapitre à l’autre |
+| 022_109 Q16 | Inclinaison = Vp ÷ 10 + 7 | l’objectif officiel ne demande pas de calcul ; règle juste à 2° près de 100 à 200 kt |
+| 040_103 | Temps de conscience utile de 30 à 90 s au FL 350 | les tableaux publiés diffèrent |
+| 032_110, 032_111 | Pente montante et vent de face augmentent la V1 équilibrée | calcul, et CAP 698 de l’aviation civile britannique |
+| 062_113 | Alerte du SBAS en 6 s | valeur du programme ; l’Annexe 10 admet 10 s pour l’APV-I |
+| 081_106 Q21 | En effet de sol, vitesse et altitude indiquées trop basses | manuel de la FAA, « le plus souvent » |
+
+Points d’examen laissés de côté, faute de texte officiel accessible : dérive triplée dans l’attente,
+limite de 6,2 h de la RNAV 10, attente majorée de 5 % en consommation, décalage des seuils de pistes
+parallèles, seuils d’humidité de la brume.
+
 ## Manuels de la FAA
 
 785 questions PPL renvoient à un manuel de la FAA, dont le site refuse la lecture automatique.

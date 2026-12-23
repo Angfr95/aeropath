@@ -37,16 +37,13 @@ def build():
                   'illustration': {'src': '/illustrations/cpl-033-001.svg',
                                    'title': 'Ce qui reste à l’arrivée décide',
                                    'title_en': 'What is left on arrival decides',
-                                   'subtitle': 'Retrancher les besoins à venir, puis comparer à la quantité à '
-                                               'garder.',
-                                   'subtitle_en': 'Take away what is still to be burnt, then compare with the '
-                                                  'amount to keep.',
-                                   'alt': 'Avec 61 L utilisables et 25 L à garder : l’option A demande 40 L et '
-                                          'laisse 21 L, il manque 4 L ; l’option B demande 29 L et laisse 32 '
-                                          'L, marge 7 L.',
-                                   'alt_en': 'With 61 L usable and 25 L to keep: option A needs 40 L and '
-                                             'leaves 21 L, 4 L short; option B needs 29 L and leaves 32 L, a 7 '
-                                             'L margin.'}},
+                                   'subtitle': 'Retrancher les besoins à venir, puis comparer à la quantité à garder.',
+                                   'subtitle_en': 'Take away what is still to be burnt, then compare with the amount '
+                                                  'to keep.',
+                                   'alt': 'Avec 61 L utilisables et 25 L à garder : l’option A demande 40 L et laisse '
+                                          '21 L, il manque 4 L ; l’option B demande 29 L et laisse 32 L, marge 7 L.',
+                                   'alt_en': 'With 61 L usable and 25 L to keep: option A needs 40 L and leaves 21 L, '
+                                             '4 L short; option B needs 29 L and leaves 32 L, a 7 L margin.'}},
      'concepts': [{'concept_id': 'CPL_033_001_C01',
                    'title': 'Relier distance, temps et consommation',
                    'title_en': 'Relate distance, time and consumption',
@@ -57,12 +54,12 @@ def build():
                               'ne les comprend pas déjà.\n'
                               '\n'
                               '### Construire le calcul par phase\n'
-                              'Avant de multiplier, écrire distance, GS, durée et débit pour chaque phase. Le débit '
-                              'dépend de la puissance, de la configuration et des conditions ; ne pas appliquer le '
-                              'débit de croisière à toute une montée sans données appropriées. La vitesse sol décrit '
-                              "le déplacement sur la carte, alors que la vitesse air décrit le mouvement dans l'air. "
-                              'Une distance en NM divisée par des kt donne des heures ; multiplier par 60 pour les '
-                              'minutes.\n'
+                              'Avant de multiplier, écrire distance, vitesse sol (GS), durée et débit pour chaque '
+                              'phase. Le débit dépend de la puissance, de la configuration et des conditions ; ne pas '
+                              'appliquer le débit de croisière à toute une montée sans données appropriées. La '
+                              'vitesse sol décrit le déplacement sur la carte, alors que la vitesse air décrit le '
+                              "mouvement dans l'air. Une distance en NM divisée par des kt donne des heures ; "
+                              'multiplier par 60 pour les minutes.\n'
                               '\n'
                               '**Exemple guidé :** 84 NM à 112 kt donnent 0,75 h, soit 45 min. À 36 L/h, consommation '
                               "27 L. Puis 30 NM à 90 kt donnent un tiers d'heure, soit 20 min ; à 30 L/h, 10 L. Pour "
@@ -88,11 +85,11 @@ def build():
                                  'include them.\n'
                                  '\n'
                                  '### Build the calculation by phase\n'
-                                 'Before multiplying, record distance, GS, duration and flow for each phase. Flow '
-                                 'depends on power, configuration and conditions; do not apply cruise flow to an '
-                                 'entire climb without suitable data. Groundspeed describes displacement on a chart; '
-                                 'airspeed describes motion through air. NM divided by knots gives hours; multiply by '
-                                 '60 for minutes.\n'
+                                 'Before multiplying, record distance, groundspeed (GS), duration and flow for each '
+                                 'phase. Flow depends on power, configuration and conditions; do not apply cruise '
+                                 'flow to an entire climb without suitable data. Groundspeed describes displacement '
+                                 'on a chart; airspeed describes motion through air. NM divided by knots gives hours; '
+                                 'multiply by 60 for minutes.\n'
                                  '\n'
                                  '**Worked example:** 84 NM at 112 kt gives 0.75 h, or 45 minutes. At 36 L/h, burn is '
                                  '27 L. Then 30 NM at 90 kt gives one third of an hour, or 20 minutes; at 30 L/h, 10 '
@@ -257,12 +254,7 @@ def build():
                               'possible, et tout changement de clairance risque de vous faire atterrir avec moins que '
                               'la réserve finale ; ce n’est pas encore une urgence. MAYDAY MAYDAY MAYDAY FUEL : même '
                               'au terrain le plus proche où vous pouvez vous poser en sécurité, il vous restera moins '
-                              'que cette réserve (SERA.11012, CAT.OP.MPA.185).\n'
-                              '\n'
-                              '**Format de travail :** 15 QCM de chapitre, quatre choix et une réponse correcte. La '
-                              'matière 033 comporte 33 questions en 90 minutes dans le tableau EASA cité. Ce chapitre '
-                              'ne couvre qu’une partie de la matière ; il ne constitue pas une épreuve complète. '
-                              'Cadre EASA, même en anglais ou avec les unités US/britanniques.',
+                              'que cette réserve (SERA.11012, CAT.OP.MPA.185).',
                    'content_en': 'A headwind reduces groundspeed and increases the trip fuel. For 132 NM at 35 L/h, '
                                  'you need 1.2 h and 42 L at 110 kt, but 1.5 h and 52.5 L at 88 kt, i.e. 10.5 L more. '
                                  'You sometimes have to choose a closer aerodrome or stop to refuel. To convert a '
@@ -288,12 +280,7 @@ def build():
                                  'and any change of clearance may make you land with less than the final reserve; it '
                                  'is not yet an emergency. MAYDAY MAYDAY MAYDAY FUEL: even at the nearest aerodrome '
                                  'where a safe landing is possible, you will have less than this reserve (SERA.11012, '
-                                 'CAT.OP.MPA.185).\n'
-                                 '\n'
-                                 '**Practice format:** 15 chapter MCQs, four choices and one correct answer. Subject '
-                                 '033 has 33 questions in 90 minutes in the cited EASA table. This chapter covers '
-                                 'only part of the subject and is not a full paper. EASA framework, including with '
-                                 'English or US/British units.',
+                                 'CAT.OP.MPA.185).',
                    'difficulty': 'advanced',
                    'syllabus_reference': 'Appendix to AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033',
                    'tags': ['CPL']}],
@@ -351,14 +338,15 @@ def build():
                     'question': 'Vous volez pendant 1 h 24 min avec un débit de 35 L/h. Combien de carburant '
                                 'consommez-vous ?',
                     'question_en': 'You fly for 1 h 24 min with a fuel flow of 35 L/h. How much fuel do you use?',
-                    'options': ['14 L', '59 L', '49 L', '43,4 L'],
-                    'options_en': ['14 L', '59 L', '49 L', '43.4 L'],
+                    'options': ['14 L', '25 L', '49 L', '43,4 L'],
+                    'options_en': ['14 L', '25 L', '49 L', '43.4 L'],
                     'correct_answer': '49 L',
-                    'explanation': '24/60 = 0,4 h ; 1,4 × 35 = 49 L. 43,4 traite 1 h 24 comme 1,24 h ; 14 omet '
-                                   "l'heure entière. Additionner 35 et 24 pour obtenir 59 mélange un débit et une "
-                                   'durée.',
-                    'explanation_en': '24/60 = 0.4 h; 1.4 × 35 = 49 L. 43.4 treats 1 h 24 as 1.24 h; 14 omits the '
-                                      'full hour. Adding 35 and 24 to get 59 mixes a flow and a duration.',
+                    'explanation': '24/60 = 0,4 h ; 1,4 × 35 = 49 L. 43,4 traite 1 h 24 min comme 1,24 h, 14 oublie '
+                                   'l’heure entière (0,4 × 35) et 25 divise le débit par la durée au lieu de '
+                                   'multiplier.',
+                    'explanation_en': '24/60 = 0.4 h; 1.4 × 35 = 49 L. 43.4 treats 1 h 24 min as 1.24 h, 14 omits the '
+                                      'full hour (0.4 × 35) and 25 divides the flow by the time instead of '
+                                      'multiplying.',
                     'use_exercise_svg': False,
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:033'],
                     'practice_format': 'mcq',
@@ -421,14 +409,15 @@ def build():
                                 'inutilisable. Votre plan demande 76 L utilisables. Quelle est votre marge ?',
                     'question_en': 'Your fuel sheet shows 87 L of usable fuel, and the manual gives 4 L of unusable '
                                    'fuel. Your plan requires 76 L of usable fuel. What is your margin?',
-                    'options': ['7 L', '15 L', '4 L', '11 L'],
-                    'options_en': ['7 L', '15 L', '4 L', '11 L'],
+                    'options': ['7 L', '3 L', '15 L', '11 L'],
+                    'options_en': ['7 L', '3 L', '15 L', '11 L'],
                     'correct_answer': '11 L',
                     'explanation': 'Le carburant « utilisable » ne comprend déjà plus les 4 L : 87 − 76 = 11 L. 7 les '
-                                   'retire une seconde fois, 15 les ajoute et 4 est la quantité inutilisable '
-                                   'elle-même.',
+                                   'retire une seconde fois, 15 les ajoute et 3 les retire à la fois de la quantité à '
+                                   'bord et de la marge (87 − 76 − 8).',
                     'explanation_en': 'The “usable” fuel already excludes the 4 L: 87 − 76 = 11 L. 7 removes them a '
-                                      'second time, 15 adds them and 4 is the unusable quantity itself.',
+                                      'second time, 15 adds them and 3 removes them both from the fuel on board and '
+                                      'from the margin (87 − 76 − 8).',
                     'use_exercise_svg': False,
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:033'],
                     'practice_format': 'mcq',
@@ -470,15 +459,15 @@ def build():
                                 'pourcentage dépassez-vous la prévision ?',
                     'question_en': 'Halfway, you should have used 25 L; you have used 30 L. By what percentage are '
                                    'you over the plan?',
-                    'options': ['120 %', '20 %', '16,7 %', '5 %'],
-                    'options_en': ['120%', '20%', '16.7%', '5%'],
-                    'correct_answer': '20 %',
+                    'options': ['83,3 %', '20,0 %', '16,7 %', '5,0 %'],
+                    'options_en': ['83.3%', '20.0%', '16.7%', '5.0%'],
+                    'correct_answer': '20,0 %',
                     'explanation': 'L’écart de 5 L se compare à la prévision : 5/25 = 20 %. 16,7 % le compare aux 30 '
-                                   'L consommés, 120 % compare la consommation totale à la prévision et 5 % confond '
-                                   'litres et pour cent.',
+                                   'L consommés, 83,3 % est le rapport de la prévision à la consommation (25/30) et 5 '
+                                   '% confond litres et pour cent.',
                     'explanation_en': 'The 5 L difference is compared with the plan: 5/25 = 20%. 16.7% compares it '
-                                      'with the 30 L used, 120% compares the total used with the plan and 5% confuses '
-                                      'litres with per cent.',
+                                      'with the 30 L used, 83.3% is the ratio of the plan to the fuel used (25/30) '
+                                      'and 5% confuses litres with per cent.',
                     'use_exercise_svg': False,
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:033'],
                     'practice_format': 'mcq',
@@ -544,17 +533,17 @@ def build():
                     'question_en': 'You had planned 180 NM at a groundspeed of 120 kt and 40 L/h, with 7 L more than '
                                    'required. A headwind brings your groundspeed down to 100 kt. What happens to this '
                                    'margin?',
-                    'options': ['Déficit de 12 L', 'Excédent de 19 L', 'Déficit de 5 L', 'Excédent de 5 L'],
-                    'options_en': ['12 L deficit', '19 L surplus', '5 L deficit', '5 L surplus'],
+                    'options': ['Déficit de 19 L', 'Excédent de 19 L', 'Déficit de 5 L', 'Excédent de 5 L'],
+                    'options_en': ['19 L deficit', '19 L surplus', '5 L deficit', '5 L surplus'],
                     'correct_answer': 'Déficit de 5 L',
                     'explanation': 'À 120 kt, le trajet prend 1,5 h et 60 L ; à 100 kt, 1,8 h et 72 L, soit 12 L de '
-                                   'plus. 7 − 12 = −5 : il manque 5 L. Un déficit de 12 L oublie la marge de départ, '
-                                   'un excédent de 19 L ajoute la consommation au lieu de la retirer et un excédent '
-                                   'de 5 L inverse le signe.',
+                                   'plus. 7 − 12 = −5 : il manque 5 L. Un excédent de 5 L soustrait dans l’autre '
+                                   'sens. 19 L additionne la marge et la consommation en plus, comme si les 7 L '
+                                   'manquaient déjà ou comme si le vent de face économisait du carburant.',
                     'explanation_en': 'At 120 kt, the trip takes 1.5 h and 60 L; at 100 kt, 1.8 h and 72 L, i.e. 12 L '
-                                      'more. 7 − 12 = −5: you are 5 L short. A 12 L deficit forgets the initial '
-                                      'margin, a 19 L surplus adds the burn instead of removing it and a 5 L surplus '
-                                      'reverses the sign.',
+                                      'more. 7 − 12 = −5: you are 5 L short. A 5 L surplus subtracts the wrong way '
+                                      'round. 19 L adds the margin and the extra burn, as if the 7 L were already '
+                                      'missing or as if the headwind saved fuel.',
                     'use_exercise_svg': False,
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:033'],
                     'practice_format': 'mcq',
@@ -570,15 +559,17 @@ def build():
                                 'Combien de litres faut-il ajouter ?',
                     'question_en': 'You need to add 21.6 kg of fuel. Its density is 0.72 kg/L. How many litres must '
                                    'be added?',
-                    'options': ['3 L', '30 L', '15,552 L', '21,6 L'],
-                    'options_en': ['3 L', '30 L', '15.552 L', '21.6 L'],
-                    'correct_answer': '30 L',
-                    'explanation': 'Volume = masse ÷ masse volumique : 21,6/0,72 = 30 L. 15,552 multiplie au lieu de '
-                                   'diviser, 21,6 prend un litre pour un kilogramme et 3 est une erreur de virgule. '
-                                   'Vérifiez ensuite la capacité des réservoirs et le centrage.',
-                    'explanation_en': 'Volume = mass ÷ density: 21.6/0.72 = 30 L. 15.552 multiplies instead of '
-                                      'dividing, 21.6 takes one litre as one kilogram and 3 is a decimal-point error. '
-                                      'Then check tank capacity and CG.',
+                    'options': ['21,6 L', '30,0 L', '15,6 L', '22,3 L'],
+                    'options_en': ['21.6 L', '30.0 L', '15.6 L', '22.3 L'],
+                    'correct_answer': '30,0 L',
+                    'explanation': 'Volume = masse ÷ masse volumique : 21,6/0,72 = 30 L. 15,6 multiplie au lieu de '
+                                   'diviser, 21,6 prend un litre pour un kilogramme et 22,3 additionne 21,6 et 0,72. '
+                                   'Le carburant est plus léger que l’eau : il faut toujours plus de litres que de '
+                                   'kilogrammes. Vérifiez ensuite la capacité des réservoirs et le centrage.',
+                    'explanation_en': 'Volume = mass ÷ density: 21.6/0.72 = 30 L. 15.6 multiplies instead of '
+                                      'dividing, 21.6 takes one litre as one kilogram and 22.3 adds 21.6 and 0.72. '
+                                      'Fuel is lighter than water: the number of litres is always greater than the '
+                                      'number of kilograms. Then check tank capacity and CG.',
                     'use_exercise_svg': False,
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:033'],
                     'practice_format': 'mcq',
@@ -598,16 +589,23 @@ def build():
                                    'reserve. At 42 L/h, plus 4 L for the approach, A is 40 min away, B 30 min and C '
                                    '50 min. B’s runway is not suitable for your aircraft; A and C are suitable. Where '
                                    'do you go, and with how much fuel on arrival?',
-                    'options': ['Terrain A, 26 L à l’arrivée', 'Terrain B, 33 L à l’arrivée', 'Terrain C, 19 L à l’arrivée', 'Terrain A, 30 L à l’arrivée'],
-                    'options_en': ['Aerodrome A, 26 L on arrival', 'Aerodrome B, 33 L on arrival', 'Aerodrome C, 19 L on arrival', 'Aerodrome A, 30 L on '
-                                                                                            'arrival'],
+                    'options': ['Terrain A, 26 L à l’arrivée',
+                                'Terrain B, 33 L à l’arrivée',
+                                'Terrain B, 37 L à l’arrivée',
+                                'Terrain A, 30 L à l’arrivée'],
+                    'options_en': ['Aerodrome A, 26 L on arrival',
+                                   'Aerodrome B, 33 L on arrival',
+                                   'Aerodrome B, 37 L on arrival',
+                                   'Aerodrome A, 30 L on arrival'],
                     'correct_answer': 'Terrain A, 26 L à l’arrivée',
                     'explanation': 'A demande 28 L de vol et 4 L d’approche : vous arrivez avec 26 L, plus que les 24 '
-                                   'L à garder. B laisserait 33 L, mais sa piste ne convient pas. C laisserait 19 L, '
-                                   'moins que la réserve finale. 30 L pour A oublie l’approche.',
+                                   'L à garder. 30 L pour A et 37 L pour B oublient l’approche. B laisserait bien 33 '
+                                   'L, mais sa piste ne convient pas : le terrain le plus proche n’est pas toujours '
+                                   'utilisable. C laisserait 19 L, moins que la réserve finale.',
                     'explanation_en': 'A takes 28 L of flight and 4 L of approach: you arrive with 26 L, more than '
-                                      'the 24 L to keep. B would leave 33 L, but its runway is not suitable. C would '
-                                      'leave 19 L, less than the final reserve. 30 L for A omits the approach.',
+                                      'the 24 L to keep. 30 L for A and 37 L for B omit the approach. B would indeed '
+                                      'leave 33 L, but its runway is not suitable: the nearest aerodrome is not '
+                                      'always usable. C would leave 19 L, less than the final reserve.',
                     'use_exercise_svg': True,
                     'exercise_illustration': '/illustrations/cpl-033-001-options.svg',
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:033'],
@@ -625,21 +623,15 @@ def build():
                     'question_en': 'The manual gives 7 L for the climb. Your software shows 45 L for the trip, climb '
                                    'included. You also need 3 L for taxi and a 22 L final reserve. How much usable '
                                    'fuel do you need at the start?',
-                    'options': ['77 L',
-                                '63 L',
-                                '48 L',
-                                '70 L'],
-                    'options_en': ['77 L',
-                                   '63 L',
-                                   '48 L',
-                                   '70 L'],
+                    'options': ['77 L', '55 L', '48 L', '70 L'],
+                    'options_en': ['77 L', '55 L', '48 L', '70 L'],
                     'correct_answer': '70 L',
-                    'explanation': 'La montée est déjà dans les 45 L : 45 + 3 + 22 = 70 L. 77 la compte deux fois, 63 '
-                                   'la retire et 48 oublie la réserve finale. Avant d’additionner, vérifiez toujours '
-                                   'ce que chaque chiffre comprend.',
-                    'explanation_en': 'The climb is already in the 45 L: 45 + 3 + 22 = 70 L. 77 counts it twice, 63 '
-                                      'removes it and 48 omits the final reserve. Before adding, always check what '
-                                      'each figure includes.',
+                    'explanation': 'La montée est déjà dans les 45 L : 45 + 3 + 22 = 70 L. 77 la compte deux fois, 48 '
+                                   'oublie la réserve finale et 55 fait les deux erreurs à la fois. Avant '
+                                   'd’additionner, vérifiez toujours ce que chaque chiffre comprend.',
+                    'explanation_en': 'The climb is already in the 45 L: 45 + 3 + 22 = 70 L. 77 counts it twice, 48 '
+                                      'omits the final reserve and 55 makes both errors at once. Before adding, '
+                                      'always check what each figure includes.',
                     'use_exercise_svg': False,
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:033'],
                     'practice_format': 'mcq',

@@ -28,11 +28,11 @@ class CourseQuality(unittest.TestCase):
         faulty = total - trapped_static
         self.assertLess(faulty, impact_pressure)
         q = LESSONS['IR_022_001']['questions'][11]
-        self.assertEqual(q['correct_answer'], 'Sous-indication')
+        self.assertTrue(q['correct_answer'].startswith('Il sous-indique, car l’avion est au-dessus du blocage'))
         for marker in ['5 000', '7 000', '6 000']: self.assertIn(marker, q['question'])
         self.assertIn('descend', q['question'])
-        self.assertIn('Underreading', q['options_en'])
-        self.assertEqual(q['options_en'][q['options'].index(q['correct_answer'])], 'Underreading')
+        self.assertEqual(q['options_en'][q['options'].index(q['correct_answer'])],
+                         'It underreads, because the aircraft is above the blockage altitude')
 
     def test_performance_worked_examples(self):
         def bilinear(a, t):
@@ -41,8 +41,8 @@ class CourseQuality(unittest.TestCase):
         self.assertEqual(bilinear(.5, .5), 632.5)
         self.assertEqual(bilinear(.25, .25), 564.375)
         d = LESSONS['CPL_032_001']
-        self.assertEqual(d['questions'][0]['correct_answer'], '550 m')
-        self.assertEqual(d['questions'][2]['correct_answer'], '632,5 m')
+        self.assertEqual(d['questions'][0]['correct_answer'], f'{bilinear(0, .2):.0f} m')
+        self.assertEqual(d['questions'][2]['correct_answer'], f'{bilinear(.75, .25):.0f} m')
         self.assertEqual(d['questions'][5]['correct_answer'], f'{math.ceil(606*1.20)} m')
         self.assertIn('564,375', d['concepts'][1]['content'])
         self.assertIn('564.375', d['concepts'][1]['content_en'])

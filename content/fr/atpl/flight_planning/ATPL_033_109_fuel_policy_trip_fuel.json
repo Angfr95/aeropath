@@ -66,8 +66,8 @@
       "concept_id": "ATPL_033_109_C02",
       "title": "Le carburant d’étape",
       "title_en": "Trip fuel",
-      "content": "Le **carburant d’étape** (trip fuel) est celui du vol prévu, si tout se passe comme prévu. C’est le plus gros poste, et la base du pourcentage qui suit.\n\n### Ses limites\nIl va du **décollage** à l’**atterrissage à destination**. Si l’on refait le calcul en vol, il part du point de replanification. Ni le roulage, ni la remise de gaz n’en font partie.\n\n### Ses segments\nSelon l’AMC1 CAT.OP.MPA.181 (une AMC est un moyen accepté de respecter la règle) :\n1. décollage et montée, avec la route de départ prévue ;\n2. croisière, montées par paliers comprises ;\n3. descente jusqu’au début de l’approche, avec l’arrivée prévue ;\n4. approche et atterrissage à destination.\n\nOublier le départ et l’arrivée revient à tracer une ligne droite entre deux pistes.\n\n### Le lire dans un tableau\nLes tableaux simplifiés donnent l’étape entière d’un coup. Trois entrées suffisent souvent :\n- la **distance air** (NAM) : distance sol × TAS ÷ GS, où TAS est la vitesse propre et GS la vitesse sol ;\n- le **niveau de vol** ;\n- la **masse à l’atterrissage**, avec une correction par tonne d’écart. Un avion plus léger que la référence brûle moins : on **retranche**.\n\nOn interpole la valeur principale **et** la correction, car celle-ci grandit aussi avec la distance.\n\nExemple : 3 000 kg à 400 NAM, 4 000 kg à 600 NAM, correction de 20 puis 30 kg par tonne. À 500 NAM et 2 t de plus que la référence : 3 500 + 2 × 25 = 3 550 kg.\n\n### Le lire dans un graphique\nMême ordre : calculer d’abord la distance air, monter jusqu’à la courbe de la bonne masse, puis lire le carburant. Vent arrière : la distance air est plus **petite** que la distance sol.\n\n**À retenir**\n\n- Étape : du décollage à l’atterrissage à destination.\n- Montée, croisière, descente, approche : aucun segment oublié.\n- Entrer en milles air, corriger pour la masse.",
-      "content_en": "**Trip fuel** is the fuel for the planned flight, if everything goes as planned. It is the largest item, and the basis of the percentage that follows.\n\n### Its limits\nIt runs from **take-off** to **landing at the destination**. If the calculation is redone in flight, it starts from the re-planning point. Neither taxiing nor a go-around is part of it.\n\n### Its segments\nAccording to AMC1 CAT.OP.MPA.181 (an AMC is an accepted means of complying with the rule):\n1. take-off and climb, with the expected departure routing;\n2. cruise, including step climbs;\n3. descent to the start of the approach, with the expected arrival;\n4. approach and landing at the destination.\n\nForgetting the departure and arrival amounts to drawing a straight line between two runways.\n\n### Reading it in a table\nSimplified tables give the whole trip at once. Three entries are often enough:\n- the **air distance** (NAM): ground distance × TAS ÷ GS, where TAS is the true airspeed and GS the ground speed;\n- the **flight level**;\n- the **landing mass**, with a correction per tonne of difference. An aeroplane lighter than the reference burns less: **subtract**.\n\nInterpolate the main value **and** the correction, because the latter also grows with distance.\n\nExample: 3,000 kg at 400 NAM, 4,000 kg at 600 NAM, correction of 20 then 30 kg per tonne. At 500 NAM and 2 t more than the reference: 3,500 + 2 × 25 = 3,550 kg.\n\n### Reading it in a graph\nSame order: first calculate the air distance, go up to the curve for the right mass, then read the fuel. Tailwind: the air distance is **smaller** than the ground distance.\n\n**Key points**\n\n- Trip: from take-off to landing at the destination.\n- Climb, cruise, descent, approach: no segment forgotten.\n- Enter in air miles, correct for mass.",
+      "content": "Le **carburant d’étape** (trip fuel) est celui du vol prévu, si tout se passe comme prévu. C’est le plus gros poste, et la base du pourcentage qui suit.\n\n### Ses limites\nIl va du **décollage** à l’**atterrissage à destination**. Si l’on refait le calcul en vol, il part du point de replanification. Ni le roulage, ni la remise de gaz n’en font partie.\n\n### Ses segments\nSelon l’AMC1 CAT.OP.MPA.181 (une AMC est un moyen accepté de respecter la règle) :\n1. décollage et montée, avec la route de départ prévue ;\n2. croisière, montées par paliers comprises ;\n3. descente jusqu’au début de l’approche, avec l’arrivée prévue ;\n4. approche et atterrissage à destination.\n\nOublier le départ et l’arrivée revient à tracer une ligne droite entre deux pistes.\n\n### Le lire dans un tableau\nLes tableaux simplifiés donnent l’étape entière d’un coup. Trois entrées suffisent souvent :\n- la **distance air** (NAM) : distance sol × TAS ÷ GS, où TAS est la vitesse propre et GS la vitesse sol ;\n- le **niveau de vol** ;\n- la **masse à l’atterrissage**, avec une correction par tonne d’écart. Un avion plus léger que la référence brûle moins : on **retranche**.\n\nOn interpole la valeur principale **et** la correction, car celle-ci grandit aussi avec la distance.\n\nExemple : 3 000 kg à 400 NAM, 4 000 kg à 600 NAM, correction de 20 puis 30 kg par tonne. À 500 NAM et 2 t de plus que la référence : 3 500 + 2 × 25 = 3 550 kg.\n\n### Le tableau intégré de croisière\nCertains manuels donnent, pour chaque masse, une distance air **cumulée**. Seule la **différence** entre deux lignes compte.\n\n| Masse | Distance air cumulée |\n|---|---|\n| 62 000 kg | 4 120 NAM |\n| 60 000 kg | 3 790 NAM |\n| 58 000 kg | 3 450 NAM |\n\nExemple : croisière commencée à 62 000 kg, 670 NAM à parcourir. 4 120 − 670 = 3 450 NAM, lus à 58 000 kg. La croisière brûle 62 000 − 58 000 = 4 000 kg. L’allègement de l’avion est déjà compris. Il reste à ajouter la montée, la descente et l’approche.\n\n### Le lire dans un graphique\nMême ordre : calculer d’abord la distance air, monter jusqu’à la courbe de la bonne masse, puis lire le carburant. Vent arrière : la distance air est plus **petite** que la distance sol.\n\n**À retenir**\n\n- Étape : du décollage à l’atterrissage à destination.\n- Montée, croisière, descente, approche : aucun segment oublié.\n- Entrer en milles air, corriger pour la masse.",
+      "content_en": "**Trip fuel** is the fuel for the planned flight, if everything goes as planned. It is the largest item, and the basis of the percentage that follows.\n\n### Its limits\nIt runs from **take-off** to **landing at the destination**. If the calculation is redone in flight, it starts from the re-planning point. Neither taxiing nor a go-around is part of it.\n\n### Its segments\nAccording to AMC1 CAT.OP.MPA.181 (an AMC is an accepted means of complying with the rule):\n1. take-off and climb, with the expected departure routing;\n2. cruise, including step climbs;\n3. descent to the start of the approach, with the expected arrival;\n4. approach and landing at the destination.\n\nForgetting the departure and arrival amounts to drawing a straight line between two runways.\n\n### Reading it in a table\nSimplified tables give the whole trip at once. Three entries are often enough:\n- the **air distance** (NAM): ground distance × TAS ÷ GS, where TAS is the true airspeed and GS the ground speed;\n- the **flight level**;\n- the **landing mass**, with a correction per tonne of difference. An aeroplane lighter than the reference burns less: **subtract**.\n\nInterpolate the main value **and** the correction, because the latter also grows with distance.\n\nExample: 3,000 kg at 400 NAM, 4,000 kg at 600 NAM, correction of 20 then 30 kg per tonne. At 500 NAM and 2 t more than the reference: 3,500 + 2 × 25 = 3,550 kg.\n\n### The integrated cruise table\nSome manuals give a **cumulative** air distance for each mass. Only the **difference** between two lines matters.\n\n| Mass | Cumulative air distance |\n|---|---|\n| 62,000 kg | 4,120 NAM |\n| 60,000 kg | 3,790 NAM |\n| 58,000 kg | 3,450 NAM |\n\nExample: cruise started at 62,000 kg, 670 NAM to fly. 4,120 − 670 = 3,450 NAM, read at 58,000 kg. The cruise burns 62,000 − 58,000 = 4,000 kg. The aeroplane getting lighter is already included. Climb, descent and approach remain to be added.\n\n### Reading it in a graph\nSame order: first calculate the air distance, go up to the curve for the right mass, then read the fuel. Tailwind: the air distance is **smaller** than the ground distance.\n\n**Key points**\n\n- Trip: from take-off to landing at the destination.\n- Climb, cruise, descent, approach: no segment forgotten.\n- Enter in air miles, correct for mass.",
       "difficulty": "advanced",
       "tags": [
         "ATPL"
@@ -119,16 +119,16 @@
       "question": "Biréacteur, antigivrage des moteurs en marche pendant tout le roulage. D’après ce tableau de l’exploitant, quel carburant de roulage faut-il prévoir ?\n\n| Poste | Valeur |\n|---|---|\n| Démarrage, par moteur | 25 kg |\n| Roulage, deux moteurs | 10 kg/min |\n| Antigivrage des moteurs | +20 % sur le roulage |\n| Groupe auxiliaire (APU) | 110 kg/h |\n| Durées prévues | roulage 20 min, APU 30 min |",
       "question_en": "Twin-jet, engine anti-icing on throughout the taxi. According to this operator’s table, what taxi fuel should be planned?\n\n| Item | Value |\n|---|---|\n| Start, per engine | 25 kg |\n| Taxiing, two engines | 10 kg/min |\n| Engine anti-icing | +20 % on taxiing |\n| Auxiliary power unit (APU) | 110 kg/h |\n| Expected times | taxi 20 min, APU 30 min |",
       "options": [
-        "305 kg",
+        "290 kg",
         "320 kg",
-        "345 kg",
-        "290 kg"
+        "305 kg",
+        "345 kg"
       ],
       "options_en": [
-        "305 kg",
+        "290 kg",
         "320 kg",
-        "345 kg",
-        "290 kg"
+        "305 kg",
+        "345 kg"
       ],
       "correct_answer": "345 kg",
       "explanation": "Démarrage : 2 × 25 = 50 kg. Roulage : 20 × 10 = 200 kg, plus 20 %, soit 240 kg. APU : une demi-heure à 110 kg/h, soit 55 kg. Total : 345 kg. Oublier l’APU donne 290 kg, oublier l’antigivrage 305 kg, et compter un seul démarrage 320 kg. Ces trois postes sont brûlés avant le décollage : ils font partie du roulage.\n\n![Profil d’un vol en couleurs : roulage, étape jusqu’à la destination, puis dégagement après une approche interrompue ; la réserve de route est un bloc à part.](/illustrations/pro-033-109.svg)",
@@ -165,15 +165,15 @@
       "question": "Éléments connus à la préparation du vol :\n\n1. Dégivrage prévu moteurs en marche, sur une aire éloignée\n2. Vent de face plus fort annoncé en croisière\n3. Voie de circulation fermée par NOTAM, avec un long détour\n4. Attente annoncée à l’arrivée\n\nLesquels font augmenter le carburant de roulage ?",
       "question_en": "Elements known at the planning stage:\n\n1. De-icing planned with engines running, on a remote stand\n2. Stronger headwind announced in cruise\n3. Taxiway closed by NOTAM, with a long detour\n4. Holding announced on arrival\n\nWhich of them increase the taxi fuel?",
       "options": [
-        "1 et 3",
         "1 et 2",
         "3 et 4",
+        "1 et 3",
         "2 et 4"
       ],
       "options_en": [
-        "1 and 3",
         "1 and 2",
         "3 and 4",
+        "1 and 3",
         "2 and 4"
       ],
       "correct_answer": "1 et 3",
@@ -206,15 +206,15 @@
       "question": "En transport aérien commercial, lors de la préparation au sol, quelle partie du vol le carburant d’étape (trip fuel) couvre-t-il ?",
       "question_en": "In commercial air transport, when planning on the ground, which part of the flight does the trip fuel cover?",
       "options": [
-        "Du décollage à l’arrivée au parking",
         "De la mise en route à l’atterrissage au dégagement",
         "Du décollage à l’atterrissage à destination",
+        "Du décollage à l’arrivée au parking",
         "Du départ du parking à l’atterrissage à destination"
       ],
       "options_en": [
-        "From take-off to arrival at the stand",
         "From engine start to landing at the alternate",
         "From take-off to landing at the destination",
+        "From take-off to arrival at the stand",
         "From leaving the stand to landing at the destination"
       ],
       "correct_answer": "Du décollage à l’atterrissage à destination",
@@ -247,16 +247,16 @@
       "question": "D’après ce relevé, quel est le carburant d’étape (trip fuel) de ce vol ?\n\n| Phase | Carburant |\n|---|---|\n| Démarrage et roulage au départ | 160 kg |\n| Décollage et montée | 1 150 kg |\n| Croisière | 3 480 kg |\n| Descente jusqu’au début de l’approche | 240 kg |\n| Approche et atterrissage à destination | 130 kg |",
       "question_en": "According to this breakdown, what is the trip fuel for this flight?\n\n| Phase | Fuel |\n|---|---|\n| Start and taxi at departure | 160 kg |\n| Take-off and climb | 1,150 kg |\n| Cruise | 3,480 kg |\n| Descent to the start of the approach | 240 kg |\n| Approach and landing at destination | 130 kg |",
       "options": [
-        "5 160 kg",
-        "4 630 kg",
         "4 870 kg",
-        "5 000 kg"
+        "5 160 kg",
+        "5 000 kg",
+        "4 630 kg"
       ],
       "options_en": [
-        "5,160 kg",
-        "4,630 kg",
         "4,870 kg",
-        "5,000 kg"
+        "5,160 kg",
+        "5,000 kg",
+        "4,630 kg"
       ],
       "correct_answer": "5 000 kg",
       "explanation": "L’étape additionne décollage et montée, croisière, descente, puis approche et atterrissage : 1 150 + 3 480 + 240 + 130 = 5 000 kg. Le démarrage et le roulage forment un autre poste : les ajouter donne 5 160 kg. S’arrêter au début de l’approche donne 4 870 kg. Ne garder que la montée et la croisière donne 4 630 kg.\n\n![Profil d’un vol en couleurs : roulage, étape jusqu’à la destination, puis dégagement après une approche interrompue ; la réserve de route est un bloc à part.](/illustrations/pro-033-109.svg)",
@@ -295,15 +295,15 @@
       "question_en": "Air distance 900 NAM, FL 350, planned landing mass 42 t. Interpolating in this table, which is based on 50 t, the trip fuel is close to:\n\n| Air distance | FL 310 | FL 350 | Correction per tonne of difference |\n|---|---|---|---|\n| 800 NAM | 5,200 kg | 4,800 kg | 40 kg |\n| 1,200 NAM | 7,600 kg | 7,000 kg | 80 kg |",
       "options": [
         "5 350 kg",
-        "5 750 kg",
         "4 950 kg",
-        "5 030 kg"
+        "5 030 kg",
+        "5 750 kg"
       ],
       "options_en": [
         "5,350 kg",
-        "5,750 kg",
         "4,950 kg",
-        "5,030 kg"
+        "5,030 kg",
+        "5,750 kg"
       ],
       "correct_answer": "4 950 kg",
       "explanation": "900 NAM est au quart de l’intervalle : 4 800 + 0,25 × 2 200 = 5 350 kg. La correction s’interpole aussi : 40 + 0,25 × 40 = 50 kg par tonne, soit 400 kg pour 8 t. L’avion est plus léger que la référence : on retranche, 4 950 kg. Garder la correction de la ligne 800 NAM, 40 kg par tonne, donne 5 030 kg. Oublier la correction donne 5 350 kg, l’ajouter 5 750 kg.\n\n![Profil d’un vol en couleurs : roulage, étape jusqu’à la destination, puis dégagement après une approche interrompue ; la réserve de route est un bloc à part.](/illustrations/pro-033-109.svg)",
@@ -339,16 +339,16 @@
       "question": "Se reporter au graphique en annexe. Étape de 880 NM au sol, vitesse propre 400 kt, vent arrière 40 kt, masse prévue à l’atterrissage 50 t. Le carburant d’étape est proche de :\n\n![Annexe : carburant d’étape selon la distance air et la masse à l’atterrissage](/illustrations/quiz-pro-033-109-f1.svg)",
       "question_en": "Refer to the graph in the appendix. Trip of 880 NM over the ground, true airspeed 400 kt, tailwind 40 kt, planned landing mass 50 t. The trip fuel is close to:\n\n![Appendix: trip fuel against air distance and landing mass](/illustrations/en/quiz-pro-033-109-f1.svg)",
       "options": [
-        "5 000 kg",
-        "4 600 kg",
+        "5 450 kg",
         "3 600 kg",
-        "5 450 kg"
+        "5 000 kg",
+        "4 600 kg"
       ],
       "options_en": [
-        "5,000 kg",
-        "4,600 kg",
+        "5,450 kg",
         "3,600 kg",
-        "5,450 kg"
+        "5,000 kg",
+        "4,600 kg"
       ],
       "correct_answer": "4 600 kg",
       "explanation": "Le graphique s’ouvre avec la distance air. Vitesse sol : 440 kt ; distance air : 880 × 400 ÷ 440 = 800 NAM. La courbe de 50 t donne 4 600 kg. Entrer avec 880 NM donne 5 000 kg. Inverser le rapport des vitesses mène à 968 NAM et 5 450 kg. La courbe de 40 t donnerait 3 600 kg, pour un avion plus léger.\n\n![Profil d’un vol en couleurs : roulage, étape jusqu’à la destination, puis dégagement après une approche interrompue ; la réserve de route est un bloc à part.](/illustrations/pro-033-109.svg)",
@@ -384,15 +384,15 @@
       "question": "À quoi sert la réserve de route (contingency fuel) d’un vol commercial ?",
       "question_en": "What is the purpose of the contingency fuel on a commercial flight?",
       "options": [
-        "À compenser des écarts non prévus, comme un vent différent de la prévision",
-        "À garder 30 min d’attente intactes à l’atterrissage",
         "À rejoindre un autre aérodrome après une approche interrompue à destination",
+        "À garder 30 min d’attente intactes à l’atterrissage",
+        "À compenser des écarts non prévus, comme un vent différent de la prévision",
         "À couvrir un retard déjà annoncé par NOTAM à l’aérodrome d’arrivée"
       ],
       "options_en": [
-        "To compensate for deviations not planned for, such as a wind other than forecast",
-        "To keep 30 min of holding intact at landing",
         "To reach another aerodrome after a missed approach at the destination",
+        "To keep 30 min of holding intact at landing",
+        "To compensate for deviations not planned for, such as a wind other than forecast",
         "To cover a delay already announced by NOTAM at the arrival aerodrome"
       ],
       "correct_answer": "À compenser des écarts non prévus, comme un vent différent de la prévision",
@@ -425,16 +425,16 @@
       "question": "L’arrivée publiée comporte un arc d’attente (point merge). Pour l’heure prévue, le contrôle annonce une saturation : tous les vols suivront l’arc en entier. Dans quel poste l’exploitant doit-il placer le carburant de cet arc ?",
       "question_en": "The published arrival includes a waiting arc (point merge). For the planned time, air traffic control announces congestion: all flights will fly the entire arc. In which item should the operator place the fuel for this arc?",
       "options": [
-        "La réserve de route (contingency fuel)",
         "Le supplémentaire (extra fuel)",
         "Le dégagement (alternate fuel)",
-        "L’étape (trip fuel)"
+        "L’étape (trip fuel)",
+        "La réserve de route (contingency fuel)"
       ],
       "options_en": [
-        "Contingency fuel",
         "Extra fuel",
         "Alternate fuel",
-        "Trip fuel"
+        "Trip fuel",
+        "Contingency fuel"
       ],
       "correct_answer": "Le supplémentaire (extra fuel)",
       "explanation": "Selon le guide GM1 CAT.OP.MPA.181, l’arrivée directe vers le point commun va dans l’étape. L’arc, quand il est seulement possible, peut aller dans la réserve de route. Ici le retard est annoncé : ce n’est plus un imprévu, et son carburant va dans le supplémentaire. Le dégagement ne commence qu’après une approche interrompue.\n\n![Profil d’un vol en couleurs : roulage, étape jusqu’à la destination, puis dégagement après une approche interrompue ; la réserve de route est un bloc à part.](/illustrations/pro-033-109.svg)",
@@ -466,15 +466,15 @@
       "question": "Avion de classe de performances A, régime carburant de base, sans variantes. Étape : 2 640 kg ; dégagement : 900 kg ; consommation en attente à 1 500 ft au-dessus de la destination : 1 920 kg/h. Quelle est la réserve de route minimale ?",
       "question_en": "Performance class A aeroplane, basic fuel scheme without variations. Trip: 2,640 kg; alternate: 900 kg; fuel flow when holding at 1,500 ft above the destination: 1,920 kg/h. What is the minimum contingency fuel?",
       "options": [
-        "160 kg",
         "292 kg",
         "177 kg",
+        "160 kg",
         "132 kg"
       ],
       "options_en": [
-        "160 kg",
         "292 kg",
         "177 kg",
+        "160 kg",
         "132 kg"
       ],
       "correct_answer": "160 kg",
@@ -512,16 +512,16 @@
       "question": "Bimoteur à pistons de classe de performances B, en transport commercial, régime carburant de base. Étape : 140 lb ; consommation en attente : 120 lb/h. Quelle est la réserve de route minimale ?",
       "question_en": "Twin piston-engine aeroplane of performance class B, in commercial air transport, basic fuel scheme. Trip: 140 lb; fuel flow when holding: 120 lb/h. What is the minimum contingency fuel?",
       "options": [
-        "17 lb",
-        "14 lb",
+        "10 lb",
         "7 lb",
-        "10 lb"
+        "17 lb",
+        "14 lb"
       ],
       "options_en": [
-        "17 lb",
-        "14 lb",
+        "10 lb",
         "7 lb",
-        "10 lb"
+        "17 lb",
+        "14 lb"
       ],
       "correct_answer": "7 lb",
       "explanation": "Pour les classes B et C, l’AMC2 CAT.OP.MPA.181 demande au moins 5 % de l’étape : 0,05 × 140 = 7 lb. Le minimum de 5 min d’attente, ici 10 lb, ne vaut que pour la classe A. Additionner les deux donne 17 lb. Un taux de 10 % donnerait 14 lb : il concerne certains vols en hélicoptère, pas cet avion.\n\n![Profil d’un vol en couleurs : roulage, étape jusqu’à la destination, puis dégagement après une approche interrompue ; la réserve de route est un bloc à part.](/illustrations/pro-033-109.svg)",
@@ -558,16 +558,16 @@
       "question": "Un avion de classe A, régime carburant de base, refait en vol son calcul de carburant. L’étape prévue au départ était de 9 000 kg ; il reste 4 200 kg à brûler jusqu’à destination. L’attente à 1 500 ft consomme 1 800 kg/h. Quelle réserve de route minimale retenir à ce point ?",
       "question_en": "A class A aeroplane, basic fuel scheme, redoes its fuel calculation in flight. The trip planned at departure was 9,000 kg; 4,200 kg remain to be burnt to the destination. Holding at 1,500 ft uses 1,800 kg/h. What minimum contingency fuel should be used at this point?",
       "options": [
+        "210 kg",
         "150 kg",
-        "450 kg",
         "240 kg",
-        "210 kg"
+        "450 kg"
       ],
       "options_en": [
+        "210 kg",
         "150 kg",
-        "450 kg",
         "240 kg",
-        "210 kg"
+        "450 kg"
       ],
       "correct_answer": "210 kg",
       "explanation": "En replanification en vol, le pourcentage porte sur l’étape restante : 5 % de 4 200 kg, soit 210 kg. On compare avec 5 min d’attente, 1 800 ÷ 12 = 150 kg, et on garde la plus grande. Prendre 5 % de l’étape entière donne 450 kg. Prendre 5 % de ce qui est déjà brûlé, 4 800 kg, donne 240 kg.\n\n![Profil d’un vol en couleurs : roulage, étape jusqu’à la destination, puis dégagement après une approche interrompue ; la réserve de route est un bloc à part.](/illustrations/pro-033-109.svg)",
@@ -605,14 +605,14 @@
       "question_en": "Phases of a flight in a turbine aeroplane:\n\n1. Missed approach at the destination, from the decision height\n2. Holding for 30 min at 1,500 ft\n3. Taxiing after landing\n4. Descent, approach and landing at the alternate\n\nWhich of them are paid for by the alternate fuel?",
       "options": [
         "1 et 4",
-        "1 et 3",
         "2 et 3",
+        "1 et 3",
         "2 et 4"
       ],
       "options_en": [
         "1 and 4",
-        "1 and 3",
         "2 and 3",
+        "1 and 3",
         "2 and 4"
       ],
       "correct_answer": "1 et 4",
@@ -645,16 +645,16 @@
       "question": "La météo impose deux aérodromes de dégagement à destination. Rejoindre SOLDA demanderait 1 100 kg, rejoindre MERLIN 1 450 kg, approche interrompue comprise. Quel carburant de dégagement prévoir ?",
       "question_en": "The weather requires two destination alternate aerodromes. Reaching SOLDA would need 1,100 kg, reaching MERLIN 1,450 kg, missed approach included. What alternate fuel should be planned?",
       "options": [
+        "2 550 kg",
         "1 275 kg",
-        "1 450 kg",
         "1 100 kg",
-        "2 550 kg"
+        "1 450 kg"
       ],
       "options_en": [
+        "2,550 kg",
         "1,275 kg",
-        "1,450 kg",
         "1,100 kg",
-        "2,550 kg"
+        "1,450 kg"
       ],
       "correct_answer": "1 450 kg",
       "explanation": "Quand deux dégagements sont exigés, le carburant doit suffire pour celui qui en demande le plus : 1 450 kg. L’avion n’ira que dans l’un des deux : additionner, 2 550 kg, charge de la masse inutile. Prendre le moins coûteux, 1 100 kg, fermerait l’accès à l’autre. La moyenne, 1 275 kg, ne permet pas non plus d’atteindre MERLIN.\n\n![Profil d’un vol en couleurs : roulage, étape jusqu’à la destination, puis dégagement après une approche interrompue ; la réserve de route est un bloc à part.](/illustrations/pro-033-109.svg)",
@@ -692,15 +692,15 @@
       "question": "Le dégagement est à 155 NM de la destination. En croisière : vitesse propre 360 kt, vent de face 60 kt, 2 100 kg/h. D’après ce tableau, le carburant de dégagement est proche de :\n\n| Phase | Distance sol | Carburant |\n|---|---|---|\n| Approche interrompue | 0 NM | 130 kg |\n| Montée | 25 NM | 330 kg |\n| Descente, approche, atterrissage | 30 NM | 190 kg |",
       "question_en": "The alternate is 155 NM from the destination. In cruise: true airspeed 360 kt, headwind 60 kt, 2,100 kg/h. According to this table, the alternate fuel is close to:\n\n| Phase | Ground distance | Fuel |\n|---|---|---|\n| Missed approach | 0 NM | 130 kg |\n| Climb | 25 NM | 330 kg |\n| Descent, approach, landing | 30 NM | 190 kg |",
       "options": [
-        "1 735 kg",
         "1 350 kg",
         "1 230 kg",
+        "1 735 kg",
         "1 150 kg"
       ],
       "options_en": [
-        "1,735 kg",
         "1,350 kg",
         "1,230 kg",
+        "1,735 kg",
         "1,150 kg"
       ],
       "correct_answer": "1 350 kg",
@@ -738,15 +738,15 @@
       "question_en": "A turbine aeroplane leaves for a destination for which the rule allows no alternate to be planned. Holding at 1,500 ft uses 2,200 kg/h. What minimum fuel must be entered in place of the alternate fuel?",
       "options": [
         "183 kg",
+        "550 kg",
         "1 100 kg",
-        "0 kg",
-        "550 kg"
+        "0 kg"
       ],
       "options_en": [
         "183 kg",
+        "550 kg",
         "1,100 kg",
-        "0 kg",
-        "550 kg"
+        "0 kg"
       ],
       "correct_answer": "550 kg",
       "explanation": "Sans dégagement, CAT.OP.MPA.181, point c, 4, impose au moins 15 min d’attente à 1 500 ft au-dessus de la destination : 2 200 ÷ 4 = 550 kg. Ne rien inscrire laisserait l’équipage sans marge devant une piste occupée. Les 5 min, soit 183 kg, servent à la réserve de route. Les 30 min, soit 1 100 kg, sont la réserve finale, qui s’ajoute.\n\n![Profil d’un vol en couleurs : roulage, étape jusqu’à la destination, puis dégagement après une approche interrompue ; la réserve de route est un bloc à part.](/illustrations/pro-033-109.svg)",
@@ -775,6 +775,51 @@
         "expr": "2200*15/60",
         "value": 550,
         "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_033_109_C02",
+      "concept_title": "Le carburant d’étape",
+      "level": 3,
+      "question": "Une croisière de 680 NM au sol commence à 70 000 kg. TAS 450 kt, vent de face 90 kt. D’après ce tableau intégré, en interpolant, le carburant de croisière est proche de :\n\n| Masse | Distance air cumulée |\n|---|---|\n| 70 000 kg | 4 860 NAM |\n| 68 000 kg | 4 560 NAM |\n| 66 000 kg | 4 250 NAM |\n| 64 000 kg | 3 930 NAM |",
+      "question_en": "A cruise of 680 ground NM starts at 70,000 kg. TAS 450 kt, headwind 90 kt. Interpolating in this integrated table, the cruise fuel is close to:\n\n| Mass | Cumulative air distance |\n|---|---|\n| 70,000 kg | 4,860 NAM |\n| 68,000 kg | 4,560 NAM |\n| 66,000 kg | 4,250 NAM |\n| 64,000 kg | 3,930 NAM |",
+      "options": [
+        "4 440 kg",
+        "6 000 kg",
+        "3 720 kg",
+        "5 500 kg"
+      ],
+      "options_en": [
+        "4,440 kg",
+        "6,000 kg",
+        "3,720 kg",
+        "5,500 kg"
+      ],
+      "correct_answer": "5 500 kg",
+      "explanation": "Distance air : 680 × 450 ÷ 360 = 850 NAM. On retranche : 4 860 − 850 = 4 010 NAM, aux trois quarts de l’intervalle entre 66 000 et 64 000 kg, soit 64 500 kg. L’avion a brûlé 5 500 kg. Prendre la ligne suivante sans interpoler donne 6 000 kg. Entrer avec les 680 NM au sol donne 4 440 kg, et compter le vent comme arrière 3 720 kg.\n\n![Profil d’un vol en couleurs : roulage, étape jusqu’à la destination, puis dégagement après une approche interrompue ; la réserve de route est un bloc à part.](/illustrations/pro-033-109.svg)",
+      "explanation_en": "Air distance: 680 × 450 ÷ 360 = 850 NAM. Subtract: 4,860 − 850 = 4,010 NAM, three quarters of the way between 66,000 and 64,000 kg, that is 64,500 kg. The aeroplane has burned 5,500 kg. Taking the next line without interpolating gives 6,000 kg. Entering with the 680 ground NM gives 4,440 kg, and treating the wind as a tailwind 3,720 kg.\n\n![Coloured profile of a flight: taxi, trip to the destination, then alternate after a missed approach; contingency fuel is a separate block.](/illustrations/en/pro-033-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.03.02.02.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.03.02.02.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "4000+2000*(680*450/360-(4860-4250))/(4250-3930)",
+        "value": 5500,
+        "tol": 1
       }
     }
   ],

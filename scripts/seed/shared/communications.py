@@ -76,7 +76,8 @@ def build(program):
                               'pas nécessairement sa dernière instruction. Si seul le destinataire est masqué, '
                               "faire lever le doute avant d'attribuer la nouvelle instruction. L'abréviation "
                               "d'un indicatif d'immatriculation peut être initiée par le sol dans les conditions "
-                              "SERA ; un indicatif exploitant + numéro de vol comme AER321 ne s'abrège pas.",
+                              'des règles de l’air européennes (SERA) ; un indicatif exploitant + numéro de vol '
+                              "comme AER321 ne s'abrège pas.",
                    'content_en': 'Listen before transmitting to avoid interrupting another transmission. Check '
                                  'that the clearance addresses your callsign, particularly when similar '
                                  'callsigns share the frequency. Do not reconstruct a partly heard transmission '
@@ -94,22 +95,24 @@ def build(program):
                                  'heading 280. AER321 keeps 250: the latest number heard is not necessarily its '
                                  'latest instruction. If only the addressee is blocked, resolve that uncertainty '
                                  'before assigning the amendment. Ground may initiate a registration '
-                                 'abbreviation under SERA conditions; an operator-plus-flight-number callsign '
-                                 'such as AER321 is not abbreviated.',
+                                 'abbreviation under the conditions of the European rules of the air (SERA); an '
+                                 'operator-plus-flight-number callsign such as AER321 is not abbreviated.',
                    'difficulty': 'advanced',
                    'syllabus_reference': 'Appendix to AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090',
                    'tags': ['ATPL']},
                   {'concept_id': 'ATPL_090_001_C02',
                    'title': 'Collationner les éléments de sécurité',
                    'title_en': 'Read back safety-related elements',
-                   'content': 'SERA.8015(e) impose de collationner les clairances de route et tout ce qui touche '
+                   'content': 'Collationner, c’est répéter au contrôleur ce que l’on a reçu, pour qu’il vérifie. '
+                              'SERA.8015(e) impose de collationner les clairances de route et tout ce qui touche '
                               'à une piste : y entrer, y atterrir, en décoller, attendre avant, la traverser, y '
                               'circuler ou la remonter. Il faut aussi collationner la piste en service, le '
-                              'calage altimétrique, le code SSR, un nouveau canal, un niveau, un cap, une '
-                              'vitesse et le niveau de transition, même s’il vient de l’ATIS. Pour « maintenez '
-                              'avant », ROGER ou WILCO ne suffisent pas. Un simple accusé de réception ne '
-                              'remplace pas ces éléments. Inclure son indicatif selon la procédure de '
-                              'radiotéléphonie ; le contrôleur écoute et corrige les écarts.\n'
+                              'calage altimétrique (QNH), le code SSR (code du transpondeur), un nouveau canal, '
+                              'un niveau, un cap, une vitesse et le niveau de transition, même s’il vient de '
+                              'l’ATIS (message d’aérodrome diffusé en continu). Pour « maintenez avant », ROGER '
+                              'ou WILCO ne suffisent pas. Un simple accusé de réception ne remplace pas ces '
+                              'éléments. Inclure son indicatif selon la procédure de radiotéléphonie ; le '
+                              'contrôleur écoute et corrige les écarts.\n'
                               '\n'
                               '### Détecter omission et substitution\n'
                               'Exemple écrit : « AER321, cap 250, maintenez 4 000 ft, QNH 1014, code 4251 ». '
@@ -119,9 +122,11 @@ def build(program):
                               "les valeurs présentes peut manquer l'omission. La boucle doit permettre de "
                               'corriger les deux.\n'
                               '\n'
-                              "ROGER accuse réception sans répéter les valeurs ; WILCO n'est pas un substitut au "
-                              "collationnement requis. ATTENDEZ (STANDBY) n'accorde ni ne refuse rien : la "
-                              "demande reste en attente, et l'on rappelle si l'attente est longue.\n"
+                              'ROGER veut dire « j’ai tout reçu » ; WILCO, « compris, j’exécute ». Ni l’un ni '
+                              'l’autre ne remplace un collationnement requis, et l’on ne répond pas WILCO à une '
+                              "instruction que l’on ne peut pas exécuter. ATTENDEZ (STANDBY) n'accorde ni ne "
+                              "refuse rien : la demande reste en attente, et l'on rappelle si l'attente est "
+                              'longue.\n'
                               '\n'
                               '### Comparer trois traces\n'
                               'L’instruction reçue, la réponse émise et le réglage effectué sont trois traces '
@@ -130,14 +135,16 @@ def build(program):
                               'prouve pas que le sélecteur affiche la bonne valeur. Vérifier chaque paramètre et '
                               'chaque action dans les trois traces ; un élément absent du collationnement n’est '
                               'pas la même erreur qu’une valeur substituée au réglage.',
-                   'content_en': 'SERA.8015(e) requires readback of route clearances and of everything '
+                   'content_en': 'A readback repeats to the controller what you received, so that it can be '
+                                 'checked. SERA.8015(e) requires readback of route clearances and of everything '
                                  'concerning a runway: entering it, landing on it, taking off from it, holding '
                                  'short of it, crossing it, taxiing or backtracking on it. The runway in use, '
-                                 'altimeter setting, SSR code, a new channel, a level, a heading, a speed and '
-                                 'the transition level, even when it comes from the ATIS, must also be read '
-                                 'back. For “hold short”, ROGER or WILCO is not enough. A simple acknowledgement '
-                                 'does not replace these elements. Include your callsign in accordance with '
-                                 'radiotelephony procedure; the controller listens and corrects discrepancies.\n'
+                                 'altimeter setting (QNH), SSR code (transponder code), a new channel, a level, '
+                                 'a heading, a speed and the transition level, even when it comes from the ATIS '
+                                 '(recorded aerodrome broadcast), must also be read back. For “hold short”, '
+                                 'ROGER or WILCO is not enough. A simple acknowledgement does not replace these '
+                                 'elements. Include your callsign in accordance with radiotelephony procedure; '
+                                 'the controller listens and corrects discrepancies.\n'
                                  '\n'
                                  '### Detect omission and substitution\n'
                                  'Written example: “AER321, heading 250, maintain 4,000 ft, QNH 1014, squawk '
@@ -146,9 +153,11 @@ def build(program):
                                  'substitution; comparing only stated values may miss omission. The loop must '
                                  'repair both.\n'
                                  '\n'
-                                 'ROGER acknowledges receipt without repeating values; WILCO does not substitute '
-                                 'for required readback. STANDBY neither approves nor denies anything: the '
-                                 'request remains pending, and you call again if the wait is long.\n'
+                                 'ROGER means “I have received everything”; WILCO, “understood, will comply”. '
+                                 'Neither replaces a required readback, and you do not answer WILCO to an '
+                                 'instruction you cannot carry out. STANDBY neither approves nor denies '
+                                 'anything: the request remains pending, and you call again if the wait is '
+                                 'long.\n'
                                  '\n'
                                  '### Compare three records\n'
                                  'The received instruction, transmitted reply and actual selection are separate '
@@ -167,8 +176,8 @@ def build(program):
                               'indique par erreur 2 000 ft. Le contrôleur doit corriger cet écart ; le pilote '
                               'doit comprendre et collationner la correction. Une absence de correction entendue '
                               'ne justifie pas de conserver un doute. En cas de clairance impossible à '
-                              'respecter, informer l’ATC et demander une solution adaptée, sans accepter '
-                              'silencieusement.\n'
+                              'respecter, informer le contrôle aérien (ATC) et demander une solution adaptée, '
+                              'sans accepter silencieusement.\n'
                               '\n'
                               '### Corriger sans perdre les éléments inchangés\n'
                               'Reprendre le cas AER321 : cap 250, 4 000 ft, 170 kt. Puis « cap 260, correction, '
@@ -189,14 +198,15 @@ def build(program):
                               'répétition. Si la version correcte est masquée, on sait qu’il y a un écart sans '
                               'connaître sa résolution. Noter séparément la dernière instruction confirmée et la '
                               'modification à clarifier ; demander la partie manquante sans présenter la valeur '
-                              'rejetée comme confirmée. La tenue de cette trace ne remplace pas le pilotage ni '
-                              'la prise en compte d’une urgence réelle.',
+                              'rejetée comme confirmée. En attendant, garder l’altitude et le cap en vigueur : '
+                              'on ne commence pas une descente sans en connaître la limite. La tenue de cette '
+                              'trace ne remplace pas le pilotage ni la prise en compte d’une urgence réelle.',
                    'content_en': 'Example: AER123 receives heading 270, maintain 3,000 ft, QNH 1016. Its '
                                  'readback incorrectly states 2,000 ft. The controller must correct the '
                                  'discrepancy; the pilot must understand and read back the correction. Not '
                                  'hearing a correction does not resolve an existing doubt. If unable to comply '
-                                 'with a clearance, inform ATC and request a suitable alternative rather than '
-                                 'silently accepting.\n'
+                                 'with a clearance, inform air traffic control (ATC) and request a suitable '
+                                 'alternative rather than silently accepting.\n'
                                  '\n'
                                  '### Correct without losing unchanged items\n'
                                  'Return to AER321: heading 250, 4,000 ft, 170 kt. Then “heading 260, '
@@ -217,8 +227,9 @@ def build(program):
                                  'is blocked, the discrepancy is known but its resolution is not. Record the '
                                  'last confirmed instruction separately from the amendment awaiting '
                                  'clarification; request the missing part without presenting the rejected value '
-                                 'as confirmed. Keeping this record does not replace aircraft control or '
-                                 'responding to an actual emergency.',
+                                 'as confirmed. Meanwhile, keep the altitude and heading in force: do not start '
+                                 'a descent without knowing its limit. Keeping this record does not replace '
+                                 'aircraft control or responding to an actual emergency.',
                    'difficulty': 'advanced',
                    'syllabus_reference': 'Appendix to AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090',
                    'tags': ['ATPL']},
@@ -227,10 +238,12 @@ def build(program):
                    'title_en': 'Distinguish authorisations',
                    'content': 'Une autorisation de roulage vers un point d’attente ne constitue pas une '
                               'autorisation de traverser la piste. Une clairance d’approche ne constitue pas une '
-                              'autorisation d’atterrir. Préparer le changement de fréquence, vérifier le canal '
-                              'assigné et établir le contact requis. Si le contact échoue, appliquer les '
-                              'procédures de communication et de panne pertinentes ; ne pas inventer une '
-                              'nouvelle clairance. Le pilote reste responsable de la conduite sûre du vol.\n'
+                              'autorisation d’atterrir : « continuez l’approche » laisse descendre, mais sans « '
+                              'autorisé atterrissage », on remet les gaz. Préparer le changement de fréquence, '
+                              'vérifier le canal assigné et établir le contact requis. Si le contact échoue, '
+                              'appliquer les procédures de communication et de panne pertinentes ; ne pas '
+                              'inventer une nouvelle clairance. Le pilote reste responsable de la conduite sûre '
+                              'du vol.\n'
                               '\n'
                               '### Identifier une limite, une condition et une impossibilité\n'
                               "« Roulez point d'attente piste 18 » ne décrit pas une traversée ; « alignez-vous "
@@ -256,17 +269,13 @@ def build(program):
                               'proposition de vitesse réalisable reste à traiter avec l’ATC : le fait de la '
                               'transmettre ne la rend pas assignée. Séparer ce qui est souhaité, faisable et '
                               'autorisé évite qu’une pression d’horaire devienne une permission supposée. Les '
-                              'contraintes de sécurité et les procédures applicables restent à vérifier.\n'
-                              '\n'
-                              '**Format de travail :** 15 QCM de chapitre, quatre choix et une réponse correcte. '
-                              'La matière 090 comporte 34 questions en 60 minutes dans le tableau EASA cité. Ce '
-                              'chapitre ne couvre qu’une partie de la matière ; il ne constitue pas une épreuve '
-                              'complète. Cadre EASA, même en anglais ou avec les unités US/britanniques.',
+                              'contraintes de sécurité et les procédures applicables restent à vérifier.',
                    'content_en': 'Taxi clearance to a holding point is not clearance to cross the runway. '
-                                 'Approach clearance is not landing clearance. Prepare a frequency change, '
-                                 'verify the assigned channel and establish the required contact. If contact '
-                                 'fails, apply the relevant communication and failure procedures; do not invent '
-                                 'a new clearance. The pilot remains responsible for safe conduct of the '
+                                 'Approach clearance is not landing clearance: “continue approach” lets you '
+                                 'descend, but without “cleared to land” you go around. Prepare a frequency '
+                                 'change, verify the assigned channel and establish the required contact. If '
+                                 'contact fails, apply the relevant communication and failure procedures; do not '
+                                 'invent a new clearance. The pilot remains responsible for safe conduct of the '
                                  'flight.\n'
                                  '\n'
                                  '### Identify a limit, condition and inability\n'
@@ -291,12 +300,7 @@ def build(program):
                                  'needs to be resolved with ATC: transmitting it does not make it assigned. '
                                  'Separating what is desired, feasible and cleared prevents schedule pressure '
                                  'from becoming assumed permission. Safety constraints and applicable procedures '
-                                 'still need checking.\n'
-                                 '\n'
-                                 '**Practice format:** 15 chapter MCQs, four choices and one correct answer. '
-                                 'Subject 090 has 34 questions in 60 minutes in the cited EASA table. This '
-                                 'chapter covers only part of the subject and is not a full paper. EASA '
-                                 'framework, including with English or US/British units.',
+                                 'still need checking.',
                    'difficulty': 'advanced',
                    'syllabus_reference': 'Appendix to AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090',
                    'tags': ['ATPL']}],
@@ -307,23 +311,25 @@ def build(program):
                                 'entendez ensuite « AER648, cap 225 ». Quel cap devez-vous suivre ?',
                     'question_en': 'You are AER684. ATC gave you heading 195, then heading 205. You then hear '
                                    '“AER648, heading 225”. Which heading must you fly?',
-                    'options': ['205, dernière instruction adressée à AER684',
-                                '225, dernière valeur entendue sur la fréquence',
-                                '225, dès que vous l’avez collationné',
-                                '195, le cap reçu avant 205'],
-                    'options_en': ['205, latest instruction addressed to AER684',
-                                   '225, latest value heard on the frequency',
-                                   '225, once you have read it back',
-                                   '195, the heading received before 205'],
-                    'correct_answer': '205, dernière instruction adressée à AER684',
+                    'options': ['205, le dernier cap donné à AER684',
+                                '225, le dernier cap donné sur la fréquence',
+                                '225, une fois collationné avec votre indicatif',
+                                '195, car AER648 vient de recevoir le 225'],
+                    'options_en': ['205, the last heading given to AER684',
+                                   '225, the last heading given on the frequency',
+                                   '225, once read back with your callsign',
+                                   '195, because AER648 has just been given 225'],
+                    'correct_answer': '205, le dernier cap donné à AER684',
                     'explanation': '« Cap 225 » s’adresse à AER648, un indicatif qui ressemble au vôtre : votre '
                                    'dernière instruction reste 205. Une valeur entendue sur la fréquence ne vous '
-                                   'concerne que si votre indicatif est cité, et la collationner à la place de '
-                                   'l’autre avion ne vous l’attribue pas. 195 a été remplacé par 205.',
+                                   'concerne que si votre indicatif est cité ; la collationner à la place de '
+                                   'l’autre avion ne vous l’attribue pas et sème la confusion. 195 a été '
+                                   'remplacé par 205 : un message destiné à un autre avion ne le rétablit pas.',
                     'explanation_en': '“Heading 225” is for AER648, a callsign similar to yours: your last '
                                       'instruction remains 205. A value heard on the frequency concerns you only '
-                                      'if your callsign is used, and reading it back instead of the other '
-                                      'aircraft does not assign it to you. 195 was replaced by 205.',
+                                      'if your callsign is used; reading it back instead of the other aircraft '
+                                      'does not assign it to you and causes confusion. 195 was replaced by 205: '
+                                      'a message meant for another aircraft does not bring it back.',
                     'use_exercise_svg': False,
                     'tags': ['ATPL', 'exam-mcq', 'exam-subject:090'],
                     'practice_format': 'mcq',
@@ -341,23 +347,26 @@ def build(program):
                     'question_en': 'You are AER684 and you receive “heading 200, descend [unreadable], QNH '
                                    '1006”. You had planned 6,500 ft, and the preceding aircraft was given 4,500 '
                                    'ft. What do you reply?',
-                    'options': ['Cap 200, je descends 6 500 ft, QNH 1006, AER684',
-                                'Cap 200, je descends 4 500 ft, QNH 1006, AER684',
-                                'Cap 200, je descends, répétez l’altitude, QNH 1006, AER684',
+                    'options': ['Cap 200, QNH 1006, je descends 6 500 ft, confirmez, AER684',
+                                'Cap 200, QNH 1006, je descends 4 500 ft, confirmez, AER684',
+                                'Cap 200, QNH 1006, je descends, répétez l’altitude, AER684',
                                 'Cap 200, QNH 1006, répétez l’altitude, AER684'],
-                    'options_en': ['Heading 200, descending 6,500 ft, QNH 1006, AER684',
-                                   'Heading 200, descending 4,500 ft, QNH 1006, AER684',
-                                   'Heading 200, descending, say again altitude, QNH 1006, AER684',
+                    'options_en': ['Heading 200, QNH 1006, descending 6,500 ft, confirm, AER684',
+                                   'Heading 200, QNH 1006, descending 4,500 ft, confirm, AER684',
+                                   'Heading 200, QNH 1006, descending, say again altitude, AER684',
                                    'Heading 200, QNH 1006, say again altitude, AER684'],
                     'correct_answer': 'Cap 200, QNH 1006, répétez l’altitude, AER684',
                     'explanation': 'Collationnez ce que vous avez compris et faites répéter ce qui manque. 6 500 '
                                    'ft vient de votre préparation et 4 500 ft de la clairance d’un autre avion : '
-                                   'ni l’un ni l’autre n’est votre instruction. Et l’on ne commence pas à '
-                                   'descendre sans savoir jusqu’où.',
+                                   'ni l’un ni l’autre n’est votre instruction. Ajouter « confirmez » ne suffit '
+                                   'pas : vous annoncez déjà une descente vers une valeur devinée, et le '
+                                   'contrôleur peut laisser passer l’erreur. Et l’on ne commence pas à descendre '
+                                   'sans savoir jusqu’où.',
                     'explanation_en': 'Read back what you understood and ask for what is missing to be repeated. '
                                       '6,500 ft comes from your planning and 4,500 ft from another aircraft’s '
-                                      'clearance: neither is your instruction. And you do not start descending '
-                                      'without knowing how far.',
+                                      'clearance: neither is your instruction. Adding “confirm” is not enough: '
+                                      'you are already announcing a descent to a guessed value, and ATC may miss '
+                                      'the error. And you do not start descending without knowing how far.',
                     'use_exercise_svg': False,
                     'tags': ['ATPL', 'exam-mcq', 'exam-subject:090'],
                     'practice_format': 'mcq',
@@ -373,22 +382,25 @@ def build(program):
                                 'ATTENDEZ » (STANDBY), puis autorise AER648 au FL120. Que faites-vous ?',
                     'question_en': 'You are AER684, at FL080, and you request FL100. ATC replies “STANDBY”, then '
                                    'clears AER648 to FL120. What do you do?',
-                    'options': ['Vous montez au FL120, dernier niveau autorisé',
+                    'options': ['Vous montez au FL120, car cette clairance est pour vous',
                                 'Vous restez au FL080, car votre demande est refusée',
-                                'Vous restez au FL080 et attendez sa réponse',
+                                'Vous restez au FL080, car votre demande est en attente',
                                 'Vous montez au FL100, car votre demande est acceptée'],
-                    'options_en': ['You climb to FL120, the last level cleared',
+                    'options_en': ['You climb to FL120, because this clearance is for you',
                                    'You stay at FL080, because your request is denied',
-                                   'You stay at FL080 and wait for the reply',
+                                   'You stay at FL080, because your request is pending',
                                    'You climb to FL100, because your request is granted'],
-                    'correct_answer': 'Vous restez au FL080 et attendez sa réponse',
+                    'correct_answer': 'Vous restez au FL080, car votre demande est en attente',
                     'explanation': '« ATTENDEZ » veut dire que le contrôleur vous rappellera : ce n’est ni un '
-                                   'accord, ni un refus. Vous gardez donc le FL080, et vous le rappelez si '
-                                   'l’attente se prolonge. Le FL120 est pour AER648, dont l’indicatif ressemble '
-                                   'au vôtre.',
+                                   'accord, ni un refus. Vous gardez donc le FL080, et vous rappelez si '
+                                   'l’attente se prolonge. Croire à un refus vous ferait renoncer à une demande '
+                                   'encore étudiée ; croire à un accord vous ferait monter sans clairance. Le '
+                                   'FL120 est pour AER648, dont l’indicatif ressemble au vôtre.',
                     'explanation_en': '“STANDBY” means that ATC will call you back: it is neither an approval '
                                       'nor a denial. You therefore keep FL080, and call again if the wait gets '
-                                      'long. FL120 is for AER648, whose callsign is similar to yours.',
+                                      'long. Taking it as a denial would make you give up a request still being '
+                                      'considered; taking it as an approval would make you climb without a '
+                                      'clearance. FL120 is for AER648, whose callsign is similar to yours.',
                     'use_exercise_svg': False,
                     'tags': ['ATPL', 'exam-mcq', 'exam-subject:090'],
                     'practice_format': 'mcq',
@@ -404,23 +416,27 @@ def build(program):
                                 'collationnement est correct ?',
                     'question_en': 'ATC says “AER452, heading 230, maintain 5,000 ft, QNH 1008”. Which readback '
                                    'is correct?',
-                    'options': ['Cap 230, QNH 1008, AER452',
+                    'options': ['Cap 230, je descends 5 000 ft, QNH 1008, AER452',
                                 'Cap 230, je maintiens 5 000 ft, QNH 1008, AER452',
-                                'Cap 230, je maintiens 5 000 ft, AER452',
+                                'Cap 230, je descends 5 000 ft, QNH 1018, AER452',
                                 'Cap 230, je maintiens 5 000 ft, QNH 1018, AER452'],
-                    'options_en': ['Heading 230, QNH 1008, AER452',
+                    'options_en': ['Heading 230, descending 5,000 ft, QNH 1008, AER452',
                                    'Heading 230, maintaining 5,000 ft, QNH 1008, AER452',
-                                   'Heading 230, maintaining 5,000 ft, AER452',
+                                   'Heading 230, descending 5,000 ft, QNH 1018, AER452',
                                    'Heading 230, maintaining 5,000 ft, QNH 1018, AER452'],
                     'correct_answer': 'Cap 230, je maintiens 5 000 ft, QNH 1008, AER452',
-                    'explanation': 'Le cap, l’altitude et le calage altimétrique se collationnent toujours '
-                                   '(SERA.8015), avec votre indicatif. Une réponse oublie l’altitude, une autre '
-                                   'le QNH. La dernière répète 1018 au lieu de 1008 : 10 hPa d’écart, c’est près '
-                                   'de 300 ft d’erreur d’altitude.',
-                    'explanation_en': 'Heading, altitude and altimeter setting must always be read back '
-                                      '(SERA.8015), with your callsign. One reply omits the altitude, another '
-                                      'the QNH. The last one repeats 1018 instead of 1008: a 10 hPa difference '
-                                      'is nearly 300 ft of altitude error.',
+                    'explanation': 'Le cap, le niveau et le calage altimétrique se collationnent toujours '
+                                   '(SERA.8015 e)), avec votre indicatif et sans changer ni valeur ni verbe. « '
+                                   'Je descends » transforme un palier en descente : le contrôleur croirait que '
+                                   'vous quittez votre altitude. 1018 au lieu de 1008, c’est 10 hPa d’écart, '
+                                   'près de 300 ft d’erreur d’altitude. Une réponse complète peut donc être '
+                                   'fausse : comparez chaque valeur.',
+                    'explanation_en': 'Heading, level and altimeter setting must always be read back '
+                                      '(SERA.8015(e)), with your callsign and without changing any value or '
+                                      'verb. “Descending” turns level flight into a descent: ATC would believe '
+                                      'that you are leaving your altitude. 1018 instead of 1008 is a 10 hPa '
+                                      'difference, nearly 300 ft of altitude error. A complete reply can '
+                                      'therefore be wrong: compare each value.',
                     'use_exercise_svg': False,
                     'tags': ['ATPL', 'exam-mcq', 'exam-subject:090'],
                     'practice_format': 'mcq',
@@ -436,21 +452,25 @@ def build(program):
                                 'collationnez « 4612 ». Que faites-vous ?',
                     'question_en': 'ATC gives you squawk 4621. You select 4621 correctly, but you read back '
                                    '“4612”. What do you do?',
-                    'options': ['Vous corrigez votre collationnement : 4621',
-                                'Rien, puisque le code affiché est le bon',
-                                'Vous affichez 4612, comme vous l’avez dit',
-                                'Vous corrigerez lors du prochain contact'],
-                    'options_en': ['You correct your readback: 4621',
-                                   'Nothing, since the selected code is correct',
-                                   'You select 4612, as you said',
-                                   'You will correct it at the next contact'],
-                    'correct_answer': 'Vous corrigez votre collationnement : 4621',
-                    'explanation': 'Le contrôleur a entendu 4612 : corrigez tout de suite, même si votre '
-                                   'affichage est bon. Afficher 4612 changerait une erreur de parole en erreur '
-                                   'de réglage ; attendre le prochain contact lui laisse un code faux.',
-                    'explanation_en': 'ATC heard 4612: correct it at once, even though your selection is right. '
-                                      'Selecting 4612 would turn a spoken error into a wrong setting; waiting '
-                                      'for the next contact leaves ATC with a wrong code.',
+                    'options': ['Vous gardez 4621 affiché et redites « 4621 »',
+                                'Vous gardez 4621 affiché, sans rappeler le contrôleur',
+                                'Vous affichez 4612, sans rappeler le contrôleur',
+                                'Vous affichez 4612 et redites « 4612 »'],
+                    'options_en': ['You keep 4621 selected and say “4621” again',
+                                   'You keep 4621 selected, without calling ATC back',
+                                   'You select 4612, without calling ATC back',
+                                   'You select 4612 and say “4612” again'],
+                    'correct_answer': 'Vous gardez 4621 affiché et redites « 4621 »',
+                    'explanation': 'Le code assigné est 4621 : votre réglage est bon, c’est votre parole qui est '
+                                   'fausse. Le contrôleur a entendu 4612 : corrigez tout de suite, sans attendre '
+                                   'qu’il relève l’écart. Afficher 4612 changerait une erreur de parole en '
+                                   'erreur de réglage, et le redire la confirmerait. Se taire parce que le '
+                                   'réglage est juste laisse au contrôleur une information fausse.',
+                    'explanation_en': 'The code assigned is 4621: your selection is right, it is your words that '
+                                      'are wrong. ATC heard 4612: correct it at once, without waiting for the '
+                                      'discrepancy to be noticed. Selecting 4612 would turn a spoken error into '
+                                      'a wrong setting, and saying it again would confirm it. Keeping silent '
+                                      'because the selection is right leaves ATC with false information.',
                     'use_exercise_svg': False,
                     'tags': ['ATPL', 'exam-mcq', 'exam-subject:090'],
                     'practice_format': 'mcq',
@@ -467,23 +487,26 @@ def build(program):
                                 'fréquence. Que faites-vous ?',
                     'question_en': 'ATC transfers you to 128.305. By mistake, you read back 128.350 and select '
                                    'that channel. You notice before changing frequency. What do you do?',
-                    'options': ['Vous affichez 128.305 et changez sans rien dire',
-                                'Vous répétez 128.350, puis vous appelez',
-                                'Vous collationnez 128.305, sans toucher au réglage',
-                                'Vous collationnez 128.305, l’affichez, puis appelez'],
-                    'options_en': ['You select 128.305 and change without a word',
-                                   'You repeat 128.350, then call',
-                                   'You read back 128.305, without touching the selection',
-                                   'You read back 128.305, select it, then call'],
-                    'correct_answer': 'Vous collationnez 128.305, l’affichez, puis appelez',
+                    'options': ['Vous affichez 128.305, sans corriger le collationnement',
+                                'Vous gardez 128.350 affiché et redites « 128.350 »',
+                                'Vous gardez 128.350 affiché, mais redites « 128.305 »',
+                                'Vous affichez 128.305 et redites « 128.305 »'],
+                    'options_en': ['You select 128.305, without correcting the readback',
+                                   'You keep 128.350 selected and say “128.350” again',
+                                   'You keep 128.350 selected, but say “128.305”',
+                                   'You select 128.305 and say “128.305”'],
+                    'correct_answer': 'Vous affichez 128.305 et redites « 128.305 »',
                     'explanation': 'Deux choses sont fausses : ce que le contrôleur a entendu et ce que vous '
                                    'avez affiché. Corriger seulement l’affichage lui laisse un mauvais '
-                                   'collationnement ; corriger seulement la parole vous envoie sur une mauvaise '
-                                   'fréquence. Un nouveau canal se collationne toujours (SERA.8015).',
+                                   'collationnement ; corriger seulement la parole vous envoie sur un mauvais '
+                                   'canal ; redire 128.350 confirme l’erreur. Un nouveau canal se collationne '
+                                   'toujours (SERA.8015 e)). Une fois les deux corrigés, vous changez de canal '
+                                   'et vous appelez.',
                     'explanation_en': 'Two things are wrong: what ATC heard and what you selected. Correcting '
                                       'only the selection leaves ATC with a wrong readback; correcting only the '
-                                      'words sends you to a wrong frequency. A new channel must always be read '
-                                      'back (SERA.8015).',
+                                      'words sends you to a wrong channel; saying 128.350 again confirms the '
+                                      'error. A new channel must always be read back (SERA.8015(e)). Once both '
+                                      'are corrected, change channel and call.',
                     'use_exercise_svg': False,
                     'tags': ['ATPL', 'exam-mcq', 'exam-subject:090'],
                     'practice_format': 'mcq',
@@ -497,28 +520,29 @@ def build(program):
                     'level': 3,
                     'question': 'Au roulage, le contrôleur dit « AER684, roulez via B, maintenez avant la piste '
                                 '27 ». Vous répondez « via B, je traverse la piste 27, AER684 ». Vous êtes '
-                                'encore avant le point d’attente. Que faites-vous ?',
+                                'encore avant le point d’attente. Que dites-vous, et que faites-vous ?',
                     'question_en': 'While taxiing, ATC says “AER684, taxi via B, hold short of runway 27”. You '
                                    'reply “via B, crossing runway 27, AER684”. You are still before the holding '
-                                   'point. What do you do?',
-                    'options': ['Vous annoncez « je m’aligne piste 27 » et vous y attendez',
-                                'Vous répétez « je traverse » et passez si rien n’est dit',
-                                'Vous corrigez : « je maintiens avant la piste 27 »',
-                                'Vous répétez « piste 27 » et poursuivez la traversée'],
-                    'options_en': ['You report “lining up runway 27” and wait there',
-                                   'You repeat “crossing” and go if nothing is said',
-                                   'You correct: “holding short of runway 27”',
-                                   'You repeat “runway 27” and continue the crossing'],
-                    'correct_answer': 'Vous corrigez : « je maintiens avant la piste 27 »',
+                                   'point. What do you say, and what do you do?',
+                    'options': ['« Je maintiens avant piste 27 », puis traversée si elle est libre',
+                                '« WILCO, piste 27 », puis arrêt au point d’attente',
+                                '« Je maintiens avant piste 27 », puis arrêt au point d’attente',
+                                '« WILCO, piste 27 », puis traversée si elle est libre'],
+                    'options_en': ['“Holding short of runway 27”, then cross if it is clear',
+                                   '“WILCO, runway 27”, then stop at the holding point',
+                                   '“Holding short of runway 27”, then stop at the holding point',
+                                   '“WILCO, runway 27”, then cross if it is clear'],
+                    'correct_answer': '« Je maintiens avant piste 27 », puis arrêt au point d’attente',
                     'explanation': '« Maintenez avant » vous interdit d’entrer sur la piste, et vous avez dit le '
-                                   'contraire : corrigez, puis arrêtez-vous au point d’attente. Le silence du '
-                                   'contrôleur n’autorise jamais une traversée, et s’aligner, c’est déjà entrer '
-                                   'sur la piste. Pour cette instruction, ROGER ou WILCO ne suffisent pas : il '
-                                   'faut la répéter.',
+                                   'contraire : corrigez en répétant l’instruction elle-même, puis arrêtez-vous '
+                                   'au point d’attente. WILCO ou ROGER ne suffisent pas pour cette instruction : '
+                                   'le contrôleur ne saurait pas ce que vous avez compris. Une piste libre '
+                                   'n’autorise pas à traverser : il faut une clairance de traversée.',
                     'explanation_en': '“Hold short” forbids you to enter the runway, and you said the opposite: '
-                                      'correct it, then stop at the holding point. ATC silence never authorises '
-                                      'a crossing, and lining up already means entering the runway. For this '
-                                      'instruction, ROGER or WILCO is not enough: it must be read back.',
+                                      'correct it by reading back the instruction itself, then stop at the '
+                                      'holding point. WILCO or ROGER is not enough for this instruction: ATC '
+                                      'would not know what you understood. A clear runway does not authorise '
+                                      'crossing: a crossing clearance is needed.',
                     'use_exercise_svg': False,
                     'tags': ['ATPL', 'exam-mcq', 'exam-subject:090'],
                     'practice_format': 'mcq',
@@ -538,21 +562,23 @@ def build(program):
                                    'to 6,500 ft, then gives “heading 145, 155 kt” to AER648. You request direct '
                                    'LUMET; ATC replies “STANDBY”, then gives you heading 105. What must you '
                                    'follow?',
-                    'options': ['Direct LUMET / 6 500 ft / 165 kt ; cap 105 annulé',
-                                'Cap 105 / 6 500 ft / 165 kt ; direct en attente',
-                                'Cap 105 / 5 500 ft / 165 kt ; direct en attente',
-                                'Cap 105 / 6 500 ft / 155 kt ; direct en attente'],
-                    'options_en': ['Direct LUMET / 6,500 ft / 165 kt; heading 105 cancelled',
-                                   'Heading 105 / 6,500 ft / 165 kt; direct request pending',
-                                   'Heading 105 / 5,500 ft / 165 kt; direct request pending',
-                                   'Heading 105 / 6,500 ft / 155 kt; direct request pending'],
-                    'correct_answer': 'Cap 105 / 6 500 ft / 165 kt ; direct en attente',
+                    'options': ['Direct LUMET / 6 500 ft / 155 kt',
+                                'Cap 105 / 6 500 ft / 165 kt',
+                                'Cap 105 / 5 500 ft / 155 kt',
+                                'Direct LUMET / 5 500 ft / 165 kt'],
+                    'options_en': ['Direct LUMET / 6,500 ft / 155 kt',
+                                   'Heading 105 / 6,500 ft / 165 kt',
+                                   'Heading 105 / 5,500 ft / 155 kt',
+                                   'Direct LUMET / 5,500 ft / 165 kt'],
+                    'correct_answer': 'Cap 105 / 6 500 ft / 165 kt',
                     'explanation': 'Ne retenez que ce qui vous est adressé : la montée à 6 500 ft, puis le cap '
                                    '105. Votre vitesse reste 165 kt, car 155 kt était pour AER648. « ATTENDEZ » '
-                                   'n’autorise pas le direct vers LUMET. Garder 5 500 ft oublie la montée.',
+                                   'n’autorise pas le direct vers LUMET : la demande reste en attente. Garder 5 '
+                                   '500 ft oublie la montée, que rien n’a annulée.',
                     'explanation_en': 'Keep only what is addressed to you: the climb to 6,500 ft, then heading '
                                       '105. Your speed remains 165 kt, since 155 kt was for AER648. “STANDBY” '
-                                      'does not clear you direct to LUMET. Keeping 5,500 ft forgets the climb.',
+                                      'does not clear you direct to LUMET: the request remains pending. Keeping '
+                                      '5,500 ft forgets the climb, which nothing has cancelled.',
                     'use_exercise_svg': False,
                     'tags': ['ATPL', 'exam-mcq', 'exam-subject:090'],
                     'practice_format': 'mcq',
@@ -570,25 +596,25 @@ def build(program):
                     'question_en': 'ATC gives you heading 165, QNH 1020 and channel 134.080. You reply “QNH '
                                    '1020, 134.080, AER684”. You have selected: heading 165, QNH 1020, channel '
                                    '134.800. Which errors must you correct?',
-                    'options': ['Cap non collationné ; mauvais canal affiché',
-                                'Cap non collationné ; mauvais canal collationné',
-                                'Cap bien collationné ; mauvais canal affiché',
-                                'Cap non collationné ; bon canal affiché'],
-                    'options_en': ['Heading not read back; wrong channel selected',
-                                   'Heading not read back; wrong channel read back',
-                                   'Heading read back; wrong channel selected',
-                                   'Heading not read back; right channel selected'],
-                    'correct_answer': 'Cap non collationné ; mauvais canal affiché',
+                    'options': ['Cap omis dans la réponse ; canal faux au réglage',
+                                'Cap omis dans la réponse ; canal faux dans la réponse',
+                                'QNH omis dans la réponse ; canal faux au réglage',
+                                'QNH omis dans la réponse ; canal faux dans la réponse'],
+                    'options_en': ['Heading missing from the reply; wrong channel selected',
+                                   'Heading missing from the reply; wrong channel in the reply',
+                                   'QNH missing from the reply; wrong channel selected',
+                                   'QNH missing from the reply; wrong channel in the reply'],
+                    'correct_answer': 'Cap omis dans la réponse ; canal faux au réglage',
                     'explanation': 'Comparez l’instruction à votre réponse, puis à vos réglages. Dans la '
-                                   'réponse, il manque le cap. Dans les réglages, 134.800 remplace 134.080, '
-                                   'alors que vous aviez bien collationné le canal. Un cap affiché ne remplace '
-                                   'pas un cap collationné, et un bon collationnement ne prouve pas un bon '
-                                   'réglage.',
+                                   'réponse, il manque le cap ; le QNH 1020 y est. Dans les réglages, 134.800 '
+                                   'remplace 134.080, alors que vous aviez bien collationné le canal. Un cap '
+                                   'affiché ne remplace pas un cap collationné, et un bon collationnement ne '
+                                   'prouve pas un bon réglage.',
                     'explanation_en': 'Compare the instruction with your reply, then with your selections. In '
-                                      'the reply, the heading is missing. In the selections, 134.800 replaces '
-                                      '134.080, although you read the channel back correctly. A selected heading '
-                                      'does not replace a heading read back, and a correct readback does not '
-                                      'prove a correct selection.',
+                                      'the reply, the heading is missing; QNH 1020 is there. In the selections, '
+                                      '134.800 replaces 134.080, although you read the channel back correctly. A '
+                                      'selected heading does not replace a heading read back, and a correct '
+                                      'readback does not prove a correct selection.',
                     'use_exercise_svg': False,
                     'tags': ['ATPL', 'exam-mcq', 'exam-subject:090'],
                     'practice_format': 'mcq',
@@ -605,24 +631,25 @@ def build(program):
                                 'kt. Que répondez-vous ?',
                     'question_en': 'ATC asks you for 135 kt. In your configuration, which you cannot change now, '
                                    'minimum speed is 142 kt; you can fly 145 kt. What do you reply?',
-                    'options': ['Je maintiens 145 kt, mon minimum est 142, AER684',
-                                'Je réduis 135 kt et demanderai 145 ensuite, AER684',
-                                'ROGER 135 kt, mon minimum est 142, AER684',
-                                'IMPOSSIBLE 135 kt, minimum 142, demande 145, AER684'],
-                    'options_en': ['Maintaining 145 kt, my minimum is 142, AER684',
-                                   'Reducing to 135 kt, will request 145 later, AER684',
-                                   'ROGER 135 kt, my minimum is 142, AER684',
-                                   'UNABLE 135 kt, minimum 142, request 145, AER684'],
-                    'correct_answer': 'IMPOSSIBLE 135 kt, minimum 142, demande 145, AER684',
+                    'options': ['WILCO 135 kt, minimum 142 kt, je demande 145 kt, AER684',
+                                'WILCO 135 kt, minimum 142 kt, je maintiens 145 kt, AER684',
+                                'IMPOSSIBLE 135 kt, minimum 142 kt, je maintiens 145 kt, AER684',
+                                'IMPOSSIBLE 135 kt, minimum 142 kt, je demande 145 kt, AER684'],
+                    'options_en': ['WILCO 135 kt, minimum 142 kt, request 145 kt, AER684',
+                                   'WILCO 135 kt, minimum 142 kt, maintaining 145 kt, AER684',
+                                   'UNABLE 135 kt, minimum 142 kt, maintaining 145 kt, AER684',
+                                   'UNABLE 135 kt, minimum 142 kt, request 145 kt, AER684'],
+                    'correct_answer': 'IMPOSSIBLE 135 kt, minimum 142 kt, je demande 145 kt, AER684',
                     'explanation': '135 kt est sous votre vitesse minimale : dites IMPOSSIBLE (UNABLE en '
-                                   'anglais), donnez la raison et proposez ce que vous pouvez tenir. ROGER '
-                                   'signifie « message reçu », pas « impossible ». Annoncer 135 kt sans pouvoir '
-                                   'les voler, ou prendre 145 kt de vous-même, trompe le contrôleur ; 145 kt '
-                                   'reste une demande tant qu’il ne l’a pas accordée.',
+                                   'anglais), donnez la raison et proposez ce que vous pouvez tenir. WILCO '
+                                   'signifie « compris, j’exécute » : l’employer ici promet une vitesse que vous '
+                                   'ne pouvez pas voler. « Je maintiens 145 kt » prend cette vitesse de '
+                                   'vous-même ; elle reste une demande tant que le contrôleur ne l’a pas '
+                                   'accordée.',
                     'explanation_en': '135 kt is below your minimum speed: say UNABLE, give the reason and offer '
-                                      'what you can fly. ROGER means “message received”, not “unable”. '
-                                      'Announcing 135 kt when you cannot fly it, or taking 145 kt on your own, '
-                                      'misleads ATC; 145 kt remains a request until it is approved.',
+                                      'what you can fly. WILCO means “understood, will comply”: using it here '
+                                      'promises a speed you cannot fly. “Maintaining 145 kt” takes that speed on '
+                                      'your own; it remains a request until ATC approves it.',
                     'use_exercise_svg': False,
                     'tags': ['ATPL', 'exam-mcq', 'exam-subject:090'],
                     'practice_format': 'mcq',
@@ -634,29 +661,31 @@ def build(program):
                    {'concept_id': 'ATPL_090_001_C03',
                     'concept_title': 'Fermer la boucle',
                     'level': 3,
-                    'question': 'Vous collationnez « je descends 4 500 ft ». Le contrôleur répond « NÉGATIF, JE '
-                                'RÉPÈTE, descendez [inaudible] ». Vous aviez prévu 6 500 ft. Que faites-vous ?',
-                    'question_en': 'You read back “descending 4,500 ft”. ATC replies “NEGATIVE, I SAY AGAIN, '
-                                   'descend [unreadable]”. You had planned 6,500 ft. What do you do?',
-                    'options': ['Vous collationnez 6 500 ft, l’altitude prévue',
-                                'Vous arrêtez la descente, annulée par « NÉGATIF »',
-                                'Vous lui demandez de répéter l’altitude',
-                                'Vous gardez 4 500 ft, faute d’une autre valeur'],
-                    'options_en': ['You read back 6,500 ft, the planned altitude',
-                                   'You stop the descent, cancelled by “NEGATIVE”',
-                                   'You ask ATC to say the altitude again',
-                                   'You keep 4,500 ft, for lack of another value'],
-                    'correct_answer': 'Vous lui demandez de répéter l’altitude',
+                    'question': 'Vous êtes en palier à 7 500 ft. Vous collationnez « je descends 4 500 ft ». Le '
+                                'contrôleur répond « NÉGATIF, JE RÉPÈTE, descendez [inaudible] ». Que '
+                                'répondez-vous, et que faites-vous en attendant ?',
+                    'question_en': 'You are level at 7,500 ft. You read back “descending 4,500 ft”. ATC replies '
+                                   '“NEGATIVE, I SAY AGAIN, descend [unreadable]”. What do you reply, and what '
+                                   'do you do in the meantime?',
+                    'options': ['« ROGER », et vous gardez 7 500 ft',
+                                '« ROGER », et vous commencez à descendre',
+                                '« Répétez l’altitude », et vous gardez 7 500 ft',
+                                '« Répétez l’altitude », et vous commencez à descendre'],
+                    'options_en': ['“ROGER”, and you keep 7,500 ft',
+                                   '“ROGER”, and you start to descend',
+                                   '“Say again altitude”, and you keep 7,500 ft',
+                                   '“Say again altitude”, and you start to descend'],
+                    'correct_answer': '« Répétez l’altitude », et vous gardez 7 500 ft',
                     'explanation': '« NÉGATIF, JE RÉPÈTE » annonce que votre collationnement est faux et que la '
-                                   'bonne valeur suit. Vous savez donc que 4 500 ft n’est pas la bonne, sans '
-                                   'connaître la bonne : dites « répétez l’altitude ». Votre préparation ne '
-                                   'remplace pas la clairance, et la descente n’est pas annulée, puisque vous '
-                                   'entendez « descendez ».',
+                                   'bonne valeur suit. Vous savez donc que 4 500 ft n’est pas la bonne altitude, '
+                                   'sans connaître la bonne : faites-la répéter. ROGER voudrait dire que vous '
+                                   'avez tout reçu. Une descente est bien demandée, mais on ne quitte pas son '
+                                   'altitude sans savoir jusqu’où descendre.',
                     'explanation_en': '“NEGATIVE, I SAY AGAIN” announces that your readback is wrong and that '
                                       'the correct value follows. You therefore know that 4,500 ft is not the '
-                                      'right one, without knowing which is: say “say again altitude”. Your '
-                                      'planning does not replace the clearance, and the descent is not '
-                                      'cancelled, since you hear “descend”.',
+                                      'right altitude, without knowing which is: have it repeated. ROGER would '
+                                      'mean that you received everything. A descent is indeed requested, but you '
+                                      'do not leave your altitude without knowing how far to descend.',
                     'use_exercise_svg': False,
                     'tags': ['ATPL', 'exam-mcq', 'exam-subject:090'],
                     'practice_format': 'mcq',
@@ -672,23 +701,25 @@ def build(program):
                                 'Que vous autorise-t-il à faire ?',
                     'question_en': 'At the holding point, ATC says “line up and wait runway 32”. What does this '
                                    'authorise you to do?',
-                    'options': ['Traverser la piste 32 jusqu’à la voie opposée',
-                                'Entrer sur la piste 32 et y attendre',
-                                'Rester au point d’attente de la piste 32',
-                                'Décoller dès que l’avion précédent est parti'],
-                    'options_en': ['Cross runway 32 to the opposite taxiway',
-                                   'Enter runway 32 and wait on it',
-                                   'Stay at the holding point of runway 32',
-                                   'Take off as soon as the preceding aircraft has gone'],
-                    'correct_answer': 'Entrer sur la piste 32 et y attendre',
+                    'options': ['Rester au point d’attente, prêt à vous aligner',
+                                'Entrer sur la piste 32, puis vous y arrêter',
+                                'Entrer sur la piste 32, puis décoller sans arrêt',
+                                'Rester au point d’attente, puis décoller sans arrêt'],
+                    'options_en': ['Stay at the holding point, ready to line up',
+                                   'Enter runway 32, then stop on it',
+                                   'Enter runway 32, then take off without stopping',
+                                   'Stay at the holding point, then take off without stopping'],
+                    'correct_answer': 'Entrer sur la piste 32, puis vous y arrêter',
                     'explanation': '« Alignez-vous et attendez » vous fait entrer sur la piste et vous placer '
-                                   'dans l’axe, sans décoller : l’autorisation de décollage est un autre '
-                                   'message. Ce n’est ni « traversez », ni « maintenez avant ». Avant d’entrer, '
-                                   'vérifiez quand même que la piste et la finale sont libres.',
+                                   'dans l’axe, où vous vous arrêtez : l’autorisation de décollage est un autre '
+                                   'message. Rester au point d’attente serait « maintenez avant la piste 32 ». '
+                                   'Décoller sans arrêt suppose d’avoir entendu « autorisé décollage ». Avant '
+                                   'd’entrer, vérifiez quand même que la piste et la finale sont libres.',
                     'explanation_en': '“Line up and wait” makes you enter the runway and position on the centre '
-                                      'line, without taking off: take-off clearance is a separate message. It is '
-                                      'neither “cross” nor “hold short”. Before entering, still check that the '
-                                      'runway and final approach are clear.',
+                                      'line, where you stop: take-off clearance is a separate message. Staying '
+                                      'at the holding point would be “hold short of runway 32”. Taking off '
+                                      'without stopping requires having heard “cleared for take-off”. Before '
+                                      'entering, still check that the runway and final approach are clear.',
                     'use_exercise_svg': False,
                     'tags': ['ATPL', 'exam-mcq', 'exam-subject:090'],
                     'practice_format': 'mcq',
@@ -701,26 +732,34 @@ def build(program):
                     'concept_title': 'Distinguer les autorisations',
                     'level': 3,
                     'question': 'Vous avez votre clairance d’approche. En finale, la tour dit « continuez '
-                                'l’approche ». Que pouvez-vous faire ?',
+                                'l’approche ». Elle parle ensuite à d’autres avions, sans plus rien vous dire. '
+                                'Que faites-vous ?',
                     'question_en': 'You have your approach clearance. On final, the tower says “continue '
-                                   'approach”. What may you do?',
-                    'options': ['Poursuivre l’approche, sans encore atterrir',
-                                'Atterrir, car la tour vient de l’autoriser',
-                                'Remettre les gaz, car l’approche est annulée',
-                                'Atterrir, si vous voyez que la piste est libre'],
-                    'options_en': ['Continue the approach, but not land yet',
-                                   'Land, because the tower has just cleared it',
-                                   'Go around, because the approach is cancelled',
-                                   'Land, if you can see that the runway is clear'],
-                    'correct_answer': 'Poursuivre l’approche, sans encore atterrir',
-                    'explanation': '« Continuez l’approche » ne vous autorise pas à atterrir : il faut entendre '
-                                   '« autorisé atterrissage ». Voir la piste libre ne remplace pas cette '
-                                   'clairance, et rien n’annule l’approche. Préparez-vous à remettre les gaz si '
-                                   'la clairance n’arrive pas à temps.',
-                    'explanation_en': '“Continue approach” does not clear you to land: you must hear “cleared to '
-                                      'land”. Seeing a clear runway does not replace that clearance, and nothing '
-                                      'cancels the approach. Be ready to go around if the clearance does not '
-                                      'come in time.',
+                                   'approach”. It then talks to other aircraft, but says nothing more to you. '
+                                   'What do you do?',
+                    'options': ['Poursuivre la descente, puis remettre les gaz',
+                                'Poursuivre la descente, puis atterrir si la piste est libre',
+                                'Tenir l’altitude, puis remettre les gaz',
+                                'Tenir l’altitude, puis atterrir si la piste est libre'],
+                    'options_en': ['Continue the descent, then go around',
+                                   'Continue the descent, then land if the runway is clear',
+                                   'Hold the altitude, then go around',
+                                   'Hold the altitude, then land if the runway is clear'],
+                    'correct_answer': 'Poursuivre la descente, puis remettre les gaz',
+                    'explanation': '« Continuez l’approche » vous laisse descendre sur l’approche déjà '
+                                   'autorisée, sans vous autoriser à atterrir : il faut entendre « autorisé '
+                                   'atterrissage ». Sans ce message, vous remettez les gaz. La radio fonctionne, '
+                                   'puisque vous entendez la tour : une panne radio suivrait une autre procédure '
+                                   '(SERA.14083). Voir la piste libre ne remplace pas cette clairance. Tenir '
+                                   'l’altitude interromprait une approche que rien n’a annulée. En pratique, '
+                                   'rappelez la tour avant d’en arriver là.',
+                    'explanation_en': '“Continue approach” lets you descend on the approach already cleared, '
+                                      'without clearing you to land: you must hear “cleared to land”. Without '
+                                      'this message, you go around. The radio works, since you can hear the '
+                                      'tower: a radio failure would follow another procedure (SERA.14083). '
+                                      'Seeing a clear runway does not replace that clearance. Holding the '
+                                      'altitude would break off an approach that nothing has cancelled. In '
+                                      'practice, call the tower again before it comes to that.',
                     'use_exercise_svg': False,
                     'tags': ['ATPL', 'exam-mcq', 'exam-subject:090'],
                     'practice_format': 'mcq',
@@ -738,26 +777,26 @@ def build(program):
                     'question_en': 'ATC says “AER684, behind the twin on short final, line up runway 24 behind”. '
                                    'You can see this twin, the first to pass in front of you. Which readback is '
                                    'correct?',
-                    'options': ['Je m’aligne piste 24, bimoteur en courte finale en vue, AER684',
-                                'Derrière le bimoteur en courte finale, je traverse piste 24 derrière, AER684',
+                    'options': ['Bimoteur en courte finale en vue, je m’aligne piste 24, AER684',
+                                'Bimoteur en courte finale en vue, je décolle piste 24, AER684',
                                 'Derrière le bimoteur en courte finale, je décolle piste 24 derrière, AER684',
                                 'Derrière le bimoteur en courte finale, je m’aligne piste 24 derrière, AER684'],
-                    'options_en': ['Lining up runway 24, twin on short final in sight, AER684',
-                                   'Behind the twin on short final, crossing runway 24 behind, AER684',
+                    'options_en': ['Twin on short final in sight, lining up runway 24, AER684',
+                                   'Twin on short final in sight, taking off runway 24, AER684',
                                    'Behind the twin on short final, taking off runway 24 behind, AER684',
                                    'Behind the twin on short final, lining up runway 24 behind, AER684'],
                     'correct_answer': 'Derrière le bimoteur en courte finale, je m’aligne piste 24 derrière, '
                                       'AER684',
                     'explanation': 'Le bon collationnement garde la condition (« derrière le bimoteur en courte '
                                    'finale »), l’action (« je m’aligne ») et le bref rappel (« derrière »). « '
-                                   'Bimoteur en vue » ne dit pas que vous attendrez son passage ; traverser et '
-                                   'décoller sont d’autres actions. Une fois aligné, l’avion n’est pas encore '
-                                   'autorisé à décoller.',
+                                   'Bimoteur en vue » ne dit pas que vous attendrez son passage : le contrôleur '
+                                   'pourrait comprendre que vous entrez tout de suite. Décoller est une autre '
+                                   'action : une fois aligné, l’avion n’y est pas encore autorisé.',
                     'explanation_en': 'The correct readback keeps the condition (“behind the twin on short '
                                       'final”), the action (“lining up”) and the brief reminder (“behind”). '
-                                      '“Twin in sight” does not say that you will wait for it to pass; crossing '
-                                      'and taking off are other actions. Once lined up, the aircraft is not yet '
-                                      'cleared for take-off.',
+                                      '“Twin in sight” does not say that you will wait for it to pass: ATC might '
+                                      'understand that you are entering at once. Taking off is another action: '
+                                      'once lined up, the aircraft is not yet cleared for it.',
                     'use_exercise_svg': False,
                     'tags': ['ATPL', 'exam-mcq', 'exam-subject:090'],
                     'practice_format': 'mcq',
@@ -770,20 +809,20 @@ def build(program):
                     'concept_title': 'Distinguer les autorisations',
                     'level': 3,
                     'question': 'Vous êtes l’équipage d’AER736. L’annexe donne les messages radio ; les passages '
-                                'masqués n’ont pas été reçus. À 10:45, quelles instructions sont en vigueur, et '
-                                'que devez-vous faire ?',
-                    'question_en': 'You are the crew of AER736. The annex gives the radio messages; the blocked '
-                                   'passages were not received. At 10:45, which instructions are in force, and '
-                                   'what must you do?',
-                    'options': ['Nouveau cap inconnu / 7 500 ft / 175 kt ; redemander le cap',
-                                'Nouveau cap inconnu / 8 500 ft / 185 kt ; redemander le cap',
-                                'Nouveau cap inconnu / 7 500 ft / 185 kt ; redemander le cap',
-                                'Nouveau cap 095 / 7 500 ft / 185 kt ; confirmer le collationnement'],
-                    'options_en': ['New heading unknown / 7,500 ft / 175 kt; request heading again',
-                                   'New heading unknown / 8,500 ft / 185 kt; request heading again',
-                                   'New heading unknown / 7,500 ft / 185 kt; request heading again',
-                                   'New heading 095 / 7,500 ft / 185 kt; confirm the readback'],
-                    'correct_answer': 'Nouveau cap inconnu / 7 500 ft / 185 kt ; redemander le cap',
+                                'masqués n’ont pas été reçus. À 10:45, quel cap, quelle altitude et quelle '
+                                'vitesse sont en vigueur pour vous ?',
+                    'question_en': 'You are the crew of AER736. The appendix gives the radio messages; the '
+                                   'blocked passages were not received. At 10:45, which heading, altitude and '
+                                   'speed are in force for you?',
+                    'options': ['Cap 095 / 7 500 ft / 175 kt',
+                                'Cap 095 / 8 500 ft / 185 kt',
+                                'Cap à faire répéter / 7 500 ft / 185 kt',
+                                'Cap à faire répéter / 8 500 ft / 175 kt'],
+                    'options_en': ['Heading 095 / 7,500 ft / 175 kt',
+                                   'Heading 095 / 8,500 ft / 185 kt',
+                                   'Heading to be repeated / 7,500 ft / 185 kt',
+                                   'Heading to be repeated / 8,500 ft / 175 kt'],
+                    'correct_answer': 'Cap à faire répéter / 7 500 ft / 185 kt',
                     'explanation': '10:42 : 7 500 ft et cap 075. 10:43 : 175 kt est pour AER763, vous gardez 185 '
                                    'kt. 10:44 : un nouveau cap vous est donné, mais vous ne l’avez pas reçu. '
                                    '10:45 : votre « 095 » est refusé et la bonne valeur manque toujours : '

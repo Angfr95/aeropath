@@ -10,18 +10,21 @@
 > blanc est ouvert. Chaque question nouvelle a été résolue à l’aveugle par un second relecteur.
 > Le 23 décembre, les étapes 5 et 6 sont faites : tous les objectifs du CPL et de l’ATPL sont
 > enseignés, et leurs examens blancs sont ouverts. Il reste l’import en base et la relecture par un instructeur.
+> Le même jour, un contrôle de qualité a repris toute la banque : règlements du PPL relus, notions
+> d’examen cherchées une à une dans les cours, anciennes questions dont la réponse se devinait à sa
+> forme réécrites, 167 questions ajoutées. Aucune clé fausse.
 
 | Épreuve | Leçons | QCM | Questions par épreuve | Épreuves sans répétition |
 |---|---:|---:|---:|---:|
-| Droit aérien | 22 | 304 | 20 | 15,2 |
-| Performance humaine | 9 | 156 | 12 | 13,0 |
-| Météorologie | 16 | 266 | 20 | 13,3 |
-| Communications | 8 | 136 | 8 | 17,0 |
-| Navigation | 17 | 273 | 20 | 13,7 |
+| Droit aérien | 22 | 305 | 20 | 15,2 |
+| Performance humaine | 9 | 159 | 12 | 13,2 |
+| Météorologie | 16 | 267 | 20 | 13,3 |
+| Communications | 8 | 137 | 8 | 17,1 |
+| Navigation | 17 | 274 | 20 | 13,7 |
 | Principes du vol | 11 | 172 | 12 | 14,3 |
-| Procédures opérationnelles | 10 | 164 | 12 | 13,7 |
-| Performances et préparation | 12 | 194 | 12 | 16,2 |
-| Connaissance de l’aéronef | 18 | 299 | 12 | 24,9 |
+| Procédures opérationnelles | 10 | 167 | 12 | 13,9 |
+| Performances et préparation | 12 | 195 | 12 | 16,2 |
+| Connaissance de l’aéronef | 18 | 301 | 12 | 25,1 |
 
 Ce qui ne change pas : l’examen se passe après une formation théorique en DTO ou en ATO, sur
 recommandation de l’organisme (FCL.025(a)(2)). Les questions sont originales : elles suivent le
@@ -33,57 +36,55 @@ instructeur reste à faire ; elle peut commencer par
 
 | Matière | Leçons | QCM | Questions par épreuve | Durée | Épreuves sans répétition |
 |---|---:|---:|---:|---:|---:|
-| 010 Droit aérien | 22 | 308 | 30 | 45 min | 5,0 |
-| 022 Instrumentation | 15 | 199 | 20 | 30 min | 5,0 |
-| 033 Préparation et suivi du vol | 10 | 134 | 27 | 75 min | 4,0 |
-| 040 Performance humaine | 17 | 251 | 35 | 60 min | 6,6 |
-| 050 Météorologie | 29 | 418 | 63 | 90 min | 4,3 |
-| 062 Radionavigation | 19 | 307 | 44 | 60 min | 5,0 |
-| 090 Communications | 11 | 185 | 34 | 60 min | 3,5 |
+| 010 Droit aérien | 22 | 316 | 30 | 45 min | 5,2 |
+| 022 Instrumentation | 15 | 205 | 20 | 30 min | 5,0 |
+| 033 Préparation et suivi du vol | 10 | 145 | 27 | 75 min | 5,0 |
+| 040 Performance humaine | 17 | 255 | 35 | 60 min | 6,7 |
+| 050 Météorologie | 29 | 427 | 63 | 90 min | 5,0 |
+| 062 Radionavigation | 19 | 339 | 44 | 60 min | 5,1 |
+| 090 Communications | 11 | 192 | 34 | 60 min | 5,0 |
 
 La dernière colonne compte les épreuves complètes que la rubrique la moins fournie permet de
-composer sans reprendre une question. L’objectif de cinq n’est pas atteint en préparation du vol,
-en météorologie et en communications.
+composer sans reprendre une question. L’objectif de cinq est atteint partout.
 
 ### CPL(A) : les treize épreuves
 
 | Matière | Leçons | QCM | Questions par épreuve | Durée | Épreuves sans répétition |
 |---|---:|---:|---:|---:|---:|
-| 010 Droit aérien | 23 | 350 | 33 | 45 min | 5,3 |
-| 021 Cellule, systèmes et motorisation | 32 | 524 | 60 | 90 min | 6,7 |
-| 022 Instrumentation | 20 | 272 | 40 | 60 min | 4,2 |
-| 031 Masse et centrage | 9 | 117 | 21 | 60 min | 4,1 |
-| 032 Performances | 11 | 140 | 28 | 75 min | 4,8 |
-| 033 Préparation et suivi du vol | 13 | 185 | 33 | 90 min | 4,8 |
-| 040 Performance humaine | 19 | 280 | 35 | 60 min | 6,7 |
-| 050 Météorologie | 32 | 485 | 63 | 90 min | 6,7 |
-| 061 Navigation générale | 14 | 270 | 45 | 120 min | 4,0 |
-| 062 Radionavigation | 10 | 180 | 22 | 30 min | 6,4 |
-| 070 Procédures opérationnelles | 14 | 246 | 30 | 60 min | 5,0 |
-| 081 Principes du vol | 23 | 381 | 37 | 75 min | 5,7 |
-| 090 Communications | 11 | 185 | 34 | 60 min | 3,5 |
+| 010 Droit aérien | 23 | 356 | 33 | 45 min | 5,3 |
+| 021 Cellule, systèmes et motorisation | 32 | 533 | 60 | 90 min | 7,5 |
+| 022 Instrumentation | 20 | 282 | 40 | 60 min | 5,0 |
+| 031 Masse et centrage | 9 | 136 | 21 | 60 min | 5,3 |
+| 032 Performances | 11 | 144 | 28 | 75 min | 5,0 |
+| 033 Préparation et suivi du vol | 13 | 196 | 33 | 90 min | 5,0 |
+| 040 Performance humaine | 19 | 284 | 35 | 60 min | 6,7 |
+| 050 Météorologie | 32 | 497 | 63 | 90 min | 6,7 |
+| 061 Navigation générale | 14 | 280 | 45 | 120 min | 5,0 |
+| 062 Radionavigation | 10 | 207 | 22 | 30 min | 6,5 |
+| 070 Procédures opérationnelles | 14 | 247 | 30 | 60 min | 5,0 |
+| 081 Principes du vol | 23 | 389 | 37 | 75 min | 6,0 |
+| 090 Communications | 11 | 192 | 34 | 60 min | 5,0 |
 
 ### ATPL(A) : les treize épreuves
 
 | Matière | Leçons | QCM | Questions par épreuve | Durée | Épreuves sans répétition |
 |---|---:|---:|---:|---:|---:|
-| 010 Droit aérien | 28 | 435 | 44 | 60 min | 5,0 |
-| 021 Cellule, systèmes et motorisation | 34 | 533 | 80 | 120 min | 4,0 |
-| 022 Instrumentation | 27 | 415 | 60 | 90 min | 3,0 |
-| 031 Masse et centrage | 10 | 135 | 25 | 75 min | 3,8 |
-| 032 Performances | 19 | 293 | 45 | 120 min | 5,0 |
-| 033 Préparation et suivi du vol | 18 | 275 | 42 | 120 min | 5,0 |
-| 040 Performance humaine | 18 | 288 | 48 | 90 min | 5,0 |
-| 050 Météorologie | 32 | 501 | 84 | 120 min | 4,2 |
-| 061 Navigation générale | 15 | 270 | 55 | 135 min | 4,0 |
-| 062 Radionavigation | 17 | 307 | 66 | 90 min | 3,6 |
-| 070 Procédures opérationnelles | 19 | 343 | 42 | 75 min | 5,0 |
-| 081 Principes du vol | 24 | 437 | 46 | 90 min | 6,6 |
-| 090 Communications | 11 | 185 | 34 | 60 min | 3,5 |
+| 010 Droit aérien | 28 | 446 | 44 | 60 min | 5,0 |
+| 021 Cellule, systèmes et motorisation | 34 | 542 | 80 | 120 min | 5,0 |
+| 022 Instrumentation | 27 | 433 | 60 | 90 min | 5,0 |
+| 031 Masse et centrage | 10 | 154 | 25 | 75 min | 5,2 |
+| 032 Performances | 19 | 300 | 45 | 120 min | 5,0 |
+| 033 Préparation et suivi du vol | 18 | 288 | 42 | 120 min | 5,1 |
+| 040 Performance humaine | 18 | 292 | 48 | 90 min | 5,0 |
+| 050 Météorologie | 32 | 514 | 84 | 120 min | 5,0 |
+| 061 Navigation générale | 15 | 280 | 55 | 135 min | 5,0 |
+| 062 Radionavigation | 17 | 341 | 66 | 90 min | 5,0 |
+| 070 Procédures opérationnelles | 19 | 344 | 42 | 75 min | 5,0 |
+| 081 Principes du vol | 24 | 445 | 46 | 90 min | 6,8 |
+| 090 Communications | 11 | 192 | 34 | 60 min | 5,0 |
 
-Tous les objectifs du programme sont enseignés : 3 290 au CPL, 4 044 à l’ATPL. L’objectif de cinq
-épreuves sans répétition n’est pas atteint partout : l’instrumentation ATPL n’en permet que trois.
-C’est là que de nouvelles questions seraient le plus utiles.
+Tous les objectifs du programme sont enseignés : 3 290 au CPL, 4 044 à l’ATPL. Chaque matière permet
+au moins cinq épreuves sans répétition, depuis le contrôle de qualité du 23 décembre 2026.
 
 Chaque question nouvelle a été résolue sans la correction par un second relecteur. Celles qui citent
 un règlement ont été comparées au texte quand il était disponible : 1 122 dans un contrôle à part,

@@ -48,8 +48,8 @@ def build():
                                    'subtitle_en': 'Every usable litre is counted once only; the final reserve '
                                                   'stays on board.',
                                    'alt': 'Profil d’un vol IFR et barre de carburant aux mêmes couleurs : '
-                                          'roulage, trajet, aléa, dégagement, réserve finale de 45 minutes, '
-                                          'puis marge.',
+                                          'roulage, trajet, aléa, dégagement, réserve finale de 45 minutes, puis '
+                                          'marge.',
                                    'alt_en': 'Profile of an IFR flight and fuel bar in matching colours: taxi, '
                                              'trip, contingency, alternate, 45-minute final reserve, then '
                                              'margin.'}},
@@ -65,11 +65,12 @@ def build():
                               'compterait deux fois.\n'
                               '\n'
                               'La vitesse sol relie déplacement sur la carte et durée : temps en heures = '
-                              "distance en NM / GS en kt. La TAS décrit le déplacement dans l'air ; le vent "
-                              'transforme ce mouvement en déplacement au sol. Pour un vent axial, soustraire le '
-                              'vent de face ; avec vent de travers, utiliser le triangle des vitesses. Une GS '
-                              'observée vaut distance réellement parcourue / durée ; elle ne démontre pas que le '
-                              'vent restera identique sur le segment suivant.\n'
+                              'distance en NM / vitesse sol (GS) en kt. La vitesse propre (TAS) décrit le '
+                              "déplacement dans l'air ; le vent transforme ce mouvement en déplacement au sol. "
+                              'Pour un vent axial, soustraire le vent de face ; avec vent de travers, utiliser '
+                              'le triangle des vitesses. Une GS observée vaut distance réellement parcourue / '
+                              'durée ; elle ne démontre pas que le vent restera identique sur le segment '
+                              'suivant.\n'
                               '\n'
                               '### Exemple guidé : un segment\n'
                               'Segment de 91,2 NM à 144 kt de vitesse sol constante, avec un débit constant de '
@@ -89,11 +90,12 @@ def build():
                                  'distance and remaining fuel refer; adding a completed phase to the remaining '
                                  'journey counts it twice.\n'
                                  '\n'
-                                 'Groundspeed links map displacement and time: hours = distance in NM / GS in '
-                                 'kt. TAS describes motion through the air; wind transforms this into motion '
-                                 'over the ground. For axial wind, subtract headwind; for crosswind, use the '
-                                 'velocity triangle. Observed GS is actual distance covered / elapsed time; it '
-                                 'does not prove wind will remain unchanged on the next segment.\n'
+                                 'Groundspeed links map displacement and time: hours = distance in NM / '
+                                 'groundspeed (GS) in kt. True airspeed (TAS) describes motion through the air; '
+                                 'wind transforms this into motion over the ground. For axial wind, subtract '
+                                 'headwind; for crosswind, use the velocity triangle. Observed GS is actual '
+                                 'distance covered / elapsed time; it does not prove wind will remain unchanged '
+                                 'on the next segment.\n'
                                  '\n'
                                  '### Worked example: one segment\n'
                                  'A 91.2 NM segment at a constant groundspeed of 144 kt and a constant flow of '
@@ -137,9 +139,10 @@ def build():
                               'tenant compte de l’approche interrompue puis du trajet, de l’approche et de '
                               'l’atterrissage selon le scénario fourni.\n'
                               '- **Réserve finale :** carburant qui doit encore être à bord à l’atterrissage, à '
-                              'destination ou au dégagement. En Part-NCO, pour un avion en IFR, elle couvre au '
-                              'moins 45 minutes de vol à la vitesse d’attente, à 1 500 ft au-dessus du terrain '
-                              '(AMC1 NCO.OP.125(b)). On ne prévoit jamais de l’entamer.\n'
+                              'destination ou au dégagement. En Part-NCO (règles européennes des vols non '
+                              'commerciaux en avion simple), pour un avion en IFR, elle couvre au moins 45 '
+                              'minutes de vol à la vitesse d’attente, à 1 500 ft au-dessus du terrain (moyen de '
+                              'conformité AMC1 NCO.OP.125(b)). On ne prévoit jamais de l’entamer.\n'
                               'D’autres postes peuvent s’ajouter selon l’exploitation. En Part-NCO, la réserve '
                               'finale ne sert jamais de carburant pour les aléas ; quand elle ne peut plus être '
                               'conservée, c’est une urgence carburant (AMC3 NCO.OP.125(b)).\n'
@@ -187,9 +190,10 @@ def build():
                                  'accounting for a missed approach followed by the route, approach and landing '
                                  'as specified in the scenario.\n'
                                  '- **Final reserve:** fuel that must still be on board at landing, at the '
-                                 'destination or the alternate. Under Part-NCO, for an aeroplane under IFR, it '
+                                 'destination or the alternate. Under Part-NCO (European rules for '
+                                 'non-commercial flights in simple aircraft), for an aeroplane under IFR, it '
                                  'covers at least 45 minutes at holding speed, 1,500 ft above the aerodrome '
-                                 '(AMC1 NCO.OP.125(b)). Never plan to use it.\n'
+                                 '(acceptable means of compliance AMC1 NCO.OP.125(b)). Never plan to use it.\n'
                                  'Other items may be added depending on the operation. Under Part-NCO, the final '
                                  'reserve is never used as contingency fuel; when it can no longer be kept, this '
                                  'is a fuel emergency (AMC3 NCO.OP.125(b)).\n'
@@ -274,7 +278,9 @@ def build():
                               'consommation, carburant à l’arrivée, réserve, météo, procédure, équipement, piste '
                               'et performances. Éliminer une incompatibilité explicite avant de classer les '
                               'durées. Un raccourci affiché par le navigateur peut être calculable sans être '
-                              'autorisé. Une arrivée riche en carburant ne rend pas une piste disponible.\n'
+                              'autorisé. Une arrivée riche en carburant ne rend pas une piste disponible. Pour '
+                              'la piste, comparez la longueur disponible à la distance d’atterrissage, avec la '
+                              'masse et le vent prévus à l’arrivée.\n'
                               '\n'
                               "Une fermeture annoncée impose de comparer une heure d'arrivée avec la limite "
                               "donnée, en précisant si celle-ci est incluse. Si un besoin d'approche est une "
@@ -295,18 +301,15 @@ def build():
                               '\n'
                               '**À savoir refaire sans le cours :** dire à quel instant et pour quelles phases '
                               'le calcul est fait, refaire la prévision, repérer un double comptage et dire '
-                              'quelle donnée manque pour décider.\n'
-                              '\n'
-                              '**Format de travail :** 15 QCM de chapitre, quatre choix et une réponse correcte. '
-                              'La matière 033 comporte 27 questions en 75 minutes dans le tableau EASA cité. Ce '
-                              'chapitre ne couvre qu’une partie de la matière ; il ne constitue pas une épreuve '
-                              'complète. Cadre EASA, même en anglais ou avec les unités US/britanniques.',
+                              'quelle donnée manque pour décider.',
                    'content_en': '### Decide against several constraints\n'
                                  'Write one line per possible aerodrome: cleared and usable route, time, fuel '
                                  'burn, fuel on arrival, reserve, weather, procedure, equipment, runway and '
                                  'performance. Reject an explicit incompatibility before ranking times. A '
                                  'shortcut displayed by the navigator may be calculable without being cleared. '
-                                 'Arriving with ample fuel does not make a runway available.\n'
+                                 'Arriving with ample fuel does not make a runway available. For the runway, '
+                                 'compare the length available with the landing distance, using the mass and '
+                                 'wind expected on arrival.\n'
                                  '\n'
                                  'A stated closure requires comparing arrival time with the given limit, '
                                  'specifying whether that limit is inclusive. If approach fuel is a separate '
@@ -326,12 +329,7 @@ def build():
                                  '\n'
                                  '**Be able to do without the lesson:** say at what instant and for which phases '
                                  'the calculation is made, redo the forecast, spot a double count and say which '
-                                 'information is missing to decide.\n'
-                                 '\n'
-                                 '**Practice format:** 15 chapter MCQs, four choices and one correct answer. '
-                                 'Subject 033 has 27 questions in 75 minutes in the cited EASA table. This '
-                                 'chapter covers only part of the subject and is not a full paper. EASA '
-                                 'framework, including with English or US/British units.',
+                                 'information is missing to decide.',
                    'difficulty': 'advanced',
                    'syllabus_reference': 'Appendix to AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033',
                    'tags': ['IR']}],
@@ -342,25 +340,25 @@ def build():
                                 'restant utilisable ». Que comprend ce chiffre ?',
                     'question_en': 'At a checkpoint, your navigation log shows the “usable fuel remaining”. What '
                                    'does this figure include?',
-                    'options': ['Tout le carburant utilisable à bord, réserves comprises',
-                                'Seulement ce qui reste libre une fois les réserves retirées',
-                                'Tout le carburant à bord, y compris l’inutilisable',
-                                'Seulement le carburant nécessaire jusqu’à destination'],
-                    'options_en': ['All usable fuel on board, reserves included',
-                                   'Only the fuel left free once the reserves are deducted',
-                                   'All the fuel on board, unusable fuel included',
-                                   'Only the fuel needed to reach the destination'],
-                    'correct_answer': 'Tout le carburant utilisable à bord, réserves comprises',
-                    'explanation': '« Utilisable » veut dire que le moteur peut le consommer : l’inutilisable '
-                                   'est déjà exclu, mais les réserves (dégagement, réserve finale) sont encore '
-                                   'dedans. La marge libre s’obtient après avoir retiré le trajet restant et ces '
-                                   'réserves. Le besoin jusqu’à destination est une prévision, pas une quantité '
-                                   'à bord.',
-                    'explanation_en': '“Usable” means the engine can burn it: unusable fuel is already excluded, '
-                                      'but the reserves (alternate, final reserve) are still included. The free '
-                                      'margin is what is left after deducting the remaining trip and those '
-                                      'reserves. The fuel needed to reach the destination is a forecast, not a '
-                                      'quantity on board.',
+                    'options': ['Le carburant consommable, réserve finale comprise',
+                                'Le carburant consommable, réserve finale déduite',
+                                'Tout le carburant à bord, réserve finale comprise',
+                                'Tout le carburant à bord, réserve finale déduite'],
+                    'options_en': ['The fuel that can be burned, final reserve included',
+                                   'The fuel that can be burned, final reserve deducted',
+                                   'All the fuel on board, final reserve included',
+                                   'All the fuel on board, final reserve deducted'],
+                    'correct_answer': 'Le carburant consommable, réserve finale comprise',
+                    'explanation': '« Utilisable » veut dire que le moteur peut le consommer : l’inutilisable, '
+                                   'compris dans « tout le carburant à bord », est donc déjà exclu. Les réserves '
+                                   '(dégagement, réserve finale), elles, sont encore dedans : ce sont des parts '
+                                   'de ce carburant, pas des réservoirs à part. Déduire la réserve finale donne '
+                                   'une autre grandeur, celle dont on dispose avant de l’entamer.',
+                    'explanation_en': '“Usable” means the engine can burn it: unusable fuel, which is part of '
+                                      '“all the fuel on board”, is therefore already excluded. The reserves '
+                                      '(alternate, final reserve), however, are still included: they are shares '
+                                      'of this fuel, not separate tanks. Deducting the final reserve gives '
+                                      'another quantity, the fuel available before starting to use it.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:033'],
                     'practice_format': 'mcq',
@@ -401,17 +399,17 @@ def build():
                     'question_en': 'Your route has two segments: 66 NM at a groundspeed of 132 kt and 32 L/h, '
                                    'then 77 NM at 154 kt and 28 L/h. What are the total time and the fuel burned '
                                    'over these two segments?',
-                    'options': ['60 min / 32 L', '30 min / 30 L', '60 min / 28 L', '60 min / 30 L'],
-                    'options_en': ['60 min / 32 L', '30 min / 30 L', '60 min / 28 L', '60 min / 30 L'],
+                    'options': ['60 min / 32 L', '30 min / 30 L', '30 min / 32 L', '60 min / 30 L'],
+                    'options_en': ['60 min / 32 L', '30 min / 30 L', '30 min / 32 L', '60 min / 30 L'],
                     'correct_answer': '60 min / 30 L',
-                    'explanation': 'Chaque segment prend une demi-heure : 16 L puis 14 L, donc 60 min et 30 L. '
-                                   '32 L applique le premier débit aux deux phases ; 28 L applique le second aux '
-                                   'deux ; 30 min omet une durée tout en additionnant les consommations. Le '
-                                   'roulage et les réserves ne sont pas compris dans ce total.',
-                    'explanation_en': 'Each segment takes half an hour: 16 L then 14 L, giving 60 min and 30 L. '
-                                      '32 L applies the first flow throughout; 28 L applies the second '
-                                      'throughout; 30 min omits one duration while adding both burns. Taxi and '
-                                      'reserves are not included in this total.',
+                    'explanation': 'Chaque segment prend une demi-heure : 66/132 h, puis 77/154 h, soit 60 min '
+                                   'en tout. Consommation : 0,5 × 32 = 16 L, puis 0,5 × 28 = 14 L, soit 30 L. 32 '
+                                   'L applique le premier débit à l’heure entière ; 30 min ne compte qu’un des '
+                                   'deux segments. Le roulage et les réserves ne sont pas compris dans ce total.',
+                    'explanation_en': 'Each segment takes half an hour: 66/132 h, then 77/154 h, giving 60 min '
+                                      'in all. Burn: 0.5 × 32 = 16 L, then 0.5 × 28 = 14 L, giving 30 L. 32 L '
+                                      'applies the first flow to the whole hour; 30 min counts only one of the '
+                                      'two segments. Taxi and reserves are not included in this total.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:033'],
                     'practice_format': 'mcq',
@@ -422,19 +420,23 @@ def build():
                    {'concept_id': 'IR_033_001_C01',
                     'concept_title': 'Construire le journal de navigation',
                     'level': 3,
-                    'question': 'Vous avez parcouru 64 NM en 24 min, avec une TAS de 176 kt. Quelle a été votre '
-                                'vitesse sol ?',
-                    'question_en': 'You have covered 64 NM in 24 min at a TAS of 176 kt. What was your '
-                                   'groundspeed?',
-                    'options': ['266,67 kt', '160 kt', '176 kt', '2,67 kt'],
-                    'options_en': ['266.67 kt', '160 kt', '176 kt', '2.67 kt'],
-                    'correct_answer': '160 kt',
-                    'explanation': '64 × 60/24 = 160 kt. 176 confond TAS et GS ; 2,67 est le résultat en NM/min '
-                                   'étiqueté à tort kt ; 266,67 traite 24 min comme 0,24 h. Rien ne dit que la '
-                                   'vitesse sol restera la même ensuite.',
-                    'explanation_en': '64 × 60/24 = 160 kt. 176 confuses TAS with GS; 2.67 is NM/min incorrectly '
-                                      'labelled kt; 266.67 treats 24 min as 0.24 h. Nothing says the groundspeed '
-                                      'will stay the same afterwards.',
+                    'question': 'Vous avez parcouru 64 NM en 24 min, avec une TAS de 176 kt. Le vent soufflait '
+                                'dans l’axe de la route. Quel était ce vent ?',
+                    'question_en': 'You have covered 64 NM in 24 min at a TAS of 176 kt. The wind was blowing '
+                                   'along the track. What was this wind?',
+                    'options': ['91 kt de l’arrière', '16 kt de face', '16 kt de l’arrière', '91 kt de face'],
+                    'options_en': ['91 kt tailwind', '16 kt headwind', '16 kt tailwind', '91 kt headwind'],
+                    'correct_answer': '16 kt de face',
+                    'explanation': 'Vitesse sol : 64 × 60/24 = 160 kt. Elle est inférieure à la TAS de 176 kt : '
+                                   'le vent est de face, 176 − 160 = 16 kt. Un vent arrière donnerait une '
+                                   'vitesse sol supérieure à la TAS. 91 kt vient de 24 min lues comme 0,24 h : '
+                                   '64/0,24 ≈ 267 kt, soit 267 − 176 = 91. Rien ne dit que ce vent restera le '
+                                   'même ensuite.',
+                    'explanation_en': 'Groundspeed: 64 × 60/24 = 160 kt. It is lower than the TAS of 176 kt: the '
+                                      'wind is a headwind, 176 − 160 = 16 kt. A tailwind would give a '
+                                      'groundspeed higher than the TAS. 91 kt comes from reading 24 min as 0.24 '
+                                      'h: 64/0.24 ≈ 267 kt, i.e. 267 − 176 = 91. Nothing says this wind will '
+                                      'stay the same afterwards.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:033'],
                     'practice_format': 'mcq',
@@ -472,7 +474,7 @@ def build():
                                 'décollage à l’atterrissage, approche comprise ; les quatre autres postes s’y '
                                 'ajoutent. Avant le roulage, vous avez 118 L utilisables. Quels sont le besoin '
                                 'total du vol et la marge ?',
-                    'question_en': 'Navigation log in the annex: the two segments cover the whole trip, from '
+                    'question_en': 'Navigation log in the appendix: the two segments cover the whole trip, from '
                                    'take-off to landing, approach included; the other four items are added to '
                                    'it. Before taxi you have 118 L usable. What are the total fuel required for '
                                    'the flight and the margin?',
@@ -482,7 +484,8 @@ def build():
                     'explanation': 'Premier segment : 58/116 = 0,5 h ; 0,5 × 34 = 17 L. Second : 81/108 = 0,75 h '
                                    '; 0,75 × 36 = 27 L. Trajet = 44 L ; besoin = 4 + 44 + 9 + 23 + 31 = 111 L ; '
                                    'marge = 118 − 111 = 7 L. 107/11 omet le roulage ; 80/38 omet la réserve '
-                                   'finale ; 88/30 omet le dégagement. Contrôle : 7 + 31 + 23 + 9 + 44 + 4 = 118.',
+                                   'finale ; 88/30 omet le dégagement. Contrôle : 7 + 31 + 23 + 9 + 44 + 4 = '
+                                   '118.',
                     'explanation_en': 'First segment: 58/116 = 0.5 h; 0.5 × 34 = 17 L. Second: 81/108 = 0.75 h; '
                                       '0.75 × 36 = 27 L. Trip = 44 L; requirement = 4 + 44 + 9 + 23 + 31 = 111 '
                                       'L; surplus = 118 − 111 = 7 L. 107/11 omits taxi; 80/38 omits final '
@@ -497,27 +500,31 @@ def build():
                    {'concept_id': 'IR_033_001_C02',
                     'concept_title': 'Séparer les allocations de carburant',
                     'level': 3,
-                    'question': 'Vous connaissez le carburant prévu à l’arrivée et la réserve à y conserver. '
-                                'Comment calculez-vous votre marge ?',
-                    'question_en': 'You know the fuel expected on arrival and the reserve to be kept there. How '
-                                   'do you calculate your margin?',
-                    'options': ['Carburant nécessaire jusqu’à l’arrivée moins réserve',
-                                'Carburant prévu à l’arrivée moins réserve',
-                                'Carburant restant actuel moins réserve',
-                                'Carburant prévu à l’arrivée plus réserve'],
-                    'options_en': ['Fuel needed to reach arrival minus reserve',
-                                   'Fuel expected on arrival minus reserve',
-                                   'Current fuel remaining minus reserve',
-                                   'Fuel expected on arrival plus reserve'],
-                    'correct_answer': 'Carburant prévu à l’arrivée moins réserve',
+                    'question': 'Vous connaissez quatre quantités : le carburant restant, la consommation du '
+                                'trajet restant, le carburant prévu à l’arrivée et la réserve finale. Quel '
+                                'calcul donne votre marge à l’arrivée ?',
+                    'question_en': 'You know four quantities: the fuel remaining, the burn for the remaining '
+                                   'trip, the fuel expected on arrival and the final reserve. Which calculation '
+                                   'gives your margin on arrival?',
+                    'options': ['Carburant restant − réserve finale',
+                                'Carburant prévu à l’arrivée − réserve finale',
+                                'Carburant prévu à l’arrivée − consommation du trajet restant',
+                                'Carburant restant − consommation du trajet restant'],
+                    'options_en': ['Fuel remaining − final reserve',
+                                   'Fuel expected on arrival − final reserve',
+                                   'Fuel expected on arrival − burn for the remaining trip',
+                                   'Fuel remaining − burn for the remaining trip'],
+                    'correct_answer': 'Carburant prévu à l’arrivée − réserve finale',
                     'explanation': 'On compare deux quantités au même instant : le carburant qui restera à '
-                                   'l’arrivée et la réserve à y conserver. Le restant actuel oublie ce que vous '
-                                   'allez encore consommer ; ajouter la réserve la compte comme un gain ; le '
-                                   'carburant nécessaire jusqu’à l’arrivée sera consommé, il ne restera pas.',
+                                   'l’arrivée et la réserve à y conserver. Retirer la réserve du restant actuel '
+                                   'oublie ce que vous allez encore consommer. Retirer le trajet du carburant '
+                                   'prévu à l’arrivée le compte deux fois. Restant moins trajet donne le '
+                                   'carburant prévu à l’arrivée, pas la marge.',
                     'explanation_en': 'Compare two quantities at the same instant: the fuel that will remain on '
-                                      'arrival and the reserve to be kept there. Current fuel remaining forgets '
-                                      'what you have yet to burn; adding the reserve counts it as a gain; the '
-                                      'fuel needed to reach arrival will be burned, not left over.',
+                                      'arrival and the reserve to be kept there. Subtracting the reserve from '
+                                      'current fuel forgets what you have yet to burn. Subtracting the trip from '
+                                      'the fuel expected on arrival counts it twice. Fuel remaining minus the '
+                                      'trip gives the fuel expected on arrival, not the margin.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:033'],
                     'practice_format': 'mcq',
@@ -611,13 +618,18 @@ def build():
                                 'poser sur un terrain ouvert, avec au moins 29 L de réserve finale. L’approche '
                                 'ajoute 5 min et 8 L à chaque trajet. Quel terrain choisissez-vous, et avec '
                                 'quelle marge au-dessus de la réserve ?',
-                    'question_en': 'It is 14:06 UTC and you have 73 L usable remaining (annex). You must land at '
-                                   'an open aerodrome with at least 29 L of final reserve. The approach adds 5 '
-                                   'min and 8 L to each route. Which aerodrome do you choose, and with what '
+                    'question_en': 'It is 14:06 UTC and you have 73 L usable remaining (appendix). You must land '
+                                   'at an open aerodrome with at least 29 L of final reserve. The approach adds '
+                                   '5 min and 8 L to each route. Which aerodrome do you choose, and with what '
                                    'margin above the reserve?',
-                    'options': ['Terrain C, marge 16 L', 'Terrain C, marge 8 L', 'Terrain A, marge 21,8 L', 'Terrain B, marge 4 L'],
-                    'options_en': ['Aerodrome C, margin 16 L', 'Aerodrome C, margin 8 L', 'Aerodrome A, margin 21.8 L', 'Aerodrome B, '
-                                                                                             'margin 4 L'],
+                    'options': ['Terrain C, marge 16 L',
+                                'Terrain C, marge 8 L',
+                                'Terrain A, marge 21,8 L',
+                                'Terrain B, marge 4 L'],
+                    'options_en': ['Aerodrome C, margin 16 L',
+                                   'Aerodrome C, margin 8 L',
+                                   'Aerodrome A, margin 21.8 L',
+                                   'Aerodrome B, margin 4 L'],
                     'correct_answer': 'Terrain C, marge 8 L',
                     'explanation': 'A : 90/100 = 0,9 h, soit 54 min et 43,2 L ; arrivée à 15:05 avec 73 − 43,2 − '
                                    '8 = 21,8 L. C’est moins que les 29 L de réserve : marge −7,2 L ; A est exclu '
@@ -645,30 +657,30 @@ def build():
                     'level': 3,
                     'question': 'Parmi les trois terrains de l’annexe, vous en avez choisi un qui convient pour '
                                 'l’heure et le carburant. Un NOTAM annonce ensuite que sa piste est raccourcie '
-                                'par des travaux. Que devez-vous vérifier avant de le garder ?',
-                    'question_en': 'Among the three aerodromes in the annex, you have chosen one that suits the '
-                                   'time and the fuel. A NOTAM then announces that its runway has been shortened '
-                                   'by works. What must you check before keeping it?',
-                    'options': ['La capacité maximale des réservoirs au départ',
-                                'La marge de carburant calculée pour le terrain A',
-                                'La compatibilité piste/performances à l’arrivée',
-                                'La consommation passée avant le point actuel'],
-                    'options_en': ['Maximum tank capacity at departure',
-                                   'Calculated fuel surplus for aerodrome A',
-                                   'Runway/performance compatibility on arrival',
-                                   'Past burn before the current point'],
-                    'correct_answer': 'La compatibilité piste/performances à l’arrivée',
-                    'explanation': 'Une piste plus courte peut ne plus suffire : comparez la distance '
-                                   'd’atterrissage annoncée par le NOTAM à la distance nécessaire, avec la '
-                                   'masse, le vent et l’état de la piste prévus à l’arrivée. La consommation '
-                                   'passée est déjà comprise dans le restant ; la capacité des réservoirs '
-                                   'n’ajoute rien en vol ; la marge du terrain A ne dit rien de cette piste. Le '
-                                   'carburant ne suffit jamais à lui seul pour retenir un terrain.',
-                    'explanation_en': 'A shorter runway may no longer be sufficient: compare the landing '
-                                      'distance announced in the NOTAM with the distance required, using the '
-                                      'mass, wind and runway condition expected on arrival. Past burn is already '
-                                      'reflected in the fuel remaining; tank capacity adds nothing in flight; '
-                                      'the margin for aerodrome A says nothing about this runway. Fuel alone is '
+                                'par des travaux. Que devez-vous comparer à la longueur encore disponible ?',
+                    'question_en': 'Among the three aerodromes in the appendix, you have chosen one that suits '
+                                   'the time and the fuel. A NOTAM then announces that its runway has been '
+                                   'shortened by works. What must you compare with the length still available?',
+                    'options': ['La distance d’atterrissage, avec la masse et le vent du départ',
+                                'La distance de décollage, avec la masse et le vent du départ',
+                                'La distance d’atterrissage, avec la masse et le vent de l’arrivée',
+                                'La distance de décollage, avec la masse et le vent de l’arrivée'],
+                    'options_en': ['Landing distance, with the mass and wind at departure',
+                                   'Take-off distance, with the mass and wind at departure',
+                                   'Landing distance, with the mass and wind on arrival',
+                                   'Take-off distance, with the mass and wind on arrival'],
+                    'correct_answer': 'La distance d’atterrissage, avec la masse et le vent de l’arrivée',
+                    'explanation': 'Vous allez vous poser : c’est la distance d’atterrissage nécessaire qu’il '
+                                   'faut comparer à celle annoncée par le NOTAM, avec la masse, le vent et '
+                                   'l’état de la piste prévus à l’arrivée. Les conditions du départ ne valent '
+                                   'plus : l’avion s’est allégé et le vent n’est pas le même. La distance de '
+                                   'décollage comptera pour repartir, pas pour choisir où se poser. Le carburant '
+                                   'ne suffit jamais à lui seul pour retenir un terrain.',
+                    'explanation_en': 'You are going to land: the landing distance required must be compared '
+                                      'with the distance announced in the NOTAM, using the mass, wind and runway '
+                                      'condition expected on arrival. Departure conditions no longer apply: the '
+                                      'aircraft is lighter and the wind is not the same. Take-off distance will '
+                                      'matter for leaving again, not for choosing where to land. Fuel alone is '
                                       'never enough to select an aerodrome.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:033'],
@@ -686,25 +698,27 @@ def build():
                     'question_en': 'Your gauges show between 62 and 70 L usable. You still need 29 L for the '
                                    'route and 7 L for the approach, and 28 L must remain at landing. What margin '
                                    'do you expect above this reserve?',
-                    'options': ['+2 L, en prenant le milieu de l’intervalle',
-                                '+6 L, en prenant la valeur la plus haute',
-                                'Entre +5 et +13 L, selon la quantité réelle',
-                                'Entre −2 et +6 L, selon la quantité réelle'],
-                    'options_en': ['+2 L, using the middle of the range',
-                                   '+6 L, using the highest value',
-                                   'Between +5 and +13 L, depending on the actual quantity',
-                                   'Between −2 and +6 L, depending on the actual quantity'],
-                    'correct_answer': 'Entre −2 et +6 L, selon la quantité réelle',
+                    'options': ['Entre +5 et +13 L',
+                                'Entre −9 et −1 L',
+                                'Entre +26 et +34 L',
+                                'Entre −2 et +6 L'],
+                    'options_en': ['Between +5 and +13 L',
+                                   'Between −9 and −1 L',
+                                   'Between +26 and +34 L',
+                                   'Between −2 and +6 L'],
+                    'correct_answer': 'Entre −2 et +6 L',
                     'explanation': 'Il faut encore 29 + 7 = 36 L, et 28 L doivent rester. Marge : 62 − 36 − 28 = '
-                                   '−2 L au pire, 70 − 36 − 28 = +6 L au mieux. La réserve n’est donc pas '
-                                   'garantie. +2 L prend le milieu sans raison, +6 L la valeur favorable ; +5 à '
-                                   '+13 L oublie l’approche. Vérifiez la quantité réelle ou choisissez un '
+                                   '−2 L au pire, 70 − 36 − 28 = +6 L au mieux. Entre +5 et +13 L oublie '
+                                   'l’approche ; entre −9 et −1 L la compte deux fois ; entre +26 et +34 L '
+                                   'oublie la réserve. Pour être certain de garder la réserve, on retient la '
+                                   'borne défavorable, −2 L : vérifiez la quantité réelle ou choisissez un '
                                    'terrain plus proche.',
                     'explanation_en': 'You still need 29 + 7 = 36 L, and 28 L must remain. Margin: 62 − 36 − 28 '
-                                      '= −2 L at worst, 70 − 36 − 28 = +6 L at best. The reserve is therefore '
-                                      'not guaranteed. +2 L takes the middle for no reason, +6 L the favourable '
-                                      'value; +5 to +13 L omits the approach. Check the actual quantity or '
-                                      'choose a closer aerodrome.',
+                                      '= −2 L at worst, 70 − 36 − 28 = +6 L at best. Between +5 and +13 L omits '
+                                      'the approach; between −9 and −1 L counts it twice; between +26 and +34 L '
+                                      'omits the reserve. To be certain of keeping the reserve, use the '
+                                      'unfavourable bound, −2 L: check the actual quantity or choose a closer '
+                                      'aerodrome.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:033'],
                     'practice_format': 'mcq',
@@ -715,31 +729,25 @@ def build():
                    {'concept_id': 'IR_033_001_C04',
                     'concept_title': 'Vérifier la faisabilité du projet',
                     'level': 3,
-                    'question': 'Votre clairance impose un détour. Vous demandez une route directe, qui '
-                                'économiserait 17 L ; le contrôle n’a pas encore répondu. Sur quelle route '
-                                'établissez-vous le bilan carburant ?',
-                    'question_en': 'Your clearance requires a longer route. You request a direct route, which '
-                                   'would save 17 L; ATC has not yet replied. On which route do you base the '
-                                   'fuel balance?',
-                    'options': ['Sur le détour, en retirant 17 L de la réserve',
-                                'Sur le détour, tant que la directe n’est pas autorisée',
-                                'Sur la route directe, puisqu’elle est demandée',
-                                'Sur le détour, en utilisant le carburant de dégagement'],
-                    'options_en': ['On the longer route, taking 17 L off the reserve',
-                                   'On the longer route, until the direct route is cleared',
-                                   'On the direct route, since it has been requested',
-                                   'On the longer route, using the alternate fuel'],
-                    'correct_answer': 'Sur le détour, tant que la directe n’est pas autorisée',
-                    'explanation': 'Seule la route autorisée compte : tant que la directe n’est pas accordée, '
-                                   'ses 17 L ne sont pas économisés. Retirer 17 L de la réserve ou puiser dans '
-                                   'le carburant de dégagement cacherait le manque au lieu de le résoudre. Si le '
-                                   'bilan ne passe pas, il faut une nouvelle clairance ou un autre terrain, puis '
-                                   'refaire le calcul.',
-                    'explanation_en': 'Only the cleared route counts: until the direct route is approved, its 17 '
-                                      'L are not saved. Taking 17 L off the reserve or using the alternate fuel '
-                                      'would hide the shortfall instead of solving it. If the balance does not '
-                                      'work, you need a new clearance or another aerodrome, then a new '
-                                      'calculation.',
+                    'question': 'Il vous reste 95 L utilisables. Votre route autorisée demande encore 52 L ; '
+                                'vous avez demandé une directe qui économiserait 17 L, sans réponse du contrôle. '
+                                'Il faut garder 10 L de dégagement et 28 L de réserve finale. Sur quelle marge '
+                                'pouvez-vous compter à cet instant ?',
+                    'question_en': 'You have 95 L usable remaining. Your cleared route needs another 52 L; you '
+                                   'have requested a direct route that would save 17 L, with no reply from ATC. '
+                                   'You must keep 10 L for the alternate and 28 L as final reserve. What margin '
+                                   'can you count on at this moment?',
+                    'options': ['22 L', '5 L', '15 L', '32 L'],
+                    'options_en': ['22 L', '5 L', '15 L', '32 L'],
+                    'correct_answer': '5 L',
+                    'explanation': 'Seule la route autorisée compte : 95 − 52 − 10 − 28 = 5 L. 22 L ajoute déjà '
+                                   'les 17 L de la directe, qui n’est pas accordée ; 15 L oublie le carburant de '
+                                   'dégagement ; 32 L cumule les deux erreurs. Si la directe est accordée, '
+                                   'refaites le calcul à ce moment-là.',
+                    'explanation_en': 'Only the cleared route counts: 95 − 52 − 10 − 28 = 5 L. 22 L already adds '
+                                      'the 17 L of the direct route, which has not been approved; 15 L forgets '
+                                      'the alternate fuel; 32 L combines both errors. If the direct route is '
+                                      'approved, redo the calculation then.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:033'],
                     'practice_format': 'mcq',
@@ -754,25 +762,24 @@ def build():
                                 'croisière. Quel débit utilisez-vous pour prévoir la consommation restante ?',
                     'question_en': 'In the climb, the aircraft burned 42 L/h on average. The rest of the flight '
                                    'will be in cruise. Which fuel flow do you use to predict the remaining burn?',
-                    'options': ['Le débit donné pour ce régime de croisière et ces conditions',
-                                'La moyenne de montée, augmentée d’une marge',
-                                'Le débit de croisière donné pour le niveau de la mer',
-                                'Le carburant restant divisé par le temps déjà écoulé'],
-                    'options_en': ['The flow given for this cruise power and these conditions',
-                                   'The climb average, plus a margin',
-                                   'The cruise flow given for sea level',
-                                   'Remaining fuel divided by time already elapsed'],
-                    'correct_answer': 'Le débit donné pour ce régime de croisière et ces conditions',
-                    'explanation': 'Le débit dépend du régime, du niveau et du mélange : prenez celui que le '
-                                   'manuel de vol donne pour la croisière prévue, puis vérifiez-le en vol. La '
-                                   'moyenne de montée, même augmentée, décrit une autre phase ; le débit au '
-                                   'niveau de la mer n’est pas celui de votre niveau ; diviser le restant par le '
-                                   'temps écoulé mélange l’avenir et le passé.',
+                    'options': ['Le débit du manuel de vol, pour ce niveau et cette puissance',
+                                'Le débit moyen constaté depuis le décollage, montée comprise',
+                                'Le débit du manuel de vol, pour cette puissance au niveau de la mer',
+                                'Le débit moyen constaté en montée, corrigé du changement de niveau'],
+                    'options_en': ['The flight manual flow, for this level and this power',
+                                   'The average flow observed since take-off, climb included',
+                                   'The flight manual flow, for this power at sea level',
+                                   'The average flow observed in the climb, corrected for the level change'],
+                    'correct_answer': 'Le débit du manuel de vol, pour ce niveau et cette puissance',
+                    'explanation': 'Le débit dépend de la puissance, du niveau et du mélange : prenez celui que '
+                                   'le manuel de vol donne pour la croisière prévue, puis vérifiez-le en vol. '
+                                   'Les moyennes constatées décrivent la montée, à une autre puissance : '
+                                   'corriger le niveau n’y suffit pas. Le débit au niveau de la mer n’est pas '
+                                   'celui de votre altitude.',
                     'explanation_en': 'Fuel flow depends on power, level and mixture: take the value the flight '
-                                      'manual gives for the planned cruise, then check it in flight. The climb '
-                                      'average, even increased, describes another phase; the sea-level flow is '
-                                      'not that of your level; dividing remaining fuel by elapsed time mixes the '
-                                      'future with the past.',
+                                      'manual gives for the planned cruise, then check it in flight. The '
+                                      'observed averages describe the climb, at a different power: correcting '
+                                      'for level is not enough. The sea-level flow is not that of your altitude.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:033'],
                     'practice_format': 'mcq',

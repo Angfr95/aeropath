@@ -37,16 +37,16 @@ def build():
                   'illustration': {'src': '/illustrations/cpl-032-001.svg',
                                    'title': 'Interpoler deux fois',
                                    'title_en': 'Interpolate twice',
-                                   'subtitle': 'D’abord la température sur chaque ligne, puis l’altitude entre '
-                                               'les deux résultats.',
-                                   'subtitle_en': 'First the temperature on each line, then the altitude '
-                                                  'between the two results.',
-                                   'alt': 'Quatre distances aux coins d’un tableau : 500 et 600 m à 0 ft, 650 '
-                                          'et 780 m à 2 000 ft, pour 10 et 30 °C. À 25 °C on trouve 575 m et '
-                                          '747,5 m ; à 500 ft, environ 618 m.',
-                                   'alt_en': 'Four distances at the corners of a table: 500 and 600 m at 0 ft, '
-                                             '650 and 780 m at 2,000 ft, for 10 and 30 °C. At 25 °C they give '
-                                             '575 m and 747.5 m; at 500 ft, about 618 m.'}},
+                                   'subtitle': 'D’abord la température sur chaque ligne, puis l’altitude entre les '
+                                               'deux résultats.',
+                                   'subtitle_en': 'First the temperature on each line, then the altitude between the '
+                                                  'two results.',
+                                   'alt': 'Quatre distances aux coins d’un tableau : 500 et 600 m à 0 ft, 650 et 780 '
+                                          'm à 2 000 ft, pour 10 et 30 °C. À 25 °C on trouve 575 m et 747,5 m ; à '
+                                          '500 ft, environ 618 m.',
+                                   'alt_en': 'Four distances at the corners of a table: 500 and 600 m at 0 ft, 650 '
+                                             'and 780 m at 2,000 ft, for 10 and 30 °C. At 25 °C they give 575 m and '
+                                             '747.5 m; at 500 ft, about 618 m.'}},
      'concepts': [{'concept_id': 'CPL_032_001_C01',
                    'title': 'Lire les conditions',
                    'title_en': 'Read the conditions',
@@ -70,6 +70,10 @@ def build():
                               'en mètres ne mesurent donc pas forcément la même chose. S’il manque une donnée, '
                               'cherchez-la : ne supposez pas qu’elle est standard.\n'
                               '\n'
+                              '**Altitude-pression :** c’est l’altitude lue avec un calage de 1 013 hPa. Elle vaut '
+                              'l’altitude du terrain + (1 013 − QNH) × 30 ft environ. À 1 200 ft avec un QNH de 1 '
+                              '003 hPa : 1 200 + 300 = 1 500 ft. Un QNH bas l’augmente, un QNH haut la réduit.\n'
+                              '\n'
                               'Le schéma en tête de page montre l’exemple d’interpolation résolu plus loin : 500 ft '
                               'et 25 °C.',
                    'content_en': 'A distance read in the manual applies only to the table conditions: mass, '
@@ -91,6 +95,11 @@ def build():
                                  'lift-off; distance to 50 ft also includes an airborne segment. Two values in '
                                  'metres therefore do not necessarily measure the same thing. If a value is missing, '
                                  'look for it: do not assume it is standard.\n'
+                                 '\n'
+                                 '**Pressure altitude:** this is the altitude read with a 1,013 hPa setting. It '
+                                 'equals aerodrome elevation + (1,013 − QNH) × about 30 ft. At 1,200 ft with a QNH '
+                                 'of 1,003 hPa: 1,200 + 300 = 1,500 ft. A low QNH increases it, a high QNH reduces '
+                                 'it.\n'
                                  '\n'
                                  'The diagram at the top of the page shows the interpolation example solved further '
                                  'on: 500 ft and 25 °C.',
@@ -183,11 +192,14 @@ def build():
                    'title_en': 'Apply corrections',
                    'content': 'N’appliquez que les corrections demandées, dans l’ordre du manuel. Exemple : 564,375 '
                               'm × 1,15 = 649,03 m, soit 650 m au mètre supérieur. En transport commercial, certains '
-                              'facteurs sont imposés : pour un avion de classe B, 1,25 fois la distance de décollage '
-                              'doit tenir dans la TORA ; si la piste a un prolongement d’arrêt ou un prolongement '
-                              'dégagé, on compare la distance elle-même à la TORA, 1,15 fois à la TODA et 1,3 fois à '
-                              'l’ASDA (CAT.POL.A.305). Deux facteurs successifs se multiplient : 1,10 × 1,20 = 1,32, '
-                              'et non 1,30. Ne comptez pas deux fois une correction déjà incluse.\n'
+                              'facteurs sont imposés : pour un avion de classe B (à hélices, 5 700 kg et 9 sièges '
+                              'passagers au plus), 1,25 fois la distance de décollage doit tenir dans la TORA '
+                              '(distance de roulement utilisable au décollage). Si la piste a un prolongement '
+                              'd’arrêt ou un prolongement dégagé, on compare la distance elle-même à la TORA, 1,15 '
+                              'fois à la TODA (distance utilisable au décollage) et 1,3 fois à l’ASDA (distance '
+                              'utilisable pour l’accélération-arrêt), selon CAT.POL.A.305. Deux facteurs successifs '
+                              'se multiplient : 1,10 × 1,20 = 1,32, et non 1,30. Ne comptez pas deux fois une '
+                              'correction déjà incluse.\n'
                               '\n'
                               '### Identifier l’origine d’une erreur\n'
                               '\n'
@@ -213,10 +225,12 @@ def build():
                               'suit l’ordre donné par le manuel.',
                    'content_en': 'Apply only the corrections required, in the manual’s order. Example: 564.375 m × '
                                  '1.15 = 649.03 m, i.e. 650 m rounded up. In commercial air transport, some factors '
-                                 'are mandatory: for a class B aeroplane, 1.25 times the take-off distance must fit '
-                                 'within TORA; if the runway has a stopway or a clearway, the distance itself is '
-                                 'compared with TORA, 1.15 times with TODA and 1.3 times with ASDA (CAT.POL.A.305). '
-                                 'Two successive factors multiply: 1.10 × 1.20 = 1.32, not 1.30. Do not count a '
+                                 'are mandatory: for a class B aeroplane (propeller-driven, at most 5,700 kg and 9 '
+                                 'passenger seats), 1.25 times the take-off distance must fit within TORA (take-off '
+                                 'run available). If the runway has a stopway or a clearway, the distance itself is '
+                                 'compared with TORA, 1.15 times with TODA (take-off distance available) and 1.3 '
+                                 'times with ASDA (accelerate-stop distance available), under CAT.POL.A.305. Two '
+                                 'successive factors multiply: 1.10 × 1.20 = 1.32, not 1.30. Do not count a '
                                  'correction already included a second time.\n'
                                  '\n'
                                  '### Identify the source of an error\n'
@@ -263,15 +277,20 @@ def build():
                               'si le déficit paraît petit.\n'
                               '\n'
                               'Une autre piste, même aussi longue, peut avoir une pente, un vent ou des obstacles '
-                              'différents : refaites le calcul. Avant le quiz, expliquez avec vos mots pourquoi une '
-                              'distance à 0 ft ne dépend pas de la ligne 2 000 ft, pourquoi les facteurs se '
-                              'multiplient et pourquoi une marge sur la TODA ne suffit pas à autoriser le décollage. '
-                              'Pour un vrai vol, n’utilisez que le manuel de votre avion.\n'
+                              'différents : refaites le calcul. Si votre distance contient déjà une correction qui '
+                              'ne vaut plus, divisez d’abord par l’ancien facteur, puis multipliez par le nouveau. '
+                              'Exemple : 570 m avec × 0,95 pour le vent de face font 570/0,95 = 600 m sans vent ; '
+                              'avec × 1,10 pour un vent arrière, 660 m.\n'
                               '\n'
-                              '**Format de travail :** 15 QCM de chapitre, quatre choix et une réponse correcte. La '
-                              'matière 032 comporte 28 questions en 75 minutes dans le tableau EASA cité. Ce '
-                              'chapitre ne couvre qu’une partie de la matière ; il ne constitue pas une épreuve '
-                              'complète. Cadre EASA, même en anglais ou avec les unités US/britanniques.',
+                              '**Relief dans l’axe :** la pente nécessaire est la hauteur restant à gagner divisée '
+                              'par la distance horizontale. Un sommet à 415 ft au-dessus de la piste, à 1,5 NM du '
+                              'passage des 50 ft, demande (415 − 50)/(1,5 × 6 080) = 4,0 %, sans aucune marge. '
+                              'Comparez-la à la pente de montée du manuel.\n'
+                              '\n'
+                              'Avant le quiz, expliquez avec vos mots pourquoi une distance à 0 ft ne dépend pas de '
+                              'la ligne 2 000 ft, pourquoi les facteurs se multiplient et pourquoi une marge sur la '
+                              'TODA ne suffit pas à autoriser le décollage. Pour un vrai vol, n’utilisez que le '
+                              'manuel de votre avion.',
                    'content_en': 'Compare like with like: the take-off run with TORA (take-off run available), the '
                                  'take-off distance to 50 ft with TODA (take-off distance available), the landing '
                                  'distance with LDA (landing distance available). Example: 650 m required for a TODA '
@@ -288,15 +307,19 @@ def build():
                                  'shortfall looks small.\n'
                                  '\n'
                                  'Another runway, even if just as long, may have a different slope, wind or '
-                                 'obstacles: redo the calculation. Before the quiz, explain in your own words why a '
-                                 'distance at 0 ft does not depend on the 2,000 ft row, why factors multiply and why '
-                                 'a margin on TODA is not enough to authorise take-off. For a real flight, use only '
-                                 'your aircraft’s manual.\n'
+                                 'obstacles: redo the calculation. If your distance already includes a correction '
+                                 'that no longer applies, first divide by the old factor, then multiply by the new '
+                                 'one. Example: 570 m with × 0.95 for the headwind is 570/0.95 = 600 m in still air; '
+                                 'with × 1.10 for a tailwind, 660 m.\n'
                                  '\n'
-                                 '**Practice format:** 15 chapter MCQs, four choices and one correct answer. Subject '
-                                 '032 has 28 questions in 75 minutes in the cited EASA table. This chapter covers '
-                                 'only part of the subject and is not a full paper. EASA framework, including with '
-                                 'English or US/British units.',
+                                 '**High ground on the centreline:** the gradient needed is the height still to be '
+                                 'gained divided by the horizontal distance. A summit 415 ft above the runway, 1.5 '
+                                 'NM from the point where 50 ft is passed, requires (415 − 50)/(1.5 × 6,080) = 4.0%, '
+                                 'with no margin at all. Compare it with the climb gradient in the manual.\n'
+                                 '\n'
+                                 'Before the quiz, explain in your own words why a distance at 0 ft does not depend '
+                                 'on the 2,000 ft row, why factors multiply and why a margin on TODA is not enough '
+                                 'to authorise take-off. For a real flight, use only your aircraft’s manual.',
                    'difficulty': 'advanced',
                    'syllabus_reference': 'Appendix to AMC1 FCL.310; FCL.515(b); FCL.615(b) — 032',
                    'tags': ['CPL']}],
@@ -304,20 +327,20 @@ def build():
                     'concept_title': 'Lire les conditions',
                     'level': 3,
                     'question': 'À 0 ft d’altitude-pression, le manuel donne une distance de décollage jusqu’à 50 ft '
-                                'de 500 m par 10 °C et de 600 m par 30 °C. Quelle distance prévoyez-vous par 20 °C, '
+                                'de 500 m par 10 °C et de 600 m par 30 °C. Quelle distance prévoyez-vous par 14 °C, '
                                 'en interpolant ?',
                     'question_en': 'At a pressure altitude of 0 ft, the manual gives a take-off distance to 50 ft of '
-                                   '500 m at 10 °C and 600 m at 30 °C. What distance do you predict at 20 °C, by '
+                                   '500 m at 10 °C and 600 m at 30 °C. What distance do you predict at 14 °C, by '
                                    'interpolation?',
-                    'options': ['550 m', '500 m', '600 m', '650 m'],
-                    'options_en': ['550 m', '500 m', '600 m', '650 m'],
-                    'correct_answer': '550 m',
-                    'explanation': '20 °C est à mi-chemin entre 10 et 30 °C : 500 + 0,5 × (600 − 500) = 550 m. 500 '
-                                   'et 600 sont les valeurs du tableau, sans interpolation ; 650 ajoute la '
-                                   'demi-différence à 600 au lieu de 500.',
-                    'explanation_en': '20 °C is halfway between 10 and 30 °C: 500 + 0.5 × (600 − 500) = 550 m. 500 '
-                                      'and 600 are the table values, without interpolation; 650 adds half the '
-                                      'difference to 600 instead of 500.',
+                    'options': ['520 m', '504 m', '550 m', '580 m'],
+                    'options_en': ['520 m', '504 m', '550 m', '580 m'],
+                    'correct_answer': '520 m',
+                    'explanation': 'Fraction de température : (14 − 10)/(30 − 10) = 0,2 ; 500 + 0,2 × 100 = 520 m. '
+                                   '550 est la moyenne des deux cases, juste seulement à 20 °C ; 580 part de la '
+                                   'mauvaise extrémité (0,8 au lieu de 0,2) ; 504 ajoute 1 m par degré.',
+                    'explanation_en': 'Temperature fraction: (14 − 10)/(30 − 10) = 0.2; 500 + 0.2 × 100 = 520 m. 550 '
+                                      'is the average of the two cells, right only at 20 °C; 580 starts from the '
+                                      'wrong end (0.8 instead of 0.2); 504 adds 1 m per degree.',
                     'use_exercise_svg': False,
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:032'],
                     'practice_format': 'mcq',
@@ -331,19 +354,21 @@ def build():
                     'level': 3,
                     'question': 'À 2 000 ft d’altitude-pression, le manuel donne une distance de décollage jusqu’à '
                                 '50 ft de 650 m par 10 °C et de 780 m par 30 °C. Quelle distance prévoyez-vous par '
-                                '20 °C, en interpolant ?',
+                                '26 °C, en interpolant ?',
                     'question_en': 'At a pressure altitude of 2,000 ft, the manual gives a take-off distance to 50 '
-                                   'ft of 650 m at 10 °C and 780 m at 30 °C. What distance do you predict at 20 °C, '
+                                   'ft of 650 m at 10 °C and 780 m at 30 °C. What distance do you predict at 26 °C, '
                                    'by interpolation?',
-                    'options': ['650 m', '700 m', '780 m', '715 m'],
-                    'options_en': ['650 m', '700 m', '780 m', '715 m'],
-                    'correct_answer': '715 m',
-                    'explanation': '20 °C est à mi-chemin entre 10 et 30 °C : 650 + 0,5 × (780 − 650) = 715 m. 650 '
-                                   'et 780 sont les valeurs du tableau, sans interpolation ; 700 ajoute 50 m au lieu '
-                                   'de 65 m : à 2 000 ft, l’écart entre 10 et 30 °C est de 130 m, pas de 100 m.',
-                    'explanation_en': '20 °C is halfway between 10 and 30 °C: 650 + 0.5 × (780 − 650) = 715 m. 650 '
-                                      'and 780 are the table values, without interpolation; 700 adds 50 m instead of '
-                                      '65 m: at 2,000 ft, the difference between 10 and 30 °C is 130 m, not 100 m.',
+                    'options': ['676 m', '715 m', '730 m', '754 m'],
+                    'options_en': ['676 m', '715 m', '730 m', '754 m'],
+                    'correct_answer': '754 m',
+                    'explanation': 'Fraction de température : (26 − 10)/(30 − 10) = 0,8 ; 650 + 0,8 × 130 = 754 m. '
+                                   '715 est la moyenne des deux cases, juste seulement à 20 °C ; 676 part de la '
+                                   'mauvaise extrémité (0,2 au lieu de 0,8) ; 730 prend l’écart de la ligne 0 ft, '
+                                   '100 m, au lieu de 130 m.',
+                    'explanation_en': 'Temperature fraction: (26 − 10)/(30 − 10) = 0.8; 650 + 0.8 × 130 = 754 m. 715 '
+                                      'is the average of the two cells, right only at 20 °C; 676 starts from the '
+                                      'wrong end (0.2 instead of 0.8); 730 uses the difference of the 0 ft row, 100 '
+                                      'm, instead of 130 m.',
                     'use_exercise_svg': False,
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:032'],
                     'practice_format': 'mcq',
@@ -357,20 +382,20 @@ def build():
                     'level': 3,
                     'question': 'Distance de décollage jusqu’à 50 ft : à 0 ft d’altitude-pression, 500 m par 10 °C '
                                 'et 600 m par 30 °C ; à 2 000 ft, 650 m par 10 °C et 780 m par 30 °C. Quelle '
-                                'distance prévoyez-vous à 1 000 ft et 20 °C, en interpolant ?',
+                                'distance prévoyez-vous à 1 500 ft et 15 °C, en interpolant, au mètre le plus proche '
+                                '?',
                     'question_en': 'Take-off distance to 50 ft: at a pressure altitude of 0 ft, 500 m at 10 °C and '
                                    '600 m at 30 °C; at 2,000 ft, 650 m at 10 °C and 780 m at 30 °C. What distance do '
-                                   'you predict at 1,000 ft and 20 °C, by interpolation?',
-                    'options': ['715 m', '1 265 m', '632,5 m', '575 m'],
-                    'options_en': ['715 m', '1,265 m', '632.5 m', '575 m'],
-                    'correct_answer': '632,5 m',
-                    'explanation': 'Par 20 °C : 550 m à 0 ft et 715 m à 2 000 ft. 1 000 ft est à mi-chemin : 550 + '
-                                   '0,5 × (715 − 550) = 632,5 m. 715 oublie l’altitude, 575 oublie la température '
-                                   '(milieu de 500 et 650) et 1 265 additionne 550 et 715 sans diviser par deux.',
-                    'explanation_en': 'At 20 °C: 550 m at 0 ft and 715 m at 2,000 ft. 1,000 ft is halfway: 550 + 0.5 '
-                                      '× (715 − 550) = 632.5 m. 715 ignores the altitude, 575 ignores the '
-                                      'temperature (halfway between 500 and 650) and 1,265 adds 550 and 715 without '
-                                      'dividing by two.',
+                                   'you predict at 1,500 ft and 15 °C, by interpolation, to the nearest metre?',
+                    'options': ['683 m', '618 m', '643 m', '633 m'],
+                    'options_en': ['683 m', '618 m', '643 m', '633 m'],
+                    'correct_answer': '643 m',
+                    'explanation': 'Par 15 °C (fraction 0,25) : 525 m à 0 ft et 682,5 m à 2 000 ft. À 1 500 ft '
+                                   '(fraction 0,75) : 525 + 0,75 × 157,5 = 643 m. 683 s’arrête à la ligne 2 000 ft, '
+                                   '633 est la moyenne des quatre cases et 618 échange les deux fractions.',
+                    'explanation_en': 'At 15 °C (fraction 0.25): 525 m at 0 ft and 682.5 m at 2,000 ft. At 1,500 ft '
+                                      '(fraction 0.75): 525 + 0.75 × 157.5 = 643 m. 683 stops at the 2,000 ft row, '
+                                      '633 is the average of the four cells and 618 swaps the two fractions.',
                     'use_exercise_svg': False,
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:032'],
                     'practice_format': 'mcq',
@@ -382,28 +407,33 @@ def build():
                    {'concept_id': 'CPL_032_001_C02',
                     'concept_title': 'Interpoler dans deux directions',
                     'level': 3,
-                    'question': 'Le tableau de décollage du manuel s’arrête à 30 °C, sans autre indication. Il fait '
-                                '40 °C. Pouvez-vous en tirer votre distance de décollage ?',
-                    'question_en': 'The manual’s take-off table stops at 30 °C, with no further guidance. The '
-                                   'temperature is 40 °C. Can you work out your take-off distance from it?',
-                    'options': ['Oui, en prolongeant le tableau de 10 °C',
-                                'Non, car le tableau ne couvre pas 40 °C',
-                                'Oui, en ajoutant 10 % à la valeur de 30 °C',
-                                'Non, sauf si vous avez du vent de face'],
-                    'options_en': ['Yes, by extending the table by 10 °C',
-                                   'No, the table does not cover 40 °C',
-                                   'Yes, by adding 10% to the 30 °C value',
-                                   'No, unless you have a headwind'],
-                    'correct_answer': 'Non, car le tableau ne couvre pas 40 °C',
-                    'explanation': 'Au-delà de 30 °C, rien ne garantit que la distance augmente au même rythme, et '
-                                   'une marge de 10 % choisie au hasard n’est pas une donnée du constructeur. Le '
-                                   'vent de face raccourcit le décollage, mais ne dit pas de combien la chaleur '
-                                   'l’allonge. On attend une température plus basse, ou on cherche une donnée du '
-                                   'constructeur valable pour 40 °C.',
-                    'explanation_en': 'Beyond 30 °C, nothing guarantees that the distance keeps increasing at the '
-                                      'same rate, and an arbitrary 10% margin is not manufacturer’s data. A headwind '
-                                      'shortens the take-off, but does not tell you how much the heat lengthens it. '
-                                      'Wait for a lower temperature, or find manufacturer’s data valid for 40 °C.',
+                    'question': 'Le tableau de décollage du manuel va de 0 à 2 000 ft d’altitude-pression et de 10 à '
+                                '30 °C, sans autre méthode. Dans quel cas pouvez-vous y interpoler votre distance ? '
+                                'Prenez 30 ft par hPa.',
+                    'question_en': 'The manual’s take-off table runs from 0 to 2,000 ft of pressure altitude and '
+                                   'from 10 to 30 °C, with no other method. In which case can you interpolate your '
+                                   'distance from it? Use 30 ft per hPa.',
+                    'options': ['Terrain à 1 800 ft, QNH 1 003 hPa, 35 °C',
+                                'Terrain à 1 900 ft, QNH 1 023 hPa, 25 °C',
+                                'Terrain à 1 900 ft, QNH 1 003 hPa, 25 °C',
+                                'Terrain à 1 800 ft, QNH 1 023 hPa, 35 °C'],
+                    'options_en': ['Aerodrome at 1,800 ft, QNH 1,003 hPa, 35 °C',
+                                   'Aerodrome at 1,900 ft, QNH 1,023 hPa, 25 °C',
+                                   'Aerodrome at 1,900 ft, QNH 1,003 hPa, 25 °C',
+                                   'Aerodrome at 1,800 ft, QNH 1,023 hPa, 35 °C'],
+                    'correct_answer': 'Terrain à 1 900 ft, QNH 1 023 hPa, 25 °C',
+                    'explanation': 'Avec un QNH de 1 023 hPa, l’altitude-pression est de 1 900 − 10 × 30 = 1 600 ft '
+                                   ': ce point est dans le tableau, et 25 °C aussi. Avec 1 003 hPa, elle monte à 1 '
+                                   '900 + 300 = 2 200 ft, hors du tableau : c’est l’erreur de celui qui lit '
+                                   'l’altitude du terrain ou inverse la correction. À 35 °C, on sort par la '
+                                   'température, quelle que soit l’altitude : rien ne garantit que la distance '
+                                   'augmente au même rythme au-delà de 30 °C.',
+                    'explanation_en': 'With a QNH of 1,023 hPa, pressure altitude is 1,900 − 10 × 30 = 1,600 ft: '
+                                      'this point is inside the table, and so is 25 °C. With 1,003 hPa, it rises to '
+                                      '1,900 + 300 = 2,200 ft, outside the table: this is the error of reading the '
+                                      'aerodrome elevation or reversing the correction. At 35 °C, the temperature is '
+                                      'outside the table, whatever the altitude: nothing guarantees that the '
+                                      'distance keeps increasing at the same rate beyond 30 °C.',
                     'use_exercise_svg': False,
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:032'],
                     'practice_format': 'mcq',
@@ -415,27 +445,27 @@ def build():
                    {'concept_id': 'CPL_032_001_C01',
                     'concept_title': 'Lire les conditions',
                     'level': 3,
-                    'question': 'Le manuel donne 620 m de roulement au décollage. Vous cherchez la distance jusqu’à '
-                                '50 ft. Que vous manque-t-il ?',
-                    'question_en': 'The manual gives a take-off ground roll of 620 m. You need the distance to 50 '
-                                   'ft. What is missing?',
-                    'options': ['La distance parcourue en l’air après l’envol',
-                                'La conversion des 620 m en pieds',
-                                'La hauteur de 50 ft, à ajouter aux 620 m',
-                                'La distance disponible sur la piste'],
-                    'options_en': ['The distance covered in the air after lift-off',
-                                   'The conversion of the 620 m into feet',
-                                   'The 50 ft height, to be added to the 620 m',
-                                   'The distance available on the runway'],
-                    'correct_answer': 'La distance parcourue en l’air après l’envol',
-                    'explanation': 'Le roulement s’arrête à l’envol ; la distance jusqu’à 50 ft comprend aussi le '
-                                   'trajet en l’air, que seul le manuel donne. 50 ft est une hauteur, pas une '
-                                   'distance à ajouter. Changer d’unité n’apporte rien, et la distance disponible ne '
-                                   'sert qu’ensuite, pour comparer.',
+                    'question': 'Le manuel donne 620 m de roulement au décollage et 930 m de distance jusqu’à 50 ft. '
+                                'À quoi correspondent les 310 m d’écart ?',
+                    'question_en': 'The manual gives a take-off ground roll of 620 m and a distance to 50 ft of 930 '
+                                   'm. What do the 310 m in between correspond to?',
+                    'options': ['Au trajet en l’air, de l’envol au passage des 50 ft',
+                                'À l’accélération, du lâcher des freins à la rotation',
+                                'À l’arrêt de l’avion, après une panne avant l’envol',
+                                'À la marge réglementaire, ajoutée par le manuel'],
+                    'options_en': ['To the airborne segment, from lift-off to 50 ft',
+                                   'To the acceleration, from brake release to rotation',
+                                   'To stopping the aircraft, after a failure before lift-off',
+                                   'To the regulatory margin, added by the manual'],
+                    'correct_answer': 'Au trajet en l’air, de l’envol au passage des 50 ft',
+                    'explanation': 'Le roulement s’arrête à l’envol ; la distance jusqu’à 50 ft comprend en plus le '
+                                   'trajet en l’air. L’accélération au sol fait déjà partie des 620 m. L’arrêt après '
+                                   'une panne relève de l’accélération-arrêt, une autre distance. Les facteurs '
+                                   'réglementaires s’appliquent ensuite, au résultat du tableau.',
                     'explanation_en': 'The ground roll ends at lift-off; the distance to 50 ft also includes the '
-                                      'airborne segment, which only the manual gives. 50 ft is a height, not a '
-                                      'distance to add. Changing units adds nothing, and the distance available is '
-                                      'only needed afterwards, for comparison.',
+                                      'airborne segment. Acceleration on the ground is already part of the 620 m. '
+                                      'Stopping after a failure belongs to the accelerate-stop distance, which is '
+                                      'another one. Regulatory factors are applied afterwards, to the table result.',
                     'use_exercise_svg': False,
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:032'],
                     'practice_format': 'mcq',
@@ -453,15 +483,16 @@ def build():
                     'question_en': 'Your calculation gives 606 m on a paved runway. On dry grass, the manual '
                                    'requires multiplying by 1.20, then rounding up to the next metre. What distance '
                                    'do you use on grass?',
-                    'options': ['727 m', '626 m', '505 m', '728 m'],
-                    'options_en': ['727 m', '626 m', '505 m', '728 m'],
+                    'options': ['727 m', '757 m', '758 m', '728 m'],
+                    'options_en': ['727 m', '757 m', '758 m', '728 m'],
                     'correct_answer': '728 m',
-                    'explanation': '606 × 1,20 = 727,2 m, soit 728 m au mètre supérieur. 727 arrondit au plus '
-                                   'proche, 626 ajoute 20 m au lieu de 20 % et 505 divise au lieu de multiplier. '
-                                   'Gardez les décimales jusqu’à la fin.',
-                    'explanation_en': '606 × 1.20 = 727.2 m, i.e. 728 m rounded up. 727 rounds to nearest, 626 adds '
-                                      '20 m instead of 20% and 505 divides instead of multiplying. Keep the decimals '
-                                      'until the end.',
+                    'explanation': '606 × 1,20 = 727,2 m, soit 728 m au mètre supérieur. 727 arrondit au plus proche '
+                                   ': la distance serait trop courte de 0,2 m. 757 et 758 viennent de 606/0,80 = '
+                                   '757,5 : diviser par 0,80 n’est pas ajouter 20 %. Gardez les décimales jusqu’à la '
+                                   'fin.',
+                    'explanation_en': '606 × 1.20 = 727.2 m, i.e. 728 m rounded up. 727 rounds to nearest: the '
+                                      'distance would be 0.2 m too short. 757 and 758 come from 606/0.80 = 757.5: '
+                                      'dividing by 0.80 is not adding 20%. Keep the decimals until the end.',
                     'use_exercise_svg': False,
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:032'],
                     'practice_format': 'mcq',
@@ -473,19 +504,19 @@ def build():
                    {'concept_id': 'CPL_032_001_C03',
                     'concept_title': 'Appliquer les corrections',
                     'level': 3,
-                    'question': 'Vous devez multiplier une distance par 1,08, puis par 1,12. Quel facteur unique '
+                    'question': 'Vous devez multiplier une distance par 1,15, puis par 1,20. Quel facteur unique '
                                 'donne le même résultat ?',
-                    'question_en': 'You must multiply a distance by 1.08, then by 1.12. Which single factor gives '
+                    'question_en': 'You must multiply a distance by 1.15, then by 1.20. Which single factor gives '
                                    'the same result?',
-                    'options': ['1,04', '2,20', '1,2096', '1,20'],
-                    'options_en': ['1.04', '2.20', '1.2096', '1.20'],
-                    'correct_answer': '1,2096',
-                    'explanation': '1,08 × 1,12 = 1,2096. 1,20 additionne les majorations (8 % + 12 %) et oublie que '
-                                   'la seconde s’applique à une distance déjà augmentée ; 1,04 les soustrait (12 % − '
-                                   '8 %) ; 2,20 additionne les deux facteurs.',
-                    'explanation_en': '1.08 × 1.12 = 1.2096. 1.20 adds the increases (8% + 12%) and forgets that the '
-                                      'second applies to a distance already increased; 1.04 subtracts them (12% − '
-                                      '8%); 2.20 adds the two factors.',
+                    'options': ['1,05', '1,18', '1,38', '1,35'],
+                    'options_en': ['1.05', '1.18', '1.38', '1.35'],
+                    'correct_answer': '1,38',
+                    'explanation': '1,15 × 1,20 = 1,38. 1,35 additionne les majorations (15 % + 20 %) et oublie que '
+                                   'la seconde s’applique à une distance déjà augmentée ; 1,05 les soustrait (20 % − '
+                                   '15 %) ; 1,18 est à peu près la moyenne des deux facteurs.',
+                    'explanation_en': '1.15 × 1.20 = 1.38. 1.35 adds the increases (15% + 20%) and forgets that the '
+                                      'second applies to a distance already increased; 1.05 subtracts them (20% − '
+                                      '15%); 1.18 is roughly the average of the two factors.',
                     'use_exercise_svg': False,
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:032'],
                     'practice_format': 'mcq',
@@ -503,13 +534,17 @@ def build():
                     'question_en': 'Your distance of 810 m already includes the surface correction (× 1.12). It '
                                    'still has to be multiplied by 1.08, then rounded up to the next metre. What '
                                    'distance do you get?',
-                    'options': ['874 m', '875 m', '980 m', '908 m'],
-                    'options_en': ['874 m', '875 m', '980 m', '908 m'],
+                    'options': ['874 m', '875 m', '980 m', '979 m'],
+                    'options_en': ['874 m', '875 m', '980 m', '979 m'],
                     'correct_answer': '875 m',
-                    'explanation': '810 × 1,08 = 874,8, soit 875 m. 874 arrondit vers le bas, 980 applique une '
-                                   'seconde fois la correction de surface et 908 applique 1,12 au lieu de 1,08.',
-                    'explanation_en': '810 × 1.08 = 874.8, i.e. 875 m. 874 rounds down, 980 applies the surface '
-                                      'correction a second time and 908 applies 1.12 instead of 1.08.',
+                    'explanation': '810 × 1,08 = 874,8, soit 875 m au mètre supérieur. 874 coupe les décimales, ce '
+                                   'qui raccourcit la distance nécessaire. 979 et 980 viennent de 810 × 1,12 × 1,08 '
+                                   '= 979,8 : la correction de surface est alors comptée deux fois, puisque les 810 '
+                                   'm la comprennent déjà.',
+                    'explanation_en': '810 × 1.08 = 874.8, i.e. 875 m rounded up. 874 drops the decimals, which '
+                                      'shortens the distance required. 979 and 980 come from 810 × 1.12 × 1.08 = '
+                                      '979.8: the surface correction is then counted twice, since the 810 m already '
+                                      'includes it.',
                     'use_exercise_svg': False,
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:032'],
                     'practice_format': 'mcq',
@@ -529,18 +564,19 @@ def build():
                                    '720 m at 25 °C; at 2,000 ft, 800 m and 960 m. You depart at 1,500 ft and 10 °C: '
                                    'interpolate, multiply by 1.12, then round up to the next metre. The take-off '
                                    'distance available (TODA) is 900 m. What is your margin?',
-                    'options': ['18 m', '37 m', '112 m', '−18 m'],
-                    'options_en': ['18 m', '37 m', '112 m', '−18 m'],
+                    'options': ['18 m', '37 m', '112 m', '62 m'],
+                    'options_en': ['18 m', '37 m', '112 m', '62 m'],
                     'correct_answer': '18 m',
                     'explanation': 'À 10 °C, on est au quart de l’intervalle de température : 630 m à 0 ft et 840 m '
                                    'à 2 000 ft. À 1 500 ft, aux trois quarts de l’intervalle d’altitude : 787,5 m. × '
                                    '1,12 = 882 m, donc 900 − 882 = 18 m de marge. 37 vient de la moyenne des quatre '
-                                   'cases, 112 oublie le facteur 1,12 et −18 inverse la soustraction.',
+                                   'cases, 112 oublie le facteur 1,12 et 62 échange les deux fractions (747,5 × 1,12 '
+                                   '= 837,2, soit 838 m).',
                     'explanation_en': '10 °C is a quarter of the way through the temperature interval: 630 m at 0 ft '
                                       'and 840 m at 2,000 ft. 1,500 ft is three quarters of the way through the '
                                       'altitude interval: 787.5 m. × 1.12 = 882 m, so 900 − 882 = 18 m margin. 37 '
-                                      'comes from averaging the four cells, 112 omits the 1.12 factor and −18 '
-                                      'reverses the subtraction.',
+                                      'comes from averaging the four cells, 112 omits the 1.12 factor and 62 swaps '
+                                      'the two fractions (747.5 × 1.12 = 837.2, i.e. 838 m).',
                     'use_exercise_svg': True,
                     'exercise_illustration': '/illustrations/cpl-032-001-table.svg',
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:032'],
@@ -581,27 +617,25 @@ def build():
                    {'concept_id': 'CPL_032_001_C04',
                     'concept_title': 'Comparer et décider',
                     'level': 3,
-                    'question': 'Votre distance de décollage jusqu’à 50 ft tient dans la TODA, mais un relief se '
-                                'trouve dans l’axe, à 2 km de la piste. Comment savoir si vous le franchirez ?',
-                    'question_en': 'Your take-off distance to 50 ft fits within TODA, but there is high ground on '
-                                   'the extended centreline, 2 km from the runway. How do you find out whether you '
-                                   'will clear it?',
-                    'options': ['En vérifiant que la marge sur la TODA est positive',
-                                'En vérifiant que vous décollez face au vent',
-                                'En calculant la pente de montée après 50 ft',
-                                'En atteignant 50 ft avant le bout de la piste'],
-                    'options_en': ['By checking that the margin on TODA is positive',
-                                   'By checking that you take off into wind',
-                                   'By calculating the climb gradient after 50 ft',
-                                   'By reaching 50 ft before the end of the runway'],
-                    'correct_answer': 'En calculant la pente de montée après 50 ft',
-                    'explanation': 'Atteindre 50 ft ne dit rien de la suite : pour passer un relief à 2 km, il faut '
-                                   'comparer la pente de montée de l’avion à celle que ce relief impose. Une marge '
-                                   'sur la TODA ou un vent de face aident, mais ne remplacent pas ce calcul.',
-                    'explanation_en': 'Reaching 50 ft says nothing about what follows: to clear high ground 2 km '
-                                      'away, the aircraft’s climb gradient must be compared with the one the terrain '
-                                      'requires. A margin on TODA or a headwind helps, but does not replace this '
-                                      'calculation.',
+                    'question': 'Un relief se trouve dans l’axe de la piste, à 2 NM du point où l’avion passe 50 ft. '
+                                'Son sommet est à 658 ft au-dessus de la piste. Quelle pente de montée faut-il pour '
+                                'arriver juste à cette hauteur, sans marge (1 NM = 6 080 ft) ?',
+                    'question_en': 'High ground lies on the extended centreline, 2 NM from the point where the '
+                                   'aircraft passes 50 ft. Its top is 658 ft above the runway. What climb gradient '
+                                   'is needed to just reach that height, with no margin (1 NM = 6,080 ft)?',
+                    'options': ['5,4 %', '5,8 %', '5,0 %', '10,0 %'],
+                    'options_en': ['5.4%', '5.8%', '5.0%', '10.0%'],
+                    'correct_answer': '5,0 %',
+                    'explanation': 'Il reste 658 − 50 = 608 ft à gagner sur 2 × 6 080 = 12 160 ft : 608/12 160 = 5,0 '
+                                   '%. 5,4 % oublie les 50 ft déjà gagnés, 5,8 % les ajoute au lieu de les '
+                                   'retrancher et 10,0 % ne compte qu’un seul mille. Passer 50 ft dans la TODA ne '
+                                   'dit rien de cette pente : il faut la comparer à celle du manuel, puis garder une '
+                                   'marge.',
+                    'explanation_en': '658 − 50 = 608 ft remains to be gained over 2 × 6,080 = 12,160 ft: 608/12,160 '
+                                      '= 5.0%. 5.4% forgets the 50 ft already gained, 5.8% adds it instead of '
+                                      'subtracting it and 10.0% counts a single mile. Passing 50 ft within TODA says '
+                                      'nothing about this gradient: compare it with the one in the manual, then keep '
+                                      'a margin.',
                     'use_exercise_svg': False,
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:032'],
                     'practice_format': 'mcq',
@@ -613,26 +647,29 @@ def build():
                    {'concept_id': 'CPL_032_001_C01',
                     'concept_title': 'Lire les conditions',
                     'level': 3,
-                    'question': 'Avec quelles données lit-on correctement le tableau de décollage du manuel ?',
-                    'question_en': 'Which data let you read the manual’s take-off table correctly?',
-                    'options': ['Masse à vide, configuration, altitude-pression, température, vent et piste',
-                                'Masse au décollage, configuration, altitude-pression, température, vent et piste',
-                                'Masse au décollage, configuration, altitude-pression, température et QNH',
-                                'Masse au décollage, configuration, altitude AMSL, température, vent et piste'],
-                    'options_en': ['Empty mass, configuration, pressure altitude, temperature, wind and runway',
-                                   'Take-off mass, configuration, pressure altitude, temperature, wind and runway',
-                                   'Take-off mass, configuration, pressure altitude, temperature and QNH',
-                                   'Take-off mass, configuration, AMSL altitude, temperature, wind and runway'],
-                    'correct_answer': 'Masse au décollage, configuration, altitude-pression, température, vent et '
-                                      'piste',
-                    'explanation': 'On utilise la masse au décollage, pas la masse à vide, et l’altitude-pression, '
-                                   'qui diffère de l’altitude AMSL dès que le QNH n’est pas 1013 hPa. Sans le vent '
-                                   'ni la piste (surface, pente), la distance lue n’est pas celle de votre décollage '
-                                   '; le QNH sert seulement à trouver l’altitude-pression.',
-                    'explanation_en': 'Use take-off mass, not empty mass, and pressure altitude, which differs from '
-                                      'AMSL altitude whenever QNH is not 1013 hPa. Without the wind and the runway '
-                                      '(surface, slope), the distance read is not that of your take-off; QNH only '
-                                      'serves to find pressure altitude.',
+                    'question': 'Vous cherchez la distance de décollage du jour dans le tableau du manuel. Avec '
+                                'quelle masse et quelle altitude y entrez-vous ?',
+                    'question_en': 'You are looking up today’s take-off distance in the manual’s table. Which mass '
+                                   'and which altitude do you use to enter it?',
+                    'options': ['Masse maximale certifiée et altitude-pression',
+                                'Masse prévue au décollage et altitude-pression',
+                                'Masse prévue au décollage et altitude AMSL',
+                                'Masse maximale certifiée et altitude AMSL'],
+                    'options_en': ['Maximum certificated mass and pressure altitude',
+                                   'Planned take-off mass and pressure altitude',
+                                   'Planned take-off mass and AMSL altitude',
+                                   'Maximum certificated mass and AMSL altitude'],
+                    'correct_answer': 'Masse prévue au décollage et altitude-pression',
+                    'explanation': 'Le tableau donne la distance pour une masse et une altitude-pression. On prend '
+                                   'la masse réelle du jour : la masse maximale donnerait une autre distance, plus '
+                                   'longue. L’altitude AMSL, au-dessus du niveau de la mer, diffère de '
+                                   'l’altitude-pression dès que le QNH n’est pas de 1 013 hPa. Il faut encore la '
+                                   'température, le vent, la configuration et l’état de la piste.',
+                    'explanation_en': 'The table gives the distance for a mass and a pressure altitude. Use the '
+                                      'actual mass of the day: the maximum mass would give another, longer distance. '
+                                      'AMSL altitude, above mean sea level, differs from pressure altitude whenever '
+                                      'QNH is not 1,013 hPa. You also need the temperature, the wind, the '
+                                      'configuration and the runway condition.',
                     'use_exercise_svg': False,
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:032'],
                     'practice_format': 'mcq',
@@ -697,25 +734,24 @@ def build():
                    {'concept_id': 'CPL_032_001_C04',
                     'concept_title': 'Comparer et décider',
                     'level': 3,
-                    'question': 'Au roulage, le contrôle vous attribue une autre piste, de même longueur. Que '
-                                'faites-vous de votre calcul de décollage ?',
-                    'question_en': 'While taxiing, ATC assigns you a different runway of the same length. What do '
-                                   'you do with your take-off calculation?',
-                    'options': ['Vous le gardez : seul le numéro de piste est à corriger',
-                                'Vous le gardez : la longueur et la masse sont les mêmes',
-                                'Vous le refaites : vent, pente ou obstacles peuvent différer',
-                                'Vous le refaites seulement si la masse a changé au roulage'],
-                    'options_en': ['Keep it: only the runway number needs correcting',
-                                   'Keep it: the length and the mass are the same',
-                                   'Redo it: wind, slope or obstacles may differ',
-                                   'Redo it only if the mass has changed while taxiing'],
-                    'correct_answer': 'Vous le refaites : vent, pente ou obstacles peuvent différer',
-                    'explanation': 'À longueur égale, l’autre piste peut avoir un vent arrière, une pente montante, '
-                                   'une autre surface ou un relief dans l’axe : l’ancien résultat ne vaut plus. La '
-                                   'masse et la longueur ne sont que deux des données du calcul.',
-                    'explanation_en': 'For the same length, the other runway may have a tailwind, an upslope, a '
-                                      'different surface or high ground on the centreline: the old result no longer '
-                                      'applies. Mass and length are only two of the inputs.',
+                    'question': 'Votre distance de 630 m comprend déjà la correction du manuel pour 10 kt de vent de '
+                                'face (× 0,90). Au roulage, vous recevez une autre piste, identique, mais avec 4 kt '
+                                'de vent arrière (× 1,20 selon le manuel). Quelle est la nouvelle distance ?',
+                    'question_en': 'Your distance of 630 m already includes the manual’s correction for a 10 kt '
+                                   'headwind (× 0.90). While taxiing, you are given another runway, identical but '
+                                   'with a 4 kt tailwind (× 1.20 according to the manual). What is the new distance?',
+                    'options': ['756 m', '700 m', '840 m', '819 m'],
+                    'options_en': ['756 m', '700 m', '840 m', '819 m'],
+                    'correct_answer': '840 m',
+                    'explanation': 'Il faut d’abord retirer l’ancienne correction : 630/0,90 = 700 m sans vent. Puis '
+                                   'on applique la nouvelle : 700 × 1,20 = 840 m. 756 multiplie les 630 m par 1,20 '
+                                   'et garde donc le vent de face, 700 s’arrête à la distance sans vent et 819 '
+                                   'ajoute 30 % aux 630 m. À longueur de piste égale, il manque peut-être déjà de la '
+                                   'place.',
+                    'explanation_en': 'First remove the old correction: 630/0.90 = 700 m in still air. Then apply '
+                                      'the new one: 700 × 1.20 = 840 m. 756 multiplies the 630 m by 1.20 and so '
+                                      'keeps the headwind, 700 stops at the still-air distance and 819 adds 30% to '
+                                      'the 630 m. With the same runway length, you may already be short of space.',
                     'use_exercise_svg': False,
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:032'],
                     'practice_format': 'mcq',

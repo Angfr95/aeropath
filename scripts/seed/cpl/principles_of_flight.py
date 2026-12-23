@@ -41,10 +41,10 @@ def build():
                   'illustration': {'src': '/illustrations/cpl-081-001.svg',
                                    'title': 'L’inclinaison et la masse font monter Vs',
                                    'title_en': 'Bank and mass both raise Vs',
-                                   'subtitle': 'Virage en palier : la vitesse de décrochage suit la racine de '
-                                               'la charge.',
-                                   'subtitle_en': 'Level turn: the stalling speed follows the square root of '
-                                                  'the load.',
+                                   'subtitle': 'Virage en palier : la vitesse de décrochage suit la racine de la '
+                                               'charge.',
+                                   'subtitle_en': 'Level turn: the stalling speed follows the square root of the '
+                                                  'load.',
                                    'alt': 'Vitesses de décrochage en virage en palier : 58, 61,8 et 71 kt à 1 '
                                           '100 kg pour 0, 28 et 48° d’inclinaison ; 60,8, 64,8 et 74,5 kt à 1 '
                                           '210 kg.',
@@ -80,14 +80,16 @@ def build():
                   {'concept_id': 'CPL_081_001_C02',
                    'title': 'Relier charge et décrochage',
                    'title_en': 'Relate load to stall',
-                   'content': 'L’aile décroche quand elle atteint l’incidence critique, quelle que soit la '
-                              'vitesse. Plus elle doit porter, plus elle atteint cette incidence tôt. À masse et '
-                              'configuration égales, Vs,n = Vs,1 × √n, où Vs,1 est la vitesse de décrochage à 1 '
-                              'g, en palier et ailes horizontales. Si Vs,1 = 60 kt, elle devient 73,5 kt à n = '
-                              '1,5. Retenez la racine : 50 % de charge en plus n’augmentent Vs que de 22 %. En '
-                              'virage serré ou en ressource, l’avion peut donc décrocher bien au-dessus de sa Vs '
-                              'à 1 g : c’est le décrochage sous facteur de charge.',
-                   'content_en': 'The wing stalls when it reaches the critical angle of attack, whatever the '
+                   'content': 'L’incidence, ou angle d’attaque, est l’angle entre la corde de l’aile et l’air '
+                              'qui arrive. L’aile décroche quand elle atteint l’incidence critique, quelle que '
+                              'soit la vitesse. Plus elle doit porter, plus elle atteint cette incidence tôt. À '
+                              'masse et configuration égales, Vs,n = Vs,1 × √n, où Vs,1 est la vitesse de '
+                              'décrochage à 1 g, en palier et ailes horizontales. Si Vs,1 = 60 kt, elle devient '
+                              '73,5 kt à n = 1,5. Retenez la racine : 50 % de charge en plus n’augmentent Vs que '
+                              'de 22 %. En virage serré ou en ressource, l’avion peut donc décrocher bien '
+                              'au-dessus de sa Vs à 1 g : c’est le décrochage sous facteur de charge.',
+                   'content_en': 'The angle of attack is the angle between the wing chord and the oncoming air. '
+                                 'The wing stalls when it reaches the critical angle of attack, whatever the '
                                  'speed. The more it has to carry, the sooner it reaches this angle. At equal '
                                  'mass and configuration, Vs,n = Vs,1 × √n, where Vs,1 is the stall speed at 1 '
                                  'g, in level flight with wings level. If Vs,1 = 60 kt, it becomes 73.5 kt at n '
@@ -176,12 +178,7 @@ def build():
                               'l’avion dérape, l’aile basse décroche la première et la vrille commence, trop bas '
                               'pour en sortir. Si vous dépassez l’axe, remettez les gaz au lieu de serrer. En '
                               'cas de décrochage, réduisez d’abord l’incidence ; les ailes à plat et la '
-                              'puissance viennent ensuite, dans l’ordre de votre manuel.\n'
-                              '\n'
-                              '**Format de travail :** 15 QCM de chapitre, quatre choix et une réponse correcte. '
-                              'La matière 081 comporte 37 questions en 75 minutes dans le tableau EASA cité. Ce '
-                              'chapitre ne couvre qu’une partie de la matière ; il ne constitue pas une épreuve '
-                              'complète. Cadre EASA, même en anglais ou avec les unités US/britanniques.',
+                              'puissance viennent ensuite, dans l’ordre de votre manuel.',
                    'content_en': 'The more you bank in level flight, the more lift is needed, and the more '
                                  'induced drag increases. Without more power, speed falls while Vs rises: the '
                                  'margin shrinks from both sides. The classic trap is a turn to final that is '
@@ -189,12 +186,7 @@ def build():
                                  'aircraft skids, the lower wing stalls first and the spin begins, too low to '
                                  'recover. If you overshoot the centreline, go around instead of tightening. If '
                                  'you stall, reduce the angle of attack first; levelling the wings and adding '
-                                 'power come next, in the order given in your manual.\n'
-                                 '\n'
-                                 '**Practice format:** 15 chapter MCQs, four choices and one correct answer. '
-                                 'Subject 081 has 37 questions in 75 minutes in the cited EASA table. This '
-                                 'chapter covers only part of the subject and is not a full paper. EASA '
-                                 'framework, including with English or US/British units.',
+                                 'power come next, in the order given in your manual.',
                    'difficulty': 'advanced',
                    'syllabus_reference': 'Appendix to AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081',
                    'tags': ['CPL']}],
@@ -296,24 +288,51 @@ def build():
                                 'pour que cette formule soit juste ?',
                     'question_en': 'You calculate the load factor in a turn with n = 1/cos φ. What is needed for '
                                    'this formula to be correct?',
-                    'options': ['Que la vitesse reste supérieure à VA',
-                                'Que le virage soit coordonné et en palier',
-                                'Que l’avion soit à sa masse de référence',
-                                'Que le virage soit fait au taux standard'],
-                    'options_en': ['The speed must stay above VA',
-                                   'The turn must be coordinated and level',
-                                   'The aircraft must be at its reference mass',
-                                   'The turn must be flown at rate one'],
-                    'correct_answer': 'Que le virage soit coordonné et en palier',
+                    'options': ['Virage au taux standard, à la masse de référence',
+                                'Virage coordonné, en palier',
+                                'Virage au taux standard, en palier',
+                                'Virage coordonné, à la masse de référence'],
+                    'options_en': ['Turn at rate one, at the reference mass',
+                                   'Coordinated turn, in level flight',
+                                   'Turn at rate one, in level flight',
+                                   'Coordinated turn, at the reference mass'],
+                    'correct_answer': 'Virage coordonné, en palier',
                     'explanation': 'En palier et sans dérapage, la composante verticale de la portance équilibre '
-                                   'le poids : L cos φ = W, donc n = L/W = 1/cos φ. Ni la vitesse, ni la masse, '
-                                   'ni le taux de virage n’apparaissent. En ressource, la trajectoire se courbe '
-                                   'vers le haut ; en dérapage, d’autres forces s’ajoutent : l’inclinaison ne '
-                                   'suffit plus pour connaître n.',
+                                   'le poids : L cos φ = W, donc n = L/W = 1/cos φ. Ni la masse, ni le taux de '
+                                   'virage n’apparaissent dans la formule. En ressource, la trajectoire se '
+                                   'courbe vers le haut ; en dérapage, d’autres forces s’ajoutent : '
+                                   'l’inclinaison ne suffit plus pour connaître n.',
                     'explanation_en': 'In level flight without skidding, the vertical component of lift balances '
-                                      'the weight: L cos φ = W, so n = L/W = 1/cos φ. Neither speed, mass nor '
-                                      'rate of turn appears. In a pull-up, the flight path curves upwards; in a '
-                                      'skid, other forces are added: bank is no longer enough to know n.',
+                                      'the weight: L cos φ = W, so n = L/W = 1/cos φ. Neither mass nor rate of '
+                                      'turn appears in the formula. In a pull-up, the flight path curves '
+                                      'upwards; in a skid, other forces are added: bank is no longer enough to '
+                                      'know n.',
+                    'use_exercise_svg': False,
+                    'tags': ['CPL', 'exam-mcq', 'exam-subject:081'],
+                    'practice_format': 'mcq',
+                    'source_references': ['https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?page=8',
+                                          'https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=ppl&page=67',
+                                          'https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight'],
+                    'syllabus_reference': 'Appendix to AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 081'},
+                   {'concept_id': 'CPL_081_001_C02',
+                    'concept_title': 'Relier charge et décrochage',
+                    'level': 3,
+                    'question': 'À 1 g, votre avion décroche à 52 kt. À la même masse et dans la même '
+                                'configuration, à quelle vitesse décroche-t-il sous un facteur de charge de 1,8 '
+                                '?',
+                    'question_en': 'At 1 g, your aircraft stalls at 52 kt. At the same mass and in the same '
+                                   'configuration, at what speed does it stall at a load factor of 1.8?',
+                    'options': ['69,8 kt', '93,6 kt', '38,8 kt', '72,8 kt'],
+                    'options_en': ['69.8 kt', '93.6 kt', '38.8 kt', '72.8 kt'],
+                    'correct_answer': '69,8 kt',
+                    'explanation': 'La vitesse de décrochage varie comme la racine du facteur de charge : 52 × '
+                                   '√1,8 = 69,8 kt. 93,6 multiplie par 1,8 sans prendre la racine, 38,8 divise '
+                                   'par la racine au lieu de multiplier et 72,8 prend la moitié de '
+                                   'l’augmentation (× 1,4), ce qui n’est pas une racine.',
+                    'explanation_en': 'Stall speed varies with the square root of the load factor: 52 × √1.8 = '
+                                      '69.8 kt. 93.6 multiplies by 1.8 without taking the root, 38.8 divides by '
+                                      'the root instead of multiplying and 72.8 takes half of the increase (× '
+                                      '1.4), which is not a root.',
                     'use_exercise_svg': False,
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:081'],
                     'practice_format': 'mcq',
@@ -325,49 +344,22 @@ def build():
                     'concept_title': 'Relier charge et décrochage',
                     'level': 3,
                     'question': 'À 1 g, votre avion décroche à 50 kt. À la même masse et dans la même '
-                                'configuration, à quelle vitesse décroche-t-il sous un facteur de charge de 2 ?',
+                                'configuration, à quelle vitesse décroche-t-il en virage en palier, coordonné et '
+                                'stabilisé, à 45° d’inclinaison (cos 45° ≈ 0,707) ?',
                     'question_en': 'At 1 g, your aircraft stalls at 50 kt. At the same mass and in the same '
-                                   'configuration, at what speed does it stall at a load factor of 2?',
-                    'options': ['70,7 kt', '100 kt', '25 kt', '50 kt'],
-                    'options_en': ['70.7 kt', '100 kt', '25 kt', '50 kt'],
-                    'correct_answer': '70,7 kt',
-                    'explanation': 'La vitesse de décrochage varie comme la racine du facteur de charge : 50 × '
-                                   '√2 = 70,7 kt. 100 multiplie par 2 sans prendre la racine, 25 divise au lieu '
-                                   'de multiplier et 50 oublie la charge.\n'
-                                   '\n'
-                                   '![CPL_081_001](/illustrations/cpl-081-001.svg)',
-                    'explanation_en': 'Stall speed varies with the square root of the load factor: 50 × √2 = '
-                                      '70.7 kt. 100 multiplies by 2 without taking the root, 25 divides instead '
-                                      'of multiplying and 50 ignores the load.\n'
-                                      '\n'
-                                      '![CPL_081_001](/illustrations/en/cpl-081-001.svg)',
-                    'use_exercise_svg': False,
-                    'tags': ['CPL', 'exam-mcq', 'exam-subject:081'],
-                    'practice_format': 'mcq',
-                    'source_references': ['https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?page=8',
-                                          'https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=ppl&page=67',
-                                          'https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight'],
-                    'syllabus_reference': 'Appendix to AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 081'},
-                   {'concept_id': 'CPL_081_001_C02',
-                    'concept_title': 'Relier charge et décrochage',
-                    'level': 3,
-                    'question': 'À 1 g, votre avion décroche à 50 kt. À la même masse et dans la même '
-                                'configuration, à quelle vitesse décroche-t-il à n = 1,414 ?',
-                    'question_en': 'At 1 g, your aircraft stalls at 50 kt. At the same mass and in the same '
-                                   'configuration, at what speed does it stall at n = 1.414?',
-                    'options': ['70,7 kt', '35,4 kt', '100 kt', '59,5 kt'],
-                    'options_en': ['70.7 kt', '35.4 kt', '100 kt', '59.5 kt'],
+                                   'configuration, at what speed does it stall in a steady coordinated level '
+                                   'turn at 45° of bank (cos 45° ≈ 0.707)?',
+                    'options': ['70,7 kt', '35,4 kt', '42,0 kt', '59,5 kt'],
+                    'options_en': ['70.7 kt', '35.4 kt', '42.0 kt', '59.5 kt'],
                     'correct_answer': '59,5 kt',
-                    'explanation': 'Vs varie comme la racine de n : 50 × √1,414 ≈ 59,5 kt. 70,7 multiplie par '
-                                   '1,414 sans prendre la racine, 35,4 divise par 1,414 et 100 élève 1,414 au '
-                                   'carré.\n'
-                                   '\n'
-                                   '![CPL_081_001](/illustrations/cpl-081-001.svg)',
-                    'explanation_en': 'Vs varies with the square root of n: 50 × √1.414 ≈ 59.5 kt. 70.7 '
-                                      'multiplies by 1.414 without taking the root, 35.4 divides by 1.414 and '
-                                      '100 squares 1.414.\n'
-                                      '\n'
-                                      '![CPL_081_001](/illustrations/en/cpl-081-001.svg)',
+                    'explanation': 'n = 1/0,707 = 1,414, et Vs varie comme la racine de n : 50 × √1,414 ≈ 59,5 '
+                                   'kt. 70,7 multiplie par 1,414 sans prendre la racine, 35,4 multiplie '
+                                   'directement par le cosinus et 42,0 par la racine du cosinus : en virage, la '
+                                   'vitesse de décrochage ne peut pas baisser.',
+                    'explanation_en': 'n = 1/0.707 = 1.414, and Vs varies with the square root of n: 50 × √1.414 '
+                                      '≈ 59.5 kt. 70.7 multiplies by 1.414 without taking the root, 35.4 '
+                                      'multiplies directly by the cosine and 42.0 by the root of the cosine: in '
+                                      'a turn, stall speed cannot decrease.',
                     'use_exercise_svg': False,
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:081'],
                     'practice_format': 'mcq',
@@ -411,30 +403,29 @@ def build():
                    {'concept_id': 'CPL_081_001_C02',
                     'concept_title': 'Relier charge et décrochage',
                     'level': 3,
-                    'question': 'En sortie de piqué, vous tirez sur le manche et le facteur de charge n '
-                                'augmente. Que devient la vitesse de décrochage ?',
-                    'question_en': 'Pulling out of a dive, you pull on the stick and the load factor n '
-                                   'increases. What happens to the stall speed?',
-                    'options': ['Elle augmente en proportion de n',
-                                'Elle augmente comme la racine carrée de n',
-                                'Elle ne change pas, car la masse est la même',
-                                'Elle diminue, car la portance augmente'],
-                    'options_en': ['It increases in proportion to n',
-                                   'It increases with the square root of n',
-                                   'It does not change, because the mass is the same',
-                                   'It decreases, because lift increases'],
-                    'correct_answer': 'Elle augmente comme la racine carrée de n',
-                    'explanation': 'L’aile doit porter n fois le poids, et sa portance au décrochage varie comme '
-                                   'le carré de la vitesse : Vs augmente donc comme √n. L’avion peut décrocher '
-                                   'bien au-dessus de sa Vs à 1 g, même nez bas. La proportion directe exagère '
-                                   'l’effet ; la masse n’a pas changé, mais l’aile porte davantage ; et plus de '
-                                   'portance demandée, c’est plus d’incidence, donc un décrochage plus tôt.',
-                    'explanation_en': 'The wing must carry n times the weight, and its lift at the stall varies '
-                                      'with the square of speed: Vs therefore increases with √n. The aircraft '
-                                      'can stall well above its 1 g Vs, even nose down. Direct proportion '
-                                      'exaggerates the effect; the mass has not changed, but the wing carries '
-                                      'more; and more lift required means more angle of attack, hence an earlier '
-                                      'stall.',
+                    'question': 'En sortie de piqué, vous tirez sur le manche et le facteur de charge passe de 1 '
+                                'à 2,25. Que devient la vitesse de décrochage ?',
+                    'question_en': 'Pulling out of a dive, you pull on the stick and the load factor goes from 1 '
+                                   'to 2.25. What happens to the stall speed?',
+                    'options': ['Elle augmente de 125 %',
+                                'Elle augmente de 50 %',
+                                'Elle diminue de 33 %',
+                                'Elle diminue de 56 %'],
+                    'options_en': ['It increases by 125%',
+                                   'It increases by 50%',
+                                   'It decreases by 33%',
+                                   'It decreases by 56%'],
+                    'correct_answer': 'Elle augmente de 50 %',
+                    'explanation': 'L’aile doit porter 2,25 fois le poids, et sa portance au décrochage varie '
+                                   'comme le carré de la vitesse : Vs est multipliée par √2,25 = 1,5, soit 50 % '
+                                   'de plus. 125 % oublie la racine. Les deux baisses divisent au lieu de '
+                                   'multiplier (1/1,5 et 1/2,25). L’avion peut donc décrocher bien au-dessus de '
+                                   'sa Vs à 1 g, même nez bas.',
+                    'explanation_en': 'The wing must carry 2.25 times the weight, and its lift at the stall '
+                                      'varies with the square of speed: Vs is multiplied by √2.25 = 1.5, i.e. '
+                                      '50% more. 125% omits the root. The two decreases divide instead of '
+                                      'multiplying (1/1.5 and 1/2.25). The aircraft can therefore stall well '
+                                      'above its 1 g Vs, even nose down.',
                     'use_exercise_svg': False,
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:081'],
                     'practice_format': 'mcq',
@@ -472,30 +463,33 @@ def build():
                    {'concept_id': 'CPL_081_001_C03',
                     'concept_title': 'Masse et limites',
                     'level': 3,
-                    'question': 'Vous volez sous la vitesse de manœuvre VA de votre masse. Pouvez-vous inverser '
-                                'rapidement le palonnier, d’une butée à l’autre ?',
-                    'question_en': 'You are flying below the manoeuvring speed VA for your mass. Can you rapidly '
-                                   'reverse the rudder, from one stop to the other?',
-                    'options': ['Oui : sous VA, l’aile décroche avant la rupture',
-                                'Oui, si les ailes restent à l’horizontale',
-                                'Non : l’avion décrocherait aussitôt',
-                                'Non : la structure peut céder, même sous VA'],
-                    'options_en': ['Yes: below VA, the wing stalls before it breaks',
-                                   'Yes, provided the wings stay level',
-                                   'No: the aircraft would stall at once',
-                                   'No: the structure may fail, even below VA'],
-                    'correct_answer': 'Non : la structure peut céder, même sous VA',
-                    'explanation': 'VA suppose un seul braquage complet, sur un seul axe. Des inversions rapides '
-                                   'font déraper l’avion d’un côté puis de l’autre et ajoutent les efforts : la '
-                                   'dérive peut se rompre à toute vitesse, même sous VA. Que l’aile décroche '
-                                   'avant de casser protège l’aile quand on tire sur le manche, pas la dérive. '
-                                   'Des ailes horizontales n’y changent rien, et le danger n’est pas le '
-                                   'décrochage.',
-                    'explanation_en': 'VA assumes a single full deflection, about a single axis. Rapid reversals '
-                                      'make the aircraft sideslip one way then the other and add up the loads: '
-                                      'the fin may fail at any speed, even below VA. The wing stalling before it '
-                                      'breaks protects the wing when you pull on the stick, not the fin. Wings '
-                                      'level make no difference, and the danger is not the stall.',
+                    'question': 'Vous volez juste sous la vitesse de manœuvre VA de votre masse, en air calme. '
+                                'Quels braquages la définition de VA couvre-t-elle, sans dépasser la charge '
+                                'limite de la structure ?',
+                    'question_en': 'You are flying just below the manoeuvring speed VA for your mass, in smooth '
+                                   'air. Which control deflections does the definition of VA cover, without '
+                                   'exceeding the limit load of the structure?',
+                    'options': ['Des braquages complets alternés, sur un seul axe',
+                                'Des braquages complets alternés, sur deux axes',
+                                'Un seul braquage complet, sur deux axes à la fois',
+                                'Un seul braquage complet, sur un seul axe'],
+                    'options_en': ['Alternating full deflections, about a single axis',
+                                   'Alternating full deflections, about two axes',
+                                   'A single full deflection, about two axes at once',
+                                   'A single full deflection, about a single axis'],
+                    'correct_answer': 'Un seul braquage complet, sur un seul axe',
+                    'explanation': 'VA suppose un seul braquage complet, sur un seul axe. Des braquages '
+                                   'alternés, par exemple le palonnier d’une butée à l’autre, font déraper '
+                                   'l’avion d’un côté puis de l’autre et ajoutent les efforts : la dérive peut '
+                                   'se rompre, même sous VA. Braquer deux axes à la fois charge aussi la '
+                                   'structure au-delà de ce que VA prévoit. Que l’aile décroche avant de casser '
+                                   'ne protège que l’aile, quand on tire sur le manche.',
+                    'explanation_en': 'VA assumes a single full deflection, about a single axis. Alternating '
+                                      'deflections, for example the rudder from one stop to the other, make the '
+                                      'aircraft sideslip one way then the other and add up the loads: the fin '
+                                      'may fail, even below VA. Deflecting two axes at once also loads the '
+                                      'structure beyond what VA allows for. The wing stalling before it breaks '
+                                      'protects just the wing, when you pull on the stick.',
                     'use_exercise_svg': False,
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:081'],
                     'practice_format': 'mcq',
@@ -537,14 +531,8 @@ def build():
                     'question_en': 'At 1,600 kg and 1 g, your aircraft stalls at 62 kt. At 1,296 kg and in the '
                                    'same configuration, at what speed does it stall in a steady coordinated '
                                    'level turn at 41.4° of bank (cos φ = 0.75)?',
-                    'options': ['55,8 kt',
-                                '64,4 kt',
-                                '71,6 kt',
-                                '67,0 kt'],
-                    'options_en': ['55.8 kt',
-                                   '64.4 kt',
-                                   '71.6 kt',
-                                   '67.0 kt'],
+                    'options': ['55,8 kt', '64,4 kt', '71,6 kt', '67,0 kt'],
+                    'options_en': ['55.8 kt', '64.4 kt', '71.6 kt', '67.0 kt'],
                     'correct_answer': '64,4 kt',
                     'explanation': 'Rapport des masses : 1 296/1 600 = 0,81. Facteur de charge : 1/0,75 = 1,333. '
                                    'Vs = 62 × √(0,81 × 1,333) = 62 × √1,08 = 64,4 kt : le virage fait plus que '
@@ -572,10 +560,7 @@ def build():
                                 'Une spirale engagée',
                                 'Une oscillation phugoïde',
                                 'Un roulis hollandais'],
-                    'options_en': ['Entry into a spin',
-                                   'A spiral dive',
-                                   'A phugoid oscillation',
-                                   'Dutch roll'],
+                    'options_en': ['Entry into a spin', 'A spiral dive', 'A phugoid oscillation', 'Dutch roll'],
                     'correct_answer': 'Un départ en vrille',
                     'explanation': 'Le lacet ralentit une aile et accélère l’autre. L’aile ralentie atteint '
                                    'l’incidence critique la première, s’enfonce et entretient la rotation : '
@@ -600,14 +585,14 @@ def build():
                     'level': 3,
                     'question': 'Votre avion décroche. Quelle est la première action pour en sortir ?',
                     'question_en': 'Your aircraft stalls. What is the first action to recover?',
-                    'options': ['Mettre pleine puissance en gardant l’assiette',
-                                'Redresser les ailes avec les ailerons',
-                                'Garder le cap avec le palonnier',
+                    'options': ['Augmenter la puissance pour reprendre de la vitesse',
+                                'Braquer les ailerons pour relever l’aile basse',
+                                'Braquer le palonnier pour garder le cap',
                                 'Pousser sur le manche pour réduire l’incidence'],
-                    'options_en': ['Apply full power while holding the pitch attitude',
-                                   'Level the wings with the ailerons',
-                                   'Hold the heading with the rudder',
-                                   'Push the stick forward to reduce the angle of attack'],
+                    'options_en': ['Increase the power to regain speed',
+                                   'Use the ailerons to raise the lower wing',
+                                   'Use the rudder to hold the heading',
+                                   'Push the stick to reduce the angle of attack'],
                     'correct_answer': 'Pousser sur le manche pour réduire l’incidence',
                     'explanation': 'Tant que l’incidence reste au-dessus de l’incidence critique, l’aile est '
                                    'décrochée, quelle que soit la puissance : on la réduit d’abord. Ensuite '
@@ -630,31 +615,32 @@ def build():
                    {'concept_id': 'CPL_081_001_C03',
                     'concept_title': 'Masse et limites',
                     'level': 3,
-                    'question': 'Le domaine de vol d’un avion se lit sur un diagramme vitesse et facteur de '
-                                'charge (V-n). Qu’est-ce qui le borne ?',
-                    'question_en': 'An aircraft’s flight envelope can be read on a speed and load factor (V-n) '
-                                   'diagram. What bounds it?',
-                    'options': ['La puissance disponible et le plafond pratique',
-                                'La masse maximale et les limites de centrage',
-                                'Le décrochage, la structure et la vitesse maximale',
-                                'La vitesse de manœuvre VA, à toutes les masses'],
-                    'options_en': ['Available engine power and the service ceiling',
-                                   'Maximum take-off mass and the CG limits',
-                                   'The stall, the structure and maximum speed',
-                                   'Manoeuvring speed VA, at every mass'],
-                    'correct_answer': 'Le décrochage, la structure et la vitesse maximale',
+                    'question': 'Vous lisez le domaine de vol sur un diagramme vitesse et facteur de charge '
+                                '(V-n). Qu’est-ce qui limite le facteur de charge positif, de part et d’autre de '
+                                'la vitesse de manœuvre VA ?',
+                    'question_en': 'You are reading the flight envelope on a speed and load factor (V-n) '
+                                   'diagram. What limits the positive load factor on either side of the '
+                                   'manoeuvring speed VA?',
+                    'options': ['Sous VA, la structure ; au-dessus, le décrochage',
+                                'Sous VA, la structure ; au-dessus, la puissance',
+                                'Sous VA, le décrochage ; au-dessus, la structure',
+                                'Sous VA, le décrochage ; au-dessus, la puissance'],
+                    'options_en': ['Below VA, the structure; above it, the stall',
+                                   'Below VA, the structure; above it, engine power',
+                                   'Below VA, the stall; above it, the structure',
+                                   'Below VA, the stall; above it, engine power'],
+                    'correct_answer': 'Sous VA, le décrochage ; au-dessus, la structure',
                     'explanation': 'À basse vitesse, l’aile décroche avant de trop charger la structure : la '
-                                   'limite est aérodynamique. Au-dessus de VA, on peut dépasser le facteur de '
-                                   'charge limite : la limite est structurale. La vitesse maximale ferme le '
-                                   'diagramme. Puissance et plafond relèvent des performances, masse et centrage '
-                                   'du devis de masse. VA n’est qu’un point du diagramme, et elle baisse quand '
-                                   'l’avion s’allège.',
+                                   'limite est aérodynamique. Au-dessus de VA, l’aile peut fournir plus que le '
+                                   'facteur de charge limite : c’est la structure qui commande, jusqu’à la '
+                                   'vitesse maximale qui ferme le diagramme. Placer la structure sous VA inverse '
+                                   'les deux zones. La puissance relève des performances : elle ne figure pas '
+                                   'sur ce diagramme.',
                     'explanation_en': 'At low speed, the wing stalls before overloading the structure: the limit '
-                                      'is aerodynamic. Above VA, the limit load factor can be exceeded: the '
-                                      'limit is structural. Maximum speed closes the diagram. Power and ceiling '
-                                      'belong to performance, mass and CG to the mass and balance sheet. VA is '
-                                      'only one point on the diagram, and it decreases as the aircraft gets '
-                                      'lighter.',
+                                      'is aerodynamic. Above VA, the wing can deliver more than the limit load '
+                                      'factor: the structure governs, up to the maximum speed that closes the '
+                                      'diagram. Placing the structure below VA reverses the two regions. Power '
+                                      'belongs to performance: it does not appear on this diagram.',
                     'use_exercise_svg': False,
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:081'],
                     'practice_format': 'mcq',

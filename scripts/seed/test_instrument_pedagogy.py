@@ -20,7 +20,7 @@ class InstrumentPedagogy(unittest.TestCase):
         self.answer(5,f'De {values[0]} à {values[1]} hPa',f'From {values[0]} to {values[1]} hPa')
         self.answer(6,f'{values[2]} hPa ; indication en baisse',f'{values[2]} hPa; indication decreases')
         self.assertIn('drainage et statique libres',D['questions'][3]['question'])
-        self.assertIn('Vers zéro',D['questions'][3]['correct_answer'])
+        self.assertIn('vers zéro',D['questions'][3]['correct_answer'])
 
     def test_double_blockage_does_not_track_external_changes(self):
         trapped_pt,trapped_ps=800,780
@@ -28,7 +28,8 @@ class InstrumentPedagogy(unittest.TestCase):
             received=trapped_pt-trapped_ps
             self.assertEqual(received,20)
             self.assertGreater(external_ps+impact_pressure,external_ps)
-        self.answer(7,'Elle reste à 20 hPa','It remains at 20 hPa')
+        self.answer(7,f'Elle reste à {received} hPa : aucune pression reçue ne varie',
+                    f'It stays at {received} hPa: no pressure received changes')
 
     def test_static_error_is_relative_to_blockage_not_direction(self):
         pt,external,trapped=850,810,840

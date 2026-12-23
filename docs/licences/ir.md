@@ -1,8 +1,8 @@
 # IR(A) — cours disponibles
 
-**123 chapitres, 1980 questions**, en français et en anglais, avec SVG et variantes d’unités.
+**123 chapitres, 2062 questions**, en français et en anglais, avec SVG et variantes d’unités.
 
-1922 QCM à quatre choix sont marqués pour le format examen ; 58 questions sont réservées à la révision. Les chapitres comportent de 15 à 20 questions.
+1999 QCM à quatre choix sont marqués pour le format examen ; 63 questions sont réservées à la révision. Les chapitres comportent de 15 à 30 questions.
 
 1736 des 1736 objectifs d’apprentissage du programme AESA IR(A) sont enseignés (`scripts/seed/professional_syllabus.json`). Un objectif enseigné n’est pas un objectif certifié : la relecture par un instructeur reste à faire.
 
@@ -28,13 +28,13 @@ Objectifs : Annexe 2 et SERA : quelles règles, où ?, Substances psychoactives,
 
 ### [Vol IFR : préparation, niveaux et changement de règles](http://localhost:3000/lessons/IR/airlaw/20563a3f-0000-4000-8000-000020563a3f)
 
-`IR_010_105` — 15 questions, dont 15 à quatre choix.
+`IR_010_105` — 16 questions, dont 16 à quatre choix.
 
 Objectifs : Avant un vol IFR : ce que doit le commandant de bord, Voler sous capote : conditions simulées aux instruments, Vol VFR contrôlé : la vue se dégrade, Les niveaux d’un vol IFR, Parler, rendre compte, passer en VFR.
 
 ### [Départs aux instruments et critères d’approche](http://localhost:3000/lessons/IR/airlaw/20563a42-0000-4000-8000-000020563a42)
 
-`IR_010_108` — 15 questions, dont 15 à quatre choix.
+`IR_010_108` — 16 questions, dont 16 à quatre choix.
 
 Objectifs : Les mots et les sigles des procédures, Comment un départ est construit, Aires, repères et pente d’approche, La vitesse et les catégories d’aéronefs, De l’obstacle au minimum : OCA/H, DA/H, MDA/H.
 
@@ -46,13 +46,13 @@ Objectifs : La coupe d’un segment : aires et marges, Les repères, leur préci
 
 ### [Manœuvre à vue et circuit d’attente](http://localhost:3000/lessons/IR/airlaw/20563a59-0000-4000-8000-000020563a59)
 
-`IR_010_110` — 15 questions, dont 15 à quatre choix.
+`IR_010_110` — 17 questions, dont 17 à quatre choix.
 
 Objectifs : La manœuvre à vue : ce qui est protégé, Descendre, ou remettre les gaz, Voler le circuit d’attente, Choisir et voler l’entrée, Partir à l’heure et rester protégé.
 
 ### [Calage altimétrique : les règles de base](http://localhost:3000/lessons/IR/airlaw/20563a5a-0000-4000-8000-000020563a5a)
 
-`IR_010_111` — 15 questions, dont 15 à quatre choix.
+`IR_010_111` — 16 questions, dont 16 à quatre choix.
 
 Objectifs : Pourquoi régler l’altimètre, Les niveaux de vol, L’altitude de transition, Niveau et couche de transition, Du départ à l’approche : qui dit quoi.
 
@@ -88,7 +88,7 @@ Objectifs : Les catégories de sillage et l’espacement en distance, L’espace
 
 ### [Séparation des vols aux instruments](http://localhost:3000/lessons/IR/airlaw/20563a61-0000-4000-8000-000020563a61)
 
-`IR_010_118` — 15 questions, dont 15 à quatre choix.
+`IR_010_118` — 16 questions, dont 16 à quatre choix.
 
 Objectifs : Qui est séparé de qui, La séparation verticale, La séparation latérale, La séparation longitudinale et le radar, Passer de l’IFR au VFR.
 
@@ -106,7 +106,7 @@ Objectifs : La tour : piste, pannes, retards et VFR, Ce que la tour vous annonce
 
 ### [Urgences, panne de communication et cas particuliers](http://localhost:3000/lessons/IR/airlaw/20563a79-0000-4000-8000-000020563a79)
 
-`IR_010_121` — 15 questions, dont 15 à quatre choix.
+`IR_010_121` — 16 questions, dont 16 à quatre choix.
 
 Objectifs : Se signaler en urgence, et ce que l’on y gagne, Descente d’urgence et vidange de carburant, Quand la liaison radio est coupée, Avion égaré, avion non identifié, indicatif changé, L’AIRPROX et le compte rendu d’incident.
 
@@ -118,7 +118,7 @@ Objectifs : Le service d’information aéronautique, Les définitions à conna�
 
 ### [Aérodromes : données, piste et voies de circulation](http://localhost:3000/lessons/IR/airlaw/20563a7b-0000-4000-8000-000020563a7b)
 
-`IR_010_123` — 15 questions, dont 13 à quatre choix.
+`IR_010_123` — 16 questions, dont 14 à quatre choix.
 
 Objectifs : Code et point de référence, La résistance des chaussées, Seuil, prolongements et distances déclarées, Bande de piste et aire de sécurité, L’état de l’aire de mouvement, Voies de circulation et points d’attente.
 
@@ -164,13 +164,13 @@ Objectifs : Hauteurs, altitudes et calages, Principe, types et affichages de l�
 
 ### [Anémomètre : corrections, pannes et vitesse douteuse](http://localhost:3000/lessons/IR/instrumentation/222741e0-0000-4000-8000-0000222741e0)
 
-`IR_022_105` — 15 questions, dont 12 à quatre choix.
+`IR_022_105` — 16 questions, dont 12 à quatre choix.
 
 Objectifs : Principe, unités et affichages, De la vitesse indiquée à la vitesse propre, Les repères de couleur (CPL et ATPL), Blocages et fuites, Vitesse douteuse : reconnaître et agir.
 
 ### [Magnétisme, compas et vanne de flux](http://localhost:3000/lessons/IR/instrumentation/222741e2-0000-4000-8000-0000222741e2)
 
-`IR_022_107` — 15 questions, dont 15 à quatre choix.
+`IR_022_107` — 16 questions, dont 16 à quatre choix.
 
 Objectifs : Le champ magnétique terrestre, Du cap vrai au cap compas, Le magnétisme de l’avion et la déviation, Le compas à lecture directe, La vanne de flux.
 
@@ -182,19 +182,19 @@ Objectifs : Ce que fait une toupie, Errance réelle, apparente et de transport, 
 
 ### [Indicateur de virage, compas gyromagnétique et AHRS](http://localhost:3000/lessons/IR/instrumentation/222741e4-0000-4000-8000-0000222741e4)
 
-`IR_022_109` — 15 questions, dont 15 à quatre choix.
+`IR_022_109` — 16 questions, dont 16 à quatre choix.
 
 Objectifs : L’indicateur de virage et le coordinateur de virage, La bille : symétrie du vol, Inclinaison, taux de virage et vitesse propre, Le compas gyromagnétique : comment il fonctionne, Compas gyromagnétique ou compas de secours ?, L’AHRS : assiette et cap sans pièce mobile.
 
 ### [Pilote automatique : fonctions, modes et pièges](http://localhost:3000/lessons/IR/instrumentation/222741fb-0000-4000-8000-0000222741fb)
 
-`IR_022_111` — 15 questions, dont 15 à quatre choix.
+`IR_022_111` — 17 questions, dont 17 à quatre choix.
 
 Objectifs : À quoi sert un système automatique de vol, Reprendre la main un instant ; un ou deux pilotes automatiques, Mode armé, mode engagé, et trois phases, Réversions de mode et pièges classiques, Quand un autre système tombe en panne, Débrayer le pilote automatique ; avion à compensateur manuel.
 
 ### [Directeur de vol, annonces de modes et protections](http://localhost:3000/lessons/IR/instrumentation/222741fc-0000-4000-8000-0000222741fc)
 
-`IR_022_112` — 15 questions, dont 15 à quatre choix.
+`IR_022_112` — 17 questions, dont 17 à quatre choix.
 
 Objectifs : Le directeur de vol : ce qu’il calcule, ce qu’il montre, Bien utiliser le directeur de vol, Les annonces de modes (FMA), L’atterrissage automatique : qui fait quoi (IR et ATPL), La protection du domaine de vol (FEP).
 
@@ -252,7 +252,7 @@ Objectifs : Réunir l’information avant de tracer, Reconnaître les types de r
 
 ### [Altitudes minimales de vol IFR](http://localhost:3000/lessons/IR/flight_planning/23ea3200-0000-4000-8000-000023ea3200)
 
-`IR_033_105` — 15 questions, dont 15 à quatre choix.
+`IR_033_105` — 16 questions, dont 16 à quatre choix.
 
 Objectifs : Huit altitudes à ne pas confondre, Les extraire des cartes, Marge exigée et responsabilité, Corriger quand il fait très froid, Calculer un niveau minimal et une altitude vraie.
 
@@ -270,19 +270,19 @@ Objectifs : Remplir le journal de navigation, Passer de la route vraie à la rou
 
 ### [Carburant : unités, autonomie et règles de base](http://localhost:3000/lessons/IR/flight_planning/23ea3203-0000-4000-8000-000023ea3203)
 
-`IR_033_108` — 20 questions, dont 20 à quatre choix.
+`IR_033_108` — 25 questions, dont 25 à quatre choix.
 
 Objectifs : Volume, masse et densité, Lire le manuel de vol, Temps, distance et carburant, Milles air et milles sol, Carburant d’un vol selon la météo prévue, Ce qui doit rester à l’arrivée.
 
 ### [NOTAM et disponibilité des moyens avant le vol](http://localhost:3000/lessons/IR/flight_planning/23ea321c-0000-4000-8000-000023ea321c)
 
-`IR_033_112` — 15 questions, dont 9 à quatre choix.
+`IR_033_112` — 18 questions, dont 12 à quatre choix.
 
 Objectifs : Vérifier les moyens et lire un NOTAM, Aérodromes : horaires, travaux, obstacles, fréquences, En route : routes, zones et fréquences, Satellites et renforcements à l’heure d’arrivée, Faisabilité GNSS : RAIM, NOTAM et NANU, Avec ou sans renforcement, panne prévue ou non.
 
 ### [Dossier météo : mettre à jour le plan de vol](http://localhost:3000/lessons/IR/flight_planning/23ea321d-0000-4000-8000-000023ea321d)
 
-`IR_033_113` — 15 questions, dont 12 à quatre choix.
+`IR_033_113` — 18 questions, dont 14 à quatre choix.
 
 Objectifs : Lire les cartes de vent et de temps significatif, Confirmer cap magnétique et vitesse sol, Confirmer les temps, Confirmer l’altitude vraie et la marge, Confirmer le niveau le plus économique, Mettre à jour le bilan carburant.
 
@@ -316,7 +316,7 @@ Objectifs : Ce qui fait un pilote compétent, Le modèle TEM et les menaces, Err
 
 ### [Respiration, circulation et tension artérielle](http://localhost:3000/lessons/IR/human_performance/2574c419-0000-4000-8000-00002574c419)
 
-`IR_040_102` — 15 questions, dont 15 à quatre choix.
+`IR_040_102` — 17 questions, dont 17 à quatre choix.
 
 Objectifs : L’air et les poumons, Les échanges de gaz et la commande de la respiration, Le cœur et les vaisseaux, Le sang, l’hémoglobine et l’altitude, La tension artérielle, La maladie coronarienne.
 
@@ -334,7 +334,7 @@ Objectifs : La maladie de décompression : causes et signes, Prévenir, traiter,
 
 ### [Les sens, l’œil et la vision en vol](http://localhost:3000/lessons/IR/human_performance/2574c41c-0000-4000-8000-00002574c41c)
 
-`IR_040_105` — 15 questions, dont 15 à quatre choix.
+`IR_040_105` — 16 questions, dont 16 à quatre choix.
 
 Objectifs : Les sens : seuil, sensibilité, adaptation, habituation, L’œil : parties, cônes et bâtonnets, Regarder dehors, de jour et de nuit, Couleurs, relief et distance, Défauts de la vue, lunettes et lentilles, Soleil, éblouissement et éclair.
 
@@ -400,7 +400,7 @@ Objectifs : Le stress, une affaire de perception, Ce qui se passe dans le corps,
 
 ### [Fatigue, gestion du stress et automatisation](http://localhost:3000/lessons/IR/human_performance/2574c43e-0000-4000-8000-00002574c43e)
 
-`IR_040_118` — 15 questions, dont 15 à quatre choix.
+`IR_040_118` — 16 questions, dont 16 à quatre choix.
 
 Objectifs : La fatigue : reconnaître les deux types, Prévenir la fatigue : du pilote à l’exploitant, Gérer le stress : tout de suite et à long terme, Pilote et automate : à chacun ses forces, Les ironies de l’automatisation, Surveiller l’automate : les pièges, Choisir le bon niveau d’automatisation.
 
@@ -434,13 +434,13 @@ Objectifs : La pression : définition, unités et baromètres, Les isobares et l
 
 ### [Altimétrie : calages, altitude vraie et niveaux sûrs](http://localhost:3000/lessons/IR/meteorology/27299cba-0000-4000-8000-000027299cba)
 
-`IR_050_104` — 15 questions, dont 15 à quatre choix.
+`IR_050_104` — 16 questions, dont 16 à quatre choix.
 
 Objectifs : Le vocabulaire et les calages, Procédures de calage et couche de transition, Calculer l’indication selon le calage, Température, pression et altitude vraie, Marge au-dessus du relief et niveau de vol utilisable.
 
 ### [Le vent : mesure, causes et frottement](http://localhost:3000/lessons/IR/meteorology/27299cbb-0000-4000-8000-000027299cbb)
 
-`IR_050_105` — 15 questions, dont 14 à quatre choix.
+`IR_050_105` — 16 questions, dont 15 à quatre choix.
 
 Objectifs : Définir et mesurer le vent, Gradient de pression, force de Coriolis et vent géostrophique, Le vent du gradient autour des centres, Le vent dans la couche de frottement, Convergence et divergence.
 
@@ -458,7 +458,7 @@ Objectifs : Ondes orographiques : origine et conditions, Structure, indices et d
 
 ### [Courants-jets et effets de la turbulence](http://localhost:3000/lessons/IR/meteorology/27299cbe-0000-4000-8000-000027299cbe)
 
-`IR_050_108` — 15 questions, dont 8 à quatre choix.
+`IR_050_108` — 16 questions, dont 8 à quatre choix.
 
 Objectifs : Le courant-jet : définition et dimensions, Les quatre courants-jets (CPL et ATPL), Le jet, la tropopause, les fronts et la CAT (CPL et ATPL), Intensité et effets de la turbulence, Éviter la turbulence.
 
@@ -512,13 +512,13 @@ Objectifs : Le secteur chaud, Derrière le front froid : la traîne, Les occlusi
 
 ### [Anticyclones, dorsales, dépressions sans front et thalwegs](http://localhost:3000/lessons/IR/meteorology/27299cdc-0000-4000-8000-000027299cdc)
 
-`IR_050_117` — 15 questions, dont 15 à quatre choix.
+`IR_050_117` — 17 questions, dont 17 à quatre choix.
 
 Objectifs : L’altitude commande la pression au sol, Anticyclones froids et anticyclones chauds, La subsidence et le temps anticyclonique, Dorsales et anticyclones de blocage, Dépressions sans front et thalwegs.
 
 ### [Situations types et vents régionaux](http://localhost:3000/lessons/IR/meteorology/27299cf5-0000-4000-8000-000027299cf5)
 
-`IR_050_121` — 15 questions, dont 13 à quatre choix.
+`IR_050_121` — 17 questions, dont 15 à quatre choix.
 
 Objectifs : Flux d’ouest et zones de haute pression, La goutte froide, Le foehn et le chinook, Mistral et bora, L’harmattan (CPL et ATPL).
 
@@ -572,13 +572,13 @@ Objectifs : Le radiosondage et son diagramme, Les satellites météorologiques e
 
 ### [Messages et avertissements pour préparer le vol](http://localhost:3000/lessons/IR/meteorology/27299d13-0000-4000-8000-000027299d13)
 
-`IR_050_130` — 20 questions, dont 20 à quatre choix.
+`IR_050_130` — 22 questions, dont 22 à quatre choix.
 
 Objectifs : Lire un METAR groupe par groupe, SPECI, TREND, MET REPORT et état de piste, Le TAF, prévision d’aérodrome, SIGMET, AIRMET, GAMET et cendres volcaniques, S’informer avant et pendant le vol, Avertissements d’aérodrome et de cisaillement.
 
 ### [Cartes météorologiques et services](http://localhost:3000/lessons/IR/meteorology/27299d14-0000-4000-8000-000027299d14)
 
-`IR_050_131` — 17 questions, dont 15 à quatre choix.
+`IR_050_131` — 18 questions, dont 16 à quatre choix.
 
 Objectifs : Décoder une carte de temps significatif, Décrire les conditions sur une route, Lire la carte de surface, Trouver le vent sur la carte de surface, Qui produit l’information météorologique, Les centres d’avis de cyclones tropicaux (ATPL).
 
@@ -624,7 +624,7 @@ Objectifs : Lire les indicateurs ADF, Du compas au relèvement vrai, Voler avec 
 
 ### [VOR et VOR Doppler](http://localhost:3000/lessons/IR/navigation/28faa45c-0000-4000-8000-000028faa45c)
 
-`IR_062_105` — 20 questions, dont 20 à quatre choix.
+`IR_062_105` — 22 questions, dont 22 à quatre choix.
 
 Objectifs : Principe : une différence de phase, La station : types, identification, surveillance, À bord : OBI et HSI, Le RMI et le relèvement vrai, Voler avec un VOR.
 
@@ -648,31 +648,31 @@ Objectifs : La couverture de l’ILS, Les catégories, Rester dans l’espace pr
 
 ### [Radar au sol et radar météorologique de bord](http://localhost:3000/lessons/IR/navigation/28faa460-0000-4000-8000-000028faa460)
 
-`IR_062_109` — 20 questions, dont 20 à quatre choix.
+`IR_062_109` — 27 questions, dont 27 à quatre choix.
 
 Objectifs : Le radar au sol, Le radar météorologique de bord : principe, Commandes, couleurs et repères de l’écran, Tilt, distance affichée et mode MAP, Deux pièges : le sol et la zone d’ombre, Éviter l’orage, la turbulence et le cisaillement.
 
 ### [Radar secondaire et transpondeur](http://localhost:3000/lessons/IR/navigation/28faa476-0000-4000-8000-000028faa476)
 
-`IR_062_110` — 20 questions, dont 18 à quatre choix.
+`IR_062_110` — 30 questions, dont 26 à quatre choix.
 
 Objectifs : La technique des impulsions, Le radar secondaire : une question, une réponse, Modes A et C : le code et l’altitude, Mode S : interroger un seul avion, L’étiquette du contrôleur et le boîtier du pilote.
 
 ### [GNSS : constellations, segments et signaux](http://localhost:3000/lessons/IR/navigation/28faa477-0000-4000-8000-000028faa477)
 
-`IR_062_111` — 20 questions, dont 20 à quatre choix.
+`IR_062_111` — 25 questions, dont 25 à quatre choix.
 
 Objectifs : Quatre constellations, Trois segments, Services et fréquences, Ce que transporte le signal, Horloges atomiques et modèle de l’ionosphère.
 
 ### [GNSS : calcul de la position, intégrité et erreurs](http://localhost:3000/lessons/IR/navigation/28faa478-0000-4000-8000-000028faa478)
 
-`IR_062_112` — 20 questions, dont 20 à quatre choix.
+`IR_062_112` — 25 questions, dont 25 à quatre choix.
 
 Objectifs : Du temps à la distance, Quatre satellites pour quatre inconnues, Le RAIM : vérifier sans aide extérieure, Utiliser plusieurs systèmes ensemble, Les sources d’erreur, UERE et GDOP : estimer la précision.
 
 ### [GNSS : systèmes de renforcement GBAS, SBAS et ABAS](http://localhost:3000/lessons/IR/navigation/28faa479-0000-4000-8000-000028faa479)
 
-`IR_062_113` — 20 questions, dont 20 à quatre choix.
+`IR_062_113` — 25 questions, dont 25 à quatre choix.
 
 Objectifs : Mesurer l’erreur au sol, la corriger à bord, GBAS : une station et une liaison VHF, Le volume d’approche du GBAS, SBAS : un réseau et des satellites géostationnaires, Ce que le SBAS permet : approches et alerte, ABAS : l’avion se contrôle lui-même.
 
@@ -724,7 +724,7 @@ Objectifs : L’alphabet d’épellation et son usage, Prononcer les nombres chi
 
 ### [Mots et expressions conventionnels](http://localhost:3000/lessons/IR/communications/2dfcff35-0000-4000-8000-00002dfcff35)
 
-`IR_090_103` — 20 questions, dont 20 à quatre choix.
+`IR_090_103` — 22 questions, dont 22 à quatre choix.
 
 Objectifs : Les mots qui répondent, Les mots qui demandent ou ordonnent, Au sol et sur la piste, Le vol VFR et les types de stations, Le vol IFR et la navigation PBN, TCAS, SELCAL et ACARS.
 
@@ -736,7 +736,7 @@ Objectifs : L’indicatif d’une station au sol, Établir la communication, pui
 
 ### [Collationnement, transfert, essais et niveaux](http://localhost:3000/lessons/IR/communications/2dfcff37-0000-4000-8000-00002dfcff37)
 
-`IR_090_105` — 20 questions, dont 20 à quatre choix.
+`IR_090_105` — 21 questions, dont 21 à quatre choix.
 
 Objectifs : Changer de fréquence et rappeler, Essayer la radio, Ce qui se collationne obligatoirement, Clairances conditionnelles et autres instructions, La phraséologie radar, Niveau de vol, altitude ou hauteur.
 
@@ -748,7 +748,7 @@ Objectifs : Ce que la liaison de données change, Les types de messages, Répond
 
 ### [Météo à la radio et code Morse](http://localhost:3000/lessons/IR/communications/2dfcff39-0000-4000-8000-00002dfcff39)
 
-`IR_090_107` — 20 questions, dont 20 à quatre choix.
+`IR_090_107` — 24 questions, dont 24 à quatre choix.
 
 Objectifs : Le bulletin de l’aérodrome, élément par élément, ATIS, D-ATIS et VOLMET, Décoder un ATIS et un D-ATIS, Les observations faites par l’avion, Le code Morse, Trouver l’indicatif sur la carte.
 
@@ -791,19 +791,20 @@ Format de la matière dans le [tableau EASA cité](https://www.easa.europa.eu/en
 - [EUROCONTROL — guide ACAS](https://www.eurocontrol.int/publication/airborne-collision-avoidance-system-acas-guide)
 - [OACI — Annexe 11 : services de la circulation aérienne](https://www.bazl.admin.ch/dam/fr/sd-web/q5pNzgbPZhc4/an11_cons_fr.pdf)
 - [OACI — Annexe 10, volume V : fréquences aéronautiques](https://www.bazl.admin.ch/dam/fr/sd-web/7q9ZD3WSJVtX/an10_v5_cons_fr.pdf)
+- [SIA — AIP France](https://www.sia.aviation-civile.gouv.fr/)
+- [EUROCONTROL — What is a slot?](https://www.eurocontrol.int/article/what-is-a-slot)
 - [OACI — Annexe 3 : assistance météorologique](https://www.bazl.admin.ch/dam/fr/sd-web/3MhPJDEszhIT/an03_cons_fr.pdf)
 - [OACI — Annexe 15 : information aéronautique](https://www.bazl.admin.ch/dam/fr/sd-web/WbmhnD3CcfVn/an15_cons_fr.pdf)
 - [EASA — ATM/ANS : services de la circulation et de l’information aéronautiques](https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services)
 - [Règlement (UE) 2020/469 — information aéronautique et NOTAM](https://eur-lex.europa.eu/eli/reg_impl/2020/469/oj)
 - [OACI — Annexe 14, volume I : aérodromes](https://www.bazl.admin.ch/dam/fr/sd-web/PzvzqQpFptul/an14_v1_cons_fr.pdf)
-- [SIA — AIP France](https://www.sia.aviation-civile.gouv.fr/)
 - [DGAC — SERA et compléments français, version du 17 janvier 2026](https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf)
 - [EASA SERA — procédures vocales, indicatifs et corrections (section 14)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9832)
 - [OACI — Annexe 10, volume II : procédures de télécommunication](https://www.bazl.admin.ch/dam/fr/sd-web/S16bWUG7eTRQ/an10_v2_cons_fr.pdf)
+- [OACI — Annexe 10, volume I : aides radio à la navigation](https://www.bazl.admin.ch/dam/fr/sd-web/8uK1mTR6IvZh/an10_v1_cons_fr.pdf)
 - [FAA — Aeronautical Information Manual (notions générales)](https://www.faa.gov/air_traffic/publications/atpubs/aim_html/)
 - [EASA — Air Operations, Part-NCO](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596)
 - [OACI — Annexe 4 : cartes aéronautiques](https://www.bazl.admin.ch/dam/fr/sd-web/CcuOn5AWypLl/icao_annex_4_aeronauticalcharts.pdf)
-- [OACI — Annexe 10, volume I : aides radio à la navigation](https://www.bazl.admin.ch/dam/fr/sd-web/8uK1mTR6IvZh/an10_v1_cons_fr.pdf)
 - [FAA — Instrument Flying Handbook](https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf)
 - [GPS.gov — le système GPS et ses performances](https://www.gps.gov/)
 - [Météo-France — Guide aviation](https://aviation.meteo.fr/documentation/guide_aviation.pdf)
@@ -832,6 +833,8 @@ Format de la matière dans le [tableau EASA cité](https://www.easa.europa.eu/en
 - [FAA — PHAK, chapitre 13 : services météorologiques](https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-13-aviation-weather-services)
 - [FAA AIM — principes techniques ILS uniquement](https://www.faa.gov/air_traffic/publications/aim_html/chap1_section_1.html)
 - [OACI — Annexe 10, volume III : systèmes de communication](https://www.bazl.admin.ch/dam/fr/sd-web/QQ3WlrAoWJRb/an10_v3_cons_fr.pdf)
+- [FAA — PHAK, chapitre 16 : navigation](https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation)
+- [Bureau d’enquête néerlandais (Dutch Safety Board) — Pitch-up upsets due to ILS false glide slope](https://www.onderzoeksraad.nl/en/page/3488/pitch-up-upsets-due-to-ils-false-glide-slope)
 - [Centre de service européen du GNSS (GSC) — Galileo](https://www.gsc-europa.eu/)
 
 ## Régénération

@@ -42,14 +42,14 @@ def build():
                                    'title_en': 'Two points, two questions',
                                    'subtitle': 'Route de 600 NM, 4 h de carburant pour l’aller-retour.',
                                    'subtitle_en': 'A 600 NM route, 4 h of fuel for the way out and back.',
-                                   'alt': 'Route A–B de 600 NM, 120 kt vers B et 180 kt vers A. Au PET, le '
-                                          'point équitemps, à 360 NM de A, il faut 2 h pour rejoindre A comme '
-                                          'B. Le point de retour, à 288 NM, est atteint en 2,4 h et permet de '
-                                          'revenir en 1,6 h, soit 4 h en tout.',
-                                   'alt_en': 'Route A–B of 600 NM, 120 kt towards B and 180 kt towards A. At '
-                                             'the PET, the point of equal time, 360 NM from A, it takes 2 h to '
-                                             'reach either A or B. The point of safe return, at 288 NM, is '
-                                             'reached in 2.4 h and allows a return in 1.6 h, 4 h in all.'}},
+                                   'alt': 'Route A–B de 600 NM, 120 kt vers B et 180 kt vers A. Au PET, le point '
+                                          'équitemps, à 360 NM de A, il faut 2 h pour rejoindre A comme B. Le '
+                                          'point de retour, à 288 NM, est atteint en 2,4 h et permet de revenir '
+                                          'en 1,6 h, soit 4 h en tout.',
+                                   'alt_en': 'Route A–B of 600 NM, 120 kt towards B and 180 kt towards A. At the '
+                                             'PET, the point of equal time, 360 NM from A, it takes 2 h to reach '
+                                             'either A or B. The point of safe return, at 288 NM, is reached in '
+                                             '2.4 h and allows a return in 1.6 h, 4 h in all.'}},
      'concepts': [{'concept_id': 'ATPL_033_001_C01',
                    'title': 'Définir les hypothèses',
                    'title_en': 'Define the assumptions',
@@ -196,12 +196,7 @@ def build():
                               '\n'
                               'Regardez aussi l’heure : le carburant peut suffire alors que le terrain ferme '
                               'avant votre retour. Les réserves de ces exemples sont des chiffres de calcul, pas '
-                              'des valeurs réglementaires.\n'
-                              '\n'
-                              '**Format de travail :** 15 QCM de chapitre, quatre choix et une réponse correcte. '
-                              'La matière 033 comporte 42 questions en 120 minutes dans le tableau EASA cité. Ce '
-                              'chapitre ne couvre qu’une partie de la matière ; il ne constitue pas une épreuve '
-                              'complète. Cadre EASA, même en anglais ou avec les unités US/britanniques.',
+                              'des valeurs réglementaires.',
                    'content_en': 'With the speeds of the two initial examples (120 kt towards B, 180 kt towards '
                                  'A), the PSR, at 288 NM, comes before the PET, at 360 NM. One tells you how far '
                                  'you can go and still return, the other which aerodrome is quicker to reach. '
@@ -226,12 +221,7 @@ def build():
                                  '\n'
                                  'Also look at the time: the fuel may be sufficient although the aerodrome '
                                  'closes before you get back. The reserves in these examples are figures for the '
-                                 'calculation, not regulatory values.\n'
-                                 '\n'
-                                 '**Practice format:** 15 chapter MCQs, four choices and one correct answer. '
-                                 'Subject 033 has 42 questions in 120 minutes in the cited EASA table. This '
-                                 'chapter covers only part of the subject and is not a full paper. EASA '
-                                 'framework, including with English or US/British units.',
+                                 'calculation, not regulatory values.',
                    'difficulty': 'advanced',
                    'syllabus_reference': 'Appendix to AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033',
                    'tags': ['ATPL']}],
@@ -240,8 +230,8 @@ def build():
                     'level': 3,
                     'question': 'Le vent vient de changer, comme le montre l’annexe. À quelle distance de A se '
                                 'trouve maintenant le point équitemps ?',
-                    'question_en': 'The wind has just changed, as the annex shows. How far from A is the point '
-                                   'of equal time now?',
+                    'question_en': 'The wind has just changed, as the appendix shows. How far from A is the '
+                                   'point of equal time now?',
                     'options': ['490 NM', '350 NM', '420 NM', '280 NM'],
                     'options_en': ['490 NM', '350 NM', '420 NM', '280 NM'],
                     'correct_answer': '490 NM',
@@ -264,19 +254,19 @@ def build():
                     'level': 3,
                     'question': 'Au point P de l’annexe, combien de minutes faut-il pour revenir à A, et combien '
                                 'pour continuer jusqu’à B ?',
-                    'question_en': 'At point P in the annex, how many minutes does it take to return to A, and '
-                                   'how many to continue to B?',
-                    'options': ['72,0 / 154,3', '111,4 / 276,0', '51,4 / 72,0', '51,4 / 216,0'],
-                    'options_en': ['72.0 / 154.3', '111.4 / 276.0', '51.4 / 72.0', '51.4 / 216.0'],
+                    'question_en': 'At point P in the appendix, how many minutes does it take to return to A, '
+                                   'and how many to continue to B?',
+                    'options': ['72,0 / 154,3', '51,4 / 154,3', '72,0 / 216,0', '51,4 / 216,0'],
+                    'options_en': ['72.0 / 154.3', '51.4 / 154.3', '72.0 / 216.0', '51.4 / 216.0'],
                     'correct_answer': '51,4 / 216,0',
                     'explanation': 'Avec les vitesses d’après le changement de vent : 210/245 × 60 = 51,4 min '
-                                   'vers A et 630/175 × 60 = 216 min vers B. Inverser les deux vitesses donne '
-                                   '72,0 et 154,3 min. Ajouter l’heure déjà volée entre A et P donne 111,4 et '
-                                   '276,0 min. Compter 210 NM au lieu de 630 NM vers B donne 72,0 min.',
+                                   'vers A et 630/175 × 60 = 216 min vers B. Échanger les deux vitesses donne '
+                                   '72,0 et 154,3 min. Prendre 245 kt dans les deux sens donne 154,3 min vers B '
+                                   '; prendre 175 kt dans les deux sens, 72,0 min vers A.',
                     'explanation_en': 'With the speeds after the wind change: 210/245 × 60 = 51.4 min to A and '
                                       '630/175 × 60 = 216 min to B. Swapping the two speeds gives 72.0 and 154.3 '
-                                      'min. Adding the hour already flown between A and P gives 111.4 and 276.0 '
-                                      'min. Counting 210 NM instead of 630 NM to B gives 72.0 min.',
+                                      'min. Using 245 kt both ways gives 154.3 min to B; using 175 kt both ways, '
+                                      '72.0 min to A.',
                     'use_exercise_svg': False,
                     'tags': ['ATPL', 'exam-mcq', 'exam-subject:033'],
                     'practice_format': 'mcq',
@@ -288,8 +278,8 @@ def build():
                     'level': 3,
                     'question': 'Au point équitemps de l’annexe, combien de carburant faut-il pour rejoindre A, '
                                 'et combien pour rejoindre B, sans compter la réserve protégée ?',
-                    'question_en': 'At the point of equal time in the annex, how much fuel is needed to reach A, '
-                                   'and how much to reach B, not counting the protected reserve?',
+                    'question_en': 'At the point of equal time in the appendix, how much fuel is needed to reach '
+                                   'A, and how much to reach B, not counting the protected reserve?',
                     'options': ['574 / 574 kg', '252 / 1 008 kg', '588 / 560 kg', '560 / 588 kg'],
                     'options_en': ['574 / 574 kg', '252 / 1,008 kg', '588 / 560 kg', '560 / 588 kg'],
                     'correct_answer': '588 / 560 kg',
@@ -342,29 +332,22 @@ def build():
                    {'concept_id': 'ATPL_033_001_C02',
                     'concept_title': 'Calculer et contrôler le point équitemps',
                     'level': 3,
-                    'question': 'Une route mesure 910 NM et la vitesse sol est de 260 kt dans les deux sens. À '
-                                'quelle distance du départ se trouve le point équitemps, et en combien de temps '
-                                'rejoint-on de là l’une ou l’autre extrémité ?',
-                    'question_en': 'A route is 910 NM long and the groundspeed is 260 kt in both directions. How '
-                                   'far from departure is the point of equal time, and how long does it take '
-                                   'from there to reach either end?',
-                    'options': ['455 NM et 105 min',
-                                '455 NM et 210 min',
-                                '260 NM et 60 min',
-                                '650 NM et 150 min'],
-                    'options_en': ['455 NM and 105 min',
-                                   '455 NM and 210 min',
-                                   '260 NM and 60 min',
-                                   '650 NM and 150 min'],
-                    'correct_answer': '455 NM et 105 min',
-                    'explanation': 'À vitesses égales, le point équitemps est au milieu : 910/2 = 455 NM, soit '
-                                   '455/260 × 60 = 105 min de chaque côté. 210 min est la durée de toute la '
-                                   'route. À 260 NM, on revient en 60 min, mais il en faut 150 pour continuer ; '
-                                   'à 650 NM, c’est l’inverse.',
-                    'explanation_en': 'With equal speeds, the point of equal time is halfway: 910/2 = 455 NM, '
-                                      'i.e. 455/260 × 60 = 105 min either way. 210 min is the time for the whole '
-                                      'route. At 260 NM, the return takes 60 min, but it takes 150 to continue; '
-                                      'at 650 NM, it is the other way round.',
+                    'question': 'Une route mesure 910 NM et la vitesse sol est de 260 kt dans les deux sens. '
+                                'Depuis le point équitemps, combien de temps faut-il pour rejoindre l’une ou '
+                                'l’autre extrémité ?',
+                    'question_en': 'A route is 910 NM long and the groundspeed is 260 kt in both directions. '
+                                   'From the point of equal time, how long does it take to reach either end?',
+                    'options': ['105 min', '210 min', '135 min', '175 min'],
+                    'options_en': ['105 min', '210 min', '135 min', '175 min'],
+                    'correct_answer': '105 min',
+                    'explanation': 'À vitesses égales, le point équitemps est au milieu : 910/2 = 455 NM. '
+                                   '455/260 = 1,75 h, soit 105 min dans chaque sens. 210 min est la durée de '
+                                   'toute la route. 135 min lit 1,75 h comme 1 h 75 min, et 175 min comme des '
+                                   'centaines de minutes : les décimales d’heure se multiplient par 60.',
+                    'explanation_en': 'With equal speeds, the point of equal time is halfway: 910/2 = 455 NM. '
+                                      '455/260 = 1.75 h, i.e. 105 min either way. 210 min is the time for the '
+                                      'whole route. 135 min reads 1.75 h as 1 h 75 min, and 175 min reads it as '
+                                      'hundreds of minutes: decimal hours are multiplied by 60.',
                     'use_exercise_svg': False,
                     'tags': ['ATPL', 'exam-mcq', 'exam-subject:033'],
                     'practice_format': 'mcq',
@@ -406,32 +389,32 @@ def build():
                    {'concept_id': 'ATPL_033_001_C01',
                     'concept_title': 'Définir les hypothèses',
                     'level': 3,
-                    'question': 'Au point équitemps entre A et B, vous devez vous dérouter ; le carburant suffit '
-                                'dans les deux cas. La vitesse sol est plus élevée vers A, mais la visibilité y '
-                                'est sous les minimums d’approche. À B, la piste est ouverte et le temps est '
-                                'clair. Que décidez-vous ?',
-                    'question_en': 'At the point of equal time between A and B, you must divert; the fuel is '
-                                   'sufficient either way. The groundspeed is higher towards A, but the '
-                                   'visibility there is below the approach minima. At B, the runway is open and '
-                                   'the weather is clear. What do you decide?',
-                    'options': ['Rejoindre A : la vitesse sol est plus élevée, vous arriverez plus tôt',
-                                'Rejoindre B : la distance est plus courte, vous arriverez plus tôt',
-                                'Rejoindre B : le temps de vol est le même et vous pourrez vous poser',
-                                'Rejoindre A ou B : le temps de vol est le même, le choix est libre'],
-                    'options_en': ['Go to A: the groundspeed is higher, you will arrive earlier',
-                                   'Go to B: the distance is shorter, you will arrive earlier',
-                                   'Go to B: the flight time is the same and you can land there',
-                                   'Go to A or B: the flight time is the same, the choice is free'],
-                    'correct_answer': 'Rejoindre B : le temps de vol est le même et vous pourrez vous poser',
-                    'explanation': 'Au point équitemps, A et B sont au même temps de vol : la vitesse plus '
-                                   'élevée vers A compense une distance plus longue, et B, plus proche, se '
-                                   'rejoint moins vite. Le calcul ne dit rien de l’arrivée. À A, la visibilité '
-                                   'interdit l’approche ; à B, vous pourrez vous poser.',
-                    'explanation_en': 'At the point of equal time, A and B are the same flight time away: the '
-                                      'higher speed towards A makes up for a longer distance, and B, closer, is '
-                                      'reached at a lower speed. The calculation says nothing about the arrival. '
-                                      'At A, the visibility rules out the approach; at B, you will be able to '
-                                      'land.',
+                    'question': 'Sur une route de A vers B, la vitesse sol est plus élevée vers A que vers B. Au '
+                                'point équitemps, comment B se situe-t-il par rapport à A ?',
+                    'question_en': 'On a route from A to B, the groundspeed is higher towards A than towards B. '
+                                   'At the point of equal time, how does B compare with A?',
+                    'options': ['B est plus loin ; les temps de vol sont égaux',
+                                'B est plus proche ; son temps de vol est plus court',
+                                'B est plus proche ; les temps de vol sont égaux',
+                                'B est plus loin ; son temps de vol est plus long'],
+                    'options_en': ['B is farther; the flight times are equal',
+                                   'B is closer; its flight time is shorter',
+                                   'B is closer; the flight times are equal',
+                                   'B is farther; its flight time is longer'],
+                    'correct_answer': 'B est plus proche ; les temps de vol sont égaux',
+                    'explanation': 'Au point équitemps, les deux temps de vol sont égaux par définition. On va '
+                                   'moins vite vers B : pour un temps égal, la distance vers B est donc plus '
+                                   'courte. Croire B plus vite rejoint, c’est regarder la distance sans la '
+                                   'vitesse ; croire B plus loin, c’est placer le point du mauvais côté du '
+                                   'milieu. Le calcul ne choisit pas le terrain : à temps égal, la météo, la '
+                                   'piste et les approches décident.',
+                    'explanation_en': 'At the point of equal time, the two flight times are equal by definition. '
+                                      'You fly more slowly towards B: for the same time, the distance to B is '
+                                      'therefore shorter. Believing B quicker to reach means looking at the '
+                                      'distance without the speed; believing B farther means placing the point '
+                                      'on the wrong side of the midpoint. The calculation does not choose the '
+                                      'aerodrome: with equal times, the weather, the runway and the approaches '
+                                      'decide.',
                     'use_exercise_svg': False,
                     'tags': ['ATPL', 'exam-mcq', 'exam-subject:033'],
                     'practice_format': 'mcq',
@@ -471,9 +454,10 @@ def build():
                     'concept_title': 'Calculer le point de retour',
                     'level': 3,
                     'question': 'Vous êtes au point P de l’annexe. Vous mettez de côté la réserve protégée et le '
-                                'carburant d’un retour immédiat vers A. Combien reste-t-il pour aller plus loin ?',
-                    'question_en': 'You are at point P in the annex. You set aside the protected reserve and the '
-                                   'fuel for an immediate return to A. How much is left to go further?',
+                                'carburant d’un retour immédiat vers A. Combien reste-t-il pour aller plus loin '
+                                '?',
+                    'question_en': 'You are at point P in the appendix. You set aside the protected reserve and '
+                                   'the fuel for an immediate return to A. How much is left to go further?',
                     'options': ['588 kg', '840 kg', '1 092 kg', '336 kg'],
                     'options_en': ['588 kg', '840 kg', '1,092 kg', '336 kg'],
                     'correct_answer': '588 kg',
@@ -499,8 +483,8 @@ def build():
                     'level': 3,
                     'question': 'Vous êtes au point P de l’annexe. Combien de NM pouvez-vous encore parcourir '
                                 'vers B, puis revenir à A sans entamer la réserve protégée ?',
-                    'question_en': 'You are at point P in the annex. How many more NM can you fly towards B and '
-                                   'still return to A without using the protected reserve?',
+                    'question_en': 'You are at point P in the appendix. How many more NM can you fly towards B '
+                                   'and still return to A without using the protected reserve?',
                     'options': ['300 NM supplémentaires',
                                 '420 NM supplémentaires',
                                 '120 NM supplémentaires',
@@ -533,14 +517,8 @@ def build():
                                 'carburant faut-il pour l’aller-retour ?',
                     'question_en': 'Outbound, you fly 3 h at 240 kg/h; on the return, 2 h at 300 kg/h. How much '
                                    'fuel does the round trip take?',
-                    'options': ['1 200 kg',
-                                '1 500 kg',
-                                '1 320 kg',
-                                '1 350 kg'],
-                    'options_en': ['1,200 kg',
-                                   '1,500 kg',
-                                   '1,320 kg',
-                                   '1,350 kg'],
+                    'options': ['1 200 kg', '1 500 kg', '1 320 kg', '1 350 kg'],
+                    'options_en': ['1,200 kg', '1,500 kg', '1,320 kg', '1,350 kg'],
                     'correct_answer': '1 320 kg',
                     'explanation': 'Calculez chaque trajet avec son propre débit : 3 × 240 + 2 × 300 = 720 + 600 '
                                    '= 1 320 kg. Multiplier les 5 h par la moyenne des deux débits, 270 kg/h, '
@@ -562,31 +540,29 @@ def build():
                     'concept_title': 'Décider et actualiser',
                     'level': 3,
                     'question': 'Vous êtes au point P de l’annexe. Vous voulez continuer 100 NM vers B, puis '
-                                'revenir à A, en 115 min au plus. Combien de carburant et de temps faut-il, et '
-                                'est-ce possible ?',
-                    'question_en': 'You are at point P in the annex. You want to continue 100 NM towards B, then '
-                                   'return to A, in 115 min at most. How much fuel and time does it take, and is '
-                                   'it possible?',
-                    'options': ['656 kg et 140,6 min : trop long',
-                                '532 kg et 110,2 min : possible',
-                                '280 kg et 58,8 min : possible',
-                                '784 kg et 110,2 min : possible'],
-                    'options_en': ['656 kg and 140.6 min: too long',
-                                   '532 kg and 110.2 min: possible',
-                                   '280 kg and 58.8 min: possible',
-                                   '784 kg and 110.2 min: possible'],
-                    'correct_answer': '532 kg et 110,2 min : possible',
+                                'revenir à A, en 115 min au plus. Quels carburant et durée faut-il depuis P ?',
+                    'question_en': 'You are at point P in the appendix. You want to continue 100 NM towards B, '
+                                   'then return to A, in 115 min at most. What fuel and time are needed from P?',
+                    'options': ['656 kg et 140,6 min',
+                                '532 kg et 110,2 min',
+                                '280 kg et 58,8 min',
+                                '492 kg et 100,4 min'],
+                    'options_en': ['656 kg and 140.6 min',
+                                   '532 kg and 110.2 min',
+                                   '280 kg and 58.8 min',
+                                   '492 kg and 100.4 min'],
+                    'correct_answer': '532 kg et 110,2 min',
                     'explanation': 'Aller : 100/175 h et 160 kg. Retour : 100 + 210 = 310 NM, soit 310/245 h et '
-                                   '372 kg. Total : 532 kg, sous les 840 kg disponibles sans la réserve, et '
-                                   '110,2 min, sous les 115 min : c’est possible. 280 kg et 58,8 min oublient '
-                                   'les 210 NM entre P et A. 784 kg compte la réserve comme du carburant brûlé. '
-                                   '656 kg et 140,6 min utilisent les valeurs vers B dans les deux sens.',
+                                   '372 kg. Total : 532 kg, moins que les 840 kg disponibles hors réserve, et '
+                                   '110,2 min, moins que les 115 min : c’est possible. 280 kg et 58,8 min '
+                                   'oublient les 210 NM entre P et A. 656 kg et 140,6 min prennent les valeurs '
+                                   'vers B dans les deux sens ; 492 kg et 100,4 min, celles vers A.',
                     'explanation_en': 'Outbound: 100/175 h and 160 kg. Return: 100 + 210 = 310 NM, i.e. 310/245 '
                                       'h and 372 kg. Total: 532 kg, below the 840 kg available without the '
                                       'reserve, and 110.2 min, below the 115 min: it is possible. 280 kg and '
-                                      '58.8 min forget the 210 NM between P and A. 784 kg counts the reserve as '
-                                      'fuel burned. 656 kg and 140.6 min use the values towards B in both '
-                                      'directions.',
+                                      '58.8 min forget the 210 NM between P and A. 656 kg and 140.6 min use the '
+                                      'values towards B in both directions; 492 kg and 100.4 min, those towards '
+                                      'A.',
                     'use_exercise_svg': False,
                     'tags': ['ATPL', 'exam-mcq', 'exam-subject:033'],
                     'practice_format': 'mcq',
@@ -599,30 +575,30 @@ def build():
                     'question': 'Vous continuez de P jusqu’au point équitemps de l’annexe, puis vous revenez à '
                                 'A. Au demi-tour, quel carburant avez-vous à bord, et combien en faut-il pour '
                                 'revenir avec la réserve protégée ?',
-                    'question_en': 'You continue from P to the point of equal time in the annex, then return to '
-                                   'A. At the turn-back, how much fuel do you have on board, and how much is '
+                    'question_en': 'You continue from P to the point of equal time in the appendix, then return '
+                                   'to A. At the turn-back, how much fuel do you have on board, and how much is '
                                    'needed to return with the protected reserve?',
-                    'options': ['644 kg à bord ; 840 kg requis, manque 196 kg',
-                                '392 kg à bord ; 840 kg requis, manque 448 kg',
-                                '840 kg à bord ; 840 kg requis, équilibre',
-                                '644 kg à bord ; 588 kg requis, marge 56 kg'],
-                    'options_en': ['644 kg aboard; 840 kg required, short by 196 kg',
-                                   '392 kg aboard; 840 kg required, short by 448 kg',
-                                   '840 kg aboard; 840 kg required, balanced',
-                                   '644 kg aboard; 588 kg required, margin 56 kg'],
-                    'correct_answer': '644 kg à bord ; 840 kg requis, manque 196 kg',
+                    'options': ['644 kg à bord ; 840 kg requis',
+                                '392 kg à bord ; 840 kg requis',
+                                '392 kg à bord ; 588 kg requis',
+                                '644 kg à bord ; 588 kg requis'],
+                    'options_en': ['644 kg on board; 840 kg required',
+                                   '392 kg on board; 840 kg required',
+                                   '392 kg on board; 588 kg required',
+                                   '644 kg on board; 588 kg required'],
+                    'correct_answer': '644 kg à bord ; 840 kg requis',
                     'explanation': 'Le point équitemps est à 490 NM de A, donc à 280 NM de P. Y aller brûle '
                                    '280/175 × 280 = 448 kg : il reste 1 092 − 448 = 644 kg. Le retour demande '
                                    '588 kg, plus 252 kg de réserve : 840 kg. Il manque 196 kg, car le point '
                                    'équitemps est au-delà du point de retour. 588 kg requis oublie la réserve ; '
-                                   '392 kg à bord la retire une fois de trop ; 840 kg à bord la retire à la '
-                                   'place du carburant de l’aller.',
+                                   '392 kg à bord la retire du carburant embarqué, alors qu’elle est encore dans '
+                                   'les réservoirs.',
                     'explanation_en': 'The point of equal time is 490 NM from A, so 280 NM from P. Getting there '
                                       'burns 280/175 × 280 = 448 kg: 1,092 − 448 = 644 kg is left. The return '
                                       'needs 588 kg, plus 252 kg of reserve: 840 kg. It is 196 kg short, because '
                                       'the point of equal time is beyond the point of safe return. 588 kg '
-                                      'required forgets the reserve; 392 kg aboard subtracts it once too often; '
-                                      '840 kg aboard subtracts it instead of the outbound fuel.',
+                                      'required forgets the reserve; 392 kg on board subtracts it from the fuel '
+                                      'carried, although it is still in the tanks.',
                     'use_exercise_svg': False,
                     'tags': ['ATPL', 'exam-mcq', 'exam-subject:033'],
                     'practice_format': 'mcq',
@@ -636,7 +612,7 @@ def build():
                                 'kt ; les débits et le carburant ne changent pas. De P, combien de NM '
                                 'pouvez-vous encore parcourir vers B, puis revenir à A sans entamer la réserve '
                                 'protégée ?',
-                    'question_en': 'Same situation as in the annex, but the groundspeed towards A is only 210 '
+                    'question_en': 'Same situation as in the appendix, but the groundspeed towards A is only 210 '
                                    'kt; the fuel flows and the fuel on board do not change. From P, how many '
                                    'more NM can you fly towards B and still return to A without using the '
                                    'protected reserve?',

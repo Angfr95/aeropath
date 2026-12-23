@@ -297,12 +297,7 @@ def build():
                               '\n'
                               '**À vous :** à 11 000 kg, quelle est la limite avant ? 22,5 %MAC. Un point à 21 % '
                               'est hors limites, même si la masse est permise. N’arrondissez qu’à la fin : un '
-                              'arrondi trop tôt peut faire entrer dans l’enveloppe un point qui n’y est pas.\n'
-                              '\n'
-                              '**Format de travail :** 15 QCM de chapitre, quatre choix et une réponse correcte. '
-                              'La matière 031 comporte 25 questions en 75 minutes dans le tableau EASA cité. Ce '
-                              'chapitre ne couvre qu’une partie de la matière ; il ne constitue pas une épreuve '
-                              'complète. Cadre EASA, même en anglais ou avec les unités US/britanniques.',
+                              'arrondi trop tôt peut faire entrer dans l’enveloppe un point qui n’y est pas.',
                    'content_en': 'CG as a percentage of mean aerodynamic chord (MAC) is 100 × (CG arm − LEMAC) / '
                                  'MAC length. LEMAC is the arm of the leading edge of this chord. Example: CG '
                                  '5.00 m, leading edge 4.00 m, MAC 4.00 m: 25%. A CG at 4.80 m gives 20%. Check '
@@ -343,12 +338,7 @@ def build():
                                  '**Your turn:** at 11,000 kg, what is the forward limit? 22.5% MAC. A point at '
                                  '21% is outside the limits, even though the mass is permitted. Round only at '
                                  'the end: rounding too early may bring into the envelope a point that is not '
-                                 'inside it.\n'
-                                 '\n'
-                                 '**Practice format:** 15 chapter MCQs, four choices and one correct answer. '
-                                 'Subject 031 has 25 questions in 75 minutes in the cited EASA table. This '
-                                 'chapter covers only part of the subject and is not a full paper. EASA '
-                                 'framework, including with English or US/British units.',
+                                 'inside it.',
                    'difficulty': 'advanced',
                    'syllabus_reference': 'Appendix to AMC1 FCL.310; FCL.515(b); FCL.615(b) — 031',
                    'tags': ['ATPL']}],
@@ -383,17 +373,17 @@ def build():
                                 'pour le roulage. Quelle est la masse au parking, avant le roulage ?',
                     'question_en': 'DOM 28,000 kg, traffic load 6,500 kg, block fuel 9,000 kg, including 150 kg '
                                    'for taxi. What is the ramp mass, before taxi?',
-                    'options': ['43 350 kg', '43 650 kg', '34 500 kg', '43 500 kg'],
-                    'options_en': ['43,350 kg', '43,650 kg', '34,500 kg', '43,500 kg'],
+                    'options': ['43 350 kg', '43 650 kg', '43 200 kg', '43 500 kg'],
+                    'options_en': ['43,350 kg', '43,650 kg', '43,200 kg', '43,500 kg'],
                     'correct_answer': '43 500 kg',
                     'explanation': 'Le carburant bloc est tout le carburant utilisable à bord au parking, '
-                                   'roulage compris : 28 000 + 6 500 + 9 000 = 43 500 kg. Retirer déjà les 150 '
-                                   'kg du roulage donne 43 350 kg, la masse au décollage ; les ajouter une '
-                                   'seconde fois donne 43 650 kg. 34 500 kg est la ZFM.',
+                                   'roulage compris : 28 000 + 6 500 + 9 000 = 43 500 kg. Retrancher déjà les '
+                                   '150 kg du roulage donne 43 350 kg, la masse au décollage ; les retrancher '
+                                   'deux fois, 43 200 kg ; les ajouter une seconde fois, 43 650 kg.',
                     'explanation_en': 'Block fuel is all the usable fuel on board at the stand, taxi included: '
                                       '28,000 + 6,500 + 9,000 = 43,500 kg. Subtracting the 150 kg of taxi fuel '
-                                      'already gives 43,350 kg, the take-off mass; adding it a second time gives '
-                                      '43,650 kg. 34,500 kg is the ZFM.',
+                                      'already gives 43,350 kg, the take-off mass; subtracting it twice, 43,200 '
+                                      'kg; adding it a second time, 43,650 kg.',
                     'use_exercise_svg': False,
                     'tags': ['ATPL', 'exam-mcq', 'exam-subject:031'],
                     'practice_format': 'mcq',
@@ -429,21 +419,23 @@ def build():
                    {'concept_id': 'ATPL_031_001_C01',
                     'concept_title': 'Distinguer les étapes du bilan',
                     'level': 3,
-                    'question': 'Un avion a brûlé 150 kg de carburant au roulage et décolle à 43 350 kg. Il '
-                                'consommera 5 500 kg pendant le trajet. Quelle sera sa masse à l’atterrissage ?',
-                    'question_en': 'An aircraft has burned 150 kg of fuel during taxi and takes off at 43,350 '
-                                   'kg. It will burn 5,500 kg during the trip. What will its landing mass be?',
-                    'options': ['43 200 kg', '37 850 kg', '37 700 kg', '38 000 kg'],
-                    'options_en': ['43,200 kg', '37,850 kg', '37,700 kg', '38,000 kg'],
+                    'question': 'Un avion quitte le parking à 43 500 kg, avec 9 000 kg de carburant bloc. Il '
+                                'brûle 150 kg au roulage puis 5 500 kg pendant le trajet. Quelle est sa masse à '
+                                'l’atterrissage ?',
+                    'question_en': 'An aircraft leaves the stand at 43,500 kg, with 9,000 kg of block fuel. It '
+                                   'burns 150 kg during taxi, then 5,500 kg during the trip. What is its landing '
+                                   'mass?',
+                    'options': ['43 350 kg', '37 850 kg', '34 500 kg', '38 000 kg'],
+                    'options_en': ['43,350 kg', '37,850 kg', '34,500 kg', '38,000 kg'],
                     'correct_answer': '37 850 kg',
-                    'explanation': '43 350 − 5 500 = 37 850 kg. Le roulage a eu lieu avant le décollage : il '
-                                   'n’est déjà plus compté dans les 43 350 kg. Le retirer encore donne 37 700 kg '
-                                   '; le rajouter, 38 000 kg. 43 200 kg ne retire que le roulage et oublie le '
-                                   'trajet.',
-                    'explanation_en': '43,350 − 5,500 = 37,850 kg. Taxi took place before take-off: it is no '
-                                      'longer counted in the 43,350 kg. Subtracting it again gives 37,700 kg; '
-                                      'adding it back, 38,000 kg. 43,200 kg subtracts just the taxi fuel and '
-                                      'forgets the trip.',
+                    'explanation': '43 500 − 150 − 5 500 = 37 850 kg. On ne retire que le carburant brûlé. 38 '
+                                   '000 kg oublie le roulage ; 43 350 kg s’arrête à la masse au décollage. 34 '
+                                   '500 kg retire tout le carburant bloc : c’est la ZFM, comme si l’avion se '
+                                   'posait réservoirs vides.',
+                    'explanation_en': '43,500 − 150 − 5,500 = 37,850 kg. Subtract the fuel burned and nothing '
+                                      'else. 38,000 kg forgets the taxi; 43,350 kg stops at the take-off mass. '
+                                      '34,500 kg removes all the block fuel: that is the ZFM, as if the aircraft '
+                                      'landed with empty tanks.',
                     'use_exercise_svg': False,
                     'tags': ['ATPL', 'exam-mcq', 'exam-subject:031'],
                     'practice_format': 'mcq',
@@ -456,26 +448,31 @@ def build():
                     'level': 3,
                     'question': 'Masses prévues : ZFM 34 500 kg, décollage 43 350 kg, atterrissage 37 850 kg. '
                                 'Maxima : ZFM 36 000 kg, décollage 45 000 kg, atterrissage 39 000 kg. On ajoute '
-                                '1 400 kg de fret sans changer le carburant. Quelle limite est dépassée ?',
+                                '1 400 kg de fret sans changer le carburant. Quel maximum est dépassé, et de '
+                                'combien ?',
                     'question_en': 'Planned masses: ZFM 34,500 kg, take-off 43,350 kg, landing 37,850 kg. '
                                    'Maxima: ZFM 36,000 kg, take-off 45,000 kg, landing 39,000 kg. 1,400 kg of '
-                                   'cargo is added without changing the fuel. Which limit is exceeded?',
-                    'options': ['Atterrissage de 250 kg',
-                                'ZFM de 100 kg',
-                                'Décollage de 250 kg',
-                                'Aucun dépassement'],
-                    'options_en': ['Landing by 250 kg', 'ZFM by 100 kg', 'Take-off by 250 kg', 'No exceedance'],
-                    'correct_answer': 'Atterrissage de 250 kg',
-                    'explanation': 'Le fret alourdit l’avion à toutes les étapes : ZFM 35 900 kg, décollage 44 '
-                                   '750 kg, atterrissage 39 250 kg. Seul l’atterrissage dépasse son maximum : 39 '
-                                   '250 − 39 000 = 250 kg. Pour la ZFM et le décollage, 100 et 250 kg sont au '
-                                   'contraire les marges qui restent. Une marge au décollage ne compense pas un '
-                                   'dépassement à l’atterrissage.',
+                                   'cargo is added without changing the fuel. Which maximum is exceeded, and by '
+                                   'how much?',
+                    'options': ['Atterrissage, de 250 kg',
+                                'Atterrissage, de 100 kg',
+                                'Décollage, de 100 kg',
+                                'Décollage, de 250 kg'],
+                    'options_en': ['Landing, by 250 kg',
+                                   'Landing, by 100 kg',
+                                   'Take-off, by 100 kg',
+                                   'Take-off, by 250 kg'],
+                    'correct_answer': 'Atterrissage, de 250 kg',
+                    'explanation': 'Le fret alourdit l’avion à chaque étape : ZFM 35 900 kg, décollage 44 750 '
+                                   'kg, atterrissage 39 250 kg. L’atterrissage dépasse son maximum : 39 250 − 39 '
+                                   '000 = 250 kg. Au décollage, 45 000 − 44 750 = 250 kg est au contraire une '
+                                   'marge ; 100 kg est celle qui reste sur la ZFM. Une marge au décollage ne '
+                                   'compense pas un dépassement à l’atterrissage.',
                     'explanation_en': 'The cargo makes the aircraft heavier at every stage: ZFM 35,900 kg, '
-                                      'take-off 44,750 kg, landing 39,250 kg. Landing alone exceeds its maximum: '
-                                      '39,250 − 39,000 = 250 kg. For the ZFM and take-off, 100 and 250 kg are on '
-                                      'the contrary the margins that remain. A margin at take-off does not make '
-                                      'up for an exceedance at landing.',
+                                      'take-off 44,750 kg, landing 39,250 kg. Landing exceeds its maximum: '
+                                      '39,250 − 39,000 = 250 kg. At take-off, 45,000 − 44,750 = 250 kg is on the '
+                                      'contrary a margin; 100 kg is the one that remains on the ZFM. A margin at '
+                                      'take-off does not make up for an exceedance at landing.',
                     'use_exercise_svg': False,
                     'tags': ['ATPL', 'exam-mcq', 'exam-subject:031'],
                     'practice_format': 'mcq',
@@ -554,17 +551,17 @@ def build():
                                 'carburant ?',
                     'question_en': 'There is a margin of 1,500 kg on the ZFM, 1,650 kg at take-off and 1,150 kg '
                                    'at landing. How much load can be added at most, without changing the fuel?',
-                    'options': ['4 300 kg', '1 150 kg', '1 500 kg', '1 650 kg'],
-                    'options_en': ['4,300 kg', '1,150 kg', '1,500 kg', '1,650 kg'],
+                    'options': ['1 433 kg', '1 150 kg', '1 500 kg', '1 650 kg'],
+                    'options_en': ['1,433 kg', '1,150 kg', '1,500 kg', '1,650 kg'],
                     'correct_answer': '1 150 kg',
-                    'explanation': 'Chaque kilogramme ajouté augmente les trois masses à la fois : c’est la plus '
-                                   'petite marge qui commande, 1 150 kg. Avec 1 500 ou 1 650 kg, l’atterrissage '
-                                   'dépasserait son maximum. Additionner les marges pour trouver 4 300 kg n’a '
-                                   'pas de sens : la même charge les utilise toutes les trois.',
+                    'explanation': 'Chaque kilogramme ajouté augmente les trois masses à la fois : la plus '
+                                   'petite marge commande, 1 150 kg. Avec 1 500 ou 1 650 kg, l’atterrissage '
+                                   'dépasserait son maximum. 1 433 kg est la moyenne des trois marges : elle n’a '
+                                   'pas de sens, car chaque maximum doit être respecté séparément.',
                     'explanation_en': 'Every kilogram added increases all three masses at once: the smallest '
                                       'margin governs, 1,150 kg. With 1,500 or 1,650 kg, landing would exceed '
-                                      'its maximum. Adding the margins to find 4,300 kg makes no sense: the same '
-                                      'load uses all three.',
+                                      'its maximum. 1,433 kg is the mean of the three margins: it makes no '
+                                      'sense, because each maximum must be met separately.',
                     'use_exercise_svg': False,
                     'tags': ['ATPL', 'exam-mcq', 'exam-subject:031'],
                     'practice_format': 'mcq',
@@ -575,29 +572,31 @@ def build():
                    {'concept_id': 'ATPL_031_001_C02',
                     'concept_title': 'Vérifier chaque limitation',
                     'level': 3,
-                    'question': 'La masse prévue au décollage est de 47 800 kg. Le maximum structural est de 49 '
-                                '000 kg et la limite de performance du jour de 46 500 kg. Que faut-il faire ?',
+                    'question': 'La masse au décollage prévue est de 47 800 kg. Le maximum structural est de 49 '
+                                '000 kg et la limite de performance du jour de 46 500 kg. Où vous situez-vous '
+                                'par rapport à la limite à retenir ?',
                     'question_en': 'The planned take-off mass is 47,800 kg. The structural maximum is 49,000 kg '
-                                   'and today’s performance limit 46,500 kg. What should be done?',
-                    'options': ['Alléger l’avion d’au moins 1 300 kg',
-                                'Rien : la masse est sous le maximum structural',
-                                'Alléger l’avion d’au moins 2 500 kg',
-                                'Alléger l’avion d’au moins 1 200 kg'],
-                    'options_en': ['Lighten the aircraft by at least 1,300 kg',
-                                   'Nothing: the mass is below the structural maximum',
-                                   'Lighten the aircraft by at least 2,500 kg',
-                                   'Lighten the aircraft by at least 1,200 kg'],
-                    'correct_answer': 'Alléger l’avion d’au moins 1 300 kg',
-                    'explanation': 'Au décollage, la plus faible des deux limites s’applique, ici celle de '
-                                   'performance : 47 800 − 46 500 = 1 300 kg à retirer. Le maximum structural '
-                                   'est respecté, mais il ne garantit ni la distance de piste ni la pente de '
-                                   'montée. 1 200 kg est la marge sous ce maximum, 2 500 kg l’écart entre les '
-                                   'deux limites : ni l’un ni l’autre n’est le dépassement.',
+                                   'and today’s performance limit 46,500 kg. Where do you stand relative to the '
+                                   'limit to be used?',
+                    'options': ['Dépassement de 1 300 kg',
+                                'Marge de 1 200 kg',
+                                'Dépassement de 1 200 kg',
+                                'Marge de 1 300 kg'],
+                    'options_en': ['Exceeded by 1,300 kg',
+                                   'Margin of 1,200 kg',
+                                   'Exceeded by 1,200 kg',
+                                   'Margin of 1,300 kg'],
+                    'correct_answer': 'Dépassement de 1 300 kg',
+                    'explanation': 'Au décollage, on retient la plus basse des deux limites, ici celle de '
+                                   'performance : 47 800 − 46 500 = 1 300 kg de trop, à retirer avant de partir. '
+                                   '1 200 kg est la marge sous le maximum structural : le respecter ne garantit '
+                                   'ni la distance de piste ni la pente de montée. Parler de marge pour les 1 '
+                                   '300 kg, c’est faire la soustraction à l’envers.',
                     'explanation_en': 'At take-off, the lower of the two limits applies, here the performance '
-                                      'one: 47,800 − 46,500 = 1,300 kg to be removed. The structural maximum is '
-                                      'met, but it guarantees neither the runway distance nor the climb '
-                                      'gradient. 1,200 kg is the margin below this maximum, 2,500 kg the '
-                                      'difference between the two limits: neither is the exceedance.',
+                                      'one: 47,800 − 46,500 = 1,300 kg too much, to be removed before departure. '
+                                      '1,200 kg is the margin below the structural maximum: meeting it '
+                                      'guarantees neither the runway distance nor the climb gradient. Calling '
+                                      'the 1,300 kg a margin means subtracting the wrong way round.',
                     'use_exercise_svg': False,
                     'tags': ['ATPL', 'exam-mcq', 'exam-subject:031'],
                     'practice_format': 'mcq',
@@ -671,25 +670,27 @@ def build():
                     'question': 'D’après l’enveloppe jointe, que dire d’un avion de 10 000 kg centré à 19 %MAC ?',
                     'question_en': 'According to the attached envelope, what can be said of an aircraft of '
                                    '10,000 kg with its CG at 19% MAC?',
-                    'options': ['Masse admise, CG six points de pourcentage trop avant',
-                                'Masse admise, CG un point de pourcentage trop avant',
-                                'Masse admise, CG dans les limites',
-                                'Masse admise, CG un point de pourcentage trop arrière'],
-                    'options_en': ['Mass permitted, CG six percentage points too far forward',
-                                   'Mass permitted, CG one percentage point too far forward',
-                                   'Mass permitted, CG within limits',
-                                   'Mass permitted, CG one percentage point too far aft'],
-                    'correct_answer': 'Masse admise, CG un point de pourcentage trop avant',
-                    'explanation': '10 000 kg est à mi-chemin entre 8 000 et 12 000 kg : la limite avant y vaut '
-                                   '15 + 0,5 × 10 = 20 %. À 19 %, le centre de gravité est un point trop avant. '
-                                   'Lire 15 %, la limite à 8 000 kg, ferait croire qu’il est dans les limites ; '
-                                   'lire 25 %, celle de 12 000 kg, donnerait six points d’écart. La limite '
-                                   'arrière, 35 %, est loin.',
+                    'options': ['Hors limites, six points trop avant',
+                                'Hors limites, un point trop avant',
+                                'Dans les limites, à quatre points de la limite avant',
+                                'Dans les limites, à un point de la limite avant'],
+                    'options_en': ['Outside limits, six points too far forward',
+                                   'Outside limits, one point too far forward',
+                                   'Within limits, four points from the forward limit',
+                                   'Within limits, one point from the forward limit'],
+                    'correct_answer': 'Hors limites, un point trop avant',
+                    'explanation': '10 000 kg est à mi-chemin entre 8 000 et 12 000 kg : la limite avant y est '
+                                   'de 15 + 0,5 × 10 = 20 %. À 19 %, le centre de gravité est un point trop en '
+                                   'avant. Se croire à un point à l’intérieur, c’est prendre la limite avant '
+                                   'pour un maximum. Lire 15 %, la limite à 8 000 kg, ferait croire à quatre '
+                                   'points de marge ; lire 25 %, celle de 12 000 kg, donnerait six points '
+                                   'd’écart.',
                     'explanation_en': '10,000 kg is halfway between 8,000 and 12,000 kg: the forward limit there '
                                       'is 15 + 0.5 × 10 = 20%. At 19%, the centre of gravity is one point too '
-                                      'far forward. Reading 15%, the limit at 8,000 kg, would suggest that it is '
-                                      'within limits; reading 25%, that of 12,000 kg, would give a difference of '
-                                      'six points. The aft limit, 35%, is far away.',
+                                      'far forward. Believing it to be one point inside means taking the forward '
+                                      'limit for a maximum. Reading 15%, the limit at 8,000 kg, would suggest a '
+                                      'four-point margin; reading 25%, that of 12,000 kg, would give a '
+                                      'difference of six points.',
                     'use_exercise_svg': True,
                     'exercise_illustration': '/illustrations/atpl-031-001-envelope.svg',
                     'explanation_illustration': '/illustrations/atpl-031-001-envelope.svg',
@@ -770,25 +771,25 @@ def build():
                                 'se situe-t-il dans l’enveloppe jointe ?',
                     'question_en': 'An aircraft of 9,000 kg has a total moment of 41,400 kg·m (LEMAC 4 m, MAC 2 '
                                    'm). Where does it lie in the attached envelope?',
-                    'options': ['CG 30 %MAC, trop avant pour une limite avant à 35 %',
-                                'CG 15 %MAC, trop avant pour une limite avant à 17,5 %',
-                                'CG 30 %MAC, dans les limites 17,5–35 % de cette masse',
-                                'CG 60 %MAC, trop arrière pour une limite arrière à 35 %'],
-                    'options_en': ['CG 30% MAC, too far forward for a 35% forward limit',
-                                   'CG 15% MAC, too far forward for a 17.5% forward limit',
-                                   "CG 30% MAC, within this mass's 17.5–35% limits",
-                                   'CG 60% MAC, too far aft for a 35% aft limit'],
-                    'correct_answer': 'CG 30 %MAC, dans les limites 17,5–35 % de cette masse',
-                    'explanation': 'Bras : 41 400/9 000 = 4,60 m ; centrage : (4,60 − 4)/2 = 30 %MAC. À 9 000 '
-                                   'kg, la limite avant vaut 15 + (1 000/4 000) × 10 = 17,5 % et la limite '
-                                   'arrière 35 % : le point est dans l’enveloppe. Diviser 0,60 par LEMAC donne '
-                                   '15 % ; oublier de diviser par la corde, 60 %. Les 35 % sont une limite '
-                                   'arrière : un centrage de 30 % est du bon côté.',
+                    'options': ['CG 30 %MAC, hors des limites',
+                                'CG 15 %MAC, hors des limites',
+                                'CG 30 %MAC, dans les limites',
+                                'CG 15 %MAC, dans les limites'],
+                    'options_en': ['CG 30% MAC, outside the limits',
+                                   'CG 15% MAC, outside the limits',
+                                   'CG 30% MAC, within the limits',
+                                   'CG 15% MAC, within the limits'],
+                    'correct_answer': 'CG 30 %MAC, dans les limites',
+                    'explanation': 'Bras : 41 400/9 000 = 4,60 m ; CG : (4,60 − 4)/2 = 30 %MAC. À 9 000 kg, la '
+                                   'limite avant est de 15 + (1 000/4 000) × 10 = 17,5 % et la limite arrière de '
+                                   '35 % : le point est dans l’enveloppe. Diviser 0,60 par LEMAC donne 15 %. '
+                                   'Croire 30 % hors limites, c’est prendre la limite arrière de 35 % pour une '
+                                   'limite avant.',
                     'explanation_en': 'Arm: 41,400/9,000 = 4.60 m; CG: (4.60 − 4)/2 = 30% MAC. At 9,000 kg, the '
                                       'forward limit is 15 + (1,000/4,000) × 10 = 17.5% and the aft limit 35%: '
-                                      'the point is inside the envelope. Dividing 0.60 by LEMAC gives 15%; '
-                                      'forgetting to divide by the chord, 60%. The 35% value is an aft limit: a '
-                                      'CG at 30% is on the right side of it.',
+                                      'the point is inside the envelope. Dividing 0.60 by LEMAC gives 15%. '
+                                      'Believing 30% to be outside means taking the 35% aft limit for a forward '
+                                      'limit.',
                     'use_exercise_svg': True,
                     'exercise_illustration': '/illustrations/atpl-031-001-envelope.svg',
                     'explanation_illustration': '/illustrations/atpl-031-001-envelope.svg',

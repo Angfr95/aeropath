@@ -1,8 +1,8 @@
 # LAPL(A) — cours disponibles
 
-**123 chapitres, 2034 questions**, en français et en anglais, avec SVG et variantes d’unités.
+**123 chapitres, 2047 questions**, en français et en anglais, avec SVG et variantes d’unités.
 
-1964 QCM à quatre choix sont marqués pour le format examen ; 70 questions sont réservées à la révision. Les chapitres comportent de 15 à 27 questions.
+1977 QCM à quatre choix sont marqués pour le format examen ; 70 questions sont réservées à la révision. Les chapitres comportent de 15 à 27 questions.
 
 Le parcours reprend les 123 chapitres du programme théorique commun PPL/LAPL, avec des identifiants et un suivi LAPL distincts. Les passages qui comparent les licences conservent leurs désignations et exigences propres. Les vrai/faux restent des exercices de révision.
 
@@ -18,7 +18,7 @@ Objectifs : Les pièces de la cellule et leur rôle, Efforts, fatigue et matéri
 
 ### [Le moteur à pistons : principe et surveillance](http://localhost:3000/lessons/LAPL/aircraft_general/68f524bc-0000-4000-8000-000068f524bc)
 
-`LAPL_AC_002` — 16 questions, dont 16 à quatre choix.
+`LAPL_AC_002` — 18 questions, dont 18 à quatre choix.
 
 Objectifs : Du mélange à la puissance : le cycle à quatre temps, Lire les instruments, comprendre la détonation, Reconnaître une anomalie et ménager le moteur.
 
@@ -152,7 +152,7 @@ Objectifs : Règles de vol et conditions météo : ne pas confondre, Les minima 
 
 ### [Règles de l’air : responsabilité, vigilance et rencontres](http://localhost:3000/lessons/LAPL/airlaw/07ade636-0000-4000-8000-000007ade636)
 
-`LAPL_AIRLAW_006` — 15 questions, dont 5 à quatre choix.
+`LAPL_AIRLAW_006` — 16 questions, dont 6 à quatre choix.
 
 Objectifs : Quelles règles, pour quel vol ?, Le commandant de bord décide, et en répond, Voler près des autres, et au-dessus d’eux.
 
@@ -280,7 +280,7 @@ Objectifs : La VHF : canaux et portée, Stations et fréquences à connaître, A
 
 ### [Indicatifs, catégories de messages et essais radio](http://localhost:3000/lessons/LAPL/communications/330dc710-0000-4000-8000-0000330dc710)
 
-`LAPL_COM_005` — 16 questions, dont 16 à quatre choix.
+`LAPL_COM_005` — 17 questions, dont 17 à quatre choix.
 
 Objectifs : Catégories de messages et priorité, Indicatifs des stations et des aéronefs, Établir, transférer et quitter une liaison, Essais radio et veille.
 
@@ -348,7 +348,7 @@ Objectifs : Remplir et contrôler le tableau de chargement, Lire l’enveloppe :
 
 ### [Documents, limites et méthode graphique](http://localhost:3000/lessons/LAPL/mass_and_balance/7d6134b0-0000-4000-8000-00007d6134b0)
 
-`LAPL_MB_003` — 17 questions, dont 17 à quatre choix.
+`LAPL_MB_003` — 18 questions, dont 18 à quatre choix.
 
 Objectifs : Pourquoi la masse et le centrage comptent, Le vocabulaire des masses, Les limites de l’avion et de la soute, La fiche de pesée et les documents, Abaque et enveloppe : la méthode graphique.
 
@@ -410,19 +410,19 @@ Objectifs : L’œil et la distance, Explorer le ciel, Défauts de la vue et lun
 
 ### [Santé, barotraumatismes, alimentation et substances](http://localhost:3000/lessons/LAPL/human_performance/759e42a6-0000-4000-8000-0000759e42a6)
 
-`LAPL_HP_006` — 18 questions, dont 18 à quatre choix.
+`LAPL_HP_006` — 19 questions, dont 19 à quatre choix.
 
 Objectifs : Sommeil, rythmes du corps et forme physique, Oreilles, sinus, dents et plongée, Alimentation, poids, infections et gaz toxiques, Médicaments, alcool, tabac et drogues.
 
 ### [Mémoire, erreur humaine et conscience de la situation](http://localhost:3000/lessons/LAPL/human_performance/759e42a7-0000-4000-8000-0000759e42a7)
 
-`LAPL_HP_007` — 17 questions, dont 17 à quatre choix.
+`LAPL_HP_007` — 18 questions, dont 18 à quatre choix.
 
 Objectifs : Les mémoires : ce que l’on garde, et combien de temps, Fiabilité humaine : trois niveaux de comportement, Classer un acte : raté, lapsus, faute ou violation, L’environnement social : quand les autres pèsent sur la décision, Conscience de la situation, zones à risque et discipline de cockpit.
 
 ### [Personnalité, attitudes, stress et fatigue](http://localhost:3000/lessons/LAPL/human_performance/759e42a8-0000-4000-8000-0000759e42a8)
 
-`LAPL_HP_008` — 16 questions, dont 16 à quatre choix.
+`LAPL_HP_008` — 17 questions, dont 17 à quatre choix.
 
 Objectifs : Personnalité, attitude et style d’autorité, Les cinq attitudes dangereuses et leur antidote, Niveau d’activation : ni trop bas, ni trop haut, Le stress : sources, phases et effets, Fatigue et stratégies d’adaptation.
 
@@ -442,7 +442,7 @@ Objectifs : Composition, couches et masse volumique, L’atmosphère type OACI, 
 
 ### [Altimétrie : calages, altitudes et erreurs](http://localhost:3000/lessons/LAPL/meteorology/335e45e8-0000-4000-8000-0000335e45e8)
 
-`LAPL_MET_002` — 17 questions, dont 17 à quatre choix.
+`LAPL_MET_002` — 18 questions, dont 18 à quatre choix.
 
 Objectifs : Hauteur, altitude, niveau : à chaque calage sa référence, Changer de calage : le sens, puis le calcul, Où est vraiment l’avion ? Pression, température, relief.
 
@@ -546,7 +546,7 @@ Objectifs : Distances, unités et directions, Cap, route, dérive et relèvement
 
 ### [Lire la carte aéronautique](http://localhost:3000/lessons/LAPL/navigation/618d4db0-0000-4000-8000-0000618d4db0)
 
-`LAPL_NAV_003` — 17 questions, dont 17 à quatre choix.
+`LAPL_NAV_003` — 18 questions, dont 18 à quatre choix.
 
 Objectifs : Ce que la carte montre, et ce qu’elle ne montre pas, Espaces aériens et altitude de sécurité, Mesurer, placer un point et lire un extrait.
 
@@ -674,7 +674,7 @@ Objectifs : Champ d’application et commandant de bord, Avant le départ : docu
 
 ### [Feu et fumée : reconnaître et agir](http://localhost:3000/lessons/LAPL/operational_procedures/01902f01-0000-4000-8000-000001902f01)
 
-`LAPL_OP_008` — 17 questions, dont 17 à quatre choix.
+`LAPL_OP_008` — 18 questions, dont 18 à quatre choix.
 
 Objectifs : Le feu : triangle, classes et agents extincteurs, Feu de carburateur et feu moteur, Feu électrique et fumée en cabine, Lithium, freins, essence répandue : les feux à part.
 
@@ -692,7 +692,7 @@ Objectifs : Forcé, de précaution, amerrissage : décider tôt, Reconnaître et
 
 ### [Pistes contaminées, bruit et incursions sur piste](http://localhost:3000/lessons/LAPL/operational_procedures/01902f19-0000-4000-8000-000001902f19)
 
-`LAPL_OP_011` — 17 questions, dont 17 à quatre choix.
+`LAPL_OP_011` — 19 questions, dont 19 à quatre choix.
 
 Objectifs : L’état de la piste et ses codes, Perdre l’adhérence : hydroplanage et distances, Voler sans gêner : le bruit, Les incursions sur piste.
 
@@ -814,6 +814,8 @@ Objectifs : Le palier, La montée : pente, taux et plafonds, Descente et plané,
 - [OACI — Doc 9870, prévention des incursions sur piste](https://www.navcanada.ca/fr/icaodoc--9870manuel-sur-la-prevention-des-incursions-sur-piste.pdf)
 - [FAA — AIM, turbulence de sillage](https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_4.html)
 - [FAA — PHAK, chapitre 17 : facteurs aéromédicaux](https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-17-aeromedical-factors)
+- [FAA — SAFO 09013, feu de batterie au lithium en cabine (copie NBAA)](https://nbaa.org/wp-content/uploads/2018/06/SAFO09013.pdf)
+- [INRS — Les extincteurs portatifs, transportables et fixes (ED 6054)](https://www.inrs.fr/media.html?refINRS=ED%206054)
 - [FAA — Aviation Weather Handbook](https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook)
 - [FAA — AIM, facteurs médicaux](https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap8_section_1.html)
 - [CAA New Zealand — Flight Instructor Guide](https://www.aviation.govt.nz/licensing-and-certification/pilots/flight-training/flight-instructor-guide/)

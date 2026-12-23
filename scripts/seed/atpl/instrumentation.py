@@ -50,17 +50,18 @@ def build():
                                    'subtitle_en': 'The worked example, with a 25 kt headwind at the end.',
                                    'alt': 'Cinq vitesses : IAS 178 kt, plus 5 pour l’instrument et la position '
                                           'donne CAS 183 ; moins 1 pour la compressibilité donne EAS 182 ; '
-                                          'divisée par 0,85 pour la densité donne TAS 214 ; moins 25 de vent '
-                                          'de face donne GS 189.',
-                                   'alt_en': 'Five speeds: IAS 178 kt, plus 5 for instrument and position '
-                                             'gives CAS 183; minus 1 for compressibility gives EAS 182; '
-                                             'divided by 0.85 for density gives TAS 214; minus 25 of headwind '
-                                             'gives GS 189.'}},
+                                          'divisée par 0,85 pour la densité donne TAS 214 ; moins 25 de vent de '
+                                          'face donne GS 189.',
+                                   'alt_en': 'Five speeds: IAS 178 kt, plus 5 for instrument and position gives '
+                                             'CAS 183; minus 1 for compressibility gives EAS 182; divided by '
+                                             '0.85 for density gives TAS 214; minus 25 of headwind gives GS '
+                                             '189.'}},
      'concepts': [{'concept_id': 'ATPL_022_001_C01',
                    'title': 'Séparer les vitesses',
                    'title_en': 'Separate the airspeeds',
-                   'content': 'IAS est la vitesse indiquée. CAS corrige les erreurs instrumentales et de '
-                              'position ; EAS corrige ensuite les effets de compressibilité ; TAS est la vitesse '
+                   'content': 'L’IAS est la vitesse indiquée. La CAS (vitesse conventionnelle) corrige les '
+                              'erreurs instrumentales et de position ; l’EAS (équivalent de vitesse) corrige '
+                              'ensuite les effets de compressibilité ; la TAS (vitesse propre) est la vitesse '
                               'réelle par rapport à la masse d’air. Le vent transforme le vecteur vitesse air en '
                               'vecteur vitesse sol. À basse vitesse et basse altitude, CAS et EAS sont presque '
                               'égales ; en croisière rapide, l’écart atteint plusieurs nœuds et il faut le '
@@ -78,12 +79,13 @@ def build():
                               'redonne CAS 183, puis retrancher 5 redonne IAS 178. Appliquer la densité '
                               'directement à l’IAS sauterait deux étapes. Le vent n’intervient qu’après la TAS, '
                               'pour trouver la vitesse sol.',
-                   'content_en': 'IAS is indicated airspeed. CAS corrects instrument and position errors; EAS '
-                                 'then corrects compressibility effects; TAS is true speed relative to the air '
-                                 'mass. Wind converts the air-velocity vector into the ground-velocity vector. '
-                                 'At low speed and low altitude, CAS and EAS are almost equal; in fast cruise, '
-                                 'the difference reaches several knots and must be corrected. A speed value '
-                                 'requires both its type and unit.\n'
+                   'content_en': 'IAS is indicated airspeed. CAS (calibrated airspeed) corrects instrument and '
+                                 'position errors; EAS (equivalent airspeed) then corrects compressibility '
+                                 'effects; TAS (true airspeed) is the speed relative to the air mass. Wind '
+                                 'converts the air-velocity vector into the ground-velocity vector. At low speed '
+                                 'and low altitude, CAS and EAS are almost equal; in fast cruise, the difference '
+                                 'reaches several knots and must be corrected. A speed value requires both its '
+                                 'type and unit.\n'
                                  '\n'
                                  '### Apply each correction to the right quantity\n'
                                  'A calibration table supplies the sign of the IAS→CAS correction; do not guess '
@@ -114,10 +116,10 @@ def build():
                               '√(σ1/σ2). À TAS constante, une densité moindre réduit l’EAS.\n'
                               '\n'
                               'Sur une branche rectiligne avec vent strictement aligné, sans changement de '
-                              'conditions, GS = TAS − vent de face ou TAS + vent arrière, puis temps = '
-                              'distance/GS. En présence de travers, un triangle des vitesses est nécessaire ; ne '
-                              'pas soustraire toute la vitesse du vent. Une vitesse GPS est une vitesse sol, pas '
-                              'une mesure indépendante de pression dynamique.',
+                              'conditions, vitesse sol (GS) = TAS − vent de face ou TAS + vent arrière, puis '
+                              'temps = distance/GS. En présence de travers, un triangle des vitesses est '
+                              'nécessaire ; ne pas soustraire toute la vitesse du vent. Une vitesse GPS est une '
+                              'vitesse sol, pas une mesure indépendante de pression dynamique.',
                    'content_en': 'With σ = local density / standard sea-level density, TAS = EAS/√σ. Example: '
                                  'EAS 200 kt and σ = 0.64 give TAS = 250 kt. At constant EAS, lower density '
                                  'corresponds to higher TAS. This relation does not give groundspeed: the wind '
@@ -129,10 +131,10 @@ def build():
                                  'compressibility correction first when needed. At constant EAS, TAS2/TAS1 = '
                                  '√(σ1/σ2). At constant TAS, lower density reduces EAS.\n'
                                  '\n'
-                                 'On a straight leg with strictly aligned wind and unchanged conditions, GS = '
-                                 'TAS − headwind or TAS + tailwind, then time = distance/GS. Crosswind requires '
-                                 'a velocity triangle; do not subtract the whole wind speed. GPS measures '
-                                 'groundspeed, not independent dynamic pressure.',
+                                 'On a straight leg with strictly aligned wind and unchanged conditions, '
+                                 'groundspeed (GS) = TAS − headwind or TAS + tailwind, then time = distance/GS. '
+                                 'Crosswind requires a velocity triangle; do not subtract the whole wind speed. '
+                                 'GPS measures groundspeed, not independent dynamic pressure.',
                    'difficulty': 'advanced',
                    'syllabus_reference': 'Appendix to AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022',
                    'tags': ['ATPL']},
@@ -189,9 +191,11 @@ def build():
                               'capteurs associés. Une obstruction peut affecter plusieurs instruments ; '
                               'plusieurs affichages partageant la même source ne constituent pas des '
                               'vérifications indépendantes. Comparer les sources réellement indépendantes et '
-                              'appliquer les procédures de vitesse non fiable propres à l’avion. VMO et MMO sont '
-                              'des limites distinctes : respecter celle qui devient contraignante, sans supposer '
-                              'qu’une IAS acceptable garantit un Mach acceptable.\n'
+                              'appliquer les procédures de vitesse non fiable propres à l’avion. VMO est la '
+                              'vitesse maximale en exploitation, à comparer à l’IAS ; MMO est le nombre de Mach '
+                              'maximal en exploitation. Ce sont deux limites distinctes : respecter celle qui '
+                              'devient contraignante, sans supposer qu’une IAS acceptable garantit un Mach '
+                              'acceptable.\n'
                               '\n'
                               '### Ramener les plafonds à une même référence\n'
                               'Vérifiez séparément IAS ≤ VMO et M ≤ MMO. Pour comparer leurs effets, convertir '
@@ -204,18 +208,14 @@ def build():
                               'écrans. Une source indépendante en désaccord mérite comparaison, mais n’est pas '
                               'automatiquement déclarée juste. La procédure de vitesse non fiable donne une '
                               'assiette et une poussée à tenir pour chaque phase de vol. La vitesse sol du GPS '
-                              'aide à contrôler, mais ni elle ni une moyenne ne remplacent l’IAS.\n'
-                              '\n'
-                              '**Format de travail :** 15 QCM de chapitre, quatre choix et une réponse correcte. '
-                              'La matière 022 comporte 60 questions en 90 minutes dans le tableau EASA cité. Ce '
-                              'chapitre ne couvre qu’une partie de la matière ; il ne constitue pas une épreuve '
-                              'complète. Cadre EASA, même en anglais ou avec les unités US/britanniques.',
+                              'aide à contrôler, mais ni elle ni une moyenne ne remplacent l’IAS.',
                    'content_en': 'Air data depend on total and static pressure and associated sensors. A '
                                  'blockage can affect several instruments; displays sharing one source are not '
                                  'independent cross-checks. Compare genuinely independent sources and follow '
-                                 'aircraft-specific unreliable-airspeed procedures. VMO and MMO are separate '
-                                 'limits: respect whichever is limiting, without assuming acceptable IAS '
-                                 'guarantees acceptable Mach.\n'
+                                 'aircraft-specific unreliable-airspeed procedures. VMO is the maximum operating '
+                                 'speed, to be compared with IAS; MMO is the maximum operating Mach number. They '
+                                 'are separate limits: respect whichever is limiting, without assuming '
+                                 'acceptable IAS guarantees acceptable Mach.\n'
                                  '\n'
                                  '### Express limits on a common reference\n'
                                  'Check IAS ≤ VMO and M ≤ MMO separately. To compare their effects, convert the '
@@ -228,35 +228,24 @@ def build():
                                  'independent source deserves comparison but is not automatically correct. The '
                                  'unreliable airspeed procedure gives a pitch attitude and a thrust to hold for '
                                  'each phase of flight. GPS groundspeed helps as a check, but neither it nor an '
-                                 'average replaces the IAS.\n'
-                                 '\n'
-                                 '**Practice format:** 15 chapter MCQs, four choices and one correct answer. '
-                                 'Subject 022 has 60 questions in 90 minutes in the cited EASA table. This '
-                                 'chapter covers only part of the subject and is not a full paper. EASA '
-                                 'framework, including with English or US/British units.',
+                                 'average replaces the IAS.',
                    'difficulty': 'advanced',
                    'syllabus_reference': 'Appendix to AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022',
                    'tags': ['ATPL']}],
      'questions': [{'concept_id': 'ATPL_022_001_C02',
                     'concept_title': 'Densité et vitesse vraie',
                     'level': 3,
-                    'question': 'À partir des données de l’annexe, quelles sont la CAS, l’EAS et la TAS ?',
-                    'question_en': 'From the data in the annex, what are the CAS, the EAS and the TAS?',
-                    'options': ['259,5 / 252,0 / 360,0 kt',
-                                '247,5 / 240,0 / 342,9 kt',
-                                '259,5 / 259,5 / 370,7 kt',
-                                '259,5 / 252,0 / 514,3 kt'],
-                    'options_en': ['259.5 / 252.0 / 360.0 kt',
-                                   '247.5 / 240.0 / 342.9 kt',
-                                   '259.5 / 259.5 / 370.7 kt',
-                                   '259.5 / 252.0 / 514.3 kt'],
-                    'correct_answer': '259,5 / 252,0 / 360,0 kt',
+                    'question': 'À partir des données de l’annexe, quelle est la TAS ?',
+                    'question_en': 'From the data in the appendix, what is the TAS?',
+                    'options': ['360,0 kt', '342,9 kt', '370,7 kt', '514,3 kt'],
+                    'options_en': ['360.0 kt', '342.9 kt', '370.7 kt', '514.3 kt'],
+                    'correct_answer': '360,0 kt',
                     'explanation': 'CAS = 253,5 + 6 = 259,5 kt ; EAS = 259,5 − 7,5 = 252 kt ; TAS = 252/√0,49 = '
-                                   '252/0,7 = 360 kt. Trouver 247,5, c’est retrancher la première correction au '
+                                   '252/0,7 = 360 kt. Trouver 342,9, c’est retrancher la première correction au '
                                    'lieu de l’ajouter ; 370,7, c’est oublier la correction de compressibilité ; '
                                    '514,3, c’est diviser par 0,49 sans prendre la racine.',
                     'explanation_en': 'CAS = 253.5 + 6 = 259.5 kt; EAS = 259.5 − 7.5 = 252 kt; TAS = 252/√0.49 = '
-                                      '252/0.7 = 360 kt. Finding 247.5 means subtracting the first correction '
+                                      '252/0.7 = 360 kt. Finding 342.9 means subtracting the first correction '
                                       'instead of adding it; 370.7 means forgetting the compressibility '
                                       'correction; 514.3 means dividing by 0.49 without taking the root.',
                     'use_exercise_svg': False,
@@ -339,14 +328,14 @@ def build():
                                 'constante, mais le vent tourne. Qu’est-ce qui peut changer ?',
                     'question_en': 'In level flight, you keep the same heading and the same TAS; the temperature '
                                    'is constant, but the wind shifts. What may change?',
-                    'options': ['Le nombre de Mach et la vitesse sol',
+                    'options': ['Le nombre de Mach et la route suivie',
                                 'La vitesse sol et la route suivie',
                                 'La vitesse sol et l’IAS',
-                                'L’IAS et le nombre de Mach'],
-                    'options_en': ['The Mach number and the groundspeed',
+                                'Le nombre de Mach et l’IAS'],
+                    'options_en': ['The Mach number and the track',
                                    'The groundspeed and the track',
                                    'The groundspeed and the IAS',
-                                   'The IAS and the Mach number'],
+                                   'The Mach number and the IAS'],
                     'correct_answer': 'La vitesse sol et la route suivie',
                     'explanation': 'La vitesse sol est la somme de la vitesse de l’avion dans l’air et du vent : '
                                    'quand le vent tourne, la vitesse sol et la route changent alors que la TAS '
@@ -429,27 +418,27 @@ def build():
                     'level': 3,
                     'question': 'Calculez le Mach à partir des données de l’annexe. Où se situe l’avion par '
                                 'rapport à VMO et à MMO ?',
-                    'question_en': 'Calculate the Mach number from the data in the annex. Where is the aircraft '
-                                   'in relation to VMO and MMO?',
+                    'question_en': 'Calculate the Mach number from the data in the appendix. Where is the '
+                                   'aircraft in relation to VMO and MMO?',
                     'options': ['Mach 0,625 : au-dessus de VMO et de MMO',
-                                'Mach 0,893 : au-dessus de VMO et de MMO',
-                                'Mach 0,625 : sous VMO, mais au-dessus de MMO',
-                                'Mach 0,438 : sous VMO et sous MMO'],
-                    'options_en': ['Mach 0.625: above both VMO and MMO',
-                                   'Mach 0.893: above both VMO and MMO',
-                                   'Mach 0.625: below VMO but above MMO',
-                                   'Mach 0.438: below both VMO and MMO'],
-                    'correct_answer': 'Mach 0,625 : sous VMO, mais au-dessus de MMO',
+                                'Mach 0,438 : sous VMO et sous MMO',
+                                'Mach 0,625 : sous VMO, au-dessus de MMO',
+                                'Mach 0,438 : au-dessus de VMO, sous MMO'],
+                    'options_en': ['Mach 0.625: above VMO and above MMO',
+                                   'Mach 0.438: below VMO and below MMO',
+                                   'Mach 0.625: below VMO, above MMO',
+                                   'Mach 0.438: above VMO, below MMO'],
+                    'correct_answer': 'Mach 0,625 : sous VMO, au-dessus de MMO',
                     'explanation': 'EAS = 253,5 + 6 − 7,5 = 252 kt ; TAS = 252/0,7 = 360 kt ; Mach = 360/576 = '
-                                   '0,625, au-dessus de MMO 0,62. L’IAS, 253,5 kt, reste sous VMO 265 kt : c’est '
-                                   'elle qu’on compare à VMO, et non la TAS de 360 kt. Trouver 0,893, c’est '
-                                   'diviser par σ sans prendre la racine ; 0,438, c’est diviser l’EAS par la '
-                                   'vitesse du son au lieu de la TAS.',
+                                   '0,625, au-dessus de MMO 0,62. L’IAS, 253,5 kt, reste sous VMO 265 kt. Se '
+                                   'croire au-dessus de VMO, c’est lui comparer la TAS de 360 kt au lieu de '
+                                   'l’IAS. Trouver 0,438, c’est diviser l’EAS, au lieu de la TAS, par la vitesse '
+                                   'du son.',
                     'explanation_en': 'EAS = 253.5 + 6 − 7.5 = 252 kt; TAS = 252/0.7 = 360 kt; Mach = 360/576 = '
-                                      '0.625, above MMO 0.62. The IAS, 253.5 kt, stays below VMO 265 kt: it is '
-                                      'the IAS that is compared with VMO, not the 360 kt TAS. Finding 0.893 '
-                                      'means dividing by σ without taking the root; 0.438 means dividing the '
-                                      'EAS, instead of the TAS, by the speed of sound.',
+                                      '0.625, above MMO 0.62. The IAS, 253.5 kt, stays below VMO 265 kt. '
+                                      'Believing that you are above VMO means comparing it with the 360 kt TAS '
+                                      'instead of the IAS. Finding 0.438 means dividing the EAS, instead of the '
+                                      'TAS, by the speed of sound.',
                     'use_exercise_svg': False,
                     'tags': ['ATPL', 'exam-mcq', 'exam-subject:022'],
                     'practice_format': 'mcq',
@@ -494,23 +483,23 @@ def build():
                     'question_en': 'At constant TAS, you enter colder air. What does the Mach number do?',
                     'options': ['Il augmente, car la vitesse du son diminue',
                                 'Il diminue, car la vitesse du son augmente',
-                                'Il ne change pas, car la TAS est constante',
-                                'Il diminue, car l’air froid est plus dense'],
+                                'Il augmente, car la densité de l’air augmente',
+                                'Il diminue, car la densité de l’air augmente'],
                     'options_en': ['It increases, because the speed of sound decreases',
                                    'It decreases, because the speed of sound increases',
-                                   'It does not change, because the TAS is constant',
-                                   'It decreases, because cold air is denser'],
+                                   'It increases, because the density of the air increases',
+                                   'It decreases, because the density of the air increases'],
                     'correct_answer': 'Il augmente, car la vitesse du son diminue',
                     'explanation': 'Mach = TAS/vitesse du son. La vitesse du son varie comme la racine de la '
                                    'température : elle diminue dans l’air froid. À TAS constante, le Mach '
-                                   'augmente donc, et l’avion se rapproche de MMO. La densité n’intervient pas '
-                                   'dans ce calcul. Le Mach ne resterait le même que si la TAS diminuait autant '
-                                   'que la vitesse du son.',
+                                   'augmente donc, et l’avion se rapproche de MMO. L’air froid est bien plus '
+                                   'dense, à pression égale, mais la densité n’intervient pas dans ce rapport : '
+                                   'elle relie l’EAS à la TAS.',
                     'explanation_en': 'Mach = TAS/speed of sound. The speed of sound varies as the square root '
                                       'of temperature: it decreases in cold air. At constant TAS, the Mach '
-                                      'number therefore increases, and the aircraft gets closer to MMO. Density '
-                                      'plays no part in this calculation. The Mach number would stay the same '
-                                      'only if the TAS decreased as much as the speed of sound.',
+                                      'number therefore increases, and the aircraft gets closer to MMO. Cold air '
+                                      'is indeed denser at the same pressure, but density plays no part in this '
+                                      'ratio: it relates EAS to TAS.',
                     'use_exercise_svg': False,
                     'tags': ['ATPL', 'exam-mcq', 'exam-subject:022'],
                     'practice_format': 'mcq',
@@ -565,7 +554,8 @@ def build():
                     'explanation': 'SAT = 282/(1 + 0,2 × 0,80²) = 282/1,128 = 250 K. La TAT dépasse la SAT à '
                                    'cause de l’échauffement dynamique : l’utiliser donne une vitesse du son trop '
                                    'grande, donc un Mach trop faible pour la même TAS. Trouver 318,1 K, c’est '
-                                   'multiplier par 1,128 au lieu de diviser : la SAT ne peut pas dépasser la TAT.',
+                                   'multiplier par 1,128 au lieu de diviser : la SAT ne peut pas dépasser la '
+                                   'TAT.',
                     'explanation_en': 'SAT = 282/(1 + 0.2 × 0.80²) = 282/1.128 = 250 K. The TAT exceeds the SAT '
                                       'because of the ram rise: using it gives too high a speed of sound, hence '
                                       'too low a Mach number for the same TAS. Finding 318.1 K means multiplying '
@@ -584,27 +574,27 @@ def build():
                                 'la TAT augmente. Pourquoi ?',
                     'question_en': 'In level flight, you accelerate from Mach 0.70 to Mach 0.80. The SAT does '
                                    'not change, but the TAT increases. Why?',
-                    'options': ['Le réchauffage électrique de la sonde augmente avec la vitesse',
-                                'L’échauffement dynamique (ram rise) augmente avec la vitesse',
-                                'L’avion entre dans une masse d’air plus chaude',
-                                'Les moteurs réchauffent l’air qui arrive sur la sonde'],
-                    'options_en': ['The electrical heating of the probe increases with speed',
-                                   'The ram rise in front of the probe increases with speed',
-                                   'The aircraft enters a warmer air mass',
-                                   'The engines warm the air reaching the probe'],
-                    'correct_answer': 'L’échauffement dynamique (ram rise) augmente avec la vitesse',
+                    'options': ['Le réchauffage électrique de la sonde augmente',
+                                'L’échauffement de l’air freiné par la sonde augmente',
+                                'La masse d’air traversée par l’avion devient plus chaude',
+                                'L’air chaud des moteurs atteint la sonde'],
+                    'options_en': ['The electrical heating of the probe increases',
+                                   'The heating of the air slowed by the probe increases',
+                                   'The air mass the aircraft is crossing becomes warmer',
+                                   'The hot air from the engines reaches the probe'],
+                    'correct_answer': 'L’échauffement de l’air freiné par la sonde augmente',
                     'explanation': 'L’air freiné devant la sonde s’échauffe, d’autant plus que le Mach est élevé '
-                                   ': TAT = SAT × (1 + 0,2M²). Avec une SAT de 250 K, la TAT passe de 274,5 K à '
-                                   'Mach 0,70 à 282 K à Mach 0,80. Une masse d’air plus chaude ferait aussi '
-                                   'monter la SAT. Le réchauffage électrique sert à éviter le givre et '
-                                   'n’augmente pas avec la vitesse. Les sondes sont à l’avant du fuselage, loin '
-                                   'de l’air chaud des moteurs.',
+                                   ': c’est l’échauffement dynamique (ram rise), TAT = SAT × (1 + 0,2M²). Avec '
+                                   'une SAT de 250 K, la TAT passe de 274,5 K à Mach 0,70 à 282 K à Mach 0,80. '
+                                   'Une masse d’air plus chaude ferait aussi monter la SAT. Le réchauffage '
+                                   'électrique sert à éviter le givre et n’augmente pas avec la vitesse. Les '
+                                   'sondes sont à l’avant du fuselage, loin de l’air chaud des moteurs.',
                     'explanation_en': 'The air slowed down in front of the probe heats up, all the more so as '
-                                      'the Mach number is high: TAT = SAT × (1 + 0.2M²). With a SAT of 250 K, '
-                                      'the TAT goes from 274.5 K at Mach 0.70 to 282 K at Mach 0.80. A warmer '
-                                      'air mass would also raise the SAT. Electrical heating is there to prevent '
-                                      'icing and does not increase with speed. The probes are at the front of '
-                                      'the fuselage, far from the hot air of the engines.',
+                                      'the Mach number is high: this is the ram rise, TAT = SAT × (1 + 0.2M²). '
+                                      'With a SAT of 250 K, the TAT goes from 274.5 K at Mach 0.70 to 282 K at '
+                                      'Mach 0.80. A warmer air mass would also raise the SAT. Electrical heating '
+                                      'is there to prevent icing and does not increase with speed. The probes '
+                                      'are at the front of the fuselage, far from the hot air of the engines.',
                     'use_exercise_svg': False,
                     'tags': ['ATPL', 'exam-mcq', 'exam-subject:022'],
                     'practice_format': 'mcq',
@@ -617,31 +607,31 @@ def build():
                     'level': 3,
                     'question': 'Les anémomètres A et B sont reliés au même tube de Pitot et à la même prise '
                                 'statique ; C a ses propres prises. A et B indiquent la même vitesse, C une '
-                                'autre. Que peut-on en déduire ?',
+                                'autre. Combien de mesures indépendantes avez-vous, et que peut-on en déduire ?',
                     'question_en': 'Airspeed indicators A and B are connected to the same pitot tube and the '
                                    'same static port; C has its own. A and B show the same speed, C a different '
-                                   'one. What can be deduced?',
-                    'options': ['L’erreur vient de la chaîne de mesure de A et B, ou de celle de C',
-                                'L’erreur vient de C, car deux anémomètres sur trois s’accordent',
-                                'L’erreur s’annule en prenant la moyenne des trois',
-                                'L’erreur vient de A et B, car C a ses propres prises'],
-                    'options_en': ['The error comes from the measuring chain of A and B, or from that of C',
-                                   'The error comes from C, because two indicators out of three agree',
-                                   'The error cancels out when the three are averaged',
-                                   'The error comes from A and B, because C has its own probes'],
-                    'correct_answer': 'L’erreur vient de la chaîne de mesure de A et B, ou de celle de C',
+                                   'one. How many independent measurements do you have, and what can be deduced?',
+                    'options': ['Deux mesures ; l’erreur reste à localiser',
+                                'Deux mesures ; l’erreur vient de C',
+                                'Trois mesures ; l’erreur reste à localiser',
+                                'Trois mesures ; l’erreur vient de C'],
+                    'options_en': ['Two measurements; the error is still to be located',
+                                   'Two measurements; the error comes from C',
+                                   'Three measurements; the error is still to be located',
+                                   'Three measurements; the error comes from C'],
+                    'correct_answer': 'Deux mesures ; l’erreur reste à localiser',
                     'explanation': 'A et B montrent deux fois la même mesure : si leur tube de Pitot est bouché, '
-                                   'ils se trompent ensemble. Leur accord ne compte donc pas plus que '
-                                   'l’indication de C. Mais C peut aussi être en panne : avoir ses propres '
-                                   'prises ne le rend pas juste. Une moyenne mélange une valeur juste et une '
-                                   'valeur fausse. On applique la procédure de vitesse non fiable, qui s’appuie '
-                                   'sur l’assiette et la poussée.',
+                                   'ils se trompent ensemble. Il n’y a donc que deux mesures, une contre une, et '
+                                   'rien ne dit laquelle est juste. Compter trois mesures conduit à croire à une '
+                                   'majorité contre C. Mais avoir ses propres prises ne prouve pas non plus que '
+                                   'C a raison. On applique la procédure de vitesse non fiable, qui s’appuie sur '
+                                   'l’assiette et la poussée.',
                     'explanation_en': 'A and B show the same measurement twice: if their pitot tube is blocked, '
-                                      'they are wrong together. Their agreement therefore counts for no more '
-                                      'than the reading of C. But C may also be faulty: having its own probes '
-                                      'does not make it right. An average mixes a right value and a wrong one. '
-                                      'The unreliable airspeed procedure applies, based on pitch attitude and '
-                                      'thrust.',
+                                      'they are wrong together. So there are just two measurements, one against '
+                                      'one, and nothing says which is right. Counting three measurements leads '
+                                      'to believing in a majority against C. But having its own probes does not '
+                                      'prove that C is right either. The unreliable airspeed procedure applies, '
+                                      'based on pitch attitude and thrust.',
                     'use_exercise_svg': False,
                     'tags': ['ATPL', 'exam-mcq', 'exam-subject:022'],
                     'practice_format': 'mcq',
@@ -686,15 +676,15 @@ def build():
                                 'la vitesse sol du GPS, elle, est stable. Que faites-vous d’abord ?',
                     'question_en': 'In the cruise, your airspeed indicators start showing different speeds; the '
                                    'GPS groundspeed is steady. What do you do first?',
-                    'options': ['Tenir la vitesse donnée par deux anémomètres sur trois',
-                                'Tenir la moyenne des vitesses affichées',
-                                'Tenir l’assiette et la poussée prévues pour cette phase de vol',
-                                'Tenir la vitesse sol du GPS à la place de l’IAS'],
+                    'options': ['Tenir la vitesse commune à deux anémomètres sur trois',
+                                'Tenir la moyenne des vitesses encore affichées',
+                                'Tenir l’assiette et la poussée données par le manuel',
+                                'Tenir l’IAS à la valeur de la vitesse sol du GPS'],
                     'options_en': ['Hold the speed shown by two indicators out of three',
-                                   'Hold the average of the speeds displayed',
-                                   'Hold the pitch and thrust laid down for this flight phase',
-                                   'Hold the GPS groundspeed instead of the IAS'],
-                    'correct_answer': 'Tenir l’assiette et la poussée prévues pour cette phase de vol',
+                                   'Hold the average of the speeds still displayed',
+                                   'Hold the pitch and thrust given in the manual',
+                                   'Hold the IAS at the value of the GPS groundspeed'],
+                    'correct_answer': 'Tenir l’assiette et la poussée données par le manuel',
                     'explanation': 'Quand l’IAS n’est plus fiable, l’assiette et la poussée suffisent à tenir '
                                    'l’avion : la procédure du type donne ces valeurs pour chaque phase de vol. '
                                    'On compare ensuite les sources. Deux anémomètres d’accord peuvent partager '

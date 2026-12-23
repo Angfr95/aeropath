@@ -53,5 +53,5 @@ test('all PPL lessons and quizzes have English content and English SVGs', () => 
       checkImages(question.question_en); checkImages(question.explanation_en);
     }
   }
-  assert.equal(lessons, 123); assert.equal(questions, 2034);
+  assert.equal(lessons, 123); assert.equal(questions, 2047);
 });

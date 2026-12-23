@@ -98,13 +98,13 @@ une sauvegarde avant import. Les identifiants des leçons et questions sont stab
 
 | Parcours | Chapitres | Questions |
 |---|---:|---:|
-| PPL | 123 | 2 034 |
-| LAPL | 123 | 2 034 |
-| IR | 123 | 1 980 |
-| CPL | 231 | 3 839 |
-| ATPL | 272 | 4 526 |
+| PPL | 123 | 2 047 |
+| LAPL | 123 | 2 047 |
+| IR | 123 | 2 062 |
+| CPL | 231 | 3 970 |
+| ATPL | 272 | 4 680 |
 
-Le LAPL reprend le programme théorique commun PPL/LAPL : 1 964 QCM à quatre choix
+Le LAPL reprend le programme théorique commun PPL/LAPL : 1 977 QCM à quatre choix
 et 70 vrai/faux de révision, distingués dans les métadonnées. L’IR couvre les 1 736 objectifs de son programme et son
 examen blanc est ouvert. Le CPL (3 290 objectifs) et l’ATPL (4 044)
 sont couverts en entier depuis le 23 décembre 2026, et leur examen blanc est ouvert.

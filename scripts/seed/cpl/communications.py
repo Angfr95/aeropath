@@ -44,6 +44,6 @@ def build():
           'for what is missing to be repeated. A correct readback proves that you '
           'heard correctly, not that the aircraft can do what is asked.\n'
           '\n')
-    concept['content'] = concept['content'].replace('**Format de travail :**', fr+'**Format de travail :**')
-    concept['content_en'] = concept['content_en'].replace('**Practice format:**', en+'**Practice format:**')
+    concept['content'] = concept['content'] + '\n\n' + fr.strip()
+    concept['content_en'] = concept['content_en'] + '\n\n' + en.strip()
     path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

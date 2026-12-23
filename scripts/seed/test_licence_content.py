@@ -54,7 +54,7 @@ class LicenceContent(unittest.TestCase):
         self.assertEqual({d['metadata']['derived_from'] for d in lapl},set(PPL))
         self.assertEqual(len({d['metadata']['exam_subject'] for d in lapl}),9)
         questions=[q for d in lapl for q in d['questions']]
-        self.assertEqual(sum('exam-mcq' in q['tags'] for q in questions),1964)
+        self.assertEqual(sum('exam-mcq' in q['tags'] for q in questions),1977)
         self.assertEqual(sum(q['practice_format']=='true_false_revision' for q in questions),70)
         # Licence comparisons must still name the licence whose rule is taught.
         source=next((ROOT/'content/fr/ppl/air_law').glob('PPL_AIRLAW_002*.json'))
@@ -66,31 +66,31 @@ class LicenceContent(unittest.TestCase):
 
     def test_expansion_calculations(self):
         def answer(module,n):return LESSONS[module]['questions'][n-1]['correct_answer']
-        interpolated=((500+600)/2+(650+780)/2)/2
-        self.assertEqual(answer('CPL_032_001',3),f'{interpolated:.1f}'.replace('.',',')+' m')
+        interpolated=(1-.75)*(500+.25*100)+.75*(650+.25*130)  # 1,500 of 2,000 ft; 15 °C between 10 and 30 °C
+        self.assertEqual(answer('CPL_032_001',3),f'{interpolated:.0f} m')
         self.assertEqual(answer('CPL_032_001',6),f'{math.ceil(606*1.20)} m')
-        self.assertEqual(answer('CPL_081_001',5),f'{50*math.sqrt(2):.1f}'.replace('.',',')+' kt')
+        self.assertEqual(answer('CPL_081_001',5),f'{52*math.sqrt(1.8):.1f}'.replace('.',',')+' kt')
         self.assertEqual(answer('CPL_033_001',10),f'{180/100*40:.0f} L')
-        self.assertEqual(answer('ATPL_022_001',1),f'{253.5+6:.1f} / {253.5+6-7.5:.1f} / {(253.5+6-7.5)/math.sqrt(.49):.1f} kt'.replace('.',','))
+        self.assertEqual(answer('ATPL_022_001',1),f'{(253.5+6-7.5)/math.sqrt(.49):.1f} kt'.replace('.',','))
         self.assertEqual(answer('ATPL_061_001',3),f'{60*3.5*.6157:.1f} NM'.replace('.',','))
         self.assertEqual(answer('IR_062_002',8),f'{132/60*340:.0f} ft/min')
         self.assertEqual(answer('IR_022_001',1),f'+{10*27} ft')
         self.assertEqual(answer('ATPL_021_002',1),f'+{81-37} kPa, vers l’extérieur')
-        self.assertEqual(answer('ATPL_021_002',8),'Les états 1, 2 et 3 ; le 4 manque de pression cabine')
-        self.assertEqual(answer('ATPL_021_002',11),f'Δp = −{67-62} kPa ; limite négative dépassée de {67-62-3} kPa')
+        self.assertEqual(answer('ATPL_021_002',8),'Les états 1, 2 et 3')
+        self.assertEqual(answer('ATPL_021_002',11),f'Δp = −{67-62} kPa ; la limite est dépassée')
         trip_fuel=58/116*34+81/108*36
         total=4+trip_fuel+9+23+31
         self.assertEqual(answer('IR_033_001',6),f'{total:.0f} L / {118-total:.0f} L')
         self.assertEqual(answer('IR_033_001',10),f'{((156-96)-48)/48*100:.0f} %')
         self.assertEqual(answer('IR_033_001',11),f'Terrain C, marge {73-70/120*48-8-29:.0f} L')
-        self.assertEqual(answer('IR_033_001',12),'La compatibilité piste/performances à l’arrivée')
+        self.assertEqual(answer('IR_033_001',12),'La distance d’atterrissage, avec la masse et le vent de l’arrivée')
         self.assertEqual(answer('IR_010_001',8),f'{3150+1000:,}'.replace(',',' ')+' ft')
-        self.assertEqual(answer('IR_010_001',9),'Le minimum établi devient la référence de cette vérification')
-        self.assertEqual(answer('CPL_022_001',2),f'{850-830} hPa')
+        self.assertEqual(answer('IR_010_001',9),'Quand le décollage ou l’atterrissage rend cette descente nécessaire')
+        self.assertEqual(answer('CPL_022_001',2),f'{850-(830-8)} hPa')
         landing=28000+6500+9000-150-5500
         self.assertEqual(answer('ATPL_031_001',4),f'{landing:,}'.replace(',',' ')+' kg')
         self.assertEqual(answer('ATPL_031_001',8),f'{min(36000-34500,45000-43350,39000-landing):,}'.replace(',',' ')+' kg')
-        self.assertEqual(answer('ATPL_031_001',12),'Masse admise, CG un point de pourcentage trop avant')
+        self.assertEqual(answer('ATPL_031_001',12),'Hors limites, un point trop avant')
         self.assertEqual(answer('ATPL_031_001',14),f'{100*(3.65-3)/2.6:.0f} %')
 
     def test_calculated_answer_keys(self):
