@@ -18137,7 +18137,7 @@ Une **clairance** est l’autorisation, donnée par un organisme de contrôle, d
 | --- | --- |
 | 121,500 MHz | Détresse et urgence, réservée à cet usage |
 | 123,500 MHz | Auto-information commune : aérodrome sans organisme et sans canal assigné |
-| 130,000 MHz | Auto-information sur un altiport, en montagne, si la carte n’indique pas d’autre fréquence |
+| 123,065 MHz | Auto-information en montagne, sur un altiport ou une altisurface sans fréquence propre ; elle a remplacé 130,000 MHz le 1er novembre 2025 |
 | 125,335 MHz | Auto-information des plates-formes ULM hors aérodrome |
 | 123,450 MHz | Entre avions, dans les régions isolées ou océaniques, hors de portée des stations VHF au sol |
 
@@ -18257,6 +18257,7 @@ Le QDM et le QDR sont opposés : **QDR = QDM ± 180°**. Le QTE se déduit du QD
 - [SIA — AIP France](https://www.sia.aviation-civile.gouv.fr/)
 - [DGAC — SERA et compléments français, version du 17 janvier 2026](https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf)
 - [FAA — PHAK, chapitre 16 : navigation](https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation)
+- [SIA — AIC A 010/25 : nouvelle fréquence « montagne » (4 septembre 2025)](https://www.aerovfr.com/wp-content/uploads/2025/09/123.065Montagne.pdf)
 
 **Support de révision PPL(A).** À faire valider par votre instructeur. Pour un vol réel, utiliser le manuel de l’avion et les publications en vigueur. Les exemples chiffrés sont pédagogiques.', '**Objective:** Predict the range of a VHF link, choose the right frequency and the right station, and understand the abbreviations and Q codes used on charts and in messages.
 
@@ -18340,7 +18341,7 @@ A **clearance** is the authorisation, given by a control unit, to manoeuvre unde
 | --- | --- |
 | 121.500 MHz | Distress and urgency, reserved for that purpose |
 | 123.500 MHz | Common self-information: aerodrome with no unit and no assigned channel |
-| 130.000 MHz | Self-information at an altiport, in the mountains, if the chart shows no other frequency |
+| 123.065 MHz | Self-information in the mountains, at an altiport or altisurface without its own frequency; it replaced 130.000 MHz on 1 November 2025 |
 | 125.335 MHz | Self-information for microlight sites outside aerodromes |
 | 123.450 MHz | Between aeroplanes, in remote or oceanic areas, out of range of VHF ground stations |
 
@@ -18460,6 +18461,7 @@ QDM and QDR are opposite: **QDR = QDM ± 180°**. QTE is found from QDR with the
 - [Reference 1](https://www.sia.aviation-civile.gouv.fr/)
 - [Reference 2](https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf)
 - [Reference 3](https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation)
+- [Reference 4](https://www.aerovfr.com/wp-content/uploads/2025/09/123.065Montagne.pdf)
 
 **PPL(A) revision material.** To be reviewed by your instructor. For an actual flight, use the aircraft manual and current publications. Numerical examples are for training.', 2, 2, 1, 40, '["communications", "PPL"]', '["Prévoir la portée d’une liaison VHF, choisir la bonne fréquence et le bon correspondant, et comprendre les abréviations et codes Q des cartes et des messages."]')
 ON CONFLICT (id) DO UPDATE SET license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, title_fr = EXCLUDED.title_fr, title_en = EXCLUDED.title_en, content_fr = EXCLUDED.content_fr, content_en = EXCLUDED.content_en, difficulty = EXCLUDED.difficulty, order_index = EXCLUDED.order_index, level = EXCLUDED.level, duration_minutes = EXCLUDED.duration_minutes, tags = EXCLUDED.tags, learning_objectives = EXCLUDED.learning_objectives;
@@ -44862,7 +44864,7 @@ Un signe d’aérodrome aide à choisir un déroutement et à se recaler. Il ne 
 
 Le texte voisin se lit dans l’ordre : altitude en pieds, fréquence, longueur de la plus longue piste en **hectomètres**. « 423 – 118.500 – 23 » se lit ainsi : terrain à 423 ft, fréquence 118,500 MHz, piste de 2 300 m.
 
-La fréquence est celle de la tour, d’un AFIS ou de l’auto-information. Si aucune n’est imprimée, les pilotes utilisent **123,500 MHz**, et **130,000 MHz** sur un altiport.
+La fréquence est celle de la tour, d’un AFIS ou de l’auto-information. Si aucune n’est imprimée, les pilotes utilisent **123,500 MHz**, et **123,065 MHz** sur un altiport (130,000 MHz jusqu’au 1er novembre 2025).
 
 Le symbole ne dit pas si l’aérodrome est contrôlé, ni s’il est à **usage restreint**. La carte **VAC** donne la réponse, avec les horaires et les consignes.
 
@@ -44991,6 +44993,7 @@ Piège fréquent : préparer une seule altitude pour tout le voyage. Chaque tron
 - [SIA et IGN — légende de la carte OACI 1/500 000, édition 2025](https://www.sia.aviation-civile.gouv.fr/)
 - [SIA — AIP France](https://www.sia.aviation-civile.gouv.fr/)
 - [DGAC — SERA et compléments français, version du 17 janvier 2026](https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf)
+- [SIA — AIC A 010/25 : nouvelle fréquence « montagne » (4 septembre 2025)](https://www.aerovfr.com/wp-content/uploads/2025/09/123.065Montagne.pdf)
 
 **Support de révision PPL(A).** À faire valider par votre instructeur. Pour un vol réel, utiliser le manuel de l’avion et les publications en vigueur. Les exemples chiffrés sont pédagogiques.', '**Objective:** Read the airspace, aerodromes, terrain and obstacles of a leg on the ICAO 1:500,000 chart, and deduce the altitude, the frequencies and a way round.
 
@@ -45107,7 +45110,7 @@ An aerodrome symbol helps to choose a diversion and to fix the position. It does
 
 The text beside it is read in order: elevation in feet, frequency, length of the longest runway in **hectometres**. “423 – 118.500 – 23” reads as follows: aerodrome at 423 ft, frequency 118.500 MHz, 2,300 m runway.
 
-The frequency is that of the tower, of an AFIS unit or for self-information. If none is printed, pilots use **123.500 MHz**, and **130.000 MHz** at an altiport.
+The frequency is that of the tower, of an AFIS unit or for self-information. If none is printed, pilots use **123.500 MHz**, and **123.065 MHz** at an altiport (130.000 MHz until 1 November 2025).
 
 The symbol does not say whether the aerodrome is controlled, or whether its use is **restricted**. The **VAC** chart gives the answer, with the hours and the local instructions.
 
@@ -45236,6 +45239,7 @@ Common trap: planning a single altitude for the whole trip. Each leg has its own
 - [Reference 1](https://www.sia.aviation-civile.gouv.fr/)
 - [Reference 2](https://www.sia.aviation-civile.gouv.fr/)
 - [Reference 3](https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf)
+- [Reference 4](https://www.aerovfr.com/wp-content/uploads/2025/09/123.065Montagne.pdf)
 
 **PPL(A) revision material.** To be reviewed by your instructor. For an actual flight, use the aircraft manual and current publications. Numerical examples are for training.', 2, 6, 1, 40, '["navigation", "PPL"]', '["Lire sur la carte OACI au 1/500 000 les espaces, les aérodromes, le relief et les obstacles d’un tronçon, et en déduire l’altitude, les fréquences et une solution de contournement."]')
 ON CONFLICT (id) DO UPDATE SET license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, title_fr = EXCLUDED.title_fr, title_en = EXCLUDED.title_en, content_fr = EXCLUDED.content_fr, content_en = EXCLUDED.content_en, difficulty = EXCLUDED.difficulty, order_index = EXCLUDED.order_index, level = EXCLUDED.level, duration_minutes = EXCLUDED.duration_minutes, tags = EXCLUDED.tags, learning_objectives = EXCLUDED.learning_objectives;

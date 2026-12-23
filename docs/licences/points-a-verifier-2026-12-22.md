@@ -19,9 +19,8 @@ ou réécrites résolues sans la clé par un second relecteur. Aucune clé fauss
 
 | Où | Ce qui est affirmé | Ce qui a été lu |
 |---|---|---|
-| OP_002 Q8, OP_003 Q5 et Q14, OP_004 Q5, Q9, Q10 et Q12 | Circulation d’aérodrome | un arrêté du 19/12/2025 pourrait modifier celui du 12/07/2019 ; Légifrance n’a pas pu être lu |
+| OP_002 Q8 (30 m ou 50 m), AIRLAW_020 C3 et OP_003 C1 (AFIS) | Circulation d’aérodrome | clés et cours conformes à l’arrêté du 12/07/2019, lu au Journal officiel ; l’arrêté du 18/08/2025, en vigueur depuis le 01/11/2025, retouche les paragraphes 2 « Circulation au sol » et 7.1.2 « Sur un aérodrome AFIS » de l’annexe, dont la nouvelle rédaction n’a pas été lue |
 | AIRLAW_003 | Trois mois pour demander le nouveau certificat après une vente | texte officiel non lu |
-| COM_004, NAV_017 | 130,000 MHz sur un altiport | texte officiel non lu |
 | AIRLAW_004 Q27, AIRLAW_009 Q17 | Questions sans référence réglementaire précise | raisonnement |
 | 010_101 Q19 | Refus d’embarquement et annulation : règlement 261/2004 | article 5 lu, article 9 non lu ; le règlement (UE) 2026/2202 le modifie au 23/10/2027 |
 | 022_107 Q16 | Compas en retard en virage vers le nord | calcul ; le manuel de la FAA se contredit d’un chapitre à l’autre |
@@ -30,6 +29,10 @@ ou réécrites résolues sans la clé par un second relecteur. Aucune clé fauss
 | 032_110, 032_111 | Pente montante et vent de face augmentent la V1 équilibrée | calcul, et CAP 698 de l’aviation civile britannique |
 | 062_113 | Alerte du SBAS en 6 s | valeur du programme ; l’Annexe 10 admet 10 s pour l’APV-I |
 | 081_106 Q21 | En effet de sol, vitesse et altitude indiquées trop basses | manuel de la FAA, « le plus souvent » |
+
+Corrigé : la fréquence « montagne » est 123,065 MHz depuis le 1er novembre 2025, et non plus 130,000 MHz
+(COM_004, NAV_017 ; AIC A 010/25 du SIA). L’arrêté du 19/12/2025 ne modifie pas la circulation d’aérodrome :
+il porte sur la panne radio et les maladies transmissibles, déjà traitées selon la version de janvier 2026.
 
 Points d’examen laissés de côté, faute de texte officiel accessible : dérive triplée dans l’attente,
 limite de 6,2 h de la RNAV 10, attente majorée de 5 % en consommation, décalage des seuils de pistes
@@ -50,7 +53,6 @@ Le passage cité n’a été relu que pour une partie d’entre elles, sur des c
 | AIRLAW_008 C1, AIRLAW_022 C2 | Annexe 11 : buts des services, règles en haute mer | 15e édition (2018), copie de l’office suisse |
 | AIRLAW_010 C2 | En France, les documents peuvent rester au sol dans un rayon de 65 km | guide NCO de la DSAC (13/12/2022) ; aucun arrêté trouvé |
 | AIRLAW_012 C2 | Ordre de priorité entre remorqueur et dirigeable | SERA.3210 c) 2) se contredit ; aucune question n’en dépend |
-| AIRLAW_020 Q8, OP_002 Q8, OP_003 Q5 et Q14, OP_004 Q5, Q9, Q10 et Q12 | Circulation d’aérodrome | arrêté du 12/07/2019, cité par un site spécialisé ; version de 2026 non lue |
 | COM_004 C4 et Q15 | QNE : indication de l’altimètre calé sur 1 013,25 hPa, avion posé | page qui cite le Doc 8400 de l’OACI |
 | HP_006 C4, Q12 et Q13 | Alcool : 0,20 g/L de sang ou 0,10 mg/L d’air expiré | copie de l’ordonnance 2022-830 ; Légifrance non lu |
 | NAV_002 Q2, Q8 et Q11 | Légende de la carte OACI au 1/500 000 | édition 35 (avril 2025) |

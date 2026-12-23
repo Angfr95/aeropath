@@ -808,6 +808,7 @@ Objectifs : Le palier, La montée : pente, taux et plafonds, Descente et plané,
 - [FAA — PHAK, chapitre 10 : masse et centrage](https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance)
 - [Règlement (UE) 2020/469 — information aéronautique et NOTAM](https://eur-lex.europa.eu/eli/reg_impl/2020/469/oj)
 - [Météo-France — Guide aviation](https://aviation.meteo.fr/documentation/guide_aviation.pdf)
+- [SIA — AIC A 010/25 : nouvelle fréquence « montagne » (4 septembre 2025)](https://www.aerovfr.com/wp-content/uploads/2025/09/123.065Montagne.pdf)
 - [DSNA — manuel de formation à la phraséologie](https://www.sia.aviation-civile.gouv.fr/pub/media/reglementation/file/p/h/phraseo_chap01_v12.pdf)
 - [FAA — PHAK, chapitre 2 : décision aéronautique](https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-2-aeronautical-decision-making)
 - [SEFA — Guide de l’instructeur VFR (2008)](https://cockpitseeker.com/wp-content/uploads/goodies/fi/guide%20FI%20SEFA.pdf)
