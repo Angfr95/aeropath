@@ -131,3 +131,12 @@ func RateLimitStrict() gin.HandlerFunc {
 func RateLimitDefault() gin.HandlerFunc {
 	return RateLimit(30, 50)
 }
+
+// AuthBurst is how many login/registration attempts an address may make back to back.
+const AuthBurst = 10
+
+// RateLimitAuth throttles credential endpoints: 10 attempts at once, then one every
+// five seconds (12 per minute), which keeps password guessing slow.
+func RateLimitAuth() gin.HandlerFunc {
+	return RateLimit(0.2, AuthBurst)
+}

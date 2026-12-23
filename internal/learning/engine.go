@@ -24,17 +24,9 @@ func NewEngine(qr domain.QuestionRepository, hr domain.QuestionHistoryRepository
 
 // LessonQuiz retourne N questions pour un quiz de leçon (vérification rapide).
 func (e *Engine) LessonQuiz(lessonID string, count int) ([]*domain.Question, error) {
-	allQuestions, err := e.questionRepo.FindAll()
+	lessonQuestions, err := e.questionRepo.FindByLesson(lessonID)
 	if err != nil {
-		return nil, fmt.Errorf("find all questions: %w", err)
-	}
-
-	// Filtrer les questions de cette leçon
-	var lessonQuestions []*domain.Question
-	for _, q := range allQuestions {
-		if q.LessonID == lessonID {
-			lessonQuestions = append(lessonQuestions, q)
-		}
+		return nil, fmt.Errorf("find questions by lesson: %w", err)
 	}
 
 	if len(lessonQuestions) == 0 {

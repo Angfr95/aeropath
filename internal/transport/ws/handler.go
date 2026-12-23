@@ -3,6 +3,7 @@ package ws
 import (
 	"log"
 	"net/http"
+	"net/url"
 
 	"github.com/gin-gonic/gin"
 	"github.com/gorilla/websocket"
@@ -11,9 +12,19 @@ import (
 var upgrader = websocket.Upgrader{
 	ReadBufferSize:  1024,
 	WriteBufferSize: 1024,
-	CheckOrigin: func(r *http.Request) bool {
-		return true // Permettre toutes les origines en dev
-	},
+	CheckOrigin:     sameOrigin,
+}
+
+// sameOrigin blocks cross-site WebSocket hijacking: a browser page from another
+// site must not open a socket with the student's cookie. Clients without an Origin
+// header (not browsers) are accepted; authentication still applies.
+func sameOrigin(r *http.Request) bool {
+	origin := r.Header.Get("Origin")
+	if origin == "" {
+		return true
+	}
+	u, err := url.Parse(origin)
+	return err == nil && u.Host != "" && u.Host == r.Host
 }
 
 // ServeWS gère l'upgrade HTTP → WebSocket.

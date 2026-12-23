@@ -147,7 +147,7 @@ func (h *Hub) BroadcastToRoom(room string, message interface{}) {
 
 // BroadcastToUser envoie un message à un utilisateur spécifique
 func (h *Hub) BroadcastToUser(userID string, message interface{}) {
-	h.BroadcastToRoom("user:"+userID, message)
+	h.BroadcastToRoom(privateRoomPrefix+userID, message)
 }
 
 // FindClientByStudentID retourne le premier client trouvé pour un étudiant

@@ -49,6 +49,7 @@ type QuestionRepository interface {
 	FindByID(id string) (*Question, error)
 	FindAll() ([]*Question, error)
 	FindAllPaginated(limit, offset int) ([]*Question, error)
+	FindByLesson(lessonID string) ([]*Question, error)
 	FindByTheme(theme string) ([]*Question, error)
 	FindByLicense(license License) ([]*Question, error)
 	FindByCategory(category Category) ([]*Question, error)

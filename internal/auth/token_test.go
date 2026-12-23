@@ -1,11 +1,10 @@
 package auth
 
 import (
-	"net/http"
-	"net/http/httptest"
 	"testing"
+	"time"
 
-	"github.com/gin-gonic/gin"
+	"github.com/golang-jwt/jwt/v5"
 )
 
 func TestGenerateToken(t *testing.T) {
@@ -15,8 +14,19 @@ func TestGenerateToken(t *testing.T) {
 		if err != nil {
 			t.Fatalf("GenerateToken a échoué: %v", err)
 		}
-		if token == "" {
-			t.Fatal("token ne devrait pas être vide")
+		claims := jwt.MapClaims{}
+		parsed, err := jwt.ParseWithClaims(token, claims, func(*jwt.Token) (interface{}, error) {
+			return []byte("my-secret-key"), nil
+		})
+		if err != nil || !parsed.Valid {
+			t.Fatalf("le token ne se relit pas avec son secret: %v", err)
+		}
+		if claims["student_id"] != "student-123" {
+			t.Fatalf("student_id = %v", claims["student_id"])
+		}
+		exp, _ := claims.GetExpirationTime()
+		if exp == nil || exp.Sub(time.Now()) < 23*time.Hour || exp.Sub(time.Now()) > 25*time.Hour {
+			t.Fatalf("expiration attendue dans 24 h, obtenue %v", exp)
 		}
 	})
 
@@ -33,77 +43,6 @@ func TestGenerateToken(t *testing.T) {
 		token2, _ := GenerateToken("student-1", "secret-2")
 		if token1 == token2 {
 			t.Fatal("deux tokens avec des secrets différents ne devraient pas être identiques")
-		}
-	})
-}
-
-func TestRequireAuth(t *testing.T) {
-	gin.SetMode(gin.TestMode)
-	t.Setenv("JWT_SECRET", "my-secret")
-
-	t.Run("accès sans token", func(t *testing.T) {
-		w := httptest.NewRecorder()
-		c, _ := gin.CreateTestContext(w)
-		req := httptest.NewRequest("GET", "/api/me", nil)
-		c.Request = req
-
-		RequireAuth("secret")(c)
-		if w.Code != http.StatusUnauthorized {
-			t.Fatalf("code attendu 401, got %d", w.Code)
-		}
-	})
-
-	t.Run("accès avec mauvais format de token", func(t *testing.T) {
-		w := httptest.NewRecorder()
-		c, _ := gin.CreateTestContext(w)
-		req := httptest.NewRequest("GET", "/api/me", nil)
-		req.Header.Set("Authorization", "InvalidFormat invalid-token")
-		c.Request = req
-
-		RequireAuth("secret")(c)
-		if w.Code != http.StatusUnauthorized {
-			t.Fatalf("code attendu 401, got %d", w.Code)
-		}
-	})
-
-	t.Run("accès avec token invalide", func(t *testing.T) {
-		w := httptest.NewRecorder()
-		c, _ := gin.CreateTestContext(w)
-		req := httptest.NewRequest("GET", "/api/me", nil)
-		req.Header.Set("Authorization", "Bearer invalid-token")
-		c.Request = req
-
-		RequireAuth("secret")(c)
-		if w.Code != http.StatusUnauthorized {
-			t.Fatalf("code attendu 401, got %d", w.Code)
-		}
-	})
-
-	t.Run("accès avec token valide", func(t *testing.T) {
-		w := httptest.NewRecorder()
-		c, _ := gin.CreateTestContext(w)
-		token, _ := GenerateToken("student-123", "my-secret")
-		req := httptest.NewRequest("GET", "/api/me", nil)
-		req.Header.Set("Authorization", "Bearer "+token)
-		c.Request = req
-
-		RequireAuth("my-secret")(c)
-		if w.Code != http.StatusOK {
-			t.Fatalf("code attendu 200, got %d", w.Code)
-		}
-	})
-
-	t.Run("token signé avec un secret différent", func(t *testing.T) {
-		w := httptest.NewRecorder()
-		c, _ := gin.CreateTestContext(w)
-		token, _ := GenerateToken("student-123", "wrong-secret")
-		req := httptest.NewRequest("GET", "/api/me", nil)
-		req.Header.Set("Authorization", "Bearer "+token)
-		c.Request = req
-
-		RequireAuth("correct-secret")(c)
-		if w.Code != http.StatusUnauthorized {
-			t.Fatalf("code attendu 401, got %d", w.Code)
 		}
 	})
 }

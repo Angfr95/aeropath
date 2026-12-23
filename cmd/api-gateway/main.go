@@ -4,6 +4,7 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"strings"
 
 	"github.com/gin-gonic/gin"
 	"github.com/joho/godotenv"
@@ -36,8 +37,14 @@ func main() {
 	historyRepo := postgres.NewHistoryRepo(pool)
 	lessonRepo := postgres.NewLessonRepo(pool)
 
+	// Un secret vide ou court permettrait de forger des jetons : refuser de démarrer.
+	jwtSecret := os.Getenv("JWT_SECRET")
+	if err := auth.ValidateSecret(jwtSecret); err != nil {
+		log.Fatalf("configuration: %v", err)
+	}
+
 	// Services
-	authSvc := auth.NewService(studentRepo, os.Getenv("JWT_SECRET"))
+	authSvc := auth.NewService(studentRepo, jwtSecret)
 	engine := learning.NewEngine(questionRepo, historyRepo)
 	adaptiveEngine := recommendation.New(questionRepo, historyRepo, lessonRepo)
 
@@ -46,6 +53,10 @@ func main() {
 	go wsHub.Run()
 
 	r := gin.Default()
+	// Seul un proxy de confiance (nginx local ou réseau privé) peut fixer l'IP client.
+	if err := r.SetTrustedProxies(middleware.TrustedProxies(os.Getenv("TRUSTED_PROXIES"))); err != nil {
+		log.Fatalf("TRUSTED_PROXIES: %v", err)
+	}
 
 	// Swagger
 	r.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
@@ -68,14 +79,15 @@ func main() {
 	// Routes publiques
 	r.GET("/health", monitoring.HealthHandler())
 
-	r.POST("/auth/register", httptransport.RegisterHandler(authSvc))
-	r.POST("/auth/login", httptransport.LoginHandler(authSvc))
+	authLimit := middleware.RateLimitAuth()
+	r.POST("/auth/register", authLimit, httptransport.RegisterHandler(authSvc))
+	r.POST("/auth/login", authLimit, httptransport.LoginHandler(authSvc))
 	r.POST("/auth/logout", httptransport.LogoutHandler(authSvc))
 
 	// Routes protégées (nécessitent un JWT valide)
 	public := r.Group("/api")
-	practice := r.Group("/api", middleware.OptionalAuth(os.Getenv("JWT_SECRET")))
-	protected := r.Group("/api", middleware.RequireAuth(os.Getenv("JWT_SECRET")))
+	practice := r.Group("/api", middleware.OptionalAuth(jwtSecret))
+	protected := r.Group("/api", middleware.RequireAuth(jwtSecret))
 	adminOnly := middleware.RequireAdmin(studentRepo)
 	ownerOrAdmin := middleware.RequireOwnerOrAdmin(studentRepo)
 	{
@@ -115,8 +127,12 @@ func main() {
 		// Quiz de leçon (3 questions pour vérifier la compréhension)
 		public.GET("/lessons/:id/quiz", httptransport.LessonQuizHandler(engine))
 
-		public.GET("/ppl/exam-papers", httptransport.PPLExamPapersHandler())
-		public.GET("/ppl/exam-papers/:subject", httptransport.PPLExamHandler(engine))
+		// PPL(A) et LAPL(A) : mêmes neuf épreuves, une banque de questions par licence.
+		for _, license := range []domain.License{domain.LicensePPL, domain.LicenseLAPL, domain.LicenseIR, domain.LicenseCPL, domain.LicenseATPL} {
+			papers := "/" + strings.ToLower(string(license)) + "/exam-papers"
+			public.GET(papers, httptransport.ExamPapersHandler(license))
+			public.GET(papers+"/:subject", httptransport.ExamPaperHandler(engine, license))
+		}
 
 		// Quiz de révision par thème
 		practice.GET("/exam/:theme", httptransport.StartExamHandler(engine))

@@ -11,7 +11,25 @@ type pplQuestions struct {
 	questions []*domain.Question
 }
 
-func (r pplQuestions) FindAll() ([]*domain.Question, error) { return r.questions, nil }
+func (r pplQuestions) FindByLicense(license domain.License) ([]*domain.Question, error) {
+	var found []*domain.Question
+	for _, q := range r.questions {
+		if q.License == license {
+			found = append(found, q)
+		}
+	}
+	return found, nil
+}
+
+func (r pplQuestions) FindByLicenseAndCategory(license domain.License, category domain.Category) ([]*domain.Question, error) {
+	var found []*domain.Question
+	for _, q := range r.questions {
+		if q.License == license && q.Category == category {
+			found = append(found, q)
+		}
+	}
+	return found, nil
+}
 
 func TestPPLPapersUseFrenchQuotasAndExcludeRevision(t *testing.T) {
 	want := map[string][2]int{"airlaw": {20, 30}, "human_performance": {12, 18}, "meteorology": {20, 30}, "communications": {8, 12}, "navigation": {20, 50}, "principles_of_flight": {12, 18}, "operational_procedures": {12, 18}, "flight_performance_planning": {12, 18}, "aircraft_general": {12, 18}}
@@ -30,7 +48,7 @@ func TestPPLPapersUseFrenchQuotasAndExcludeRevision(t *testing.T) {
 		if want[p.ID] != [2]int{p.Count, p.Minutes} {
 			t.Fatalf("wrong policy: %+v", p)
 		}
-		_, qs, err := engine.PPLExam(p.ID)
+		_, qs, err := engine.PracticeExam(domain.LicensePPL, p.ID)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -62,8 +80,34 @@ func TestPPLPapersUseFrenchQuotasAndExcludeRevision(t *testing.T) {
 func TestPPLPaperFailsClosedForMissingBankAndUnknownSubject(t *testing.T) {
 	e := NewEngine(pplQuestions{}, nil)
 	for _, id := range []string{"navigation", "unknown"} {
-		if _, qs, err := e.PPLExam(id); err == nil || len(qs) != 0 {
+		if _, qs, err := e.PracticeExam(domain.LicensePPL, id); err == nil || len(qs) != 0 {
 			t.Fatal("invalid paper accepted")
 		}
+	}
+}
+
+func TestLAPLPapersUseTheSameFormatWithoutMixingLicences(t *testing.T) {
+	var bank []*domain.Question
+	for _, license := range []domain.License{domain.LicensePPL, domain.LicenseLAPL, domain.LicenseCPL} {
+		for i := 0; i < 24; i++ {
+			bank = append(bank, &domain.Question{ID: fmt.Sprintf("%s-%d", license, i), LessonID: fmt.Sprintf("%s-lesson%d", license, i%3), License: license, Options: []string{"one", "two", "three", "four"}, Tags: []string{"exam-mcq", "exam-subject:navigation"}})
+		}
+	}
+	engine := NewEngine(pplQuestions{questions: bank}, nil)
+	paper, questions, err := engine.PracticeExam(domain.LicenseLAPL, "navigation")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if paper.Count != 20 || paper.Minutes != 50 || len(questions) != paper.Count {
+		t.Fatalf("wrong LAPL paper: %+v with %d questions", paper, len(questions))
+	}
+	for _, q := range questions {
+		if q.License != domain.LicenseLAPL {
+			t.Fatalf("question %s belongs to another licence", q.ID)
+		}
+	}
+	// Commercial and instrument theory exams have other subjects and quotas.
+	if _, _, err := engine.PracticeExam(domain.LicenseCPL, "navigation"); err == nil {
+		t.Fatal("a CPL paper must not reuse the PPL/LAPL format")
 	}
 }

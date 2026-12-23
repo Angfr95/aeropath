@@ -1,18 +1,23 @@
 package http
 
 import (
+	"aeropath/internal/domain"
 	"aeropath/internal/learning"
 	"github.com/gin-gonic/gin"
 	"net/http"
 )
 
-func PPLExamPapersHandler() gin.HandlerFunc {
-	return func(c *gin.Context) { c.JSON(http.StatusOK, gin.H{"papers": learning.PPLPapers, "pass_percent": 75}) }
+// ExamPapersHandler lists the theory papers of a licence.
+func ExamPapersHandler(license domain.License) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		c.JSON(http.StatusOK, gin.H{"papers": learning.Papers(license), "pass_percent": 75})
+	}
 }
 
-func PPLExamHandler(engine *learning.Engine) gin.HandlerFunc {
+// ExamPaperHandler serves one paper of a licence, without any correction.
+func ExamPaperHandler(engine *learning.Engine, license domain.License) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		paper, questions, err := engine.PPLExam(c.Param("subject"))
+		paper, questions, err := engine.PracticeExam(license, c.Param("subject"))
 		if err != nil {
 			c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 			return

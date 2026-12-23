@@ -52,7 +52,13 @@ func RequireAuth(secret string) gin.HandlerFunc {
 			return
 		}
 
-		c.Set("student_id", claims["student_id"])
+		studentID, ok := claims["student_id"].(string)
+		if !ok || studentID == "" {
+			c.AbortWithStatusJSON(401, gin.H{"error": "token invalide"})
+			return
+		}
+
+		c.Set("student_id", studentID)
 		c.Next()
 	}
 }

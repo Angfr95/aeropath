@@ -34,7 +34,6 @@ terraform apply -auto-approve \
 DB_ENDPOINT=$(terraform output -raw db_endpoint)
 REDIS_ENDPOINT=$(terraform output -raw redis_endpoint)
 ECR_API_URL=$(terraform output -raw ecr_api_url)
-ECR_WORKER_URL=$(terraform output -raw ecr_worker_url)
 
 echo "✅ Infrastructure déployée !"
 echo "   PostgreSQL: ${DB_ENDPOINT}"
@@ -53,11 +52,6 @@ aws ecr get-login-password --region ${AWS_REGION} | \
 docker build -t aeropath/api:latest -f Dockerfile.api .
 docker tag aeropath/api:latest ${ECR_API_URL}:latest
 docker push ${ECR_API_URL}:latest
-
-# Build & Push Worker
-docker build -t aeropath/worker:latest -f Dockerfile.worker .
-docker tag aeropath/worker:latest ${ECR_WORKER_URL}:latest
-docker push ${ECR_WORKER_URL}:latest
 
 echo "✅ Images pushées sur ECR !"
 
@@ -85,9 +79,6 @@ kubectl apply -f k8s/infrastructure.yaml
 
 # API Gateway
 kubectl apply -f k8s/api-gateway.yaml
-
-# Worker
-kubectl apply -f k8s/worker.yaml
 
 # Ingress
 kubectl apply -f k8s/ingress.yaml
@@ -120,4 +111,3 @@ echo ""
 echo "📝 Commandes utiles :"
 echo "   kubectl get pods -n aeropath -w"
 echo "   kubectl logs -n aeropath deployment/api-gateway -f"
-echo "   kubectl logs -n aeropath deployment/worker -f"

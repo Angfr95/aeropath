@@ -3,6 +3,7 @@ package ws
 import (
 	"encoding/json"
 	"log"
+	"strings"
 	"time"
 
 	"github.com/gorilla/websocket"
@@ -125,6 +126,14 @@ func (c *Client) SendJSON(msg Message) {
 	}
 }
 
+// privateRoomPrefix marks rooms that carry one student's own notifications
+// (see Hub.BroadcastToUser); only that student may subscribe.
+const privateRoomPrefix = "user:"
+
+func canJoin(studentID, room string) bool {
+	return !strings.HasPrefix(room, privateRoomPrefix) || room == privateRoomPrefix+studentID
+}
+
 // handleMessage traite un message reçu du client.
 func (c *Client) handleMessage(raw []byte) {
 	var msg Message
@@ -147,6 +156,13 @@ func (c *Client) handleMessage(raw []byte) {
 			Room string `json:"room"`
 		}
 		if err := json.Unmarshal(msg.Payload, &payload); err == nil && payload.Room != "" {
+			if !canJoin(c.StudentID, payload.Room) {
+				c.SendJSON(Message{
+					Type:    MsgError,
+					Payload: mustMarshal(map[string]string{"error": "room privée", "room": payload.Room}),
+				})
+				return
+			}
 			c.Hub.JoinRoom(c.StudentID, payload.Room)
 			c.SendJSON(Message{
 				Type: MsgNotification,

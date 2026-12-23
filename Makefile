@@ -1,11 +1,9 @@
 .PHONY: dev build test lint vet clean docker-up docker-down migrate \
-        proto worker swagger help ci integration-test security-audit \
-        docker-build deploy
+        swagger help ci security-audit docker-build deploy
 
 # ─── Variables ───────────────────────────────────────────────
 APP_NAME      := aeropath
 CMD_DIR       := ./cmd/api-gateway
-WORKER_DIR    := ./cmd/worker
 BUILD_DIR     := ./build
 GO_FLAGS      := -ldflags="-s -w"
 DATABASE_URL  ?= postgres://aeropath:secret@localhost:5432/aeropath?sslmode=disable
@@ -16,15 +14,10 @@ DATABASE_URL  ?= postgres://aeropath:secret@localhost:5432/aeropath?sslmode=disa
 dev:
 	go run $(CMD_DIR)
 
-## worker — Lance le worker (events, analytics, etc.)
-worker:
-	go run $(WORKER_DIR)
-
-## build — Compile l'API Gateway et le Worker
+## build — Compile l'API Gateway
 build:
 	@mkdir -p $(BUILD_DIR)
 	go build $(GO_FLAGS) -o $(BUILD_DIR)/$(APP_NAME)-api $(CMD_DIR)
-	go build $(GO_FLAGS) -o $(BUILD_DIR)/$(APP_NAME)-worker $(WORKER_DIR)
 	@echo "✅ Build terminé : $(BUILD_DIR)/"
 
 ## test — Lance tous les tests unitaires
@@ -36,10 +29,6 @@ test/cover:
 	go test ./... -count=1 -race -coverprofile=coverage.out -timeout 60s
 	go tool cover -html=coverage.out -o coverage.html
 	@echo "✅ Rapport de couverture : coverage.html"
-
-## test/integration — Tests d'intégration (nécessite Docker)
-test/integration:
-	go test -tags=integration ./... -count=1 -v -timeout 120s
 
 ## lint — Analyse statique du code
 lint:
@@ -90,21 +79,6 @@ migrate:
 migrate/reset:
 	psql "$(DATABASE_URL)" -c "DROP SCHEMA public CASCADE; CREATE SCHEMA public;"
 	$(MAKE) migrate
-
-## seed/from-json — Génère et importe le seed depuis les JSON content/fr/ppl/air_law/
-seed/from-json:
-	go run ./scripts/seed-from-json
-	psql "$(DATABASE_URL)" < scripts/seed/seed_from_json.sql
-	@echo "✅ Seed importé depuis content/fr/ppl/air_law/ (scripts/seed/seed_from_json.sql)"
-
-# ─── gRPC / Proto ────────────────────────────────────────────
-
-## proto — Génère le code Go depuis les fichiers .proto
-proto:
-	protoc --go_out=. --go_opt=paths=source_relative \
-		--go-grpc_out=. --go-grpc_opt=paths=source_relative \
-		internal/proto/*.proto
-	@echo "✅ Code gRPC généré"
 
 # ─── CI / Qualité ────────────────────────────────────────────
 

@@ -54,6 +54,16 @@ func (m *mockQuestionRepo) FindByTheme(theme string) ([]*domain.Question, error)
 	return filtered, nil
 }
 
+func (m *mockQuestionRepo) FindByLesson(lessonID string) ([]*domain.Question, error) {
+	var filtered []*domain.Question
+	for _, q := range m.questions {
+		if q.LessonID == lessonID {
+			filtered = append(filtered, q)
+		}
+	}
+	return filtered, nil
+}
+
 func (m *mockQuestionRepo) FindByLicense(license domain.License) ([]*domain.Question, error) {
 	var filtered []*domain.Question
 	for _, q := range m.questions {

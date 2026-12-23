@@ -1,6 +1,6 @@
 # 🛩️ AeroPath
 
-**Plateforme d'apprentissage pour l'aviation générale** — Préparation aux licences PPL, LAPL, et ATPL.
+**Plateforme d'apprentissage pour l'aviation** — Entraînement à la théorie des licences PPL, LAPL, CPL, IR et ATPL, en complément de la formation en DTO/ATO.
 
 > "Le chemin le plus court entre deux points n'est pas toujours une ligne droite, mais une spirale d'apprentissage."
 
@@ -11,7 +11,6 @@
 | Service | URL |
 |---------|-----|
 | **Site** | [https://aeropath.ultizion.com](https://aeropath.ultizion.com) |
-| **Grafana** | [https://aeropath.ultizion.com/grafana](https://aeropath.ultizion.com/grafana) |
 
 > ⚠️ Le site force HTTPS. Tout accès HTTP est redirigé automatiquement vers HTTPS.
 
@@ -23,10 +22,10 @@
 - [Stack technique](#stack-technique)
 - [Prérequis](#prérequis)
 - [Démarrage rapide](#démarrage-rapide)
-- [Docker Compose (dev local)](#docker-compose-dev-local)
-- [Monitoring local](#monitoring-local)
+- [Docker Compose](#docker-compose)
 - [API](#api)
 - [Tests](#tests)
+- [Contenu pédagogique](#contenu-pédagogique)
 - [Déploiement AWS](#déploiement-aws)
 - [Déploiement Kubernetes](#déploiement-kubernetes)
 - [CI/CD](#cicd)
@@ -38,43 +37,15 @@
 ## 🏗️ Architecture
 
 ```
-┌─────────────────────────────────────────────────────────┐
-│                     API Gateway (Gin)                    │
-│  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌────────┐  │
-│  │  Auth    │  │ Learning │  │  Recomm. │  │  WS    │  │
-│  │  HTTP    │  │  HTTP    │  │  HTTP    │  │  Hub   │  │
-│  └────┬─────┘  └────┬─────┘  └────┬─────┘  └───┬────┘  │
-│       │              │              │             │       │
-│  ┌────▼──────────────▼──────────────▼─────────────▼───┐  │
-│  │              Middleware (Auth, RateLimit, CORS)     │  │
-│  └───────────────────────┬──────────────────────────────┘  │
-└──────────────────────────┼─────────────────────────────────┘
-                           │
-        ┌──────────────────┼──────────────────┐
-        ▼                  ▼                  ▼
-   ┌─────────┐      ┌──────────┐       ┌──────────┐
-   │PostgreSQL│      │  Redis   │       │   NATS   │
-   │  (Métier)│      │  (Cache) │       │ (Events) │
-   └─────────┘      └──────────┘       └────┬─────┘
-        │                                    │
-        ▼                                    ▼
-   ┌──────────┐                       ┌──────────┐
-   │ClickHouse│                       │  Worker  │
-   │(Analytics)│                      │(Consumer)│
-   └──────────┘                       └──────────┘
-
-   📊 Monitoring : Prometheus + Grafana + Jaeger
+ Navigateur ──HTTPS──► nginx ──┬──► fichiers statiques (SPA React compilée)
+                               └──► API Gateway (Go, Gin) ──► PostgreSQL
+                                     ├─ auth (JWT en cookie httpOnly)
+                                     ├─ leçons, questions, examens, épreuves PPL
+                                     ├─ recommandations (calculées à la demande)
+                                     └─ WebSocket (/api/ws)
 ```
 
-### Flux de données
-
-1. **Étudiant** → API Gateway (REST/WebSocket)
-2. **API Gateway** → PostgreSQL (données métier)
-3. **API Gateway** → Redis (cache, sessions)
-4. **API Gateway** → NATS (events : réponses, examens)
-5. **Worker** ← NATS (consomme les events)
-6. **Worker** → ClickHouse (analytics)
-7. **Worker** → Recommandations (spaced repetition)
+Une seule application Go et une base PostgreSQL. Le contenu des cours est écrit en JSON (`content/fr/`), validé puis converti en SQL par `scripts/seed/*_content.py`.
 
 ---
 
@@ -82,53 +53,40 @@
 
 | Couche | Technologie | Usage |
 |--------|------------|-------|
-| **Langage** | Go 1.22 | Backend |
-| **Framework HTTP** | Gin | API REST |
-| **gRPC** | gRPC + Protobuf | Services internes |
-| **Base de données** | PostgreSQL 16 | Données métier |
-| **Cache** | Redis 7 | Cache, sessions |
-| **Message Queue** | NATS + JetStream | Events asynchrones |
-| **Analytics** | ClickHouse | Statistiques temps réel |
-| **Monitoring** | Prometheus + Grafana | Métriques |
-| **Tracing** | Jaeger (OpenTelemetry) | Distributed tracing |
-| **Auth** | JWT (HMAC-SHA256) | Authentification |
-| **WebSocket** | gorilla/websocket | Notifications temps réel |
-| **CI/CD** | GitHub Actions | Build, test, déploiement |
-| **IaC** | Terraform | Infrastructure AWS |
-| **Orchestration** | Kubernetes (EKS) | Déploiement production |
-| **Conteneurisation** | Docker + Docker Compose | Dev local |
+| **Backend** | Go 1.26, Gin | API REST, WebSocket (gorilla/websocket) |
+| **Base de données** | PostgreSQL 16 (pgx) | Comptes, contenu, historique |
+| **Frontend** | React, Vite, TypeScript, Tailwind | SPA (`web/frontend-react`) |
+| **Contenu** | JSON + générateurs Python | Cours et questions FR/EN, SVG |
+| **Auth** | JWT HMAC-SHA256 | Cookie httpOnly |
+| **Serveur web** | nginx | TLS, fichiers statiques, proxy API |
+| **CI/CD** | GitHub Actions | Tests, build, déploiement sur VM |
 
 ---
 
 ## 📦 Prérequis
 
-- [Go 1.22+](https://go.dev/dl/)
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/)
-- [kubectl](https://kubernetes.io/docs/tasks/tools/) (pour K8s)
-- [Terraform](https://developer.hashicorp.com/terraform/install) (pour AWS)
-- [AWS CLI](https://aws.amazon.com/cli/) (pour AWS)
-- [golangci-lint](https://golangci-lint.run/) (optionnel)
+- [Go 1.26+](https://go.dev/dl/)
+- [Node.js 22](https://nodejs.org/) (frontend)
+- [Python 3.13](https://www.python.org/) (génération et tests du contenu)
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) (PostgreSQL local)
 
 ---
 
 ## 🚀 Démarrage rapide
 
 ```bash
-# 1. Cloner le projet
-git clone https://github.com/Angfr95/aeropath.git
-cd aeropath
+# 1. PostgreSQL local (port 55432), migrations appliquées à la création du volume
+docker compose -f compose.local.yml up -d
 
-# 2. Démarrer les services (PostgreSQL, Redis, NATS, ClickHouse)
-docker compose up -d
+# 2. Configuration : copier .env.example en .env, puis renseigner
+#    DATABASE_URL=postgres://aeropath:aeropath_local@localhost:55432/aeropath?sslmode=disable
+#    JWT_SECRET=<au moins 32 caractères>  PORT=8080
 
-# 3. Appliquer les migrations
-make migrate
+# 3. API
+go run ./cmd/api-gateway
 
-# 4. Lancer le serveur API
-make dev
-
-# 5. Lancer le worker (dans un autre terminal)
-make worker
+# 4. Frontend (autre terminal)
+cd web/frontend-react && npm install && npm run dev
 ```
 
 L'API est accessible sur `http://localhost:8080`.
@@ -136,77 +94,19 @@ L'API est accessible sur `http://localhost:8080`.
 ### Commandes Makefile
 
 ```bash
-make help                # Affiche toutes les commandes disponibles
-make dev                 # Lance le serveur API
-make worker              # Lance le worker
-make build               # Compile les binaires
-make test                # Tests unitaires
-make test/cover          # Tests avec couverture
-make test/integration    # Tests d'intégration (Docker requis)
-make lint                # Analyse statique
-make docker/up           # Démarre tous les services Docker
-make docker/down         # Arrête les services
-make ci                  # Pipeline CI complet
+make dev           # Lance l'API
+make build         # Compile l'API
+make test          # Tests Go
+make test/cover    # Tests Go avec couverture
+make lint          # golangci-lint
+make ci            # tidy, vet, fmt, test, build
 ```
 
 ---
 
-## 🐳 Docker Compose (dev local)
+## 🐳 Docker Compose
 
-Le `docker-compose.yml` inclut tous les services nécessaires :
-
-| Service | Image | Port | Description |
-|---------|-------|------|-------------|
-| **postgres** | postgres:16-alpine | 5432 | Base de données |
-| **redis** | redis:7-alpine | 6379 | Cache |
-| **nats** | nats:2-alpine | 4222, 8222 | Message queue |
-| **clickhouse** | clickhouse/clickhouse-server:24-alpine | 9000, 8123 | Analytics |
-| **prometheus** | prom/prometheus:v2.53.0 | 9090 | Métriques |
-| **jaeger** | jaegertracing/all-in-one:1.60 | 16686, 4317, 4318 | Tracing distribué |
-| **grafana** | grafana/grafana:11.1.0 | 3000 | Dashboards |
-| **postgres-exporter** | prometheuscommunity/postgres-exporter | 9187 | Métriques PostgreSQL |
-| **redis-exporter** | oliver006/redis_exporter | 9121 | Métriques Redis |
-| **nats-exporter** | natsio/prometheus-nats-exporter | 7777 | Métriques NATS |
-
-```bash
-# Tout lancer
-docker compose up -d
-
-# Monitoring uniquement
-docker compose up -d prometheus jaeger grafana postgres-exporter redis-exporter nats-exporter
-```
-
----
-
-## 📊 Monitoring local
-
-Une fois les services démarrés :
-
-| Service | URL | Login |
-|---------|-----|-------|
-| **Prometheus** | http://localhost:9090 | - |
-| **Jaeger** | http://localhost:16686 | - |
-| **Grafana** | http://localhost:3000 | `admin` / `admin` |
-
-### Alertes configurées (Prometheus)
-
-| Alerte | Seuil | Sévérité |
-|--------|-------|----------|
-| **HighErrorRate** | Taux d'erreur > 5% (5 min) | 🔴 Critique |
-| **HighLatency** | Latence p99 > 500ms (5 min) | 🟡 Warning |
-| **ServiceDown** | Service injoignable (30s) | 🔴 Critique |
-| **QueueBacklog** | File NATS > 1000 messages (2 min) | 🟡 Warning |
-| **LowExamPassRate** | Taux réussite < 40% (1h) | 🟡 Warning |
-
-### Métriques exposées
-
-```
-aeroforge_http_requests_total{method,path,status}
-aeroforge_http_request_duration_seconds{method,path}
-aeroforge_http_requests_in_flight
-aeroforge_questions_answered_total{correct}
-aeroforge_active_students
-```
+`docker-compose.yml` décrit la production : **nginx**, **api-gateway** (image `ghcr.io/angfr95/aeropath-api`) et **postgres**. `compose.local.yml` ne lance que PostgreSQL pour le développement.
 
 ---
 
@@ -215,7 +115,7 @@ aeroforge_active_students
 ### Authentification
 
 ```bash
-# Inscription
+# Inscription (pose le cookie httpOnly "token")
 curl -X POST http://localhost:8080/auth/register \
   -H "Content-Type: application/json" \
   -d '{"email":"pilote@example.com","password":"monmotdepasse","lang":"fr"}'
@@ -224,47 +124,39 @@ curl -X POST http://localhost:8080/auth/register \
 curl -X POST http://localhost:8080/auth/login \
   -H "Content-Type: application/json" \
   -d '{"email":"pilote@example.com","password":"monmotdepasse"}'
-
-# → Retourne un token JWT à utiliser dans le header Authorization
 ```
+
+Connexion et inscription : 10 essais d'affilée, puis 12 par minute et par adresse IP.
 
 ### Endpoints principaux
 
+La liste complète est dans `cmd/api-gateway/main.go` et sur `/swagger/index.html`.
+
 | Méthode | Path | Description | Auth |
 |---------|------|-------------|------|
-| `POST` | `/auth/register` | Inscription | ❌ |
-| `POST` | `/auth/login` | Connexion | ❌ |
-| `GET` | `/api/students/:id` | Profil étudiant | ✅ |
-| `PATCH` | `/api/me/lang` | Changer langue | ✅ |
-| `GET` | `/api/lessons` | Liste des leçons | ✅ |
-| `GET` | `/api/lessons/:id` | Détail leçon | ✅ |
-| `POST` | `/api/lessons` | Créer leçon | ✅ |
-| `GET` | `/api/lessons/:id/quiz` | Quiz de leçon | ✅ |
-| `GET` | `/api/questions` | Liste questions | ✅ |
-| `GET` | `/api/questions/random` | Question aléatoire | ✅ |
-| `GET` | `/api/questions/search?q=` | Recherche | ✅ |
-| `POST` | `/api/exam/start/:theme` | Démarrer examen | ✅ |
-| `POST` | `/api/exam/submit` | Soumettre examen | ✅ |
+| `POST` | `/auth/register`, `/auth/login`, `/auth/logout` | Compte | ❌ |
+| `GET` | `/api/me` | Profil connecté | ✅ |
+| `PATCH` | `/api/me/lang` | Changer de langue | ✅ |
+| `GET` | `/api/lessons`, `/api/lessons/:id` | Leçons | ❌ |
+| `GET` | `/api/lessons/:id/quiz` | Quiz de leçon | ❌ |
+| `GET` | `/api/questions`, `/api/questions/random`, `/api/questions/search?q=` | Questions (sans réponses) | ❌ |
+| `POST` | `/api/questions/answer` | Corriger une réponse (enregistrée si connecté) | optionnel |
+| `GET` | `/api/exam/:theme` | Examen par thème | optionnel |
+| `POST` | `/api/exam/submit` | Soumettre un examen | optionnel |
+| `GET` | `/api/ppl/exam-papers`, `/api/ppl/exam-papers/:subject` | Épreuves blanches PPL au format DGAC ; de même sous `/api/lapl/` | ❌ |
+| `GET` | `/api/history`, `/api/stats` | Historique et statistiques personnelles | ✅ |
 | `GET` | `/api/recommendations` | Recommandations | ✅ |
+| `GET` | `/api/admin/stats` | Statistiques globales | admin |
+| `POST/PUT/DELETE` | `/api/lessons`, `/api/questions` | Édition du contenu | admin |
+| `GET` | `/api/ws` | WebSocket | ✅ |
 | `GET` | `/health` | Healthcheck | ❌ |
-| `GET` | `/metrics` | Métriques Prometheus | ❌ |
-| `GET` | `/ws` | WebSocket (notifications) | ✅ |
 
 ### WebSocket
 
 ```javascript
-// Connexion
-const ws = new WebSocket('ws://localhost:8080/ws');
-ws.onmessage = (event) => {
-  const msg = JSON.parse(event.data);
-  console.log('📩', msg);
-};
-
-// Rejoindre une room
+const ws = new WebSocket('wss://aeropath.ultizion.com/api/ws'); // même origine, cookie de session
 ws.send(JSON.stringify({ type: 'room:join', payload: { room: 'exam:123' } }));
-
-// Quitter une room
-ws.send(JSON.stringify({ type: 'room:leave', payload: { room: 'exam:123' } }));
+// Les rooms "user:<id>" sont privées : seul l'élève concerné peut s'y abonner.
 ```
 
 ---
@@ -272,40 +164,37 @@ ws.send(JSON.stringify({ type: 'room:leave', payload: { room: 'exam:123' } }));
 ## 🧪 Tests
 
 ```bash
-# Tests unitaires (rapides)
-make test
+# Go (tests unitaires ; ceux des dépôts PostgreSQL sont ignorés sans DATABASE_URL)
+go test ./...
 
-# Tests avec couverture
-make test/cover
-# → Ouvre coverage.html dans le navigateur
+# Frontend : typage et tests
+cd web/frontend-react && npm run typecheck && npm test
 
-# Tests d'intégration (nécessite Docker)
-docker compose up -d
-make test/integration
-
-# Tous les tests
-make ci
-```
-
-### Structure des tests
-
-```
-internal/
-├── auth/           → Tests unitaires (JWT, hash)
-├── learning/       → Tests unitaires (engine, handlers mockés)
-├── persistence/
-│   ├── postgres/   → Tests unitaires (repos mockés)
-│   ├── redis/      → Tests d'intégration (Redis requis)
-│   └── clickhouse/ → Tests d'intégration (ClickHouse requis)
-├── events/         → Tests d'intégration (NATS requis)
-├── transport/
-│   ├── grpc/       → Tests d'intégration (serveur gRPC)
-│   └── middleware/ → Tests unitaires (rate limiting)
+# Contenu pédagogique : faits corrigés, formats d'examen, illustrations
+python -m unittest discover -s scripts/seed -p "test_*.py"
 ```
 
 ---
 
+## 📚 Contenu pédagogique
+
+Les cours sont dans `content/fr/<licence>/<matière>/*.json`. Après une modification, régénérer le SQL de la licence (le LAPL est dérivé du PPL). Pour CPL, IR et ATPL, la source est le module Python de `scripts/seed/<licence>/` : la commande réécrit le JSON.
+
+```bash
+cd scripts/seed
+python ppl_content.py && python lapl_content.py
+python cpl_content.py; python ir_content.py; python atpl_content.py
+```
+
+Schémas et annexes : commandes dans `docs/ppl-content.md`.
+
+Ajouter toujours les nouvelles questions **en fin de chapitre** : l'identifiant d'une question dépend de sa position. État de préparation à l'examen et plan de couverture : `docs/licences/exam-readiness-2026-12-20.md`.
+
+---
+
 ## ☁️ Déploiement AWS
+
+> ℹ️ Chemin de déploiement **non utilisé** par la production actuelle, qui passe par le workflow CD et une VM (voir [CI/CD](#cicd)). Les sections AWS/EKS et Kubernetes décrivent une infrastructure prévue au départ (Redis, NATS, ClickHouse…) dont l'application n'a plus besoin.
 
 L'infrastructure AWS est gérée avec **Terraform** et déploie sur **EKS (Elastic Kubernetes Service)**.
 
@@ -344,7 +233,7 @@ L'infrastructure AWS est gérée avec **Terraform** et déploie sur **EKS (Elast
 | **Base de données** | RDS PostgreSQL 16 | db.t3.medium, 20GB gp3, backup 7j |
 | **Cache** | ElastiCache Redis 7 | cache.t3.micro |
 | **Kubernetes** | EKS 1.30 | 2-6 nodes t3.medium |
-| **Registry** | ECR | 2 repositories (api, worker) |
+| **Registry** | ECR | repository api |
 
 ### Déploiement
 
@@ -393,7 +282,6 @@ kubectl apply -f k8s/namespace.yaml
 kubectl apply -f k8s/secrets.yaml
 kubectl apply -f k8s/infrastructure.yaml
 kubectl apply -f k8s/api-gateway.yaml
-kubectl apply -f k8s/worker.yaml
 kubectl apply -f k8s/ingress.yaml
 
 # Vérifier l'état
@@ -404,7 +292,6 @@ kubectl get svc -n aeropath
 ### Architecture K8s
 
 - **API Gateway** : 3 réplicas (HPA : 3-10 pods, CPU 70%)
-- **Worker** : 2 réplicas (HPA : 2-5 pods, CPU 70%)
 - **Redis** : 1 replica
 - **NATS** : 3 replicas (JetStream activé)
 - **ClickHouse** : StatefulSet (10GB storage)
@@ -416,45 +303,38 @@ kubectl get svc -n aeropath
 
 ## 🔄 CI/CD
 
-### GitHub Actions — CI (`.github/workflows/ci.yml`)
+### CI (`.github/workflows/ci.yml`)
 
-Déclenché sur `push` (main, develop) et `pull request` :
+Déclenchée sur `push` (main, develop) et sur les pull requests vers main :
 
 1. **Lint** : golangci-lint
-2. **Test** : Tests unitaires avec PostgreSQL
-3. **Build** : Compilation des binaires
-4. **Docker** : Build & push sur GitHub Container Registry
+2. **Test** : tests Go
+3. **Contenu** : tests Python du contenu pédagogique
+4. **Frontend** : typage et tests
+5. **Build** : compilation de l'API (après les quatre jobs précédents)
+6. **Docker** : image API poussée sur GitHub Container Registry (push sur main)
 
-### GitHub Actions — CD (`.github/workflows/cd.yml`)
+### CD (`.github/workflows/cd.yml`)
 
-Déclenché sur `push` vers `main` ou tag `v*` :
+Lancement manuel (`workflow_dispatch`) depuis main. Le workflow construit l'image `ghcr.io/angfr95/aeropath-api:<sha>`, puis exécute `deployments/aws/deploy-existing-vm.sh` sur la VM :
 
-1. **Docker** : Build & push sur Docker Hub
-2. **Deploy** : Déploiement SSH sur le serveur de production
+- sauvegarde de la base ;
+- import du contenu dans une transaction qui vérifie que les données des élèves sont intactes ;
+- API candidate vérifiée sur `/health`, puis bascule de l'API et de nginx ;
+- retour arrière automatique en cas d'échec.
 
-### Secrets GitHub requis
-
-Pour le CD, configurer dans **Settings > Secrets and variables > Actions** :
-
-| Secret | Description |
-|--------|-------------|
-| `DOCKER_USERNAME` | Nom d'utilisateur Docker Hub |
-| `DOCKER_PASSWORD` | Token Docker Hub |
-| `DEPLOY_HOST` | IP du serveur de production |
-| `DEPLOY_USER` | Utilisateur SSH |
-| `DEPLOY_SSH_KEY` | Clé privée SSH |
+Secrets requis : `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_SSH_KEY`, `DEPLOY_PORT`.
 
 ---
 
 ## 🔒 Sécurité
 
-- **Authentification** : JWT HMAC-SHA256
-- **Rate Limiting** : Token Bucket (30 req/s par défaut, 5 req/s pour auth)
-- **Validation** : Binding Gin + validation des entrées
-- **CORS** : Configurable via middleware
-- **SQL Injection** : PostgreSQL paramétré (pgx)
-- **Dépendances** : Audit régulier (`make security`)
-- **AWS** : RDS et Redis dans des sous-réseaux privés, accès uniquement depuis EKS
+- **Authentification** : JWT HMAC-SHA256 en cookie httpOnly (SameSite=Lax). L'API refuse de démarrer si `JWT_SECRET` fait moins de 32 caractères.
+- **Rôles** : routes admin contrôlées en base à chaque requête (`RequireAdmin`).
+- **Rate limiting** : connexion et inscription limitées à 12 essais par minute par IP. Seuls les proxys de `TRUSTED_PROXIES` (par défaut : boucle locale et réseaux privés) peuvent fixer l'IP client.
+- **WebSocket** : même origine obligatoire pour les navigateurs, rooms `user:<id>` privées.
+- **SQL** : requêtes paramétrées (pgx).
+- **nginx** : HSTS, `nosniff`, `X-Frame-Options`, `Referrer-Policy` sur toutes les réponses.
 
 ---
 
@@ -480,8 +360,6 @@ Pour le CD, configurer dans **Settings > Secrets and variables > Actions** :
 - [DDIA - Designing Data-Intensive Applications](https://dataintensive.net/)
 - [Go Documentation](https://go.dev/doc/)
 - [Gin Web Framework](https://gin-gonic.com/)
-- [NATS JetStream](https://docs.nats.io/nats-concepts/jetstream)
-- [ClickHouse Documentation](https://clickhouse.com/docs)
 - [Terraform AWS Provider](https://registry.terraform.io/providers/hashicorp/aws/latest/docs)
 - [AWS EKS](https://aws.amazon.com/eks/)
 

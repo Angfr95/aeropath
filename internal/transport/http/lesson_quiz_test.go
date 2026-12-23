@@ -17,7 +17,16 @@ type lessonQuizQuestions struct {
 	questions []*domain.Question
 }
 
-func (r lessonQuizQuestions) FindAll() ([]*domain.Question, error) { return r.questions, nil }
+// Only the lesson lookup exists here: a quiz must not load the whole bank.
+func (r lessonQuizQuestions) FindByLesson(lessonID string) ([]*domain.Question, error) {
+	var found []*domain.Question
+	for _, q := range r.questions {
+		if q.LessonID == lessonID {
+			found = append(found, q)
+		}
+	}
+	return found, nil
+}
 
 func TestLessonQuizHasFifteenQuestionsAndLessonContext(t *testing.T) {
 	gin.SetMode(gin.TestMode)

@@ -137,6 +137,13 @@ func (r *QuestionRepo) FindAllPaginated(limit, offset int) ([]*domain.Question, 
 	return r.queryQuestions(query, limit, offset)
 }
 
+// FindByLesson compare l'identifiant en texte : un identifiant mal formé ne trouve
+// aucune question au lieu de provoquer une erreur SQL.
+func (r *QuestionRepo) FindByLesson(lessonID string) ([]*domain.Question, error) {
+	query := fmt.Sprintf(`SELECT %s FROM questions WHERE lesson_id::text = $1 ORDER BY created_at DESC`, questionColumns)
+	return r.queryQuestions(query, lessonID)
+}
+
 func (r *QuestionRepo) FindByTheme(theme string) ([]*domain.Question, error) {
 	query := fmt.Sprintf(`SELECT %s FROM questions WHERE theme = $1 ORDER BY difficulty`, questionColumns)
 	return r.queryQuestions(query, theme)
