@@ -42,6 +42,16 @@ test('lesson illustrations allow only local SVG assets and escape alt attributes
   ]) assert.doesNotMatch(renderMarkdown(input), /<img\b/);
 });
 
+test('an illustration opens full size in a new tab so a dense appendix can be zoomed on a phone', () => {
+  const html = renderMarkdown('Voir ![Annexe : carte](/illustrations/units/us/en/quiz-1.svg)');
+  const [, href, inner] = html.match(/<a href="([^"]+)" target="_blank" rel="noopener"[^>]*>(.*?)<\/a>/) ?? [];
+  assert.equal(href, '/illustrations/units/us/en/quiz-1.svg');
+  assert.match(inner, /<img src="\/illustrations\/units\/us\/en\/quiz-1\.svg" alt="Annexe : carte"/);
+  assert.match(inner, /aria-hidden="true"/);
+  assert.doesNotMatch(html, /absolute/, 'nothing may cover the drawing');
+  assert.doesNotMatch(renderMarkdown('![x](/illustrations/../untrusted.svg)'), /<a\b/);
+});
+
 test('source links allow HTTPS without enabling executable URLs or attributes', () => {
   assert.match(renderMarkdown('[Reference](https://example.com/manual?q=1&v=2)'), /href="https:\/\/example.com\/manual\?q=1&amp;v=2"/);
   for (const input of [

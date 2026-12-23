@@ -38,6 +38,13 @@ Points d’examen laissés de côté, faute de texte officiel accessible : déri
 limite de 6,2 h de la RNAV 10, attente majorée de 5 % en consommation, décalage des seuils de pistes
 parallèles, seuils d’humidité de la brume.
 
+## Questions sur documents d’exploitation (23 décembre 2026)
+
+Les 68 dernières questions de seize leçons (021_113, 031_106 et 108, 032_115, 116, 118 et 119, 033_109 à 111, 113, 116 et 117,
+061_104, 081_113, 090_107) reposent sur des tableaux inventés. Les calculs et les règles sont vérifiés ; le réalisme des
+valeurs face à un vrai manuel de constructeur reste à juger par un instructeur, ainsi que quelques abréviations du
+message ATIS de 090_107 (« DEMAND CONTRACT », « COND CODE »), dont aucune réponse ne dépend.
+
 ## Manuels de la FAA
 
 785 questions PPL renvoient à un manuel de la FAA, dont le site refuse la lecture automatique.

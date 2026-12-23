@@ -38,11 +38,11 @@ instructeur reste à faire ; elle peut commencer par
 |---|---:|---:|---:|---:|---:|
 | 010 Droit aérien | 22 | 316 | 30 | 45 min | 5,2 |
 | 022 Instrumentation | 15 | 205 | 20 | 30 min | 5,0 |
-| 033 Préparation et suivi du vol | 10 | 145 | 27 | 75 min | 5,0 |
+| 033 Préparation et suivi du vol | 10 | 153 | 27 | 75 min | 5,0 |
 | 040 Performance humaine | 17 | 255 | 35 | 60 min | 6,7 |
 | 050 Météorologie | 29 | 427 | 63 | 90 min | 5,0 |
 | 062 Radionavigation | 19 | 339 | 44 | 60 min | 5,1 |
-| 090 Communications | 11 | 192 | 34 | 60 min | 5,0 |
+| 090 Communications | 11 | 194 | 34 | 60 min | 5,0 |
 
 La dernière colonne compte les épreuves complètes que la rubrique la moins fournie permet de
 composer sans reprendre une question. L’objectif de cinq est atteint partout.
@@ -52,36 +52,36 @@ composer sans reprendre une question. L’objectif de cinq est atteint partout.
 | Matière | Leçons | QCM | Questions par épreuve | Durée | Épreuves sans répétition |
 |---|---:|---:|---:|---:|---:|
 | 010 Droit aérien | 23 | 356 | 33 | 45 min | 5,3 |
-| 021 Cellule, systèmes et motorisation | 32 | 533 | 60 | 90 min | 7,5 |
+| 021 Cellule, systèmes et motorisation | 32 | 535 | 60 | 90 min | 7,5 |
 | 022 Instrumentation | 20 | 282 | 40 | 60 min | 5,0 |
-| 031 Masse et centrage | 9 | 136 | 21 | 60 min | 5,3 |
+| 031 Masse et centrage | 9 | 139 | 21 | 60 min | 5,7 |
 | 032 Performances | 11 | 144 | 28 | 75 min | 5,0 |
-| 033 Préparation et suivi du vol | 13 | 196 | 33 | 90 min | 5,0 |
+| 033 Préparation et suivi du vol | 13 | 217 | 33 | 90 min | 5,0 |
 | 040 Performance humaine | 19 | 284 | 35 | 60 min | 6,7 |
 | 050 Météorologie | 32 | 497 | 63 | 90 min | 6,7 |
-| 061 Navigation générale | 14 | 280 | 45 | 120 min | 5,0 |
+| 061 Navigation générale | 14 | 283 | 45 | 120 min | 5,0 |
 | 062 Radionavigation | 10 | 207 | 22 | 30 min | 6,5 |
 | 070 Procédures opérationnelles | 14 | 247 | 30 | 60 min | 5,0 |
-| 081 Principes du vol | 23 | 389 | 37 | 75 min | 6,0 |
-| 090 Communications | 11 | 192 | 34 | 60 min | 5,0 |
+| 081 Principes du vol | 23 | 390 | 37 | 75 min | 6,0 |
+| 090 Communications | 11 | 194 | 34 | 60 min | 5,0 |
 
 ### ATPL(A) : les treize épreuves
 
 | Matière | Leçons | QCM | Questions par épreuve | Durée | Épreuves sans répétition |
 |---|---:|---:|---:|---:|---:|
 | 010 Droit aérien | 28 | 446 | 44 | 60 min | 5,0 |
-| 021 Cellule, systèmes et motorisation | 34 | 542 | 80 | 120 min | 5,0 |
+| 021 Cellule, systèmes et motorisation | 34 | 544 | 80 | 120 min | 5,0 |
 | 022 Instrumentation | 27 | 433 | 60 | 90 min | 5,0 |
-| 031 Masse et centrage | 10 | 154 | 25 | 75 min | 5,2 |
-| 032 Performances | 19 | 300 | 45 | 120 min | 5,0 |
-| 033 Préparation et suivi du vol | 18 | 288 | 42 | 120 min | 5,1 |
+| 031 Masse et centrage | 10 | 164 | 25 | 75 min | 5,2 |
+| 032 Performances | 19 | 321 | 45 | 120 min | 5,8 |
+| 033 Préparation et suivi du vol | 18 | 313 | 42 | 120 min | 5,1 |
 | 040 Performance humaine | 18 | 292 | 48 | 90 min | 5,0 |
 | 050 Météorologie | 32 | 514 | 84 | 120 min | 5,0 |
-| 061 Navigation générale | 15 | 280 | 55 | 135 min | 5,0 |
+| 061 Navigation générale | 15 | 283 | 55 | 135 min | 5,0 |
 | 062 Radionavigation | 17 | 341 | 66 | 90 min | 5,0 |
 | 070 Procédures opérationnelles | 19 | 344 | 42 | 75 min | 5,0 |
-| 081 Principes du vol | 24 | 445 | 46 | 90 min | 6,8 |
-| 090 Communications | 11 | 192 | 34 | 60 min | 5,0 |
+| 081 Principes du vol | 24 | 450 | 46 | 90 min | 7,0 |
+| 090 Communications | 11 | 194 | 34 | 60 min | 5,0 |
 
 Tous les objectifs du programme sont enseignés : 3 290 au CPL, 4 044 à l’ATPL. Chaque matière permet
 au moins cinq épreuves sans répétition, depuis le contrôle de qualité du 23 décembre 2026.
@@ -89,6 +89,18 @@ au moins cinq épreuves sans répétition, depuis le contrôle de qualité du 23
 Chaque question nouvelle a été résolue sans la correction par un second relecteur. Celles qui citent
 un règlement ont été comparées au texte quand il était disponible : 1 122 dans un contrôle à part,
 les autres pendant la relecture. Les réserves sont dans [les points à vérifier](points-a-verifier-2026-12-22.md).
+
+### Documents d’exploitation (23 décembre 2026)
+
+L’AESA a publié en janvier 2026 des exemples d’annexes de sa banque
+([ECQB Sample Annexes v3](https://www.easa.europa.eu/en/downloads/143069/en)) : surtout des documents denses de
+compagnie. La comparaison a montré que nos annexes étaient trop simples et que deux genres manquaient entièrement,
+le plan de vol exploitation et le suivi du carburant. 68 questions originales ont été ajoutées à seize leçons de l’ATPL,
+dont dix servent aussi au CPL et trois à l’IR : plans et suivis de carburant, tables de croisière, masses maximales au décollage, plafond
+et descente avec un moteur en panne, refroidissement des freins, feuilles de charge et de centrage, diagramme de
+tremblement, journal de navigation, réservoirs, ATIS par liaison de données. Les données sont inventées.
+Chaque question a été résolue sans la correction par un second relecteur : 68 réponses justes sur 68.
+Toute image d’une question ou d’une leçon s’ouvre maintenant en grand quand on la touche.
 
 ## État au 20 décembre 2026
 

@@ -1,8 +1,8 @@
 # CPL(A) — cours disponibles
 
-**231 chapitres, 3970 questions**, en français et en anglais, avec SVG et variantes d’unités.
+**231 chapitres, 4006 questions**, en français et en anglais, avec SVG et variantes d’unités.
 
-3848 QCM à quatre choix sont marqués pour le format examen ; 122 questions sont réservées à la révision. Les chapitres comportent de 15 à 30 questions.
+3880 QCM à quatre choix sont marqués pour le format examen ; 126 questions sont réservées à la révision. Les chapitres comportent de 15 à 30 questions.
 
 3290 des 3290 objectifs d’apprentissage du programme AESA CPL(A) sont enseignés (`scripts/seed/professional_syllabus.json`). Un objectif enseigné n’est pas un objectif certifié : la relecture par un instructeur reste à faire.
 
@@ -222,7 +222,7 @@ Objectifs : Empêcher ou enlever : que protège-t-on ?, Air chaud, électricité
 
 ### [Circuit de carburant](http://localhost:3000/lessons/CPL/aircraft_general/1ac9a3a0-0000-4000-8000-00001ac9a3a0)
 
-`CPL_021_113` — 26 questions, dont 26 à quatre choix.
+`CPL_021_113` — 28 questions, dont 28 à quatre choix.
 
 Objectifs : Choisir et reconnaître le carburant, Les réservoirs, Du réservoir au moteur, Lire un schéma : gavage et intercommunication, Surveiller, avitailler, larguer.
 
@@ -504,7 +504,7 @@ Objectifs : Quand faut-il peser un avion ?, La pesée et son relevé, De la réa
 
 ### [Calculer le centre de gravité et remplir le devis](http://localhost:3000/lessons/CPL/mass_and_balance/1c7e7c23-0000-4000-8000-00001c7e7c23)
 
-`CPL_031_106` — 20 questions, dont 20 à quatre choix.
+`CPL_031_106` — 23 questions, dont 23 à quatre choix.
 
 Objectifs : La méthode arithmétique, Le devis de masse et de centrage, La méthode graphique, La méthode par indice, Contrôler le domaine et les derniers changements.
 
@@ -626,13 +626,13 @@ Objectifs : Volume, masse et densité, Lire le manuel de vol, Temps, distance et
 
 ### [Politique de carburant : étape et réserve de route](http://localhost:3000/lessons/CPL/flight_planning/1c9aab28-0000-4000-8000-00001c9aab28)
 
-`CPL_033_109` — 16 questions, dont 16 à quatre choix.
+`CPL_033_109` — 20 questions, dont 20 à quatre choix.
 
 Objectifs : Le carburant de roulage, Le carburant d’étape, La réserve de route, Le carburant de dégagement.
 
 ### [Politique de carburant : réserve finale, supplément et total](http://localhost:3000/lessons/CPL/flight_planning/1c9aab3e-0000-4000-8000-00001c9aab3e)
 
-`CPL_033_110` — 15 questions, dont 15 à quatre choix.
+`CPL_033_110` — 19 questions, dont 19 à quatre choix.
 
 Objectifs : La réserve finale, Le carburant additionnel, Supplémentaire et à la discrétion du commandant, Le prix du carburant emporté, Le plan de carburant complet.
 
@@ -644,7 +644,7 @@ Objectifs : Vérifier les moyens et lire un NOTAM, Aérodromes : horaires, trava
 
 ### [Dossier météo : mettre à jour le plan de vol](http://localhost:3000/lessons/CPL/flight_planning/1c9aab41-0000-4000-8000-00001c9aab41)
 
-`CPL_033_113` — 18 questions, dont 18 à quatre choix.
+`CPL_033_113` — 21 questions, dont 21 à quatre choix.
 
 Objectifs : Lire les cartes de vent et de temps significatif, Confirmer cap magnétique et vitesse sol, Confirmer les temps, Confirmer l’altitude vraie et la marge, Confirmer le niveau le plus économique, Mettre à jour le bilan carburant.
 
@@ -662,13 +662,13 @@ Objectifs : Pourquoi un format fixe, L’avion et son équipement : cases 7 à 1
 
 ### [Suivre la route, le temps et le carburant en vol](http://localhost:3000/lessons/CPL/flight_planning/1c9aab44-0000-4000-8000-00001c9aab44)
 
-`CPL_033_116` — 15 questions, dont 15 à quatre choix.
+`CPL_033_116` — 20 questions, dont 20 à quatre choix.
 
 Objectifs : Pourquoi le vol s’écarte du plan, Mesurer la vitesse sol, prévoir les temps, Contrôler le carburant et juger les écarts, Calculer consommé, débit et restant, Autonomie et distance franchissable restantes, Réviser la consommation après un changement.
 
 ### [Suivi en vol, carburant à protéger et déroutement](http://localhost:3000/lessons/CPL/flight_planning/1c9aab45-0000-4000-8000-00001c9aab45)
 
-`CPL_033_117` — 15 questions, dont 15 à quatre choix.
+`CPL_033_117` — 20 questions, dont 20 à quatre choix.
 
 Objectifs : Tenir le journal à chaque repère, Savoir où l’on est avant de descendre, Réviser l’heure d’arrivée, La responsabilité du commandant, Changer de destination en vol, La masse à l’atterrissage révisée.
 
@@ -1008,7 +1008,7 @@ Objectifs : Le mille marin, une minute d’arc, Convertir les unités de distanc
 
 ### [Vitesses : CAS, TAS, Mach, vitesse sol et pentes](http://localhost:3000/lessons/CPL/navigation/219d05fe-0000-4000-8000-0000219d05fe)
 
-`CPL_061_104` — 22 questions, dont 22 à quatre choix.
+`CPL_061_104` — 25 questions, dont 25 à quatre choix.
 
 Objectifs : Calculer la TAS : depuis la CAS, depuis le Mach, CAS, TAS et Mach en montée et en descente, Du vent à la vitesse sol, Temps, vitesse à tenir et journal de navigation, Pente et taux de montée ou de descente.
 
@@ -1290,7 +1290,7 @@ Objectifs : Où l’aile commence à décrocher, Prévenir le pilote à temps, S
 
 ### [Vrille, tremblement et perte de contrôle](http://localhost:3000/lessons/CPL/principles_of_flight/2506b75a-0000-4000-8000-00002506b75a)
 
-`CPL_081_113` — 19 questions, dont 10 à quatre choix.
+`CPL_081_113` — 24 questions, dont 11 à quatre choix.
 
 Objectifs : La vrille, (ATPL) Le tremblement de Mach et la marge, (ATPL) Lire l’abaque de tremblement, Les situations qui mènent au décrochage, Reconnaître un avion décroché.
 
@@ -1408,7 +1408,7 @@ Objectifs : Ce que la liaison de données change, Les types de messages, Répond
 
 ### [Météo à la radio et code Morse](http://localhost:3000/lessons/CPL/communications/26ad785d-0000-4000-8000-000026ad785d)
 
-`CPL_090_107` — 24 questions, dont 24 à quatre choix.
+`CPL_090_107` — 26 questions, dont 26 à quatre choix.
 
 Objectifs : Le bulletin de l’aérodrome, élément par élément, ATIS, D-ATIS et VOLMET, Décoder un ATIS et un D-ATIS, Les observations faites par l’avion, Le code Morse, Trouver l’indicatif sur la carte.
 

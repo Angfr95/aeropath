@@ -17,6 +17,13 @@ function renderTable(header: string, separator: string, rows: string): string {
   return `<div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr>${headings}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
 
+/** The picture opens alone in a new tab, where a phone can zoom; an exam in progress stays untouched. */
+function renderIllustration(src: string, alt: string): string {
+  return `<a href="${src}" target="_blank" rel="noopener" class="block my-6 rounded-xl cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-400">`
+    + `<img src="${src}" alt="${alt}" loading="lazy" class="w-full h-auto rounded-xl" />`
+    + `<span aria-hidden="true" class="block text-right text-xl leading-none text-slate-400 mt-1">⤢</span></a>`;  // below the picture: on it, it hid a value of the scale
+}
+
 export function renderMarkdown(text: string): string {
   if (!text) return "";
   let html = text
@@ -33,7 +40,7 @@ export function renderMarkdown(text: string): string {
     return token;
   };
   html = html.replace(/!\[([^\]\n]*)\]\((\/illustrations\/[a-zA-Z0-9/_-]+\.svg)\)/g,
-    (_, alt: string, src: string) => embed(`<img src="${src}" alt="${attribute(alt)}" loading="lazy" class="w-full h-auto rounded-xl my-6" />`));
+    (_, alt: string, src: string) => embed(renderIllustration(src, attribute(alt))));
   html = html.replace(/\[([^\]\n]+)\]\((https:\/\/[^\s"'<>\\()]+)\)/g,
     (_, label: string, href: string) => embed(`<a href="${attribute(href)}" class="text-blue-400 underline hover:text-blue-300">${label}</a>`));
   html = html.replace(/^### (.+)$/gm, '<h3 class="text-lg font-bold text-white mt-4 mb-2">$1</h3>');

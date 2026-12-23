@@ -100,9 +100,9 @@ une sauvegarde avant import. Les identifiants des leçons et questions sont stab
 |---|---:|---:|
 | PPL | 123 | 2 047 |
 | LAPL | 123 | 2 047 |
-| IR | 123 | 2 062 |
-| CPL | 231 | 3 970 |
-| ATPL | 272 | 4 680 |
+| IR | 123 | 2 072 |
+| CPL | 231 | 4 006 |
+| ATPL | 272 | 4 748 |
 
 Le LAPL reprend le programme théorique commun PPL/LAPL : 1 977 QCM à quatre choix
 et 70 vrai/faux de révision, distingués dans les métadonnées. L’IR couvre les 1 736 objectifs de son programme et son

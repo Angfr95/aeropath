@@ -1,8 +1,8 @@
 # ATPL(A) — cours disponibles
 
-**272 chapitres, 4680 questions**, en français et en anglais, avec SVG et variantes d’unités.
+**272 chapitres, 4748 questions**, en français et en anglais, avec SVG et variantes d’unités.
 
-4676 QCM à quatre choix sont marqués pour le format examen ; 4 questions sont réservées à la révision. Les chapitres comportent de 15 à 30 questions.
+4744 QCM à quatre choix sont marqués pour le format examen ; 4 questions sont réservées à la révision. Les chapitres comportent de 15 à 30 questions.
 
 4044 des 4044 objectifs d’apprentissage du programme AESA ATPL(A) sont enseignés (`scripts/seed/professional_syllabus.json`). Un objectif enseigné n’est pas un objectif certifié : la relecture par un instructeur reste à faire.
 
@@ -264,7 +264,7 @@ Objectifs : Empêcher ou enlever : que protège-t-on ?, Air chaud, électricité
 
 ### [Circuit de carburant](http://localhost:3000/lessons/ATPL/aircraft_general/11ce5fbc-0000-4000-8000-000011ce5fbc)
 
-`ATPL_021_113` — 26 questions, dont 26 à quatre choix.
+`ATPL_021_113` — 28 questions, dont 28 à quatre choix.
 
 Objectifs : Choisir et reconnaître le carburant, Les réservoirs, Du réservoir au moteur, Lire un schéma : gavage et intercommunication, Surveiller, avitailler, larguer.
 
@@ -590,7 +590,7 @@ Objectifs : Quand faut-il peser un avion ?, La pesée et son relevé, De la réa
 
 ### [Calculer le centre de gravité et remplir le devis](http://localhost:3000/lessons/ATPL/mass_and_balance/1383383f-0000-4000-8000-00001383383f)
 
-`ATPL_031_106` — 20 questions, dont 20 à quatre choix.
+`ATPL_031_106` — 23 questions, dont 23 à quatre choix.
 
 Objectifs : La méthode arithmétique, Le devis de masse et de centrage, La méthode graphique, La méthode par indice, Contrôler le domaine et les derniers changements.
 
@@ -602,7 +602,7 @@ Objectifs : Déplacer une charge : la masse totale ne change pas, Ajouter ou ret
 
 ### [Devis de masse et de centrage d’un avion de transport](http://localhost:3000/lessons/ATPL/mass_and_balance/13833841-0000-4000-8000-000013833841)
 
-`ATPL_031_108` — 15 questions, dont 15 à quatre choix.
+`ATPL_031_108` — 22 questions, dont 22 à quatre choix.
 
 Objectifs : La feuille de chargement, bloc par bloc, Compléter et contrôler la feuille, La feuille de centrage et le point sans carburant, Du carburant au compensateur, Limites certifiées, limites opérationnelles et tangage, ACARS, EFB et LPC : le devis à l’écran.
 
@@ -702,13 +702,13 @@ Objectifs : Poussée réduite et poussée déclassée, La méthode de la tempér
 
 ### [Classe A : montée, croisière et indice de coût](http://localhost:3000/lessons/ATPL/performance/13914fde-0000-4000-8000-000013914fde)
 
-`ATPL_032_115` — 18 questions, dont 18 à quatre choix.
+`ATPL_032_115` — 21 questions, dont 21 à quatre choix.
 
 Objectifs : Monter à vitesse indiquée constante, Passer au Mach constant : l’altitude de conjonction, Croisière de rayon maximal et croisière long rayon, Altitude optimale et montées par paliers, Le niveau maximal et le tremblement, L’indice de coût et la vitesse économique.
 
 ### [Classe A : panne d’un moteur en route et descente](http://localhost:3000/lessons/ATPL/performance/13914fdf-0000-4000-8000-000013914fdf)
 
-`ATPL_032_116` — 15 questions, dont 15 à quatre choix.
+`ATPL_032_116` — 17 questions, dont 17 à quatre choix.
 
 Objectifs : La trajectoire nette en route, un moteur en panne, La descente progressive : vitesse, décélération, facteurs, Descendre à Mach constant, puis à IAS constante, L’énergie et la descente continue, Tenir le profil : vent, transition, excès d’énergie.
 
@@ -720,13 +720,13 @@ Objectifs : Pouvoir remettre les gaz : deux pentes exigées, Vitesses d’approc
 
 ### [Lire les abaques de classe A : décollage](http://localhost:3000/lessons/ATPL/performance/13914fe1-0000-4000-8000-000013914fe1)
 
-`ATPL_032_118` — 15 questions, dont 15 à quatre choix.
+`ATPL_032_118` — 22 questions, dont 22 à quatre choix.
 
 Objectifs : Quelle limite, quel abaque : la piste, Les abaques de montée et d’obstacle, Pneus et énergie des freins, Tableaux de RTOM, vitesses et température fictive, Le temps de refroidissement des freins.
 
 ### [Lire les abaques de classe A : descente progressive et atterrissage](http://localhost:3000/lessons/ATPL/performance/13914fe2-0000-4000-8000-000013914fe2)
 
-`ATPL_032_119` — 15 questions, dont 15 à quatre choix.
+`ATPL_032_119` — 24 questions, dont 24 à quatre choix.
 
 Objectifs : L’altitude nette de stabilisation, Distance, temps et carburant en descente progressive, De la distance d’atterrissage à la masse, Limites de remise de gaz et masse à retenir, Refroidissement des freins après l’atterrissage.
 
@@ -788,19 +788,19 @@ Objectifs : Volume, masse et densité, Lire le manuel de vol, Temps, distance et
 
 ### [Politique de carburant : étape et réserve de route](http://localhost:3000/lessons/ATPL/flight_planning/139f6744-0000-4000-8000-0000139f6744)
 
-`ATPL_033_109` — 16 questions, dont 16 à quatre choix.
+`ATPL_033_109` — 20 questions, dont 20 à quatre choix.
 
 Objectifs : Le carburant de roulage, Le carburant d’étape, La réserve de route, Le carburant de dégagement.
 
 ### [Politique de carburant : réserve finale, supplément et total](http://localhost:3000/lessons/ATPL/flight_planning/139f675a-0000-4000-8000-0000139f675a)
 
-`ATPL_033_110` — 15 questions, dont 15 à quatre choix.
+`ATPL_033_110` — 19 questions, dont 19 à quatre choix.
 
 Objectifs : La réserve finale, Le carburant additionnel, Supplémentaire et à la discrétion du commandant, Le prix du carburant emporté, Le plan de carburant complet.
 
 ### [Carburant : réserve réduite, aérodrome isolé, emport économique](http://localhost:3000/lessons/ATPL/flight_planning/139f675b-0000-4000-8000-0000139f675b)
 
-`ATPL_033_111` — 15 questions, dont 15 à quatre choix.
+`ATPL_033_111` — 19 questions, dont 19 à quatre choix.
 
 Objectifs : Emporter moins de réserve de route, Calculer un vol avec point de décision, Aérodrome isolé et point prédéterminé, L’emport économique de carburant.
 
@@ -812,7 +812,7 @@ Objectifs : Vérifier les moyens et lire un NOTAM, Aérodromes : horaires, trava
 
 ### [Dossier météo : mettre à jour le plan de vol](http://localhost:3000/lessons/ATPL/flight_planning/139f675d-0000-4000-8000-0000139f675d)
 
-`ATPL_033_113` — 18 questions, dont 18 à quatre choix.
+`ATPL_033_113` — 21 questions, dont 21 à quatre choix.
 
 Objectifs : Lire les cartes de vent et de temps significatif, Confirmer cap magnétique et vitesse sol, Confirmer les temps, Confirmer l’altitude vraie et la marge, Confirmer le niveau le plus économique, Mettre à jour le bilan carburant.
 
@@ -830,13 +830,13 @@ Objectifs : Pourquoi un format fixe, L’avion et son équipement : cases 7 à 1
 
 ### [Suivre la route, le temps et le carburant en vol](http://localhost:3000/lessons/ATPL/flight_planning/139f6760-0000-4000-8000-0000139f6760)
 
-`ATPL_033_116` — 15 questions, dont 15 à quatre choix.
+`ATPL_033_116` — 20 questions, dont 20 à quatre choix.
 
 Objectifs : Pourquoi le vol s’écarte du plan, Mesurer la vitesse sol, prévoir les temps, Contrôler le carburant et juger les écarts, Calculer consommé, débit et restant, Autonomie et distance franchissable restantes, Réviser la consommation après un changement.
 
 ### [Suivi en vol, carburant à protéger et déroutement](http://localhost:3000/lessons/ATPL/flight_planning/139f6761-0000-4000-8000-0000139f6761)
 
-`ATPL_033_117` — 15 questions, dont 15 à quatre choix.
+`ATPL_033_117` — 20 questions, dont 20 à quatre choix.
 
 Objectifs : Tenir le journal à chaque repère, Savoir où l’on est avant de descendre, Réviser l’heure d’arrivée, La responsabilité du commandant, Changer de destination en vol, La masse à l’atterrissage révisée.
 
@@ -1174,7 +1174,7 @@ Objectifs : Le mille marin, une minute d’arc, Convertir les unités de distanc
 
 ### [Vitesses : CAS, TAS, Mach, vitesse sol et pentes](http://localhost:3000/lessons/ATPL/navigation/18a1c21a-0000-4000-8000-000018a1c21a)
 
-`ATPL_061_104` — 22 questions, dont 22 à quatre choix.
+`ATPL_061_104` — 25 questions, dont 25 à quatre choix.
 
 Objectifs : Calculer la TAS : depuis la CAS, depuis le Mach, CAS, TAS et Mach en montée et en descente, Du vent à la vitesse sol, Temps, vitesse à tenir et journal de navigation, Pente et taux de montée ou de descente.
 
@@ -1536,7 +1536,7 @@ Objectifs : Où l’aile commence à décrocher, Prévenir le pilote à temps, S
 
 ### [Vrille, tremblement et perte de contrôle](http://localhost:3000/lessons/ATPL/principles_of_flight/1c0b7376-0000-4000-8000-00001c0b7376)
 
-`ATPL_081_113` — 19 questions, dont 19 à quatre choix.
+`ATPL_081_113` — 24 questions, dont 24 à quatre choix.
 
 Objectifs : La vrille, (ATPL) Le tremblement de Mach et la marge, (ATPL) Lire l’abaque de tremblement, Les situations qui mènent au décrochage, Reconnaître un avion décroché.
 
@@ -1652,7 +1652,7 @@ Objectifs : Ce que la liaison de données change, Les types de messages, Répond
 
 ### [Météo à la radio et code Morse](http://localhost:3000/lessons/ATPL/communications/1db23479-0000-4000-8000-00001db23479)
 
-`ATPL_090_107` — 24 questions, dont 24 à quatre choix.
+`ATPL_090_107` — 26 questions, dont 26 à quatre choix.
 
 Objectifs : Le bulletin de l’aérodrome, élément par élément, ATIS, D-ATIS et VOLMET, Décoder un ATIS et un D-ATIS, Les observations faites par l’avion, Le code Morse, Trouver l’indicatif sur la carte.
 

@@ -1,8 +1,8 @@
 # IR(A) — cours disponibles
 
-**123 chapitres, 2062 questions**, en français et en anglais, avec SVG et variantes d’unités.
+**123 chapitres, 2072 questions**, en français et en anglais, avec SVG et variantes d’unités.
 
-1999 QCM à quatre choix sont marqués pour le format examen ; 63 questions sont réservées à la révision. Les chapitres comportent de 15 à 30 questions.
+2009 QCM à quatre choix sont marqués pour le format examen ; 63 questions sont réservées à la révision. Les chapitres comportent de 15 à 30 questions.
 
 1736 des 1736 objectifs d’apprentissage du programme AESA IR(A) sont enseignés (`scripts/seed/professional_syllabus.json`). Un objectif enseigné n’est pas un objectif certifié : la relecture par un instructeur reste à faire.
 
@@ -282,7 +282,7 @@ Objectifs : Vérifier les moyens et lire un NOTAM, Aérodromes : horaires, trava
 
 ### [Dossier météo : mettre à jour le plan de vol](http://localhost:3000/lessons/IR/flight_planning/23ea321d-0000-4000-8000-000023ea321d)
 
-`IR_033_113` — 18 questions, dont 14 à quatre choix.
+`IR_033_113` — 21 questions, dont 17 à quatre choix.
 
 Objectifs : Lire les cartes de vent et de temps significatif, Confirmer cap magnétique et vitesse sol, Confirmer les temps, Confirmer l’altitude vraie et la marge, Confirmer le niveau le plus économique, Mettre à jour le bilan carburant.
 
@@ -294,7 +294,7 @@ Objectifs : Pourquoi un format fixe, L’avion et son équipement : cases 7 à 1
 
 ### [Suivre la route, le temps et le carburant en vol](http://localhost:3000/lessons/IR/flight_planning/23ea3220-0000-4000-8000-000023ea3220)
 
-`IR_033_116` — 15 questions, dont 15 à quatre choix.
+`IR_033_116` — 20 questions, dont 20 à quatre choix.
 
 Objectifs : Pourquoi le vol s’écarte du plan, Mesurer la vitesse sol, prévoir les temps, Contrôler le carburant et juger les écarts, Calculer consommé, débit et restant, Autonomie et distance franchissable restantes, Réviser la consommation après un changement.
 
@@ -748,7 +748,7 @@ Objectifs : Ce que la liaison de données change, Les types de messages, Répond
 
 ### [Météo à la radio et code Morse](http://localhost:3000/lessons/IR/communications/2dfcff39-0000-4000-8000-00002dfcff39)
 
-`IR_090_107` — 24 questions, dont 24 à quatre choix.
+`IR_090_107` — 26 questions, dont 26 à quatre choix.
 
 Objectifs : Le bulletin de l’aérodrome, élément par élément, ATIS, D-ATIS et VOLMET, Décoder un ATIS et un D-ATIS, Les observations faites par l’avion, Le code Morse, Trouver l’indicatif sur la carte.
 

@@ -21336,6 +21336,11 @@ Le réservoir souple ne porte aucune charge : son logement le soutient. L’avio
 - **Centre et fuselage** : grand volume, vidés d’abord. **Bout d’aile** (tip tank) : sur certains avions légers ou d’affaires.
 - **Queue** : le **réservoir de compensation** (trim tank), dans le plan horizontal. En croisière, une pompe y envoie du carburant pour reculer le centre de gravité ; l’empennage pousse moins vers le bas et la traînée baisse. Le carburant revient vers l’avant avant la descente : à l’atterrissage, un centrage trop arrière rendrait l’avion peu stable en tangage. L’équipage surveille donc ce transfert.
 
+### Lire la table des réservoirs
+Le manuel donne les volumes utilisables et une masse calculée pour **une** densité. Si le carburant livré en a une autre, on repart des **litres** : volume = masse ÷ densité. « 2 × » veut dire par aile.
+
+**Exemple.** Ailes 2 × 6 000 l, remplies d’abord. On livre 11 700 kg à 0,78 : 15 000 l, dont 3 000 l au central.
+
 ### À l’intérieur
 - **Cloisons** (baffles) : elles freinent le ballottement. Certaines portent des **clapets battants** qui s’ouvrent vers l’emplanture et se ferment dans l’autre sens : les pompes restent noyées en virage ou en dérapage.
 - **Puisard** (sump) : le point le plus bas. L’eau, plus lourde que le carburant, s’y dépose.
@@ -21401,6 +21406,8 @@ Beaucoup d’erreurs de carburant viennent d’une vanne ouverte au mauvais mome
 4. Si deux pompes poussent sur la même ligne, la **plus forte pression** l’emporte et l’autre attend.
 
 Sur beaucoup d’avions, les pompes du réservoir central refoulent plus fort que celles des ailes : le centre se vide d’abord, les pompes d’aile prennent la suite sans action de l’équipage. D’autres avions vident le centre dans les ailes. Le manuel dit quelle logique s’applique.
+
+Pour savoir ce qui reste, suivez l’**ordre de consommation** du manuel : carburant brûlé par **tous** les moteurs, réservoir vidé d’abord, puis transferts dont le **seuil** est atteint.
 
 ### La vanne d’intercommunication
 La **vanne d’intercommunication** (crossfeed valve) relie les lignes d’alimentation gauche et droite, **après** les pompes. Ouverte, elle permet :
@@ -21535,6 +21542,11 @@ The bladder tank carries no load: its compartment supports it. Transport aeropla
 - **Centre and fuselage**: large volume, emptied first. **Tip tank**: on some light or business aeroplanes.
 - **Tail**: the **trim tank**, in the horizontal stabiliser. In the cruise, a pump sends fuel there to move the centre of gravity aft; the tailplane pushes down less and drag falls. The fuel returns forward before the descent: on landing, a centre of gravity too far aft would make the aeroplane barely stable in pitch. The crew therefore monitors this transfer.
 
+### Reading the tank table
+The manual gives usable volumes and a mass calculated for **one** density. If the fuel delivered has another, start again from the **litres**: volume = mass ÷ density. “2 ×” means per wing.
+
+**Example.** Wings 2 × 6,000 l, filled first. 11,700 kg at 0.78 is delivered: 15,000 l, of which 3,000 l in the centre tank.
+
 ### Inside
 - **Baffles**: they slow down sloshing. Some carry **flapper valves** that open towards the wing root and close in the other direction: the pumps stay covered in a turn or a sideslip.
 - **Sump**: the lowest point. Water, heavier than fuel, settles there.
@@ -21600,6 +21612,8 @@ Many fuel errors come from a valve opened at the wrong time. A schematic is read
 4. If two pumps push into the same line, the **higher pressure** wins and the other waits.
 
 On many aeroplanes, the centre-tank pumps deliver a higher pressure than the wing pumps: the centre empties first, and the wing pumps take over without crew action. Other aeroplanes empty the centre into the wings. The manual says which logic applies.
+
+To find what remains, follow the **order of use** in the manual: fuel burned by **all** engines, tank emptied first, then the transfers whose **threshold** has been reached.
 
 ### The crossfeed valve
 The **crossfeed valve** connects the left and right feed lines, **downstream** of the pumps. When open, it allows:
@@ -21900,6 +21914,62 @@ INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, diffic
 ('4dcffb76-0000-4000-8000-00004dcffb76', '11ce5fbc-0000-4000-8000-000011ce5fbc', 'ATPL', 'aircraft_general', 'aircraft_general', 'Surveiller, avitailler, larguer', 2, 2, 'Un équipage oublie de fermer la commande principale de largage de carburant. Selon la CS-25, que doit-il rester dans les réservoirs utilisés au décollage et à l’atterrissage ?', 'A crew forgets to close the main fuel jettisoning control. According to CS-25, what must remain in the tanks used for take-off and landing?', '["De quoi remettre les gaz, puis faire un circuit de 15 min", "De quoi attendre 30 min à 1 500 ft, puis se poser", "De quoi se poser juste à la masse maximale à l’atterrissage", "De quoi monter à 10 000 ft, puis croiser pendant 45 min"]', '["Enough to go around, then fly a 15 min circuit", "Enough to hold for 30 min at 1,500 ft, then land", "Enough to land exactly at the maximum landing mass", "Enough to climb to 10,000 ft, then cruise for 45 min"]', 'De quoi monter à 10 000 ft, puis croiser pendant 45 min', 'La CS 25.1001 impose un moyen qui arrête le largage à temps : il reste de quoi monter du niveau de la mer à 10 000 ft, puis croiser 45 min au régime de distance maximale. Les 15 min sont la durée dans laquelle le système doit alléger l’avion. Trente minutes à 1 500 ft décrivent la réserve finale d’un avion à réaction, une règle d’exploitation. La masse maximale à l’atterrissage est le but de l’équipage, pas ce que ce dispositif surveille.
 
 ![Coupe d’un réservoir d’aile, avec sa mise à l’air libre, son puisard, sa pompe de gavage et la conduite vers le moteur](/illustrations/pro-021-113.svg)', 'CS 25.1001 requires a means that stops the jettison in time: enough remains to climb from sea level to 10,000 ft, then cruise for 45 min at the speed for maximum range. The 15 min are the time within which the system must lighten the aeroplane. Thirty minutes at 1,500 ft describe the final reserve of a jet, an operating rule. The maximum landing mass is the aim of the crew, not what this device monitors.
+
+![Section through a wing tank, with its vent, sump, booster pump and the line to the engine](/illustrations/en/pro-021-113.svg)', '["ATPL", "exam-mcq", "exam-subject:021", "exam-topic:08"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('4dcffb77-0000-4000-8000-00004dcffb77', '11ce5fbc-0000-4000-8000-000011ce5fbc', 'ATPL', 'aircraft_general', 'aircraft_general', 'Surveiller, avitailler, larguer', 3, 3, 'Un avion de ligne, réservoirs vides de carburant utilisable, est avitaillé de 19 500 kg. Le carburant livré a une densité de 0,78. D’après ces données du manuel, quel volume contient ensuite le réservoir central ?
+
+| Carburant utilisable | Externes | Internes | Central | Compensation | Total |
+|---|---|---|---|---|---|
+| Volume (l) | 2 × 1 150 | 2 × 8 400 | 10 600 | 2 900 | 32 600 |
+| Masse (kg), densité 0,80 | 2 × 920 | 2 × 6 720 | 8 480 | 2 320 | 26 080 |
+| Inutilisable (l) | 2 × 10 | 2 × 35 | 60 | 15 | 165 |
+
+| Avitaillement | Ordre de remplissage |
+|---|---|
+| 1 | Réservoirs externes, pleins |
+| 2 | Réservoirs internes, pleins |
+| 3 | Réservoir central |
+| 4 | Réservoir de compensation, seulement si les autres sont pleins |', 'An airliner with no usable fuel on board is refuelled with 19,500 kg. The fuel delivered has a density of 0.78. From these manual data, what volume does the centre tank then contain?
+
+| Usable fuel | Outer | Inner | Centre | Trim | Total |
+|---|---|---|---|---|---|
+| Volume (l) | 2 × 1,150 | 2 × 8,400 | 10,600 | 2,900 | 32,600 |
+| Mass (kg), density 0.80 | 2 × 920 | 2 × 6,720 | 8,480 | 2,320 | 26,080 |
+| Unusable (l) | 2 × 10 | 2 × 35 | 60 | 15 | 165 |
+
+| Refuelling | Filling order |
+|---|---|
+| 1 | Outer tanks, full |
+| 2 | Inner tanks, full |
+| 3 | Centre tank |
+| 4 | Trim tank, only if the others are full |', '["8 200 l", "5 900 l", "4 600 l", "5 275 l"]', '["8,200 l", "5,900 l", "4,600 l", "5,275 l"]', '5 900 l', 'Volume livré : 19 500 ÷ 0,78 = 25 000 l. Les réservoirs d’aile se remplissent d’abord : 2 × 1 150 + 2 × 8 400 = 19 100 l. Le central reçoit le reste : 5 900 l. Garder la densité 0,80 du tableau donne 5 275 l. Le nombre 4 600 est la masse du reste en kilogrammes, pas son volume. Oublier les réservoirs externes donne 8 200 l.
+
+![Coupe d’un réservoir d’aile, avec sa mise à l’air libre, son puisard, sa pompe de gavage et la conduite vers le moteur](/illustrations/pro-021-113.svg)', 'Volume delivered: 19,500 ÷ 0.78 = 25,000 l. The wing tanks fill first: 2 × 1,150 + 2 × 8,400 = 19,100 l. The centre tank receives the rest: 5,900 l. Keeping the density of 0.80 from the table gives 5,275 l. The number 4,600 is the mass of the rest in kilograms, not its volume. Forgetting the outer tanks gives 8,200 l.
+
+![Section through a wing tank, with its vent, sump, booster pump and the line to the engine](/illustrations/en/pro-021-113.svg)', '["ATPL", "exam-mcq", "exam-subject:021", "exam-topic:08"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('4dcf8719-0000-4000-8000-00004dcf8719', '11ce5fbc-0000-4000-8000-000011ce5fbc', 'ATPL', 'aircraft_general', 'aircraft_general', 'Lire un schéma : gavage et intercommunication', 3, 3, 'Un biréacteur suit cette logique de consommation. Chaque moteur brûle 2 400 kg/h en moyenne, sans fuite ni vanne d’intercommunication ouverte. Que contient chaque réservoir interne 2 h 30 après le décollage ?
+
+| Réservoir | Au décollage (kg) | Ordre et règle de consommation |
+|---|---|---|
+| Central | 5 000 | 1. Alimente les deux moteurs jusqu’à être vide |
+| Internes | 2 × 6 720 | 2. Alimentent chacun un moteur, le central une fois vide |
+| Compensation | 1 600 | 3. Se vide dans les internes, à parts égales, quand chacun atteint 5 000 kg |
+| Externes | 2 × 920 | 4. Se vident dans les internes quand chacun atteint 800 kg |', 'A twin-jet follows this fuel usage logic. Each engine burns 2,400 kg/h on average, with no leak and no open crossfeed valve. What does each inner tank contain 2 h 30 after take-off?
+
+| Tank | At take-off (kg) | Order and rule of use |
+|---|---|---|
+| Centre | 5,000 | 1. Feeds both engines until empty |
+| Inner | 2 × 6,720 | 2. Feed one engine each, once the centre tank is empty |
+| Trim | 1,600 | 3. Empties into the inner tanks, equally, when each reaches 5,000 kg |
+| Outer | 2 × 920 | 4. Empty into the inner tanks when each reaches 800 kg |', '["4 020 kg", "3 220 kg", "4 940 kg", "6 220 kg"]', '["4,020 kg", "3,220 kg", "4,940 kg", "6,220 kg"]', '4 020 kg', 'Les deux moteurs brûlent 2 × 2 400 × 2,5 = 12 000 kg. Le central fournit 5 000 kg, les internes 7 000 kg, soit 3 500 kg chacun. Chaque interne descend sous 5 000 kg, donc la compensation se vide et lui ajoute 800 kg : 6 720 − 3 500 + 800 = 4 020 kg. Oublier ce transfert donne 3 220 kg. Ajouter aussi les externes donne 4 940 kg, alors que leur seuil de 800 kg n’est pas atteint. Ne compter qu’un moteur donne 6 220 kg.
+
+![Coupe d’un réservoir d’aile, avec sa mise à l’air libre, son puisard, sa pompe de gavage et la conduite vers le moteur](/illustrations/pro-021-113.svg)', 'The two engines burn 2 × 2,400 × 2.5 = 12,000 kg. The centre tank supplies 5,000 kg, the inner tanks 7,000 kg, that is 3,500 kg each. Each inner tank falls below 5,000 kg, so the trim tank empties and adds 800 kg to it: 6,720 − 3,500 + 800 = 4,020 kg. Forgetting this transfer gives 3,220 kg. Adding the outer tanks as well gives 4,940 kg, although their threshold of 800 kg is not reached. Counting only one engine gives 6,220 kg.
 
 ![Section through a wing tank, with its vent, sump, booster pump and the line to the engine](/illustrations/en/pro-021-113.svg)', '["ATPL", "exam-mcq", "exam-subject:021", "exam-topic:08"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
@@ -36346,6 +36416,11 @@ Le texte abrège : « VIS 1200M FG », visibilité 1 200 m, brouillard ; « BKN 
 
 Un texte affiché ne prouve pas qu’il est à jour : vérifiez la **lettre** et l’**heure**.
 
+### Deux heures, deux messages
+L’écran montre souvent **deux heures** : celle de la **réception** et, dans le message, celle de l’**observation**. Seule la seconde dit l’âge du renseignement. Exemple : reçu à 1012Z, observé à 0950Z : 22 min.
+
+Quand une nouvelle lettre arrive, comparez rubrique par rubrique : approche, piste, niveau de transition, plafond, calage. Quand le QNH baisse, le niveau de transition peut monter, car il doit rester assez haut au-dessus de l’altitude de transition.
+
 ### Au premier contact
 L’équipage annonce la **lettre** reçue. L’organisme lui donne **quand même le calage altimétrique**, car une erreur de calage fausse l’altitude. Si la lettre est périmée, il transmet ce qui a changé ou demande de reprendre l’ATIS.
 
@@ -36563,6 +36638,11 @@ The text is abbreviated: “VIS 1200M FG”, visibility 1,200 m, fog; “BKN 300
 | **NOSIG** | no significant change expected |
 
 A displayed text is not proof that it is up to date: check the **letter** and the **time**.
+
+### Two times, two messages
+The screen often shows **two times**: that of **reception** and, inside the message, that of the **observation**. Only the second gives the age of the information. Example: received at 1012Z, observed at 0950Z: 22 min.
+
+When a new letter arrives, compare item by item: approach, runway, transition level, ceiling, setting. When the QNH falls, the transition level may rise, because it must stay high enough above the transition altitude.
 
 ### At first contact
 The crew states the **letter** received. The unit **still gives the altimeter setting**, because a wrong setting falsifies altitude. If the letter is out of date, the unit sends what has changed or asks the crew to take the ATIS again.
@@ -36910,6 +36990,78 @@ INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, diffic
 ('0b910ad8-0000-4000-8000-00000b910ad8', '1db23479-0000-4000-8000-00001db23479', 'ATPL', 'communications', 'communications', 'Le bulletin de l’aérodrome, élément par élément', 2, 2, 'La tour annonce : « RVR RUNWAY 08, 650 METRES, 500 METRES, 350 METRES », sans citer de position. Où la portée visuelle est-elle de 350 m ?', 'The tower announces: “RVR RUNWAY 08, 650 METRES, 500 METRES, 350 METRES”, without naming any position. Where is the visual range 350 m?', '["Dans l’axe d’approche, avant la piste", "Dans la zone de toucher des roues", "Au point médian de la piste", "À l’extrémité d’arrêt de la piste"]', '["On the approach path, before the runway", "In the touchdown zone", "At the midpoint of the runway", "At the stop end of the runway"]', 'À l’extrémité d’arrêt de la piste', 'Quand les positions ne sont pas citées, l’ordre est fixe : zone de toucher des roues, point médian, puis extrémité d’arrêt. L’équipage touche donc avec 650 m et roule vers une visibilité plus faible, 350 m. La RVR est mesurée le long de la piste, pas dans l’axe d’approche.
 
 ![Profil d’un vol avec trois sources d’information : VOLMET en croisière, D-ATIS par liaison de données et ATIS avant la descente.](/illustrations/pro-090-107.svg)', 'When positions are not named, the order is fixed: touchdown zone, midpoint, then stop end. The crew therefore touches down with 650 m and rolls towards poorer visibility, 350 m. RVR is measured along the runway, not on the approach path.
+
+![Profile of a flight with three information sources: VOLMET in the cruise, D-ATIS by data link and ATIS before descent.](/illustrations/en/pro-090-107.svg)', '["ATPL", "exam-mcq", "exam-subject:090", "exam-topic:03"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('0b91f397-0000-4000-8000-00000b91f397', '1db23479-0000-4000-8000-00001db23479', 'ATPL', 'communications', 'communications', 'Décoder un ATIS et un D-ATIS', 2, 2, 'Un équipage reçoit ce D-ATIS avant sa descente. Quatre affirmations : 1. l’observation date de 28 min à la réception ; 2. le niveau de transition est le FL 65 ; 3. le plafond est à 700 ft ; 4. le premier tiers de la piste est le plus glissant. Lesquelles sont exactes ?
+
+| Rubrique | Message affiché |
+|---|---|
+| Réception | 1748Z |
+| Aérodrome, type, contrat, lettre | NORVAL ARR ATIS – DEMAND CONTRACT – R |
+| Heure | 1720Z |
+| Approche | EXP ILS APCH RWY 14 |
+| État de piste | RWY 14 COND CODE 5/5/3 |
+| Transition | TRL 65 |
+| Vent | 170/14KT MAX 27KT VRB BTN 140 AND 210 |
+| Visibilité, temps | VIS 4500M RA BR |
+| Nuages | SCT 700FT BKN 1100FT OVC 2500FT |
+| Température | T09 DP08 |
+| Calage | QNH 0998 |
+| Tendance | TEMPO VIS 2000M |', 'A crew receives this D-ATIS before descent. Four statements: 1. the observation is 28 min old on reception; 2. the transition level is FL 65; 3. the ceiling is at 700 ft; 4. the first third of the runway is the most slippery. Which are correct?
+
+| Item | Displayed message |
+|---|---|
+| Received | 1748Z |
+| Aerodrome, type, contract, letter | NORVAL ARR ATIS – DEMAND CONTRACT – R |
+| Time | 1720Z |
+| Approach | EXP ILS APCH RWY 14 |
+| Runway condition | RWY 14 COND CODE 5/5/3 |
+| Transition | TRL 65 |
+| Wind | 170/14KT MAX 27KT VRB BTN 140 AND 210 |
+| Visibility, weather | VIS 4500M RA BR |
+| Cloud | SCT 700FT BKN 1100FT OVC 2500FT |
+| Temperature | T09 DP08 |
+| Setting | QNH 0998 |
+| Trend | TEMPO VIS 2000M |', '["1 et 4", "1 et 2", "2 et 3", "3 et 4"]', '["1 and 4", "1 and 2", "2 and 3", "3 and 4"]', '1 et 2', 'L’heure du message, 1720Z, est celle de l’observation ; 1748Z est l’heure de réception : 28 min d’écart. TRL 65 est le niveau de transition, FL 65. Le plafond est la plus basse couche BKN ou OVC, donc 1 100 ft : la couche SCT à 700 ft ne compte pas. Les codes 5/5/3 se lisent dans le sens de la piste 14 : le plus mauvais, 3, est celui du dernier tiers.
+
+![Profil d’un vol avec trois sources d’information : VOLMET en croisière, D-ATIS par liaison de données et ATIS avant la descente.](/illustrations/pro-090-107.svg)', 'The time in the message, 1720Z, is that of the observation; 1748Z is the time of reception: a difference of 28 min. TRL 65 is the transition level, FL 65. The ceiling is the lowest BKN or OVC layer, so 1,100 ft: the SCT layer at 700 ft does not count. The codes 5/5/3 are read in the direction of runway 14: the worst, 3, is that of the last third.
+
+![Profile of a flight with three information sources: VOLMET in the cruise, D-ATIS by data link and ATIS before descent.](/illustrations/en/pro-090-107.svg)', '["ATPL", "exam-mcq", "exam-subject:090", "exam-topic:03"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('0b91f398-0000-4000-8000-00000b91f398', '1db23479-0000-4000-8000-00001db23479', 'ATPL', 'communications', 'communications', 'Décoder un ATIS et un D-ATIS', 3, 3, 'Un avion en descente vers NORVAL a reçu ces deux D-ATIS. À 0635Z, il appelle l’approche. Quelle lettre annonce-t-il, et sur quels plafond et niveau de transition se prépare-t-il ?
+
+| Rubrique | Message 1 | Message 2 |
+|---|---|---|
+| Heure de réception | 0554Z | 0626Z |
+| Type et lettre | ARR ATIS G | ARR ATIS H |
+| Heure d’observation | 0550Z | 0620Z |
+| Approche | ILS RWY 27 | RNP RWY 27 |
+| Transition | TRL 60 | TRL 70 |
+| Vent | 300/08KT | 320/12KT |
+| Visibilité, temps | VIS 9KM | VIS 4000M RA BR |
+| Nuages | SCT 900FT BKN 1800FT | FEW 500FT BKN 900FT OVC 1800FT |
+| Température | T11 DP08 | T10 DP09 |
+| Calage | QNH 1018 | QNH 1009 |', 'An aircraft descending towards NORVAL has received these two D-ATIS messages. At 0635Z it calls approach. Which letter does it report, and for which ceiling and transition level does it prepare?
+
+| Item | Message 1 | Message 2 |
+|---|---|---|
+| Time received | 0554Z | 0626Z |
+| Type and letter | ARR ATIS G | ARR ATIS H |
+| Observation time | 0550Z | 0620Z |
+| Approach | ILS RWY 27 | RNP RWY 27 |
+| Transition | TRL 60 | TRL 70 |
+| Wind | 300/08KT | 320/12KT |
+| Visibility, weather | VIS 9KM | VIS 4000M RA BR |
+| Cloud | SCT 900FT BKN 1800FT | FEW 500FT BKN 900FT OVC 1800FT |
+| Temperature | T11 DP08 | T10 DP09 |
+| Setting | QNH 1018 | QNH 1009 |', '["H ; 900 ft ; FL 70", "G ; 1 800 ft ; FL 60", "G ; 900 ft ; FL 60", "H ; 1 800 ft ; FL 70"]', '["H; 900 ft; FL 70", "G; 1,800 ft; FL 60", "G; 900 ft; FL 60", "H; 1,800 ft; FL 70"]', 'H ; 900 ft ; FL 70', 'Le message en vigueur est le plus récent : lettre H, observé à 0620Z. Son plafond est la plus basse couche BKN ou OVC, BKN 900 ft ; retenir 1 800 ft revient à lire la couche OVC située au-dessus. Son niveau de transition est le FL 70 : le QNH a baissé de 1018 à 1009. La lettre G est périmée ; son plafond était de 1 800 ft, et 900 ft n’y désigne qu’une couche SCT. L’approche annoncée a changé elle aussi : RNP au lieu d’ILS.
+
+![Profil d’un vol avec trois sources d’information : VOLMET en croisière, D-ATIS par liaison de données et ATIS avant la descente.](/illustrations/pro-090-107.svg)', 'The message in force is the most recent one: letter H, observed at 0620Z. Its ceiling is the lowest BKN or OVC layer, BKN 900 ft; choosing 1,800 ft means reading the OVC layer above it. Its transition level is FL 70: the QNH has fallen from 1018 to 1009. Letter G is out of date; its ceiling was 1,800 ft, and there 900 ft is only a SCT layer. The announced approach has changed as well: RNP instead of ILS.
 
 ![Profile of a flight with three information sources: VOLMET in the cruise, D-ATIS by data link and ATIS before descent.](/illustrations/en/pro-090-107.svg)', '["ATPL", "exam-mcq", "exam-subject:090", "exam-topic:03"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
@@ -43096,6 +43248,18 @@ Exemple : croisière commencée à 62 000 kg, 670 NAM à parcourir. 4 120 − 67
 ### Le lire dans un graphique
 Même ordre : calculer d’abord la distance air, monter jusqu’à la courbe de la bonne masse, puis lire le carburant. Vent arrière : la distance air est plus **petite** que la distance sol.
 
+### Deux documents de compagnie à savoir lire
+**La table de distance air.** Elle fait la conversion à votre place. On entre par la distance sol, on va à la colonne du vent (HEADWIND, de face ; TAILWIND, arrière), et l’on sort la distance air. C’est **elle** qui ouvre la table de carburant, avec la masse à l’atterrissage.
+
+Exemple : 300 NM au sol, 30 kt de face, la table donne 325 NAM. À la bonne masse : 1 500 kg à 300 NAM, 1 900 kg à 400 NAM. Carburant : 1 500 + 0,25 × 400 = 1 600 kg.
+
+**La table de croisière long range** (LRC, long range cruise : vitesse un peu supérieure à celle de la distance maximale). Une case par masse et par niveau, avec le débit et la TAS. Trois réflexes :
+- **kg/h/ENG** est un débit **par moteur** : multiplier par le nombre de moteurs ;
+- une case vide veut dire que l’avion ne tient pas ce niveau à cette masse ;
+- les corrections du bas s’appliquent au débit : ENGINE ANTI-ICE pour les moteurs seuls, TOTAL ANTI-ICE pour les moteurs et la voilure.
+
+Exemple : biréacteur, 1 400 kg/h/ENG, TAS 470 kt, 50 kt de face, 840 NM, correction +4 %. Vitesse sol 420 kt, donc 2 h. Carburant : 2 × 1 400 × 2 × 1,04 = 5 824 kg.
+
 **À retenir**
 
 - Étape : du décollage à l’atterrissage à destination.
@@ -43246,6 +43410,18 @@ Example: cruise started at 62,000 kg, 670 NAM to fly. 4,120 − 670 = 3,450 NAM,
 
 ### Reading it in a graph
 Same order: first calculate the air distance, go up to the curve for the right mass, then read the fuel. Tailwind: the air distance is **smaller** than the ground distance.
+
+### Two airline documents to be able to read
+**The air distance table.** It does the conversion for you. Enter with the ground distance, go to the wind column (HEADWIND or TAILWIND), and read out the air distance. It is **this** figure that opens the fuel table, together with the landing mass.
+
+Example: 300 NM over the ground, 30 kt headwind, the table gives 325 NAM. At the right mass: 1,500 kg at 300 NAM, 1,900 kg at 400 NAM. Fuel: 1,500 + 0.25 × 400 = 1,600 kg.
+
+**The long range cruise table** (LRC: a speed slightly above that for maximum range). One cell per mass and per level, with the fuel flow and the TAS. Three reflexes:
+- **kg/h/ENG** is a flow **per engine**: multiply by the number of engines;
+- an empty cell means that the aeroplane cannot hold that level at that mass;
+- the corrections at the bottom apply to the fuel flow: ENGINE ANTI-ICE for the engines alone, TOTAL ANTI-ICE for the engines and the wings.
+
+Example: twin-jet, 1,400 kg/h/ENG, TAS 470 kt, 50 kt headwind, 840 NM, correction +4 %. Ground speed 420 kt, so 2 h. Fuel: 2 × 1,400 × 2 × 1.04 = 5,824 kg.
 
 **Key points**
 
@@ -43556,6 +43732,186 @@ INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, diffic
 ![Coloured profile of a flight: taxi, trip to the destination, then alternate after a missed approach; contingency fuel is a separate block.](/illustrations/en/pro-033-109.svg)', '["ATPL", "exam-mcq", "exam-subject:033", "exam-topic:03"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('7601813b-0000-4000-8000-00007601813b', '139f6744-0000-4000-8000-0000139f6744', 'ATPL', 'flight_planning', 'flight_planning', 'Le carburant d’étape', 3, 3, 'Biréacteur, étape de 600 NM au sol avec 20 kt de vent arrière. Masse prévue à l’atterrissage : 53 t. D’après ce document, le carburant d’étape (trip fuel) est proche de :
+
+| GND NM | HW 60 | HW 40 | HW 20 | TW 20 | TW 40 | TW 60 |
+|---|---|---|---|---|---|---|
+| 100 | 122 | 114 | 106 | 94 | 89 | 85 |
+| 200 | 239 | 224 | 211 | 190 | 180 | 172 |
+| 300 | 354 | 334 | 316 | 286 | 272 | 260 |
+| 400 | 469 | 443 | 421 | 381 | 364 | 349 |
+| 500 | 583 | 553 | 525 | 477 | 457 | 438 |
+| 600 | 698 | 662 | 629 | 573 | 549 | 526 |
+
+Tableau 1 : distance air (NAM) selon la distance sol (GND) et le vent en kt (HW de face, TW arrière).
+
+| AIR NM | 45 t | 50 t | 55 t | 60 t | 65 t | TIME |
+|---|---|---|---|---|---|---|
+| 100 | 710 | 770 | 840 | 900 | 950 | 0:25 |
+| 200 | 1100 | 1200 | 1290 | 1380 | 1470 | 0:39 |
+| 300 | 1490 | 1620 | 1740 | 1870 | 1990 | 0:52 |
+| 400 | 1870 | 2040 | 2200 | 2360 | 2510 | 1:06 |
+| 500 | 2260 | 2460 | 2660 | 2850 | 3030 | 1:20 |
+| 600 | 2650 | 2880 | 3110 | 3330 | 3550 | 1:34 |
+| 700 | 3040 | 3300 | 3560 | 3820 | 4070 | 1:48 |
+
+Tableau 2 : carburant (kg) et temps selon la distance air et la masse à l’atterrissage. Remise de gaz non comprise : ajouter 130 kg pour un dégagement. Interpolation admise.', 'Twin-jet, 600 NM ground distance with a 20 kt tailwind. Planned landing mass: 53 t. From this document, the trip fuel is close to:
+
+| GND NM | HW 60 | HW 40 | HW 20 | TW 20 | TW 40 | TW 60 |
+|---|---|---|---|---|---|---|
+| 100 | 122 | 114 | 106 | 94 | 89 | 85 |
+| 200 | 239 | 224 | 211 | 190 | 180 | 172 |
+| 300 | 354 | 334 | 316 | 286 | 272 | 260 |
+| 400 | 469 | 443 | 421 | 381 | 364 | 349 |
+| 500 | 583 | 553 | 525 | 477 | 457 | 438 |
+| 600 | 698 | 662 | 629 | 573 | 549 | 526 |
+
+Table 1: air distance (NAM) against ground distance (GND) and wind in kt (HW headwind, TW tailwind).
+
+| AIR NM | 45 t | 50 t | 55 t | 60 t | 65 t | TIME |
+|---|---|---|---|---|---|---|
+| 100 | 710 | 770 | 840 | 900 | 950 | 0:25 |
+| 200 | 1100 | 1200 | 1290 | 1380 | 1470 | 0:39 |
+| 300 | 1490 | 1620 | 1740 | 1870 | 1990 | 0:52 |
+| 400 | 1870 | 2040 | 2200 | 2360 | 2510 | 1:06 |
+| 500 | 2260 | 2460 | 2660 | 2850 | 3030 | 1:20 |
+| 600 | 2650 | 2880 | 3110 | 3330 | 3550 | 1:34 |
+| 700 | 3040 | 3300 | 3560 | 3820 | 4070 | 1:48 |
+
+Table 2: fuel (kg) and time against air distance and landing mass. Go-around not included: add 130 kg for a diversion. Interpolation may be used.', '["2 990 kg", "3 145 kg", "3 020 kg", "2 900 kg"]', '["2,990 kg", "3,145 kg", "3,020 kg", "2,900 kg"]', '2 900 kg', 'Tableau 1, ligne 600 NM, colonne TW 20 : 573 NAM. Tableau 2, à 53 t : 2 580 kg à 500 NAM et 3 018 kg à 600 NAM ; pour 573 NAM, 2 580 + 0,73 × 438 ≈ 2 900 kg. Entrer dans le second tableau avec la distance sol donne 3 020 kg. Prendre la colonne du vent de face, HW 20 (629 NAM), conduit à 3 145 kg. Interpoler en distance mais lire la colonne 55 t donne 2 990 kg.
+
+![Profil d’un vol en couleurs : roulage, étape jusqu’à la destination, puis dégagement après une approche interrompue ; la réserve de route est un bloc à part.](/illustrations/pro-033-109.svg)', 'Table 1, 600 NM row, TW 20 column: 573 NAM. Table 2, at 53 t: 2,580 kg at 500 NAM and 3,018 kg at 600 NAM; for 573 NAM, 2,580 + 0.73 × 438 ≈ 2,900 kg. Entering the second table with the ground distance gives 3,020 kg. Taking the headwind column, HW 20 (629 NAM), leads to 3,145 kg. Interpolating for distance but reading the 55 t column gives 2,990 kg.
+
+![Coloured profile of a flight: taxi, trip to the destination, then alternate after a missed approach; contingency fuel is a separate block.](/illustrations/en/pro-033-109.svg)', '["ATPL", "exam-mcq", "exam-subject:033", "exam-topic:03"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('760269fa-0000-4000-8000-0000760269fa', '139f6744-0000-4000-8000-0000139f6744', 'ATPL', 'flight_planning', 'flight_planning', 'Le carburant de dégagement', 3, 3, 'Le dégagement est à 200 NM au sol de la destination, avec 40 kt de vent de face. Masse prévue à l’atterrissage au dégagement : 50 t. D’après ce document, le carburant de dégagement (alternate fuel) est proche de :
+
+| GND NM | HW 60 | HW 40 | HW 20 | TW 20 | TW 40 | TW 60 |
+|---|---|---|---|---|---|---|
+| 100 | 122 | 114 | 106 | 94 | 89 | 85 |
+| 200 | 239 | 224 | 211 | 190 | 180 | 172 |
+| 300 | 354 | 334 | 316 | 286 | 272 | 260 |
+| 400 | 469 | 443 | 421 | 381 | 364 | 349 |
+| 500 | 583 | 553 | 525 | 477 | 457 | 438 |
+| 600 | 698 | 662 | 629 | 573 | 549 | 526 |
+
+Tableau 1 : distance air (NAM) selon la distance sol (GND) et le vent en kt (HW de face, TW arrière).
+
+| AIR NM | 45 t | 50 t | 55 t | 60 t | 65 t | TIME |
+|---|---|---|---|---|---|---|
+| 100 | 710 | 770 | 840 | 900 | 950 | 0:25 |
+| 200 | 1100 | 1200 | 1290 | 1380 | 1470 | 0:39 |
+| 300 | 1490 | 1620 | 1740 | 1870 | 1990 | 0:52 |
+| 400 | 1870 | 2040 | 2200 | 2360 | 2510 | 1:06 |
+| 500 | 2260 | 2460 | 2660 | 2850 | 3030 | 1:20 |
+| 600 | 2650 | 2880 | 3110 | 3330 | 3550 | 1:34 |
+| 700 | 3040 | 3300 | 3560 | 3820 | 4070 | 1:48 |
+
+Tableau 2 : carburant (kg) et temps selon la distance air et la masse à l’atterrissage. Remise de gaz non comprise : ajouter 130 kg pour un dégagement. Interpolation admise.', 'The alternate is 200 NM ground distance from the destination, with a 40 kt headwind. Planned landing mass at the alternate: 50 t. From this document, the alternate fuel is close to:
+
+| GND NM | HW 60 | HW 40 | HW 20 | TW 20 | TW 40 | TW 60 |
+|---|---|---|---|---|---|---|
+| 100 | 122 | 114 | 106 | 94 | 89 | 85 |
+| 200 | 239 | 224 | 211 | 190 | 180 | 172 |
+| 300 | 354 | 334 | 316 | 286 | 272 | 260 |
+| 400 | 469 | 443 | 421 | 381 | 364 | 349 |
+| 500 | 583 | 553 | 525 | 477 | 457 | 438 |
+| 600 | 698 | 662 | 629 | 573 | 549 | 526 |
+
+Table 1: air distance (NAM) against ground distance (GND) and wind in kt (HW headwind, TW tailwind).
+
+| AIR NM | 45 t | 50 t | 55 t | 60 t | 65 t | TIME |
+|---|---|---|---|---|---|---|
+| 100 | 710 | 770 | 840 | 900 | 950 | 0:25 |
+| 200 | 1100 | 1200 | 1290 | 1380 | 1470 | 0:39 |
+| 300 | 1490 | 1620 | 1740 | 1870 | 1990 | 0:52 |
+| 400 | 1870 | 2040 | 2200 | 2360 | 2510 | 1:06 |
+| 500 | 2260 | 2460 | 2660 | 2850 | 3030 | 1:20 |
+| 600 | 2650 | 2880 | 3110 | 3330 | 3550 | 1:34 |
+| 700 | 3040 | 3300 | 3560 | 3820 | 4070 | 1:48 |
+
+Table 2: fuel (kg) and time against air distance and landing mass. Go-around not included: add 130 kg for a diversion. Interpolation may be used.', '["1 300 kg", "1 430 kg", "1 330 kg", "1 245 kg"]', '["1,300 kg", "1,430 kg", "1,330 kg", "1,245 kg"]', '1 430 kg', 'Tableau 1, ligne 200 NM, colonne HW 40 : 224 NAM. Tableau 2, colonne 50 t : 1 200 kg à 200 NAM et 1 620 kg à 300 NAM, soit 1 200 + 0,24 × 420 ≈ 1 301 kg. La note ajoute 130 kg pour la remise de gaz : environ 1 430 kg. Oublier la note laisse 1 300 kg ; entrer avec la distance sol donne 1 330 kg ; prendre 40 kt de vent arrière (180 NAM) conduit à 1 245 kg.
+
+![Profil d’un vol en couleurs : roulage, étape jusqu’à la destination, puis dégagement après une approche interrompue ; la réserve de route est un bloc à part.](/illustrations/pro-033-109.svg)', 'Table 1, 200 NM row, HW 40 column: 224 NAM. Table 2, 50 t column: 1,200 kg at 200 NAM and 1,620 kg at 300 NAM, that is 1,200 + 0.24 × 420 ≈ 1,301 kg. The note adds 130 kg for the go-around: about 1,430 kg. Forgetting the note leaves 1,300 kg; entering with the ground distance gives 1,330 kg; taking a 40 kt tailwind (180 NAM) leads to 1,245 kg.
+
+![Coloured profile of a flight: taxi, trip to the destination, then alternate after a missed approach; contingency fuel is a separate block.](/illustrations/en/pro-033-109.svg)', '["ATPL", "exam-mcq", "exam-subject:033", "exam-topic:03"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('7601813d-0000-4000-8000-00007601813d', '139f6744-0000-4000-8000-0000139f6744', 'ATPL', 'flight_planning', 'flight_planning', 'Le carburant d’étape', 3, 3, 'Biréacteur en croisière long range au FL 350, ISA +10, masse moyenne 58 t, vent de face 35 kt, antigivrage des moteurs en marche. Quel carburant faut-il pour 615 NM au sol, d’après ce tableau ?
+
+| MASS | FL 310 kg/h/ENG | TAS | FL 330 kg/h/ENG | TAS | FL 350 kg/h/ENG | TAS | FL 370 kg/h/ENG | TAS |
+|---|---|---|---|---|---|---|---|---|
+| 56 t | 1194 | 428 | 1141 | 434 | 1114 | 440 | 1111 | 448 |
+| 58 t | 1213 | 433 | 1170 | 439 | 1151 | 445 | 1157 | 453 |
+| 60 t | 1236 | 438 | 1202 | 444 | 1192 | 450 | 1206 | 458 |
+| 62 t | 1263 | 443 | 1238 | 449 | 1236 | 455 | 1261 | 463 |
+| 64 t | 1293 | 448 | 1278 | 454 | 1285 | 460 | — | — |
+| 66 t | 1328 | 453 | 1322 | 459 | 1339 | 465 | — | — |
+| 68 t | 1367 | 458 | 1371 | 464 | — | — | — | — |
+| 70 t | 1410 | 463 | 1424 | 469 | — | — | — | — |
+| 72 t | 1457 | 468 | 1472 | 471 | — | — | — | — |
+
+LONG RANGE CRUISE, ISA +10, deux moteurs, antigivrage arrêté. ENG = moteur ; TAS en kt. Corrections du débit : ECON AIR CONDITIONING −1 % ; ENGINE ANTI-ICE ON +5 % ; TOTAL ANTI-ICE ON (moteurs et voilure) +9 %.', 'Twin-jet in long range cruise at FL 350, ISA +10, mean mass 58 t, headwind 35 kt, engine anti-ice on. According to this table, how much fuel is needed for 615 NM over the ground?
+
+| MASS | FL 310 kg/h/ENG | TAS | FL 330 kg/h/ENG | TAS | FL 350 kg/h/ENG | TAS | FL 370 kg/h/ENG | TAS |
+|---|---|---|---|---|---|---|---|---|
+| 56 t | 1194 | 428 | 1141 | 434 | 1114 | 440 | 1111 | 448 |
+| 58 t | 1213 | 433 | 1170 | 439 | 1151 | 445 | 1157 | 453 |
+| 60 t | 1236 | 438 | 1202 | 444 | 1192 | 450 | 1206 | 458 |
+| 62 t | 1263 | 443 | 1238 | 449 | 1236 | 455 | 1261 | 463 |
+| 64 t | 1293 | 448 | 1278 | 454 | 1285 | 460 | — | — |
+| 66 t | 1328 | 453 | 1322 | 459 | 1339 | 465 | — | — |
+| 68 t | 1367 | 458 | 1371 | 464 | — | — | — | — |
+| 70 t | 1410 | 463 | 1424 | 469 | — | — | — | — |
+| 72 t | 1457 | 468 | 1472 | 471 | — | — | — | — |
+
+LONG RANGE CRUISE, ISA +10, two engines, anti-ice off. ENG = engine; TAS in kt. Fuel flow corrections: ECON AIR CONDITIONING −1 %; ENGINE ANTI-ICE ON +5 %; TOTAL ANTI-ICE ON (engines and wings) +9 %.', '["3 760 kg", "3 340 kg", "3 630 kg", "3 450 kg"]', '["3,760 kg", "3,340 kg", "3,630 kg", "3,450 kg"]', '3 630 kg', 'Ligne 58 t, FL 350 : 1 151 kg/h par moteur et TAS 445 kt. Vitesse sol : 445 − 35 = 410 kt ; temps : 615 ÷ 410 = 1,5 h. Carburant : 2 × 1 151 × 1,5 × 1,05 ≈ 3 630 kg. Oublier la correction d’antigivrage donne 3 450 kg ; diviser par la TAS au lieu de la vitesse sol, 3 340 kg ; appliquer la ligne TOTAL ANTI-ICE, qui compte aussi la voilure, 3 760 kg.
+
+![Profil d’un vol en couleurs : roulage, étape jusqu’à la destination, puis dégagement après une approche interrompue ; la réserve de route est un bloc à part.](/illustrations/pro-033-109.svg)', '58 t row, FL 350: 1,151 kg/h per engine and TAS 445 kt. Ground speed: 445 − 35 = 410 kt; time: 615 ÷ 410 = 1.5 h. Fuel: 2 × 1,151 × 1.5 × 1.05 ≈ 3,630 kg. Forgetting the anti-ice correction gives 3,450 kg; dividing by TAS instead of ground speed, 3,340 kg; applying the TOTAL ANTI-ICE line, which also covers the wings, 3,760 kg.
+
+![Coloured profile of a flight: taxi, trip to the destination, then alternate after a missed approach; contingency fuel is a separate block.](/illustrations/en/pro-033-109.svg)', '["ATPL", "exam-mcq", "exam-subject:033", "exam-topic:03"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('7601813e-0000-4000-8000-00007601813e', '139f6744-0000-4000-8000-0000139f6744', 'ATPL', 'flight_planning', 'flight_planning', 'Le carburant d’étape', 2, 2, 'Biréacteur en croisière long range au FL 330, ISA +10, masse moyenne 66 t. L’antigivrage des moteurs et de la voilure reste en marche pendant 1 h 15. D’après ce tableau, combien de carburant brûle-t-il pendant ce temps ?
+
+| MASS | FL 310 kg/h/ENG | TAS | FL 330 kg/h/ENG | TAS | FL 350 kg/h/ENG | TAS | FL 370 kg/h/ENG | TAS |
+|---|---|---|---|---|---|---|---|---|
+| 56 t | 1194 | 428 | 1141 | 434 | 1114 | 440 | 1111 | 448 |
+| 58 t | 1213 | 433 | 1170 | 439 | 1151 | 445 | 1157 | 453 |
+| 60 t | 1236 | 438 | 1202 | 444 | 1192 | 450 | 1206 | 458 |
+| 62 t | 1263 | 443 | 1238 | 449 | 1236 | 455 | 1261 | 463 |
+| 64 t | 1293 | 448 | 1278 | 454 | 1285 | 460 | — | — |
+| 66 t | 1328 | 453 | 1322 | 459 | 1339 | 465 | — | — |
+| 68 t | 1367 | 458 | 1371 | 464 | — | — | — | — |
+| 70 t | 1410 | 463 | 1424 | 469 | — | — | — | — |
+| 72 t | 1457 | 468 | 1472 | 471 | — | — | — | — |
+
+LONG RANGE CRUISE, ISA +10, deux moteurs, antigivrage arrêté. ENG = moteur ; TAS en kt. Corrections du débit : ECON AIR CONDITIONING −1 % ; ENGINE ANTI-ICE ON +5 % ; TOTAL ANTI-ICE ON (moteurs et voilure) +9 %.', 'Twin-jet in long range cruise at FL 330, ISA +10, mean mass 66 t. Engine and wing anti-ice stay on for 1 h 15. According to this table, how much fuel does it burn during that time?
+
+| MASS | FL 310 kg/h/ENG | TAS | FL 330 kg/h/ENG | TAS | FL 350 kg/h/ENG | TAS | FL 370 kg/h/ENG | TAS |
+|---|---|---|---|---|---|---|---|---|
+| 56 t | 1194 | 428 | 1141 | 434 | 1114 | 440 | 1111 | 448 |
+| 58 t | 1213 | 433 | 1170 | 439 | 1151 | 445 | 1157 | 453 |
+| 60 t | 1236 | 438 | 1202 | 444 | 1192 | 450 | 1206 | 458 |
+| 62 t | 1263 | 443 | 1238 | 449 | 1236 | 455 | 1261 | 463 |
+| 64 t | 1293 | 448 | 1278 | 454 | 1285 | 460 | — | — |
+| 66 t | 1328 | 453 | 1322 | 459 | 1339 | 465 | — | — |
+| 68 t | 1367 | 458 | 1371 | 464 | — | — | — | — |
+| 70 t | 1410 | 463 | 1424 | 469 | — | — | — | — |
+| 72 t | 1457 | 468 | 1472 | 471 | — | — | — | — |
+
+LONG RANGE CRUISE, ISA +10, two engines, anti-ice off. ENG = engine; TAS in kt. Fuel flow corrections: ECON AIR CONDITIONING −1 %; ENGINE ANTI-ICE ON +5 %; TOTAL ANTI-ICE ON (engines and wings) +9 %.', '["3 600 kg", "3 305 kg", "1 800 kg", "3 470 kg"]', '["3,600 kg", "3,305 kg", "1,800 kg", "3,470 kg"]', '3 600 kg', 'Ligne 66 t, FL 330 : 1 322 kg/h par moteur, soit 2 644 kg/h pour les deux. En 1 h 15 (1,25 h) : 3 305 kg. Moteurs et voilure : ligne TOTAL ANTI-ICE, +9 %, soit environ 3 600 kg. La ligne ENGINE ANTI-ICE (+5 %) donne 3 470 kg ; le tableau, établi antigivrage arrêté, donne 3 305 kg sans correction ; compter un seul moteur conduit à 1 800 kg.
+
+![Profil d’un vol en couleurs : roulage, étape jusqu’à la destination, puis dégagement après une approche interrompue ; la réserve de route est un bloc à part.](/illustrations/pro-033-109.svg)', '66 t row, FL 330: 1,322 kg/h per engine, that is 2,644 kg/h for both. In 1 h 15 (1.25 h): 3,305 kg. Engines and wings: TOTAL ANTI-ICE line, +9 %, that is about 3,600 kg. The ENGINE ANTI-ICE line (+5 %) gives 3,470 kg; the table, drawn up with anti-ice off, gives 3,305 kg without correction; counting a single engine leads to 1,800 kg.
+
+![Coloured profile of a flight: taxi, trip to the destination, then alternate after a missed approach; contingency fuel is a separate block.](/illustrations/en/pro-033-109.svg)', '["ATPL", "exam-mcq", "exam-subject:033", "exam-topic:03"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
 INSERT INTO lessons (id, license, category, theme, title_fr, title_en, content_fr, content_en, difficulty, order_index, level, duration_minutes, tags, learning_objectives) VALUES
 ('139f675a-0000-4000-8000-0000139f675a', 'ATPL', 'flight_planning', 'flight_planning', 'Politique de carburant : réserve finale, supplément et total', 'Fuel policy: final reserve, additional and extra fuel, total', '**Objectif :** Calculer la réserve finale, le carburant additionnel et le carburant supplémentaire, puis compléter un plan de carburant.
 
@@ -43592,6 +43948,9 @@ Exemple : biréacteur, décollage à 83,0 t, étape 4,5 t, dégagement 1,0 t. Ar
 - Oublier qu’un manuel donne parfois la consommation **par moteur**.
 
 L’exploitant peut arrondir vers le haut une valeur par type d’avion. L’équipage la retient, et repère d’un coup d’œil une erreur grossière du plan.
+
+### Quelle ligne d’altitude dans la table d’attente ?
+La hauteur de 1 500 ft se compte **au-dessus de l’aérodrome**. En conditions standard, on ajoute donc l’altitude du terrain. Dégagement à 2 000 ft : on lit la ligne 3 500 ft, pas la ligne 1 500 ft. Si la table est en **kg/h/ENG**, on multiplie par le nombre de moteurs.
 
 **À retenir**
 
@@ -43736,6 +44095,18 @@ Le total est connu, une ligne ne l’est pas : on **recalcule d’abord** les li
 
 Avec l’exemple : 9 000 kg au bloc, 8 840 kg au décollage, 3 240 kg à l’atterrissage à destination.
 
+### Le même plan, sur un document de compagnie
+Le plan de vol exploitation emploie des sigles anglais :
+- TAXI roulage, TRIP étape, CONT réserve de route, ALTN dégagement, FINRES réserve finale, ADDFU additionnel, EXTRA supplémentaire ;
+- **MIN T/O FUEL** : carburant minimal au décollage, sans le roulage ; **BLOCK** : le même plus TAXI ;
+- **ZFW** masse sans carburant, **TOW** masse au décollage, **LAW** masse à l’atterrissage.
+
+Deux égalités relient les deux blocs : **TOW = ZFW + carburant au décollage** et **LAW = TOW − TRIP**.
+
+**POSS EXTRA** est le supplément possible : la plus petite des trois marges. Chaque masse peut avoir deux maximums, l’un de structure, l’autre permis par la piste du jour : on prend le plus bas.
+
+Exemple : ZFW 50 000 kg ; TRIP 4 000, CONT 200, ALTN 900, FINRES 1 100 kg. Carburant au décollage 6 200 kg, TOW 56 200 kg, LAW 52 200 kg. Maximums à l’atterrissage : structure 58 000 kg, piste mouillée 55 500 kg. Marge à l’atterrissage : 55 500 − 52 200 = 3 300 kg. On la compare ensuite aux marges du décollage et des réservoirs.
+
 **À retenir**
 
 - Huit postes, un seul ordre.
@@ -43782,6 +44153,9 @@ Example: twin jet, take-off at 83.0 t, trip fuel 4.5 t, alternate fuel 1.0 t. Ar
 - Forgetting that a manual sometimes gives the fuel flow **per engine**.
 
 The operator may round up one value per aeroplane type. The crew remembers it, and spots a gross error in the plan at a glance.
+
+### Which altitude row in the holding table?
+The height of 1,500 ft is counted **above the aerodrome**. In standard conditions, the elevation of the aerodrome is therefore added. Alternate at 2,000 ft: read the 3,500 ft row, not the 1,500 ft row. If the table is in **kg/h/ENG**, multiply by the number of engines.
 
 **Key points**
 
@@ -43925,6 +44299,18 @@ The total is known, one line is not: **first recalculate** the lines that have a
 - **Planned landing fuel**: take-off fuel − trip fuel.
 
 With the example: 9,000 kg block fuel, 8,840 kg at take-off, 3,240 kg at landing at the destination.
+
+### The same plan on an airline document
+The operational flight plan uses abbreviations:
+- TAXI, TRIP, CONT contingency, ALTN alternate, FINRES final reserve, ADDFU additional, EXTRA extra fuel;
+- **MIN T/O FUEL**: minimum take-off fuel, without the taxi fuel; **BLOCK**: the same plus TAXI;
+- **ZFW** zero fuel mass, **TOW** take-off mass, **LAW** landing mass.
+
+Two equalities link the two blocks: **TOW = ZFW + take-off fuel** and **LAW = TOW − TRIP**.
+
+**POSS EXTRA** is the possible extra fuel: the smallest of the three margins. Each mass may have two maximum values, one structural, the other allowed by the runway of the day: take the lower one.
+
+Example: ZFW 50,000 kg; TRIP 4,000, CONT 200, ALTN 900, FINRES 1,100 kg. Take-off fuel 6,200 kg, TOW 56,200 kg, LAW 52,200 kg. Maximum landing masses: structural 58,000 kg, wet runway 55,500 kg. Landing margin: 55,500 − 52,200 = 3,300 kg. It is then compared with the take-off and tank margins.
 
 **Key points**
 
@@ -44160,6 +44546,202 @@ INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, diffic
 ![Cut-away tank: five layers, from final reserve at the bottom to taxi at the top; beside it, three jerrycans.](/illustrations/en/pro-033-110.svg)', '["ATPL", "exam-mcq", "exam-subject:033", "exam-topic:03"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('7881d297-0000-4000-8000-00007881d297', '139f675a-0000-4000-8000-0000139f675a', 'ATPL', 'flight_planning', 'flight_planning', 'Le plan de carburant complet', 2, 2, 'Biréacteur de transport commercial. Complétez ce plan de carburant, sans EXTRA ni carburant à la discrétion du commandant. Quelle est la masse prévue au décollage (TOW) ?
+
+| ITEM | TIME | FUEL (kg) |
+|---|---|---|
+| TRIP | 2:24 | 6240 |
+| CONT 5 % | 0:07 | …… |
+| ALTN | 0:25 | 1180 |
+| FINRES | 0:30 | 1150 |
+| ADDFU | 0:00 | 0 |
+| MIN T/O FUEL | 3:26 | …… |
+| TAXI | 0:14 | 220 |
+| MIN BLOCK FUEL |  | …… |
+| POSS EXTRA |  | …… |
+
+TANK CAPACITY : 18700 kg. ADDFU : carburant additionnel. POSS EXTRA : supplément possible.
+
+| MASS (kg) | MAX STRUCTURAL | MAX RUNWAY | ESTIMATED |
+|---|---|---|---|
+| ZFW | 62500 | — | 57600 |
+| TOW | 73500 | 70300 | …… |
+| LAW | 64500 | 63200 | …… |
+
+MAX RUNWAY : masse maximale permise ce jour par la piste, au départ (TOW) et à destination (LAW).', 'Commercial transport twin-jet. Complete this fuel plan, with no EXTRA and no discretionary fuel. What is the estimated take-off mass (TOW)?
+
+| ITEM | TIME | FUEL (kg) |
+|---|---|---|
+| TRIP | 2:24 | 6240 |
+| CONT 5 % | 0:07 | …… |
+| ALTN | 0:25 | 1180 |
+| FINRES | 0:30 | 1150 |
+| ADDFU | 0:00 | 0 |
+| MIN T/O FUEL | 3:26 | …… |
+| TAXI | 0:14 | 220 |
+| MIN BLOCK FUEL |  | …… |
+| POSS EXTRA |  | …… |
+
+TANK CAPACITY: 18700 kg. ADDFU: additional fuel. POSS EXTRA: possible extra fuel.
+
+| MASS (kg) | MAX STRUCTURAL | MAX RUNWAY | ESTIMATED |
+|---|---|---|---|
+| ZFW | 62500 | — | 57600 |
+| TOW | 73500 | 70300 | …… |
+| LAW | 64500 | 63200 | …… |
+
+MAX RUNWAY: maximum mass allowed on the day by the runway, at departure (TOW) and at destination (LAW).', '["66 541 kg", "66 702 kg", "66 170 kg", "66 482 kg"]', '["66,541 kg", "66,702 kg", "66,170 kg", "66,482 kg"]', '66 482 kg', 'Réserve de route : 5 % de 6 240 = 312 kg. Carburant au décollage : 6 240 + 312 + 1 180 + 1 150 = 8 882 kg. TOW = 57 600 + 8 882 = 66 482 kg. Compter le roulage, brûlé avant le décollage, donne 66 702 kg ; laisser la ligne CONT vide, 66 170 kg ; calculer les 5 % sur l’étape et le dégagement, 66 541 kg.
+
+![Réservoir en coupe : cinq couches, de la réserve finale en bas au roulage en haut ; à côté, trois jerricans.](/illustrations/pro-033-110.svg)', 'Contingency fuel: 5 % of 6,240 = 312 kg. Take-off fuel: 6,240 + 312 + 1,180 + 1,150 = 8,882 kg. TOW = 57,600 + 8,882 = 66,482 kg. Counting the taxi fuel, burnt before take-off, gives 66,702 kg; leaving the CONT line empty, 66,170 kg; working out the 5 % on trip plus alternate fuel, 66,541 kg.
+
+![Cut-away tank: five layers, from final reserve at the bottom to taxi at the top; beside it, three jerrycans.](/illustrations/en/pro-033-110.svg)', '["ATPL", "exam-mcq", "exam-subject:033", "exam-topic:03"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('7880e9da-0000-4000-8000-00007880e9da', '139f675a-0000-4000-8000-0000139f675a', 'ATPL', 'flight_planning', 'flight_planning', 'Supplémentaire et à la discrétion du commandant', 3, 3, 'Biréacteur de transport commercial. Complétez ce plan, puis cherchez le supplément de carburant possible au départ (POSS EXTRA). En négligeant la consommation due au surplus, il est de :
+
+| ITEM | TIME | FUEL (kg) |
+|---|---|---|
+| TRIP | 2:24 | 6240 |
+| CONT 5 % | 0:07 | …… |
+| ALTN | 0:25 | 1180 |
+| FINRES | 0:30 | 1150 |
+| ADDFU | 0:00 | 0 |
+| MIN T/O FUEL | 3:26 | …… |
+| TAXI | 0:14 | 220 |
+| MIN BLOCK FUEL |  | …… |
+| POSS EXTRA |  | …… |
+
+TANK CAPACITY : 18700 kg. ADDFU : carburant additionnel. POSS EXTRA : supplément possible.
+
+| MASS (kg) | MAX STRUCTURAL | MAX RUNWAY | ESTIMATED |
+|---|---|---|---|
+| ZFW | 62500 | — | 57600 |
+| TOW | 73500 | 70300 | …… |
+| LAW | 64500 | 63200 | …… |
+
+MAX RUNWAY : masse maximale permise ce jour par la piste, au départ (TOW) et à destination (LAW).', 'Commercial transport twin-jet. Complete this plan, then find the possible extra fuel at departure (POSS EXTRA). Neglecting the fuel burnt to carry the surplus, it is:
+
+| ITEM | TIME | FUEL (kg) |
+|---|---|---|
+| TRIP | 2:24 | 6240 |
+| CONT 5 % | 0:07 | …… |
+| ALTN | 0:25 | 1180 |
+| FINRES | 0:30 | 1150 |
+| ADDFU | 0:00 | 0 |
+| MIN T/O FUEL | 3:26 | …… |
+| TAXI | 0:14 | 220 |
+| MIN BLOCK FUEL |  | …… |
+| POSS EXTRA |  | …… |
+
+TANK CAPACITY: 18700 kg. ADDFU: additional fuel. POSS EXTRA: possible extra fuel.
+
+| MASS (kg) | MAX STRUCTURAL | MAX RUNWAY | ESTIMATED |
+|---|---|---|---|
+| ZFW | 62500 | — | 57600 |
+| TOW | 73500 | 70300 | …… |
+| LAW | 64500 | 63200 | …… |
+
+MAX RUNWAY: maximum mass allowed on the day by the runway, at departure (TOW) and at destination (LAW).', '["2 958 kg", "3 270 kg", "3 818 kg", "4 258 kg"]', '["2,958 kg", "3,270 kg", "3,818 kg", "4,258 kg"]', '2 958 kg', 'CONT = 312 kg ; carburant au décollage 8 882 kg ; TOW 66 482 kg ; LAW = 66 482 − 6 240 = 60 242 kg. Marges : décollage 70 300 − 66 482 = 3 818 kg ; atterrissage 63 200 − 60 242 = 2 958 kg ; réservoirs 18 700 − 9 102 = 9 598 kg. La plus petite l’emporte : 2 958 kg. Oublier CONT dans la masse donne 3 270 kg ; s’arrêter à la marge au décollage, 3 818 kg ; prendre la limite de structure à l’atterrissage au lieu de celle de la piste, plus basse, 4 258 kg.
+
+![Réservoir en coupe : cinq couches, de la réserve finale en bas au roulage en haut ; à côté, trois jerricans.](/illustrations/pro-033-110.svg)', 'CONT = 312 kg; take-off fuel 8,882 kg; TOW 66,482 kg; LAW = 66,482 − 6,240 = 60,242 kg. Margins: take-off 70,300 − 66,482 = 3,818 kg; landing 63,200 − 60,242 = 2,958 kg; tanks 18,700 − 9,102 = 9,598 kg. The smallest one applies: 2,958 kg. Forgetting CONT in the mass gives 3,270 kg; stopping at the take-off margin, 3,818 kg; taking the structural landing limit instead of the lower runway limit, 4,258 kg.
+
+![Cut-away tank: five layers, from final reserve at the bottom to taxi at the top; beside it, three jerrycans.](/illustrations/en/pro-033-110.svg)', '["ATPL", "exam-mcq", "exam-subject:033", "exam-topic:03"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('7881d299-0000-4000-8000-00007881d299', '139f675a-0000-4000-8000-0000139f675a', 'ATPL', 'flight_planning', 'flight_planning', 'Le plan de carburant complet', 3, 3, 'Bimoteur à pistons de classe de performances B, vol commercial IFR, régime carburant de base. Complétez ce plan de navigation et de carburant. Quel est le carburant total exigé (TOTAL FUEL REQD), au kilogramme près ?
+
+| LEG | FROM–TO | FL | TAS | GS | DIST (NM) | TIME | FF (kg/h) | FUEL (kg) |
+|---|---|---|---|---|---|---|---|---|
+| 1 | A–B | CLB | 140 | 120 | 36 | 0:18 | 90 | 27 |
+| 2 | B–C | 090 | 165 | 150 | 60 | 0:24 | 75 | 30 |
+| 3 | C–D | 090 | 165 | 145 | 87 | …… | 75 | …… |
+| 4 | D–E | 090 | 165 | 135 | 63 | …… | 75 | …… |
+| 5 | E–F | DES | 175 | 165 | 44 | 0:16 | 60 | 16 |
+
+FF : consommation horaire totale. En attente (HOLDING) à 1500 ft, FF = 56 kg/h.
+
+| ITEM | FUEL (kg) |
+|---|---|
+| TAXI | 6 |
+| TRIP | …… |
+| CONT 5 % | …… |
+| ALTN | 41 |
+| FINRES | …… |
+| ADDFU / EXTRA / DISCRETIONARY | 0 |
+| TOTAL FUEL REQD | …… |', 'Piston twin of performance class B, commercial IFR flight, basic fuel scheme. Complete this navigation and fuel plan. What is the total fuel required (TOTAL FUEL REQD), to the nearest kilogram?
+
+| LEG | FROM–TO | FL | TAS | GS | DIST (NM) | TIME | FF (kg/h) | FUEL (kg) |
+|---|---|---|---|---|---|---|---|---|
+| 1 | A–B | CLB | 140 | 120 | 36 | 0:18 | 90 | 27 |
+| 2 | B–C | 090 | 165 | 150 | 60 | 0:24 | 75 | 30 |
+| 3 | C–D | 090 | 165 | 145 | 87 | …… | 75 | …… |
+| 4 | D–E | 090 | 165 | 135 | 63 | …… | 75 | …… |
+| 5 | E–F | DES | 175 | 165 | 44 | 0:16 | 60 | 16 |
+
+FF: total fuel flow. HOLDING at 1500 ft: FF = 56 kg/h.
+
+| ITEM | FUEL (kg) |
+|---|---|
+| TAXI | 6 |
+| TRIP | …… |
+| CONT 5 % | …… |
+| ALTN | 41 |
+| FINRES | …… |
+| ADDFU / EXTRA / DISCRETIONARY | 0 |
+| TOTAL FUEL REQD | …… |', '["244 kg", "264 kg", "250 kg", "236 kg"]', '["244 kg", "264 kg", "250 kg", "236 kg"]', '250 kg', 'Branche 3 : 87 ÷ 145 = 0,6 h, soit 45 kg. Branche 4 : 63 ÷ 135 = 28 min, soit 35 kg. Étape : 27 + 30 + 45 + 35 + 16 = 153 kg ; réserve de route : 8 kg. Réserve finale d’un avion à pistons : 45 min à 56 kg/h = 42 kg. Total : 6 + 153 + 8 + 41 + 42 = 250 kg. Prendre 30 min, valeur des turbines, donne 236 kg ; oublier le roulage, 244 kg ; calculer l’attente au débit de croisière, 264 kg.
+
+![Réservoir en coupe : cinq couches, de la réserve finale en bas au roulage en haut ; à côté, trois jerricans.](/illustrations/pro-033-110.svg)', 'Leg 3: 87 ÷ 145 = 0.6 h, that is 45 kg. Leg 4: 63 ÷ 135 = 28 min, that is 35 kg. Trip fuel: 27 + 30 + 45 + 35 + 16 = 153 kg; contingency fuel: 8 kg. Final reserve of a piston aeroplane: 45 min at 56 kg/h = 42 kg. Total: 6 + 153 + 8 + 41 + 42 = 250 kg. Taking 30 min, the turbine value, gives 236 kg; forgetting the taxi fuel, 244 kg; using the cruise fuel flow for the holding, 264 kg.
+
+![Cut-away tank: five layers, from final reserve at the bottom to taxi at the top; beside it, three jerrycans.](/illustrations/en/pro-033-110.svg)', '["ATPL", "exam-mcq", "exam-subject:033", "exam-topic:03"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('7880011e-0000-4000-8000-00007880011e', '139f675a-0000-4000-8000-0000139f675a', 'ATPL', 'flight_planning', 'flight_planning', 'La réserve finale', 3, 3, 'Biréacteur de transport commercial. En supposant la réserve de route intacte et des conditions standard, quelle est la réserve finale (final reserve fuel) de ce vol, d’après ce document ?
+
+| PRESS ALT | 46 t | 50 t | 54 t | 58 t | 62 t | 66 t |
+|---|---|---|---|---|---|---|
+| 1500 ft | 1000 | 1060 | 1120 | 1180 | 1240 | 1305 |
+| 5000 ft | 950 | 1010 | 1070 | 1125 | 1185 | 1240 |
+| 10000 ft | 925 | 980 | 1035 | 1095 | 1150 | 1205 |
+| 15000 ft | 905 | 960 | 1015 | 1070 | 1125 | 1180 |
+
+HOLDING, ISA, volets rentrés : consommation en kg/h/ENG (par moteur). Interpolation admise.
+
+| PLAN | VALUE |
+|---|---|
+| TOW | 69600 kg |
+| TRIP | 7100 kg |
+| CONT 5 % | 355 kg |
+| ALTN | 1500 kg |
+| ELEV DEST | 200 ft |
+| ELEV ALTN | 3500 ft |', 'Commercial transport twin-jet. Assuming that the contingency fuel is untouched and that conditions are standard, what is the final reserve fuel of this flight, from this document?
+
+| PRESS ALT | 46 t | 50 t | 54 t | 58 t | 62 t | 66 t |
+|---|---|---|---|---|---|---|
+| 1500 ft | 1000 | 1060 | 1120 | 1180 | 1240 | 1305 |
+| 5000 ft | 950 | 1010 | 1070 | 1125 | 1185 | 1240 |
+| 10000 ft | 925 | 980 | 1035 | 1095 | 1150 | 1205 |
+| 15000 ft | 905 | 960 | 1015 | 1070 | 1125 | 1180 |
+
+HOLDING, ISA, flaps up: fuel flow in kg/h/ENG (per engine). Interpolation may be used.
+
+| PLAN | VALUE |
+|---|---|
+| TOW | 69600 kg |
+| TRIP | 7100 kg |
+| CONT 5 % | 355 kg |
+| ALTN | 1500 kg |
+| ELEV DEST | 200 ft |
+| ELEV ALTN | 3500 ft |', '["1 192 kg", "1 170 kg", "1 225 kg", "1 185 kg"]', '["1,192 kg", "1,170 kg", "1,225 kg", "1,185 kg"]', '1 170 kg', 'Masse à l’arrivée au dégagement : 69 600 − 7 100 − 1 500 = 61 000 kg. L’attente se calcule à 1 500 ft au-dessus de l’aérodrome, donc à 3 500 + 1 500 = 5 000 ft : 1 125 + 0,75 × 60 = 1 170 kg/h par moteur. Deux moteurs pendant 0,5 h : 1 170 kg. Lire la ligne 1 500 ft donne 1 225 kg ; prendre la masse à destination, 62 500 kg, donne 1 192 kg ; lire la colonne 62 t sans interpoler, 1 185 kg. Un résultat de moitié plus petit vient d’un seul moteur compté.
+
+![Réservoir en coupe : cinq couches, de la réserve finale en bas au roulage en haut ; à côté, trois jerricans.](/illustrations/pro-033-110.svg)', 'Mass on arrival at the alternate: 69,600 − 7,100 − 1,500 = 61,000 kg. Holding is worked out 1,500 ft above the aerodrome, that is at 3,500 + 1,500 = 5,000 ft: 1,125 + 0.75 × 60 = 1,170 kg/h per engine. Two engines for 0.5 h: 1,170 kg. Reading the 1,500 ft row gives 1,225 kg; taking the mass at the destination, 62,500 kg, gives 1,192 kg; reading the 62 t column without interpolating, 1,185 kg. A result half as large comes from counting a single engine.
+
+![Cut-away tank: five layers, from final reserve at the bottom to taxi at the top; beside it, three jerrycans.](/illustrations/en/pro-033-110.svg)', '["ATPL", "exam-mcq", "exam-subject:033", "exam-topic:03"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
 INSERT INTO lessons (id, license, category, theme, title_fr, title_en, content_fr, content_en, difficulty, order_index, level, duration_minutes, tags, learning_objectives) VALUES
 ('139f675b-0000-4000-8000-0000139f675b', 'ATPL', 'flight_planning', 'flight_planning', 'Carburant : réserve réduite, aérodrome isolé, emport économique', 'Fuel: reduced contingency, isolated aerodrome, tankering', '**Objectif :** Expliquer et calculer les procédures particulières de carburant : point de décision, aérodrome isolé, point prédéterminé et emport économique.
 
@@ -44308,6 +44890,15 @@ Exemple : besoin 3 600 kg, perte 10 % : 4 000 kg à charger. Si la marge au déc
 - Émissions de CO₂ en plus. Dans l’Union européenne, le règlement 2023/2405 limite cette pratique : sur l’année, sauf exemption, l’exploitant doit acheter dans chaque aéroport concerné au moins 90 % du carburant nécessaire à ses vols au départ de cet aéroport.
 
 La sécurité passe avant l’économie : l’emport n’entame jamais les postes réglementaires.
+
+### L’autre graphique : la masse optimale au décollage
+Certains manuels mettent en ordonnée le rapport **inverse** : prix au départ ÷ prix à destination, donc plus petit que 1. Lisez l’étiquette de l’axe avant de diviser. On entre par ce rapport, on va jusqu’à la droite de la **distance air**, puis on descend lire la **masse optimale au décollage** : au-delà, chaque tonne de plus coûte plus qu’elle ne rapporte.
+
+**Surplus à charger = masse optimale − masse prévue au décollage**, sans dépasser les marges au décollage, à l’atterrissage et dans les réservoirs.
+
+Exemple : 0,75 € au départ, 0,82 € à destination : rapport 0,91. Le graphique donne 68 t ; la masse prévue est de 63 t : surplus de 5 t. Avec le **même rapport**, une distance air plus longue donne une masse optimale plus faible.
+
+Le gain total se calcule sur les deux achats : (quantité restante × prix à destination) − (quantité chargée × prix au départ).
 
 **À retenir**
 
@@ -44467,6 +45058,15 @@ Example: need 3,600 kg, loss 10 %: 4,000 kg to be loaded. If the take-off margin
 - More CO₂ emissions. In the European Union, Regulation 2023/2405 limits this practice: over the year, unless exempted, the operator must uplift at each airport concerned at least 90 % of the fuel needed for its flights departing from that airport.
 
 Safety comes before savings: tankering never eats into the regulatory items.
+
+### The other graph: the optimum take-off mass
+Some manuals put the **inverse** ratio on the vertical axis: departure price ÷ destination price, therefore less than 1. Read the axis label before dividing. Enter with this ratio, go to the line for the **air distance**, then go down to read the **optimum take-off mass**: beyond it, each extra tonne costs more than it saves.
+
+**Surplus to be loaded = optimum mass − planned take-off mass**, without exceeding the take-off, landing and tank margins.
+
+Example: €0.75 at departure, €0.82 at the destination: ratio 0.91. The graph gives 68 t; the planned mass is 63 t: surplus of 5 t. With the **same ratio**, a longer air distance gives a lower optimum mass.
+
+The total saving is worked out on the two purchases: (quantity left × destination price) − (quantity loaded × departure price).
 
 **Key points**
 
@@ -44690,6 +45290,162 @@ INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, diffic
 ![Appendix: break-even price ratio against sector length and landing mass](/illustrations/en/quiz-pro-033-111-f1.svg)', '["0,84 € par kg environ", "0,67 € par kg environ", "0,81 € par kg environ", "0,87 € par kg environ"]', '["About €0.84 per kg", "About €0.67 per kg", "About €0.81 per kg", "About €0.87 per kg"]', '0,84 € par kg environ', 'À 1 400 NM, la courbe 60 t donne un rapport de 1,12. Le prix à destination doit donc dépasser 0,75 × 1,12 = 0,84 €. Lire la courbe 50 t, soit 1,08, donne 0,81 €. Ajouter 0,12 € au prix au lieu de le multiplier donne 0,87 €. Diviser par 1,12 donne 0,67 €, un prix plus bas qu’au départ : l’emport n’aurait alors aucun intérêt.
 
 ![Une route se divise au point de décision : tout droit vers destination 1, de côté vers destination 2.](/illustrations/pro-033-111.svg)', 'At 1,400 NM, the 60 t curve gives a ratio of 1.12. The destination price must therefore exceed 0.75 × 1.12 = €0.84. Reading the 50 t curve, that is 1.08, gives €0.81. Adding €0.12 to the price instead of multiplying it gives €0.87. Dividing by 1.12 gives €0.67, a price lower than at departure: tankering would then be pointless.
+
+![A route splits at the decision point: straight on to destination 1, sideways to destination 2.](/illustrations/en/pro-033-111.svg)', '["ATPL", "exam-mcq", "exam-subject:033", "exam-topic:03"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('6cfa97da-0000-4000-8000-00006cfa97da', '139f675b-0000-4000-8000-0000139f675b', 'ATPL', 'flight_planning', 'flight_planning', 'Calculer un vol avec point de décision', 2, 2, 'L’exploitant est approuvé pour une réserve de route de 3 %. Ce plan, établi à 5 %, est refait après l’inscription d’un aérodrome de dégagement en route (fuel ERA) bien placé. Le nouveau BLOCK FUEL minimal est de :
+
+| ITEM | TIME | FUEL (kg) |
+|---|---|---|
+| TAXI | 0:12 | 190 |
+| TRIP | 2:05 | 5600 |
+| CONT 5 % | 0:06 | 280 |
+| ALTN | 0:26 | 1240 |
+| FINRES | 0:30 | 1140 |
+| ADDFU | 0:00 | 0 |
+| EXTRA | 0:00 | 0 |
+| BLOCK FUEL | 3:19 | 8450 |
+
+Consommations à titre d’information :
+
+| REF | FUEL FLOW |
+|---|---|
+| TRIP AVERAGE | 2690 kg/h |
+| HOLDING 1500 ft, DEST | 2340 kg/h |
+| HOLDING 1500 ft, ALTN | 2280 kg/h |', 'The operator is approved for a contingency fuel of 3 %. This plan, drawn up with 5 %, is reworked after a suitably located fuel en-route alternate (fuel ERA) has been entered. The new minimum BLOCK FUEL is:
+
+| ITEM | TIME | FUEL (kg) |
+|---|---|---|
+| TAXI | 0:12 | 190 |
+| TRIP | 2:05 | 5600 |
+| CONT 5 % | 0:06 | 280 |
+| ALTN | 0:26 | 1240 |
+| FINRES | 0:30 | 1140 |
+| ADDFU | 0:00 | 0 |
+| EXTRA | 0:00 | 0 |
+| BLOCK FUEL | 3:19 | 8450 |
+
+Fuel flows for information:
+
+| REF | FUEL FLOW |
+|---|---|
+| TRIP AVERAGE | 2690 kg/h |
+| HOLDING 1500 ft, DEST | 2340 kg/h |
+| HOLDING 1500 ft, ALTN | 2280 kg/h |', '["8 338 kg", "8 365 kg", "8 170 kg", "8 360 kg"]', '["8,338 kg", "8,365 kg", "8,170 kg", "8,360 kg"]', '8 365 kg', '3 % de l’étape font 168 kg. La réserve de route ne descend pas sous 5 min d’attente à 1 500 ft au-dessus de la destination : 2 340 × 5 ÷ 60 = 195 kg. On garde 195 kg. BLOCK : 8 450 − 280 + 195 = 8 365 kg. Oublier ce plancher donne 8 338 kg ; calculer les 5 min à la consommation du dégagement, 8 360 kg ; supprimer toute la réserve de route, comme si l’aérodrome en route la remplaçait, 8 170 kg.
+
+![Une route se divise au point de décision : tout droit vers destination 1, de côté vers destination 2.](/illustrations/pro-033-111.svg)', '3 % of the trip fuel is 168 kg. Contingency fuel does not go below 5 min of holding at 1,500 ft above the destination: 2,340 × 5 ÷ 60 = 195 kg. Keep 195 kg. BLOCK: 8,450 − 280 + 195 = 8,365 kg. Forgetting this floor gives 8,338 kg; working out the 5 min with the fuel flow at the alternate, 8,360 kg; removing all the contingency fuel, as if the en-route aerodrome replaced it, 8,170 kg.
+
+![A route splits at the decision point: straight on to destination 1, sideways to destination 2.](/illustrations/en/pro-033-111.svg)', '["ATPL", "exam-mcq", "exam-subject:033", "exam-topic:03"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('6cfb8099-0000-4000-8000-00006cfb8099', '139f675b-0000-4000-8000-0000139f675b', 'ATPL', 'flight_planning', 'flight_planning', 'L’emport économique de carburant', 3, 3, 'Se reporter au graphique en annexe et à ces données. Quel surplus de carburant faut-il charger au départ pour atteindre la masse optimale au décollage, sans dépasser aucune limite ?
+
+| DATA | VALUE |
+|---|---|
+| GND DIST | 1950 NM |
+| TAS / GS | 448 kt / 364 kt |
+| PLANNED TOW | 70 t |
+| MARGIN TO MTOW | 18 t |
+| MARGIN TO MLAW | 14 t |
+| FUEL PRICE DEP | 0,696 EUR/kg |
+| FUEL PRICE DEST | 0,800 EUR/kg |
+
+![Annexe : masse optimale au décollage selon le rapport des prix et la distance air](/illustrations/quiz-pro-033-111-f2.svg)', 'Refer to the graph in the appendix and to these data. How much surplus fuel must be loaded at departure to reach the optimum take-off mass, without exceeding any limit?
+
+| DATA | VALUE |
+|---|---|
+| GND DIST | 1950 NM |
+| TAS / GS | 448 kt / 364 kt |
+| PLANNED TOW | 70 t |
+| MARGIN TO MTOW | 18 t |
+| MARGIN TO MLAW | 14 t |
+| FUEL PRICE DEP | 0.696 EUR/kg |
+| FUEL PRICE DEST | 0.800 EUR/kg |
+
+![Appendix: optimum take-off mass against the price ratio and the air distance](/illustrations/en/quiz-pro-033-111-f2.svg)', '["18 t", "23 t", "10 t", "14 t"]', '["18 t", "23 t", "10 t", "14 t"]', '10 t', 'Distance air : 1 950 × 448 ÷ 364 = 2 400 NAM. Rapport des prix : 0,696 ÷ 0,800 = 0,87. Sur la droite 2 400 NAM, 0,87 correspond à 80 t. Surplus : 80 − 70 = 10 t, sous les deux marges. Entrer avec la distance sol, entre 1 600 et 2 400, mène vers 93 t, soit 23 t de surplus, ramenés à 14 t si l’on respecte la marge à l’atterrissage. Charger jusqu’à la masse maximale au décollage, 18 t, ignore à la fois le prix et l’atterrissage.
+
+![Une route se divise au point de décision : tout droit vers destination 1, de côté vers destination 2.](/illustrations/pro-033-111.svg)', 'Air distance: 1,950 × 448 ÷ 364 = 2,400 NAM. Price ratio: 0.696 ÷ 0.800 = 0.87. On the 2,400 NAM line, 0.87 corresponds to 80 t. Surplus: 80 − 70 = 10 t, below both margins. Entering with the ground distance, between 1,600 and 2,400, leads to about 93 t, that is 23 t of surplus, brought down to 14 t if the landing margin is respected. Loading up to the maximum take-off mass, 18 t, ignores both the price and the landing.
+
+![A route splits at the decision point: straight on to destination 1, sideways to destination 2.](/illustrations/en/pro-033-111.svg)', '["ATPL", "exam-mcq", "exam-subject:033", "exam-topic:03"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('6cfb809a-0000-4000-8000-00006cfb809a', '139f675b-0000-4000-8000-0000139f675b', 'ATPL', 'flight_planning', 'flight_planning', 'L’emport économique de carburant', 3, 3, 'Un exploitant veut disposer de 5 200 kg de surplus à l’arrivée, pour ne rien acheter à destination. D’après ce document, l’emport économique (fuel tankering) lui fait gagner environ :
+
+| AIR DIST (NAM) | 50 t | 55 t | 60 t | 65 t | 70 t |
+|---|---|---|---|---|---|
+| 500 | 41 | 44 | 46 | 48 | 50 |
+| 1000 | 75 | 79 | 84 | 87 | 91 |
+| 1500 | 108 | 114 | 119 | 125 | 130 |
+| 2000 | 139 | 147 | 154 | 161 | 168 |
+| 2500 | 170 | 179 | 187 | 195 | 203 |
+| 3000 | 199 | 209 | 219 | 228 | 238 |
+
+TANKERING : kg brûlés par 1000 kg de surplus chargés au départ, selon la distance air et la masse à l’atterrissage. Interpolation admise.
+
+| DATA | VALUE |
+|---|---|
+| GND DIST | 1600 NM |
+| AIR DIST | 1800 NAM |
+| LAW (SURPLUS INCLUDED) | 60 t |
+| FUEL PRICE DEP | 0,72 EUR/kg |
+| FUEL PRICE DEST | 0,90 EUR/kg |
+| POSS EXTRA | 7400 kg |', 'An operator wants 5,200 kg of surplus on arrival, so as to buy nothing at the destination. From this document, fuel tankering saves the operator about:
+
+| AIR DIST (NAM) | 50 t | 55 t | 60 t | 65 t | 70 t |
+|---|---|---|---|---|---|
+| 500 | 41 | 44 | 46 | 48 | 50 |
+| 1000 | 75 | 79 | 84 | 87 | 91 |
+| 1500 | 108 | 114 | 119 | 125 | 130 |
+| 2000 | 139 | 147 | 154 | 161 | 168 |
+| 2500 | 170 | 179 | 187 | 195 | 203 |
+| 3000 | 199 | 209 | 219 | 228 | 238 |
+
+TANKERING: kg burnt per 1000 kg of surplus loaded at departure, against air distance and landing mass. Interpolation may be used.
+
+| DATA | VALUE |
+|---|---|
+| GND DIST | 1600 NM |
+| AIR DIST | 1800 NAM |
+| LAW (SURPLUS INCLUDED) | 60 t |
+| FUEL PRICE DEP | 0.72 EUR/kg |
+| FUEL PRICE DEST | 0.90 EUR/kg |
+| POSS EXTRA | 7400 kg |', '["410 €", "280 €", "940 €", "330 €"]', '["€410", "€280", "€940", "€330"]', '330 €', 'Entrer avec la distance air, 1 800 NAM, colonne 60 t : 119 + 0,6 × 35 ≈ 140 kg par tonne, soit 14,0 %. À charger : 5 200 ÷ 0,860 ≈ 6 047 kg, sous la limite de 7 400 kg, pour 4 354 €. Achat évité : 5 200 × 0,90 = 4 680 €. Gain : environ 330 €. Oublier la perte donne 940 € ; ne charger que 5 200 kg, donc arriver avec moins, 280 € ; ajouter 14,0 % à 5 200 au lieu de diviser, 410 €.
+
+![Une route se divise au point de décision : tout droit vers destination 1, de côté vers destination 2.](/illustrations/pro-033-111.svg)', 'Enter with the air distance, 1,800 NAM, 60 t column: 119 + 0.6 × 35 ≈ 140 kg per tonne, that is 14.0 %. To be loaded: 5,200 ÷ 0.860 ≈ 6,047 kg, below the limit of 7,400 kg, for €4,354. Purchase avoided: 5,200 × 0.90 = €4,680. Saving: about €330. Forgetting the loss gives €940; loading only 5,200 kg, and so arriving with less, €280; adding 14.0 % to 5,200 instead of dividing, €410.
+
+![A route splits at the decision point: straight on to destination 1, sideways to destination 2.](/illustrations/en/pro-033-111.svg)', '["ATPL", "exam-mcq", "exam-subject:033", "exam-topic:03"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('6cfa237e-0000-4000-8000-00006cfa237e', '139f675b-0000-4000-8000-0000139f675b', 'ATPL', 'flight_planning', 'flight_planning', 'Emporter moins de réserve de route', 3, 3, 'Pour réduire la réserve de route à 3 %, l’exploitant cherche un aérodrome de dégagement en route (fuel ERA). D’après cette liste, lequel est bien placé et utilisable ?
+
+| AERODROME | DIST TO DEST (NM) | OFF ROUTE (NM) | LDA (m) | OPEN (UTC) |
+|---|---|---|---|---|
+| ADRIN | 30 | 20 | 2600 | H24 |
+| BELMO | 40 | 25 | 2400 | H24 |
+| CORVA | 150 | 45 | 2700 | 05:30–13:30 |
+| DUNEX | 295 | 80 | 2300 | 06:00–22:00 |
+| ESTOL | 500 | 15 | 3000 | H24 |
+| FARGE | 210 | 60 | 1500 | H24 |
+
+DIST TO DEST : distance de la destination jusqu’au point de la route situé par le travers de l’aérodrome. OFF ROUTE : distance de l’aérodrome à la route. Distance totale du plan de vol : 700 NM, sur une route droite, en air calme. LDA : longueur utilisable à l’atterrissage ; longueur exigée : 1800 m. Heure d’utilisation possible : 14:10 à 15:20 UTC.', 'To reduce the contingency fuel to 3 %, the operator looks for a fuel en-route alternate aerodrome (fuel ERA). From this list, which one is suitably located and usable?
+
+| AERODROME | DIST TO DEST (NM) | OFF ROUTE (NM) | LDA (m) | OPEN (UTC) |
+|---|---|---|---|---|
+| ADRIN | 30 | 20 | 2600 | H24 |
+| BELMO | 40 | 25 | 2400 | H24 |
+| CORVA | 150 | 45 | 2700 | 05:30–13:30 |
+| DUNEX | 295 | 80 | 2300 | 06:00–22:00 |
+| ESTOL | 500 | 15 | 3000 | H24 |
+| FARGE | 210 | 60 | 1500 | H24 |
+
+DIST TO DEST: distance from the destination to the point on the route abeam the aerodrome. OFF ROUTE: distance from the aerodrome to the route. Total flight plan distance: 700 NM, on a straight route, in still air. LDA: landing distance available; distance required: 1800 m. Possible time of use: 14:10 to 15:20 UTC.', '["DUNEX", "BELMO", "CORVA", "ESTOL"]', '["DUNEX", "BELMO", "CORVA", "ESTOL"]', 'DUNEX', 'Rayon du cercle : 20 % de 700 = 140 NM. Centre : la plus grande valeur entre 25 %, soit 175 NM, et 20 % + 50 NM, soit 190 NM de la destination. DUNEX est à 105 NM du centre le long de la route et à 80 NM sur le côté : 132 NM, donc dans le cercle ; piste et horaires conviennent. BELMO n’entre que si l’on place le centre à 175 NM. CORVA est dans le cercle, mais fermé à l’heure utile. ESTOL n’entre que si l’on compte les 190 NM depuis le départ.
+
+![Une route se divise au point de décision : tout droit vers destination 1, de côté vers destination 2.](/illustrations/pro-033-111.svg)', 'Radius of the circle: 20 % of 700 = 140 NM. Centre: the greater of 25 %, that is 175 NM, and 20 % + 50 NM, that is 190 NM from the destination. DUNEX is 105 NM from the centre along the route and 80 NM to the side: 132 NM, so inside the circle; runway and opening hours are suitable. BELMO is inside only if the centre is put at 175 NM. CORVA is inside the circle, but closed at the time of use. ESTOL is inside only if the 190 NM are counted from the departure.
 
 ![A route splits at the decision point: straight on to destination 1, sideways to destination 2.](/illustrations/en/pro-033-111.svg)', '["ATPL", "exam-mcq", "exam-subject:033", "exam-topic:03"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
@@ -45476,6 +46232,19 @@ Plan : 2 h 00 à 1 500 kg/h, réserve de route de 5 %. Étape 3 000 kg, réserve
 
 Contrôler ensuite la masse au décollage : ce supplément peut la porter à sa limite.
 
+### Le bloc « impacts » d’un plan de vol exploitation
+Un changement de dernière minute n’oblige pas à recalculer tout le plan. Beaucoup de plans de compagnie donnent, sous le bilan, un tableau de **corrections de l’étape** (operational impacts) : par tonne de masse sans carburant (ZFW), par changement de niveau, de Mach ou de vent.
+
+Quatre réflexes :
+- choisir la **bonne ligne** : plus lourd et plus léger n’ont pas la même correction ;
+- appliquer la **proportion** : 2 t, c’est deux fois la ligne « par tonne » ;
+- garder le **signe**, en carburant comme en temps ;
+- refaire ensuite la **réserve de route**, si elle est un pourcentage de l’étape.
+
+Pour le vent, on compte l’**écart** entre les deux composantes : de P015 (15 kt arrière) à M015 (15 kt de face), il y a 30 kt.
+
+Exemple : étape 6 000 kg, réserve de 5 %. ZFW +2 t à 50 kg par tonne ; niveau plus bas : +120 kg. Étape révisée : 6 000 + 100 + 120 = 6 220 kg ; réserve : 311 kg au lieu de 300. Total : 231 kg de plus.
+
 **À retenir**
 
 - Temps révisé × consommation révisée, puis 5 % du nouveau total.
@@ -45667,6 +46436,19 @@ Plan: 2 h 00 at 1,500 kg/h, contingency 5 %. Trip 3,000 kg, contingency 150 kg. 
 - Increase: 366 + 18 = 384 kg.
 
 Then check the take-off mass: this increase may bring it to its limit.
+
+### The “impacts” block of an operational flight plan
+A last-minute change does not mean reworking the whole plan. Below the fuel summary, many airline plans give a table of **trip corrections** (operational impacts): per tonne of zero fuel mass (ZFW), per change of level, Mach number or wind.
+
+Four reflexes:
+- choose the **right line**: heavier and lighter do not have the same correction;
+- apply the **proportion**: 2 t is twice the “per tonne” line;
+- keep the **sign**, for fuel and for time;
+- then rework the **contingency fuel**, if it is a percentage of the trip fuel.
+
+For the wind, count the **difference** between the two components: from P015 (15 kt tailwind) to M015 (15 kt headwind), there are 30 kt.
+
+Example: trip fuel 6,000 kg, contingency 5 %. ZFW +2 t at 50 kg per tonne; lower level: +120 kg. Revised trip fuel: 6,000 + 100 + 120 = 6,220 kg; contingency: 311 kg instead of 300. Total: 231 kg more.
 
 **Key points**
 
@@ -45872,6 +46654,180 @@ INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, diffic
 | FL 370 | 440 kt | 2,280 kg/h | to be found |', '["20 kt", "30 kt", "70 kt", "60 kt"]', '["20 kt", "30 kt", "70 kt", "60 kt"]', '60 kt', 'Au FL 330 : 2 520 ÷ 420 = 6,0 kg par mille au sol. Au FL 370, il faut une vitesse sol d’au moins 2 280 ÷ 6,0 = 380 kt : le vent de face peut atteindre 440 − 380 = 60 kt. Partir de la TAS du FL 330 donne 70 kt. Exiger le même vent donne 30 kt, et la même vitesse sol 20 kt : ces deux choix oublient que la consommation est plus faible en haut.
 
 ![Chaîne de calcul : le vent et la température révisés modifient le cap, la vitesse sol, le temps et le carburant.](/illustrations/pro-033-113.svg)', 'At FL 330: 2,520 ÷ 420 = 6.0 kg per ground mile. At FL 370, a ground speed of at least 2,280 ÷ 6.0 = 380 kt is needed: the headwind may reach 440 − 380 = 60 kt. Starting from the TAS of FL 330 gives 70 kt. Requiring the same wind gives 30 kt, and the same ground speed 20 kt: both choices forget that fuel flow is lower at the higher level.
+
+![Calculation chain: the revised wind and temperature change heading, ground speed, time and fuel.](/illustrations/en/pro-033-113.svg)', '["ATPL", "exam-mcq", "exam-subject:033", "exam-topic:04"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('55f0ae19-0000-4000-8000-000055f0ae19', '139f675d-0000-4000-8000-0000139f675d', 'ATPL', 'flight_planning', 'flight_planning', 'Mettre à jour le bilan carburant', 2, 2, 'Juste avant le départ, la masse sans carburant (ZFW) augmente de 3 000 kg. ALTN et FINRES ne changent pas ; la réserve de route reste à 5 % de l’étape. Le nouveau MIN BLOCK FUEL est de :
+
+| PLANNED FUEL | FUEL (kg) | TIME |
+|---|---|---|
+| TRIP | 9640 | 3:32 |
+| CONT 5 % | 482 | 0:11 |
+| ALTN | 1420 | 0:29 |
+| FINRES | 1260 | 0:30 |
+| MIN T/O FUEL | 12802 | 4:42 |
+| TAXI | 210 | 0:13 |
+| MIN BLOCK FUEL | 13012 |  |
+
+Plan établi au FL 370, M .78, AVG W/C P010 (composante moyenne de vent en kt ; P = arrière, M = de face).
+
+| OPERATIONAL IMPACTS | TRIP FUEL (kg) | TRIP TIME |
+|---|---|---|
+| ZFW +1000 kg | +78 | 0:00 |
+| ZFW −1000 kg | −74 | 0:00 |
+| FL −2000 ft | +160 | −0:01 |
+| FL −4000 ft | +410 | −0:02 |
+| FL +2000 ft | NOT AVAILABLE | — |
+| SPEED M .80 | +390 | −0:05 |
+| HEADWIND +10 kt | +205 | +0:05 |
+| TAILWIND +10 kt | −190 | −0:04 |
+
+Chaque ligne donne la correction à appliquer à TRIP. Les corrections s’ajoutent et sont proportionnelles à l’écart.', 'Just before departure, the zero fuel mass (ZFW) goes up by 3,000 kg. ALTN and FINRES do not change; contingency fuel stays at 5 % of the trip fuel. The new MIN BLOCK FUEL is:
+
+| PLANNED FUEL | FUEL (kg) | TIME |
+|---|---|---|
+| TRIP | 9640 | 3:32 |
+| CONT 5 % | 482 | 0:11 |
+| ALTN | 1420 | 0:29 |
+| FINRES | 1260 | 0:30 |
+| MIN T/O FUEL | 12802 | 4:42 |
+| TAXI | 210 | 0:13 |
+| MIN BLOCK FUEL | 13012 |  |
+
+Plan based on FL 370, M .78, AVG W/C P010 (mean wind component in kt; P = tailwind, M = headwind).
+
+| OPERATIONAL IMPACTS | TRIP FUEL (kg) | TRIP TIME |
+|---|---|---|
+| ZFW +1000 kg | +78 | 0:00 |
+| ZFW −1000 kg | −74 | 0:00 |
+| FL −2000 ft | +160 | −0:01 |
+| FL −4000 ft | +410 | −0:02 |
+| FL +2000 ft | NOT AVAILABLE | — |
+| SPEED M .80 | +390 | −0:05 |
+| HEADWIND +10 kt | +205 | +0:05 |
+| TAILWIND +10 kt | −190 | −0:04 |
+
+Each line gives the correction to be applied to TRIP. Corrections add up and are proportional to the change.', '["13 094 kg", "13 246 kg", "13 258 kg", "12 779 kg"]', '["13,094 kg", "13,246 kg", "13,258 kg", "12,779 kg"]', '13 258 kg', 'Ligne ZFW +1000 kg : 3 × 78 = 234 kg de plus sur l’étape. La réserve de route suit : 5 % de 234 ≈ 12 kg. Nouveau bloc : 13 012 + 234 + 12 = 13 258 kg. Oublier la réserve de route donne 13 246 kg ; compter une seule tonne, 13 094 kg ; prendre la ligne ZFW −1000 kg, avec son signe, 12 779 kg.
+
+![Chaîne de calcul : le vent et la température révisés modifient le cap, la vitesse sol, le temps et le carburant.](/illustrations/pro-033-113.svg)', 'ZFW +1000 kg line: 3 × 78 = 234 kg more trip fuel. Contingency fuel follows: 5 % of 234 ≈ 12 kg. New block fuel: 13,012 + 234 + 12 = 13,258 kg. Forgetting the contingency fuel gives 13,246 kg; counting a single tonne, 13,094 kg; taking the ZFW −1000 kg line, with its sign, 12,779 kg.
+
+![Calculation chain: the revised wind and temperature change heading, ground speed, time and fuel.](/illustrations/en/pro-033-113.svg)', '["ATPL", "exam-mcq", "exam-subject:033", "exam-topic:04"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('55f0ae1a-0000-4000-8000-000055f0ae1a', '139f675d-0000-4000-8000-0000139f675d', 'ATPL', 'flight_planning', 'flight_planning', 'Mettre à jour le bilan carburant', 3, 3, 'L’avion quitte le parking avec 13 900 kg de carburant et une masse sans carburant (ZFW) inférieure de 1 500 kg au plan. Le contrôle impose toute la croisière 4 000 ft plus bas que prévu. Le roulage est conforme et l’on néglige l’effet du carburant ajouté sur la consommation. Quel carburant restera-t-il à l’atterrissage à destination ?
+
+| PLANNED FUEL | FUEL (kg) | TIME |
+|---|---|---|
+| TRIP | 9640 | 3:32 |
+| CONT 5 % | 482 | 0:11 |
+| ALTN | 1420 | 0:29 |
+| FINRES | 1260 | 0:30 |
+| MIN T/O FUEL | 12802 | 4:42 |
+| TAXI | 210 | 0:13 |
+| MIN BLOCK FUEL | 13012 |  |
+
+Plan établi au FL 370, M .78, AVG W/C P010 (composante moyenne de vent en kt ; P = arrière, M = de face).
+
+| OPERATIONAL IMPACTS | TRIP FUEL (kg) | TRIP TIME |
+|---|---|---|
+| ZFW +1000 kg | +78 | 0:00 |
+| ZFW −1000 kg | −74 | 0:00 |
+| FL −2000 ft | +160 | −0:01 |
+| FL −4000 ft | +410 | −0:02 |
+| FL +2000 ft | NOT AVAILABLE | — |
+| SPEED M .80 | +390 | −0:05 |
+| HEADWIND +10 kt | +205 | +0:05 |
+| TAILWIND +10 kt | −190 | −0:04 |
+
+Chaque ligne donne la correction à appliquer à TRIP. Les corrections s’ajoutent et sont proportionnelles à l’écart.', 'The aeroplane leaves the stand with 13,900 kg of fuel and a zero fuel mass (ZFW) 1,500 kg below the plan. ATC requires the whole cruise to be flown 4,000 ft lower than planned. Taxi is as planned, and the effect of the added fuel on consumption is neglected. How much fuel will be left on landing at the destination?
+
+| PLANNED FUEL | FUEL (kg) | TIME |
+|---|---|---|
+| TRIP | 9640 | 3:32 |
+| CONT 5 % | 482 | 0:11 |
+| ALTN | 1420 | 0:29 |
+| FINRES | 1260 | 0:30 |
+| MIN T/O FUEL | 12802 | 4:42 |
+| TAXI | 210 | 0:13 |
+| MIN BLOCK FUEL | 13012 |  |
+
+Plan based on FL 370, M .78, AVG W/C P010 (mean wind component in kt; P = tailwind, M = headwind).
+
+| OPERATIONAL IMPACTS | TRIP FUEL (kg) | TRIP TIME |
+|---|---|---|
+| ZFW +1000 kg | +78 | 0:00 |
+| ZFW −1000 kg | −74 | 0:00 |
+| FL −2000 ft | +160 | −0:01 |
+| FL −4000 ft | +410 | −0:02 |
+| FL +2000 ft | NOT AVAILABLE | — |
+| SPEED M .80 | +390 | −0:05 |
+| HEADWIND +10 kt | +205 | +0:05 |
+| TAILWIND +10 kt | −190 | −0:04 |
+
+Each line gives the correction to be applied to TRIP. Corrections add up and are proportional to the change.', '["3 640 kg", "3 751 kg", "3 523 kg", "3 961 kg"]', '["3,640 kg", "3,751 kg", "3,523 kg", "3,961 kg"]', '3 751 kg', 'Étape révisée : 9 640 + 410 − 1,5 × 74 = 9 939 kg. Carburant au décollage : 13 900 − 210 = 13 690 kg. Reste : 13 690 − 9 939 = 3 751 kg. Oublier le roulage donne 3 961 kg ; ignorer la baisse de masse, 3 640 kg ; appliquer la ligne ZFW +1000 kg à une masse plus faible, 3 523 kg. Les 3 751 kg couvrent bien ALTN et FINRES, 2 680 kg.
+
+![Chaîne de calcul : le vent et la température révisés modifient le cap, la vitesse sol, le temps et le carburant.](/illustrations/pro-033-113.svg)', 'Revised trip fuel: 9,640 + 410 − 1.5 × 74 = 9,939 kg. Take-off fuel: 13,900 − 210 = 13,690 kg. Left: 13,690 − 9,939 = 3,751 kg. Forgetting the taxi fuel gives 3,961 kg; ignoring the lower mass, 3,640 kg; applying the ZFW +1000 kg line to a lower mass, 3,523 kg. The 3,751 kg do cover ALTN and FINRES, 2,680 kg.
+
+![Calculation chain: the revised wind and temperature change heading, ground speed, time and fuel.](/illustrations/en/pro-033-113.svg)', '["ATPL", "exam-mcq", "exam-subject:033", "exam-topic:04"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('55f0ae30-0000-4000-8000-000055f0ae30', '139f675d-0000-4000-8000-0000139f675d', 'ATPL', 'flight_planning', 'flight_planning', 'Mettre à jour le bilan carburant', 2, 2, 'La dernière prévision donne une composante moyenne de vent M010 au lieu de celle du plan. Rien d’autre ne change. Quels sont le carburant et le temps d’étape révisés ?
+
+| PLANNED FUEL | FUEL (kg) | TIME |
+|---|---|---|
+| TRIP | 9640 | 3:32 |
+| CONT 5 % | 482 | 0:11 |
+| ALTN | 1420 | 0:29 |
+| FINRES | 1260 | 0:30 |
+| MIN T/O FUEL | 12802 | 4:42 |
+| TAXI | 210 | 0:13 |
+| MIN BLOCK FUEL | 13012 |  |
+
+Plan établi au FL 370, M .78, AVG W/C P010 (composante moyenne de vent en kt ; P = arrière, M = de face).
+
+| OPERATIONAL IMPACTS | TRIP FUEL (kg) | TRIP TIME |
+|---|---|---|
+| ZFW +1000 kg | +78 | 0:00 |
+| ZFW −1000 kg | −74 | 0:00 |
+| FL −2000 ft | +160 | −0:01 |
+| FL −4000 ft | +410 | −0:02 |
+| FL +2000 ft | NOT AVAILABLE | — |
+| SPEED M .80 | +390 | −0:05 |
+| HEADWIND +10 kt | +205 | +0:05 |
+| TAILWIND +10 kt | −190 | −0:04 |
+
+Chaque ligne donne la correction à appliquer à TRIP. Les corrections s’ajoutent et sont proportionnelles à l’écart.', 'The latest forecast gives a mean wind component of M010 instead of the planned one. Nothing else changes. What are the revised trip fuel and trip time?
+
+| PLANNED FUEL | FUEL (kg) | TIME |
+|---|---|---|
+| TRIP | 9640 | 3:32 |
+| CONT 5 % | 482 | 0:11 |
+| ALTN | 1420 | 0:29 |
+| FINRES | 1260 | 0:30 |
+| MIN T/O FUEL | 12802 | 4:42 |
+| TAXI | 210 | 0:13 |
+| MIN BLOCK FUEL | 13012 |  |
+
+Plan based on FL 370, M .78, AVG W/C P010 (mean wind component in kt; P = tailwind, M = headwind).
+
+| OPERATIONAL IMPACTS | TRIP FUEL (kg) | TRIP TIME |
+|---|---|---|
+| ZFW +1000 kg | +78 | 0:00 |
+| ZFW −1000 kg | −74 | 0:00 |
+| FL −2000 ft | +160 | −0:01 |
+| FL −4000 ft | +410 | −0:02 |
+| FL +2000 ft | NOT AVAILABLE | — |
+| SPEED M .80 | +390 | −0:05 |
+| HEADWIND +10 kt | +205 | +0:05 |
+| TAILWIND +10 kt | −190 | −0:04 |
+
+Each line gives the correction to be applied to TRIP. Corrections add up and are proportional to the change.', '["10 050 kg et 3 h 42", "10 050 kg et 3 h 24", "9 845 kg et 3 h 37", "9 260 kg et 3 h 24"]', '["10,050 kg and 3 h 42", "10,050 kg and 3 h 24", "9,845 kg and 3 h 37", "9,260 kg and 3 h 24"]', '10 050 kg et 3 h 42', 'Le plan compte 10 kt de vent arrière (P010) ; la prévision en donne 10 de face (M010) : le vent est plus défavorable de 20 kt. Ligne HEADWIND +10 kt, deux fois : +410 kg et +10 min, soit 10 050 kg et 3 h 42. Compter un écart de 10 kt donne 9 845 kg et 3 h 37 ; prendre la ligne du vent arrière, 9 260 kg et 3 h 24. Un vent plus défavorable ne peut pas à la fois augmenter le carburant et raccourcir l’étape.
+
+![Chaîne de calcul : le vent et la température révisés modifient le cap, la vitesse sol, le temps et le carburant.](/illustrations/pro-033-113.svg)', 'The plan has a 10 kt tailwind (P010); the forecast gives a 10 kt headwind (M010): the wind is 20 kt less favourable. HEADWIND +10 kt line, twice: +410 kg and +10 min, that is 10,050 kg and 3 h 42. Counting a change of 10 kt gives 9,845 kg and 3 h 37; taking the tailwind line, 9,260 kg and 3 h 24. A less favourable wind cannot both increase the fuel and shorten the trip.
 
 ![Calculation chain: the revised wind and temperature change heading, ground speed, time and fuel.](/illustrations/en/pro-033-113.svg)', '["ATPL", "exam-mcq", "exam-subject:033", "exam-topic:04"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
@@ -46976,6 +47932,24 @@ Si, au contraire, le débit est conforme et la durée plus longue, l’écart vi
 ### Écart en pourcentage
 Écart = (réel − prévu) ÷ **prévu**. Un écart de débit de 10 % qui continue s’applique à tout le reste du vol : on multiplie le carburant d’étape restant par 1,10.
 
+### Le suivi carburant d’un plan de vol exploitation
+Une ligne par repère, avec des colonnes imprimées et des colonnes à remplir :
+- **ETO** heure estimée, **ATO** heure réelle ; **TM** temps depuis le repère précédent ;
+- **MF REQD** (minimum fuel required) : carburant minimal exigé à ce repère, réserves comprises ;
+- **AREM** (actual fuel remaining) : carburant réellement restant, noté par l’équipage.
+
+La différence entre **deux lignes** de MF REQD est la consommation prévue entre ces repères. La différence AREM − MF REQD sur **une même ligne** est la **marge**.
+
+| Repère | MF REQD | AREM | Marge |
+|---|---|---|---|
+| P | 3 000 kg | 3 250 kg | 250 kg |
+| Q | 2 500 kg | 2 650 kg | 150 kg |
+| Arrivée | 1 700 kg | ? | ? |
+
+De P à Q : prévu 500 kg, réel 600 kg, soit 20 % de plus. De Q à l’arrivée : prévu 800 kg ; à ce rythme, 960 kg. Il restera 2 650 − 960 = 1 690 kg, moins que le minimum. Pourtant la marge était encore positive à Q : c’est la **tendance** qui alerte.
+
+Piège : la marge fond en proportion du carburant **à brûler**, pas du nombre de repères.
+
 **À retenir**
 
 - Débit = consommé × 60 ÷ minutes.
@@ -47164,6 +48138,24 @@ If, on the contrary, the flow is as planned and the duration longer, the deviati
 
 ### Deviation as a percentage
 Deviation = (actual − planned) ÷ **planned**. A 10 % flow deviation that continues applies to all the rest of the flight: multiply the remaining trip fuel by 1.10.
+
+### The fuel log of an operational flight plan
+One line per waypoint, with printed columns and columns to be filled in:
+- **ETO** estimated time over, **ATO** actual time over; **TM** time from the previous waypoint;
+- **MF REQD** (minimum fuel required): minimum fuel required at this waypoint, reserves included;
+- **AREM** (actual fuel remaining): the fuel really left, noted by the crew.
+
+The difference between **two lines** of MF REQD is the planned consumption between these waypoints. The difference AREM − MF REQD on **the same line** is the **margin**.
+
+| Waypoint | MF REQD | AREM | Margin |
+|---|---|---|---|
+| P | 3,000 kg | 3,250 kg | 250 kg |
+| Q | 2,500 kg | 2,650 kg | 150 kg |
+| Arrival | 1,700 kg | ? | ? |
+
+From P to Q: planned 500 kg, actual 600 kg, that is 20 % more. From Q to arrival: planned 800 kg; at this rate, 960 kg. There will be 2,650 − 960 = 1,690 kg left, less than the minimum. Yet the margin was still positive at Q: it is the **trend** that gives the warning.
+
+Trap: the margin melts away in proportion to the fuel **to be burnt**, not to the number of waypoints.
 
 **Key points**
 
@@ -47388,6 +48380,196 @@ INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, diffic
 ![Five-step loop: read, calculate, compare with the plan, find the cause, revise.](/illustrations/en/pro-033-116.svg)', '["ATPL", "exam-mcq", "exam-subject:033", "exam-topic:06"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('335d43ba-0000-4000-8000-0000335d43ba', '139f6760-0000-4000-8000-0000139f6760', 'ATPL', 'flight_planning', 'flight_planning', 'Mesurer la vitesse sol, prévoir les temps', 2, 2, 'Vol IFR, suivi à jour au passage de TIGAL. Si le reste du vol se fait dans les temps prévus entre repères, quelle est l’heure d’arrivée révisée à DEST ?
+
+| TO | TM | ETO | ATO | FL | DST | MF REQD | AREM |
+|---|---|---|---|---|---|---|---|
+| TOC | — | 10:24 | 10:26 | 340 | — | 5860 | 6090 |
+| NOLKA | 6 | 10:30 | 10:32 | 340 | 43 | 5620 | 5826 |
+| PERIM | 9 | 10:39 | 10:41 | 340 | 64 | 5260 | 5430 |
+| SUVAR | 5 | 10:44 | …… | 340 | 36 | 5060 | …… |
+| TIGAL | 11 | 10:55 | 10:58 | 340 | 79 | 4620 | 4726 |
+| UMBRO | 8 | 11:03 | …… | 340 | 57 | 4300 | …… |
+| VEDOK | 20 | 11:23 | …… | 340 | 143 | 3500 | …… |
+| TOD | 4 | 11:27 | …… | 340 | 29 | 3340 | …… |
+| DEST | 18 | 11:45 | …… | DES | 92 | 2920 | …… |
+
+TM : temps prévu depuis le repère précédent (min). ETO : heure estimée de passage, établie avant le départ. ATO : heure réelle. DST : distance (NM). MF REQD : carburant minimal exigé (kg). AREM : carburant réellement restant (kg).', 'IFR flight, log up to date on passing TIGAL. If the rest of the flight takes the planned times between waypoints, what is the revised arrival time at DEST?
+
+| TO | TM | ETO | ATO | FL | DST | MF REQD | AREM |
+|---|---|---|---|---|---|---|---|
+| TOC | — | 10:24 | 10:26 | 340 | — | 5860 | 6090 |
+| NOLKA | 6 | 10:30 | 10:32 | 340 | 43 | 5620 | 5826 |
+| PERIM | 9 | 10:39 | 10:41 | 340 | 64 | 5260 | 5430 |
+| SUVAR | 5 | 10:44 | …… | 340 | 36 | 5060 | …… |
+| TIGAL | 11 | 10:55 | 10:58 | 340 | 79 | 4620 | 4726 |
+| UMBRO | 8 | 11:03 | …… | 340 | 57 | 4300 | …… |
+| VEDOK | 20 | 11:23 | …… | 340 | 143 | 3500 | …… |
+| TOD | 4 | 11:27 | …… | 340 | 29 | 3340 | …… |
+| DEST | 18 | 11:45 | …… | DES | 92 | 2920 | …… |
+
+TM: planned time from the previous waypoint (min). ETO: estimated time over, worked out before departure. ATO: actual time over. DST: distance (NM). MF REQD: minimum fuel required (kg). AREM: actual fuel remaining (kg).', '["11 h 48", "11 h 47", "11 h 42", "11 h 45"]', '["11:48", "11:47", "11:42", "11:45"]', '11 h 48', 'On part de la dernière heure réelle, 10 h 58 à TIGAL, et l’on ajoute les temps restants : 8 + 20 + 4 + 18 = 50 min, soit 11 h 48. Le retard est de 3 min. Garder l’heure du plan donne 11 h 45 ; reprendre le retard de 2 min des premiers repères, 11 h 47 ; retrancher le retard au lieu de l’ajouter, 11 h 42.
+
+![Boucle en cinq étapes : relever, calculer, comparer au plan, chercher la cause, réviser.](/illustrations/pro-033-116.svg)', 'Start from the last actual time, 10:58 at TIGAL, and add the remaining times: 8 + 20 + 4 + 18 = 50 min, that is 11:48. The delay is 3 min. Keeping the planned time gives 11:45; using the 2 min delay of the first waypoints, 11:47; subtracting the delay instead of adding it, 11:42.
+
+![Five-step loop: read, calculate, compare with the plan, find the cause, revise.](/illustrations/en/pro-033-116.svg)', '["ATPL", "exam-mcq", "exam-subject:033", "exam-topic:06"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('335e2c79-0000-4000-8000-0000335e2c79', '139f6760-0000-4000-8000-0000139f6760', 'ATPL', 'flight_planning', 'flight_planning', 'Calculer consommé, débit et restant', 3, 3, 'Vol IFR, suivi à jour au passage de TIGAL. L’écart relatif de consommation mesuré de TOC à TIGAL se maintient jusqu’au bout. Quel carburant restera-t-il à DEST, à 10 kg près ?
+
+| TO | TM | ETO | ATO | FL | DST | MF REQD | AREM |
+|---|---|---|---|---|---|---|---|
+| TOC | — | 10:24 | 10:26 | 340 | — | 5860 | 6090 |
+| NOLKA | 6 | 10:30 | 10:32 | 340 | 43 | 5620 | 5826 |
+| PERIM | 9 | 10:39 | 10:41 | 340 | 64 | 5260 | 5430 |
+| SUVAR | 5 | 10:44 | …… | 340 | 36 | 5060 | …… |
+| TIGAL | 11 | 10:55 | 10:58 | 340 | 79 | 4620 | 4726 |
+| UMBRO | 8 | 11:03 | …… | 340 | 57 | 4300 | …… |
+| VEDOK | 20 | 11:23 | …… | 340 | 143 | 3500 | …… |
+| TOD | 4 | 11:27 | …… | 340 | 29 | 3340 | …… |
+| DEST | 18 | 11:45 | …… | DES | 92 | 2920 | …… |
+
+TM : temps prévu depuis le repère précédent (min). ETO : heure estimée de passage, établie avant le départ. ATO : heure réelle. DST : distance (NM). MF REQD : carburant minimal exigé (kg). AREM : carburant réellement restant (kg).', 'IFR flight, log up to date on passing TIGAL. The relative fuel consumption difference measured from TOC to TIGAL persists to the end. How much fuel will be left at DEST, to within 10 kg?
+
+| TO | TM | ETO | ATO | FL | DST | MF REQD | AREM |
+|---|---|---|---|---|---|---|---|
+| TOC | — | 10:24 | 10:26 | 340 | — | 5860 | 6090 |
+| NOLKA | 6 | 10:30 | 10:32 | 340 | 43 | 5620 | 5826 |
+| PERIM | 9 | 10:39 | 10:41 | 340 | 64 | 5260 | 5430 |
+| SUVAR | 5 | 10:44 | …… | 340 | 36 | 5060 | …… |
+| TIGAL | 11 | 10:55 | 10:58 | 340 | 79 | 4620 | 4726 |
+| UMBRO | 8 | 11:03 | …… | 340 | 57 | 4300 | …… |
+| VEDOK | 20 | 11:23 | …… | 340 | 143 | 3500 | …… |
+| TOD | 4 | 11:27 | …… | 340 | 29 | 3340 | …… |
+| DEST | 18 | 11:45 | …… | DES | 92 | 2920 | …… |
+
+TM: planned time from the previous waypoint (min). ETO: estimated time over, worked out before departure. ATO: actual time over. DST: distance (NM). MF REQD: minimum fuel required (kg). AREM: actual fuel remaining (kg).', '["2 900 kg", "2 860 kg", "3 180 kg", "3 030 kg"]', '["2,900 kg", "2,860 kg", "3,180 kg", "3,030 kg"]', '2 860 kg', 'De TOC à TIGAL, prévu : 5 860 − 4 620 = 1 240 kg ; réel : 6 090 − 4 726 = 1 364 kg, soit 10 % de plus. Il reste à brûler, selon le plan, 4 620 − 2 920 = 1 700 kg, donc 1 870 kg. À DEST : 4 726 − 1 870 ≈ 2 860 kg, sous les 2 920 kg exigés. Garder la consommation du plan donne 3 030 kg ; perdre encore les mêmes 124 kg, 2 900 kg ; diviser par 1,10 au lieu de multiplier, 3 180 kg.
+
+![Boucle en cinq étapes : relever, calculer, comparer au plan, chercher la cause, réviser.](/illustrations/pro-033-116.svg)', 'From TOC to TIGAL, planned: 5,860 − 4,620 = 1,240 kg; actual: 6,090 − 4,726 = 1,364 kg, that is 10 % more. According to the plan, 4,620 − 2,920 = 1,700 kg are still to be burnt, hence 1,870 kg. At DEST: 4,726 − 1,870 ≈ 2,860 kg, below the 2,920 kg required. Keeping the planned consumption gives 3,030 kg; losing the same 124 kg again, 2,900 kg; dividing by 1.10 instead of multiplying, 3,180 kg.
+
+![Five-step loop: read, calculate, compare with the plan, find the cause, revise.](/illustrations/en/pro-033-116.svg)', '["ATPL", "exam-mcq", "exam-subject:033", "exam-topic:06"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('335e2c7a-0000-4000-8000-0000335e2c7a', '139f6760-0000-4000-8000-0000139f6760', 'ATPL', 'flight_planning', 'flight_planning', 'Calculer consommé, débit et restant', 3, 3, 'Biturbopropulseur en vol IFR, suivi à jour au passage d’IVARO. Si l’écart relatif de consommation se maintient, à quel repère AREM passera-t-il pour la première fois sous MF REQD ?
+
+| TO | TM | ETO | ATO | TAS | W/C | DST | MF REQD | AREM |
+|---|---|---|---|---|---|---|---|---|
+| GABRO | — | 12:08 | 12:10 | 290 | M010 | — | 1650 | 1748 |
+| HELIX | 9 | 12:17 | 12:20 | 290 | M010 | 42 | 1542 | 1624 |
+| IVARO | 12 | 12:29 | 12:34 | 290 | M010 | 56 | 1398 | 1460 |
+| KORDA | 20 | 12:49 | …… | 290 | M010 | 93 | 1158 | …… |
+| LUNEB | 9 | 12:58 | …… | 290 | M010 | 42 | 1050 | …… |
+| MIRTO | 14 | 13:12 | …… | 290 | M010 | 65 | 882 | …… |
+| NOVAK | 10 | 13:22 | …… | 290 | M010 | 47 | 762 | …… |
+| OSTRA | 18 | 13:40 | …… | 235 | M005 | 69 | 560 | …… |
+
+TM : temps prévu depuis le repère précédent (min). ETO : heure estimée de passage, établie avant le départ. ATO : heure réelle. DST : distance (NM). MF REQD : carburant minimal exigé (kg). AREM : carburant réellement restant (kg). TAS en kt ; W/C : composante de vent prévue en kt (P = arrière, M = de face).', 'Twin turboprop on an IFR flight, log up to date on passing IVARO. If the relative fuel consumption difference persists, at which waypoint will AREM first be below MF REQD?
+
+| TO | TM | ETO | ATO | TAS | W/C | DST | MF REQD | AREM |
+|---|---|---|---|---|---|---|---|---|
+| GABRO | — | 12:08 | 12:10 | 290 | M010 | — | 1650 | 1748 |
+| HELIX | 9 | 12:17 | 12:20 | 290 | M010 | 42 | 1542 | 1624 |
+| IVARO | 12 | 12:29 | 12:34 | 290 | M010 | 56 | 1398 | 1460 |
+| KORDA | 20 | 12:49 | …… | 290 | M010 | 93 | 1158 | …… |
+| LUNEB | 9 | 12:58 | …… | 290 | M010 | 42 | 1050 | …… |
+| MIRTO | 14 | 13:12 | …… | 290 | M010 | 65 | 882 | …… |
+| NOVAK | 10 | 13:22 | …… | 290 | M010 | 47 | 762 | …… |
+| OSTRA | 18 | 13:40 | …… | 235 | M005 | 69 | 560 | …… |
+
+TM: planned time from the previous waypoint (min). ETO: estimated time over, worked out before departure. ATO: actual time over. DST: distance (NM). MF REQD: minimum fuel required (kg). AREM: actual fuel remaining (kg). TAS in kt; W/C: planned wind component in kt (P = tailwind, M = headwind).', '["MIRTO", "KORDA", "LUNEB", "NOVAK"]', '["MIRTO", "KORDA", "LUNEB", "NOVAK"]', 'MIRTO', 'La marge (AREM − MF REQD) passe de 98 kg à GABRO à 62 kg à IVARO : 36 kg perdus pour 252 kg prévus, soit un septième. Vers KORDA, 240 kg prévus coûtent 34 kg de marge : il en reste 28. Vers LUNEB, 108 kg en coûtent 15 : il en reste 12 ou 13. Vers MIRTO, 168 kg en coûtent 24 : la marge devient négative. Retirer 18 kg par repère, sans regarder la longueur des branches, repousse à NOVAK ; en retirer 36 par repère avance à LUNEB.
+
+![Boucle en cinq étapes : relever, calculer, comparer au plan, chercher la cause, réviser.](/illustrations/pro-033-116.svg)', 'The margin (AREM − MF REQD) goes from 98 kg at GABRO to 62 kg at IVARO: 36 kg lost for 252 kg planned, that is one seventh. To KORDA, 240 kg planned cost 34 kg of margin: 28 are left. To LUNEB, 108 kg cost 15: 12 or 13 are left. To MIRTO, 168 kg cost 24: the margin becomes negative. Taking off 18 kg per waypoint, regardless of leg length, puts it back to NOVAK; taking off 36 per waypoint brings it forward to LUNEB.
+
+![Five-step loop: read, calculate, compare with the plan, find the cause, revise.](/illustrations/en/pro-033-116.svg)', '["ATPL", "exam-mcq", "exam-subject:033", "exam-topic:06"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('335d43bd-0000-4000-8000-0000335d43bd', '139f6760-0000-4000-8000-0000139f6760', 'ATPL', 'flight_planning', 'flight_planning', 'Mesurer la vitesse sol, prévoir les temps', 2, 2, 'Biturbopropulseur en vol IFR, suivi à jour au passage d’IVARO. La vitesse propre est celle du plan. Quelle composante de vent moyenne l’avion a-t-il réellement rencontrée de GABRO à IVARO ?
+
+| TO | TM | ETO | ATO | TAS | W/C | DST | MF REQD | AREM |
+|---|---|---|---|---|---|---|---|---|
+| GABRO | — | 12:08 | 12:10 | 290 | M010 | — | 1650 | 1748 |
+| HELIX | 9 | 12:17 | 12:20 | 290 | M010 | 42 | 1542 | 1624 |
+| IVARO | 12 | 12:29 | 12:34 | 290 | M010 | 56 | 1398 | 1460 |
+| KORDA | 20 | 12:49 | …… | 290 | M010 | 93 | 1158 | …… |
+| LUNEB | 9 | 12:58 | …… | 290 | M010 | 42 | 1050 | …… |
+| MIRTO | 14 | 13:12 | …… | 290 | M010 | 65 | 882 | …… |
+| NOVAK | 10 | 13:22 | …… | 290 | M010 | 47 | 762 | …… |
+| OSTRA | 18 | 13:40 | …… | 235 | M005 | 69 | 560 | …… |
+
+TM : temps prévu depuis le repère précédent (min). ETO : heure estimée de passage, établie avant le départ. ATO : heure réelle. DST : distance (NM). MF REQD : carburant minimal exigé (kg). AREM : carburant réellement restant (kg). TAS en kt ; W/C : composante de vent prévue en kt (P = arrière, M = de face).', 'Twin turboprop on an IFR flight, log up to date on passing IVARO. The true airspeed is as planned. What mean wind component did the aeroplane actually meet from GABRO to IVARO?
+
+| TO | TM | ETO | ATO | TAS | W/C | DST | MF REQD | AREM |
+|---|---|---|---|---|---|---|---|---|
+| GABRO | — | 12:08 | 12:10 | 290 | M010 | — | 1650 | 1748 |
+| HELIX | 9 | 12:17 | 12:20 | 290 | M010 | 42 | 1542 | 1624 |
+| IVARO | 12 | 12:29 | 12:34 | 290 | M010 | 56 | 1398 | 1460 |
+| KORDA | 20 | 12:49 | …… | 290 | M010 | 93 | 1158 | …… |
+| LUNEB | 9 | 12:58 | …… | 290 | M010 | 42 | 1050 | …… |
+| MIRTO | 14 | 13:12 | …… | 290 | M010 | 65 | 882 | …… |
+| NOVAK | 10 | 13:22 | …… | 290 | M010 | 47 | 762 | …… |
+| OSTRA | 18 | 13:40 | …… | 235 | M005 | 69 | 560 | …… |
+
+TM: planned time from the previous waypoint (min). ETO: estimated time over, worked out before departure. ATO: actual time over. DST: distance (NM). MF REQD: minimum fuel required (kg). AREM: actual fuel remaining (kg). TAS in kt; W/C: planned wind component in kt (P = tailwind, M = headwind).', '["25 kt de face", "35 kt de face", "10 kt de face", "45 kt de face"]', '["25 kt headwind", "35 kt headwind", "10 kt headwind", "45 kt headwind"]', '45 kt de face', 'Distance : 42 + 56 = 98 NM. Temps réel : de 12 h 10 à 12 h 34, soit 24 min. Vitesse sol : 98 × 60 ÷ 24 = 245 kt. Vent : 290 − 245 = 45 kt de face. La vitesse sol prévue était de 280 kt : l’écart de 35 kt mesure l’aggravation, à laquelle il faut ajouter les 10 kt déjà prévus. Les retrancher donne 25 kt ; reprendre la colonne W/C, qui n’est qu’une prévision, laisse 10 kt.
+
+![Boucle en cinq étapes : relever, calculer, comparer au plan, chercher la cause, réviser.](/illustrations/pro-033-116.svg)', 'Distance: 42 + 56 = 98 NM. Actual time: from 12:10 to 12:34, that is 24 min. Ground speed: 98 × 60 ÷ 24 = 245 kt. Wind: 290 − 245 = 45 kt headwind. The planned ground speed was 280 kt: the difference of 35 kt measures the worsening, to which the 10 kt already planned must be added. Subtracting them gives 25 kt; taking the W/C column, which is only a forecast, leaves 10 kt.
+
+![Five-step loop: read, calculate, compare with the plan, find the cause, revise.](/illustrations/en/pro-033-116.svg)', '["ATPL", "exam-mcq", "exam-subject:033", "exam-topic:06"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('335f153a-0000-4000-8000-0000335f153a', '139f6760-0000-4000-8000-0000139f6760', 'ATPL', 'flight_planning', 'flight_planning', 'Réviser la consommation après un changement', 3, 3, 'Biréacteur en vol IFR. À RAMOS, le contrôle fait descendre l’avion du FL 360 au FL 300, niveau à garder jusqu’au début de descente (TOD). On néglige le changement de niveau. Quel carburant restera-t-il au TOD ?
+
+| LEVEL | TAS (kt) | W/C (kt) | FF (kg/h) |
+|---|---|---|---|
+| FL 380 | 447 | M070 | 2340 |
+| FL 360 | 447 | M058 | 2400 |
+| FL 340 | 452 | M046 | 2520 |
+| FL 320 | 456 | M036 | 2660 |
+| FL 300 | 460 | M028 | 2820 |
+
+Croisière à M .78 ; FF : consommation horaire totale ; W/C : composante de vent (P = arrière, M = de face).
+
+| TO | TM | ETO | ATO | FL | DST | MF REQD | AREM |
+|---|---|---|---|---|---|---|---|
+| RAMOS | — | 15:06 | 15:07 | 360 | — | 8310 | 8460 |
+| SELVO | 15 | 15:21 | …… | 360 | 97 | 7710 | …… |
+| TARKI | 19 | 15:40 | …… | 360 | 123 | 6952 | …… |
+| ULMEN | 9 | 15:49 | …… | 360 | 58 | 6594 | …… |
+| VOLTA | 22 | 16:11 | …… | 360 | 142 | 5718 | …… |
+| TOD | 13 | 16:24 | …… | 360 | 84 | 5200 | …… |
+
+TM : temps prévu depuis le repère précédent (min). ETO : heure estimée de passage, établie avant le départ. ATO : heure réelle. DST : distance (NM). MF REQD : carburant minimal exigé (kg). AREM : carburant réellement restant (kg).', 'Twin-jet on an IFR flight. At RAMOS, ATC has the aeroplane descend from FL 360 to FL 300, a level to be kept until the top of descent (TOD). The level change is neglected. How much fuel will be left at the TOD?
+
+| LEVEL | TAS (kt) | W/C (kt) | FF (kg/h) |
+|---|---|---|---|
+| FL 380 | 447 | M070 | 2340 |
+| FL 360 | 447 | M058 | 2400 |
+| FL 340 | 452 | M046 | 2520 |
+| FL 320 | 456 | M036 | 2660 |
+| FL 300 | 460 | M028 | 2820 |
+
+Cruise at M .78; FF: total fuel flow; W/C: wind component (P = tailwind, M = headwind).
+
+| TO | TM | ETO | ATO | FL | DST | MF REQD | AREM |
+|---|---|---|---|---|---|---|---|
+| RAMOS | — | 15:06 | 15:07 | 360 | — | 8310 | 8460 |
+| SELVO | 15 | 15:21 | …… | 360 | 97 | 7710 | …… |
+| TARKI | 19 | 15:40 | …… | 360 | 123 | 6952 | …… |
+| ULMEN | 9 | 15:49 | …… | 360 | 58 | 6594 | …… |
+| VOLTA | 22 | 16:11 | …… | 360 | 142 | 5718 | …… |
+| TOD | 13 | 16:24 | …… | 360 | 84 | 5200 | …… |
+
+TM: planned time from the previous waypoint (min). ETO: estimated time over, worked out before departure. ATO: actual time over. DST: distance (NM). MF REQD: minimum fuel required (kg). AREM: actual fuel remaining (kg).', '["5 350 kg", "5 660 kg", "5 170 kg", "4 810 kg"]', '["5,350 kg", "5,660 kg", "5,170 kg", "4,810 kg"]', '5 170 kg', 'Distance de RAMOS au TOD : 97 + 123 + 58 + 142 + 84 = 504 NM. Au FL 300 : vitesse sol 460 − 28 = 432 kt, soit 70 min ; à 2 820 kg/h, 3 290 kg. Reste : 8 460 − 3 290 = 5 170 kg, un peu sous les 5 200 kg exigés. Garder les données du FL 360 donne 5 350 kg ; changer le temps mais pas le débit, 5 660 kg ; changer le débit mais garder les 78 min du plan, environ 4 810 kg.
+
+![Boucle en cinq étapes : relever, calculer, comparer au plan, chercher la cause, réviser.](/illustrations/pro-033-116.svg)', 'Distance from RAMOS to the TOD: 97 + 123 + 58 + 142 + 84 = 504 NM. At FL 300: ground speed 460 − 28 = 432 kt, that is 70 min; at 2,820 kg/h, 3,290 kg. Left: 8,460 − 3,290 = 5,170 kg, slightly below the 5,200 kg required. Keeping the FL 360 data gives 5,350 kg; changing the time but not the fuel flow, 5,660 kg; changing the fuel flow but keeping the planned 78 min, about 4,810 kg.
+
+![Five-step loop: read, calculate, compare with the plan, find the cause, revise.](/illustrations/en/pro-033-116.svg)', '["ATPL", "exam-mcq", "exam-subject:033", "exam-topic:06"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
 INSERT INTO lessons (id, license, category, theme, title_fr, title_en, content_fr, content_en, difficulty, order_index, level, duration_minutes, tags, learning_objectives) VALUES
 ('139f6761-0000-4000-8000-0000139f6761', 'ATPL', 'flight_planning', 'flight_planning', 'Suivi en vol, carburant à protéger et déroutement', 'In-flight monitoring, fuel to protect and diversion', '**Objectif :** Réviser l’heure d’arrivée, le carburant et la masse à l’atterrissage quand le vol s’écarte du plan, et choisir un aérodrome de déroutement.
 
@@ -47516,6 +48698,14 @@ Exemple : 2 900 kg restants, dégagement 800 kg, réserve finale 1 000 kg, atten
 
 On n’attend pas que la jauge descende sous la réserve : c’est la quantité **calculée à l’atterrissage** qui compte.
 
+### Quand une panne fait consommer plus
+Train bloqué sorti, volets coincés : la traînée augmente, et les prévisions de carburant du système de gestion du vol ne valent plus rien. Le manuel donne des **facteurs de pénalité carburant** (fuel penalty factors) par panne.
+- Le facteur est une **majoration** : +60 % veut dire multiplier par 1,60, pas par 0,60.
+- Plusieurs systèmes touchés : on **additionne** les facteurs si le manuel le dit.
+- On lit les **notes** : une ligne peut déjà comprendre l’effet d’une autre.
+
+Exemple : 1 500 kg pour rejoindre le terrain avec l’avion lisse ; deux pannes, +60 % et +25 %. Majoration : +85 %. Nécessaire : 1 500 × 1,85 = 2 775 kg. Avec 3 900 kg à bord, il restera 1 125 kg : on compare à la réserve finale, puis on choisit un aérodrome plus proche si elle est entamée.
+
 **À retenir**
 
 - Se poser avec au moins la réserve finale, même dérouté.
@@ -47583,6 +48773,15 @@ On contrôle dans le même temps que l’attente n’entame pas la réserve fina
 - Retrancher la réserve finale : elle est encore **à bord**, donc dans la masse.
 - Partir de la masse au décollage en oubliant ce qui est déjà consommé.
 - Calculer le temps avec la TAS au lieu de la GS.
+
+### Avec un plan de vol exploitation
+Le document donne la masse sans carburant (**ZFW**), prévue puis réelle, et, à chaque repère, le carburant à bord **prévu** (EFOB) et **réel** (AFOB). Le plus sûr est de repartir de la ZFW :
+
+**LAW = ZFW réelle + carburant qui restera à l’atterrissage**
+
+Carburant restant = AFOB au dernier repère − consommation prévue jusqu’à l’arrivée (EFOB à ce repère − EFOB à l’arrivée).
+
+Exemple : ZFW réelle 48,0 t ; au repère, AFOB 5,4 t et EFOB 5,0 t ; EFOB à l’arrivée 3,2 t. Reste à brûler : 1,8 t. Restera : 3,6 t. LAW : 51,6 t.
 
 **À retenir**
 
@@ -47723,6 +48922,14 @@ Example: 2,900 kg remaining, alternate 800 kg, final reserve 1,000 kg, holding a
 
 Do not wait until the gauge falls below the reserve: what counts is the quantity **calculated at landing**.
 
+### When a failure increases consumption
+Gear stuck down, flaps jammed: drag increases, and the fuel predictions of the flight management system are no longer worth anything. The manual gives **fuel penalty factors** for each failure.
+- The factor is an **increase**: +60 % means multiplying by 1.60, not by 0.60.
+- Several systems affected: **add up** the factors if the manual says so.
+- Read the **notes**: one line may already include the effect of another.
+
+Example: 1,500 kg to reach the aerodrome with the clean aeroplane; two failures, +60 % and +25 %. Increase: +85 %. Needed: 1,500 × 1.85 = 2,775 kg. With 3,900 kg on board, 1,125 kg will be left: compare this with the final reserve, then choose a nearer aerodrome if it is eaten into.
+
 **Key points**
 
 - Land with at least final reserve fuel, even after a diversion.
@@ -47790,6 +48997,15 @@ At the same time, check that the holding does not eat into final reserve fuel.
 - Subtracting final reserve fuel: it is still **on board**, and therefore in the mass.
 - Starting from the take-off mass and forgetting what has already been burnt.
 - Calculating the time with the TAS instead of the GS.
+
+### With an operational flight plan
+The document gives the zero fuel mass (**ZFW**), estimated then actual, and, at each waypoint, the **estimated** (EFOB) and **actual** (AFOB) fuel on board. The safest way is to start again from the ZFW:
+
+**LAW = actual ZFW + fuel that will be left on landing**
+
+Fuel left = AFOB at the last waypoint − planned consumption to arrival (EFOB at that waypoint − EFOB on arrival).
+
+Example: actual ZFW 48.0 t; at the waypoint, AFOB 5.4 t and EFOB 5.0 t; EFOB on arrival 3.2 t. Still to be burnt: 1.8 t. Will be left: 3.6 t. LAW: 51.6 t.
 
 **Key points**
 
@@ -47976,6 +49192,240 @@ INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, diffic
 | Holding fuel flow, per engine | 1,300 kg/h |', '["74 min", "102 min", "60 min", "30 min"]', '["74 min", "102 min", "60 min", "30 min"]', '30 min', 'Masse à l’atterrissage sans attente : 63 500 − 3 100 − 1 900 = 58 500 kg, soit 1 300 kg de trop. Les deux moteurs brûlent 2 600 kg/h : 30 min. Ne compter qu’un moteur donne 60 min. Oublier les 1 900 kg du trajet donne 3 200 kg de trop et 74 min. Oublier les 3 100 kg déjà consommés donne 4 400 kg et 102 min.
 
 ![Un avion en croisière devant trois portes successives, piste, météo et carburant, puis un aérodrome.](/illustrations/pro-033-117.svg)', 'Landing mass without holding: 63,500 − 3,100 − 1,900 = 58,500 kg, that is 1,300 kg too much. The two engines burn 2,600 kg/h: 30 min. Counting only one engine gives 60 min. Forgetting the 1,900 kg of the flight gives 3,200 kg too much and 74 min. Forgetting the 3,100 kg already burnt gives 4,400 kg and 102 min.
+
+![An aeroplane in cruise facing three successive gates, runway, weather and fuel, then an aerodrome.](/illustrations/en/pro-033-117.svg)', '["ATPL", "exam-mcq", "exam-subject:033", "exam-topic:06"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('27d84ed8-0000-4000-8000-000027d84ed8', '139f6761-0000-4000-8000-0000139f6761', 'ATPL', 'flight_planning', 'flight_planning', 'La responsabilité du commandant', 3, 3, 'Après le décollage, le train reste sorti, trappes ouvertes, et une paire de spoilers reste déployée. L’équipage se déroute. D’après ce document, quel carburant restera-t-il à l’atterrissage ?
+
+| SYSTEM | FAULT | FUEL PENALTY FACTOR |
+|---|---|---|
+| FLAPS / SLATS | FLAPS NOT RETRACTED | +80 % |
+| FLAPS / SLATS | SLATS NOT RETRACTED | +50 % |
+| FLAPS / SLATS | FLAPS AND SLATS NOT RETRACTED | +90 % |
+| LANDING GEAR | GEAR NOT RETRACTED (1) | +160 % |
+| LANDING GEAR | GEAR DOORS OPEN, GEAR UP | +15 % |
+| SPOILERS | 1 PAIR EXTENDED | +12 % |
+| SPOILERS | 2 PAIRS EXTENDED | +30 % |
+
+(1) Trappes ouvertes comprises. Le facteur majore le carburant ou la consommation calculés pour l’avion lisse. Pannes sur plusieurs systèmes : additionner les facteurs. AREM : carburant restant.
+
+| DATA | VALUE |
+|---|---|
+| AREM | 5200 kg |
+| FUEL TO DIVERSION (CLEAN) | 1100 kg |
+| TIME TO DIVERSION (CLEAN) | 0:24 |
+| FINRES | 1150 kg |', 'After take-off, the landing gear stays down with its doors open, and one pair of spoilers stays extended. The crew diverts. From this document, how much fuel will be left on landing?
+
+| SYSTEM | FAULT | FUEL PENALTY FACTOR |
+|---|---|---|
+| FLAPS / SLATS | FLAPS NOT RETRACTED | +80 % |
+| FLAPS / SLATS | SLATS NOT RETRACTED | +50 % |
+| FLAPS / SLATS | FLAPS AND SLATS NOT RETRACTED | +90 % |
+| LANDING GEAR | GEAR NOT RETRACTED (1) | +160 % |
+| LANDING GEAR | GEAR DOORS OPEN, GEAR UP | +15 % |
+| SPOILERS | 1 PAIR EXTENDED | +12 % |
+| SPOILERS | 2 PAIRS EXTENDED | +30 % |
+
+(1) Open gear doors included. The factor increases the fuel or the fuel flow worked out for the clean aeroplane. Failures on several systems: add up the factors. AREM: actual fuel remaining.
+
+| DATA | VALUE |
+|---|---|
+| AREM | 5200 kg |
+| FUEL TO DIVERSION (CLEAN) | 1100 kg |
+| TIME TO DIVERSION (CLEAN) | 0:24 |
+| FINRES | 1150 kg |', '["2 340 kg", "2 208 kg", "2 043 kg", "3 308 kg"]', '["2,340 kg", "2,208 kg", "2,043 kg", "3,308 kg"]', '2 208 kg', 'Train non rentré : +160 %, trappes déjà comprises (note 1). Une paire de spoilers : +12 %. Total : +172 %. Carburant nécessaire : 1 100 × 2,72 = 2 992 kg ; reste : 5 200 − 2 992 = 2 208 kg, au-dessus de la réserve finale. Compter les trappes une seconde fois donne 2 043 kg ; oublier les spoilers, 2 340 kg ; multiplier par 1,72, comme si +172 % était le total, 3 308 kg.
+
+![Un avion en croisière devant trois portes successives, piste, météo et carburant, puis un aérodrome.](/illustrations/pro-033-117.svg)', 'Gear not retracted: +160 %, doors already included (note 1). One pair of spoilers: +12 %. Total: +172 %. Fuel needed: 1,100 × 2.72 = 2,992 kg; left: 5,200 − 2,992 = 2,208 kg, above the final reserve. Counting the doors a second time gives 2,043 kg; forgetting the spoilers, 2,340 kg; multiplying by 1.72, as if +172 % were the total, 3,308 kg.
+
+![An aeroplane in cruise facing three successive gates, runway, weather and fuel, then an aerodrome.](/illustrations/en/pro-033-117.svg)', '["ATPL", "exam-mcq", "exam-subject:033", "exam-topic:06"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('27d84ed9-0000-4000-8000-000027d84ed9', '139f6761-0000-4000-8000-0000139f6761', 'ATPL', 'flight_planning', 'flight_planning', 'La responsabilité du commandant', 2, 2, 'Après une remise de gaz, volets et becs restent sortis. D’après ce document, quelle distance au sol l’avion peut-il encore parcourir en gardant sa réserve finale (FINRES) ?
+
+| SYSTEM | FAULT | FUEL PENALTY FACTOR |
+|---|---|---|
+| FLAPS / SLATS | FLAPS NOT RETRACTED | +80 % |
+| FLAPS / SLATS | SLATS NOT RETRACTED | +50 % |
+| FLAPS / SLATS | FLAPS AND SLATS NOT RETRACTED | +90 % |
+| LANDING GEAR | GEAR NOT RETRACTED (1) | +160 % |
+| LANDING GEAR | GEAR DOORS OPEN, GEAR UP | +15 % |
+| SPOILERS | 1 PAIR EXTENDED | +12 % |
+| SPOILERS | 2 PAIRS EXTENDED | +30 % |
+
+(1) Trappes ouvertes comprises. Le facteur majore le carburant ou la consommation calculés pour l’avion lisse. Pannes sur plusieurs systèmes : additionner les facteurs. AREM : carburant restant.
+
+| DATA | VALUE |
+|---|---|
+| AREM | 4140 kg |
+| FF (CLEAN), 2 ENG | 2000 kg/h |
+| GS | 230 kt |
+| FINRES | 1100 kg |', 'After a go-around, flaps and slats stay extended. From this document, what ground distance can the aeroplane still cover while keeping its final reserve (FINRES)?
+
+| SYSTEM | FAULT | FUEL PENALTY FACTOR |
+|---|---|---|
+| FLAPS / SLATS | FLAPS NOT RETRACTED | +80 % |
+| FLAPS / SLATS | SLATS NOT RETRACTED | +50 % |
+| FLAPS / SLATS | FLAPS AND SLATS NOT RETRACTED | +90 % |
+| LANDING GEAR | GEAR NOT RETRACTED (1) | +160 % |
+| LANDING GEAR | GEAR DOORS OPEN, GEAR UP | +15 % |
+| SPOILERS | 1 PAIR EXTENDED | +12 % |
+| SPOILERS | 2 PAIRS EXTENDED | +30 % |
+
+(1) Open gear doors included. The factor increases the fuel or the fuel flow worked out for the clean aeroplane. Failures on several systems: add up the factors. AREM: actual fuel remaining.
+
+| DATA | VALUE |
+|---|---|
+| AREM | 4140 kg |
+| FF (CLEAN), 2 ENG | 2000 kg/h |
+| GS | 230 kt |
+| FINRES | 1100 kg |', '["350 NM", "251 NM", "184 NM", "152 NM"]', '["350 NM", "251 NM", "184 NM", "152 NM"]', '184 NM', 'La ligne « FLAPS AND SLATS » donne +90 % : 2 000 × 1,90 = 3 800 kg/h. Disponible : 4 140 − 1 100 = 3 040 kg, soit 0,8 h ; à 230 kt : 184 NM. Additionner les lignes volets et becs, +130 %, alors qu’une ligne donne l’ensemble, conduit à 152 NM. Consommer aussi la réserve finale donne 251 NM ; ignorer la pénalité, 350 NM.
+
+![Un avion en croisière devant trois portes successives, piste, météo et carburant, puis un aérodrome.](/illustrations/pro-033-117.svg)', 'The “FLAPS AND SLATS” line gives +90 %: 2,000 × 1.90 = 3,800 kg/h. Available: 4,140 − 1,100 = 3,040 kg, that is 0.8 h; at 230 kt: 184 NM. Adding up the flaps line and the slats line, +130 %, when one line covers both, leads to 152 NM. Burning the final reserve as well gives 251 NM; ignoring the penalty, 350 NM.
+
+![An aeroplane in cruise facing three successive gates, runway, weather and fuel, then an aerodrome.](/illustrations/en/pro-033-117.svg)', '["ATPL", "exam-mcq", "exam-subject:033", "exam-topic:06"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('27d93798-0000-4000-8000-000027d93798', '139f6761-0000-4000-8000-0000139f6761', 'ATPL', 'flight_planning', 'flight_planning', 'La masse à l’atterrissage révisée', 3, 3, 'Suivi à jour au passage de PUSTA. En supposant que la suite brûle les quantités du plan, quelle est la masse à l’atterrissage (LAW) révisée à DEST ?
+
+| MASS (kg) | ZFW | TOW | LAW |
+|---|---|---|---|
+| MAXIMUM | 62000 | 74000 | 65500 |
+| ESTIMATED | 56300 | 64900 | 59800 |
+| ACTUAL | 57100 | 66200 | …… |
+
+ESTIMATED : valeurs du plan. ACTUAL : valeurs réelles.
+
+| WAYPOINT | DIS (NM) | GS (kt) | ETO | ATO | EFOB (t) | AFOB (t) |
+|---|---|---|---|---|---|---|
+| RWY | — | — | 09:01 | 09:02 | 8,6 | 9,1 |
+| TOC | 110 | — | 09:21 | 09:23 | 6,9 | 7,3 |
+| ORLEK | 94 | 434 | 09:34 | 09:37 | 6,4 | 6,7 |
+| PUSTA | 108 | 432 | 09:49 | 09:52 | 5,8 | 6,0 |
+| RIVOL | 137 | 432 | 10:08 | …… | 5,0 | …… |
+| TOD | 194 | 432 | 10:35 | …… | 3,9 | …… |
+| DEST | 102 | — | 10:56 | …… | 3,5 | …… |
+
+ETO / ATO : heure estimée / réelle. EFOB / AFOB : carburant à bord prévu / réel. DIS et GS : tronçon qui finit au repère.', 'Log up to date on passing PUSTA. Assuming that the rest of the flight burns the planned quantities, what is the revised landing mass (LAW) at DEST?
+
+| MASS (kg) | ZFW | TOW | LAW |
+|---|---|---|---|
+| MAXIMUM | 62000 | 74000 | 65500 |
+| ESTIMATED | 56300 | 64900 | 59800 |
+| ACTUAL | 57100 | 66200 | …… |
+
+ESTIMATED: planned values. ACTUAL: actual values.
+
+| WAYPOINT | DIS (NM) | GS (kt) | ETO | ATO | EFOB (t) | AFOB (t) |
+|---|---|---|---|---|---|---|
+| RWY | — | — | 09:01 | 09:02 | 8.6 | 9.1 |
+| TOC | 110 | — | 09:21 | 09:23 | 6.9 | 7.3 |
+| ORLEK | 94 | 434 | 09:34 | 09:37 | 6.4 | 6.7 |
+| PUSTA | 108 | 432 | 09:49 | 09:52 | 5.8 | 6.0 |
+| RIVOL | 137 | 432 | 10:08 | …… | 5.0 | …… |
+| TOD | 194 | 432 | 10:35 | …… | 3.9 | …… |
+| DEST | 102 | — | 10:56 | …… | 3.5 | …… |
+
+ETO / ATO: estimated / actual time over. EFOB / AFOB: estimated / actual fuel on board. DIS and GS: leg ending at the waypoint.', '["60 000 kg", "60 600 kg", "61 100 kg", "60 800 kg"]', '["60,000 kg", "60,600 kg", "61,100 kg", "60,800 kg"]', '60 800 kg', 'De PUSTA à DEST, le plan prévoit de brûler 5,8 − 3,5 = 2,3 t. Il restera 6,0 − 2,3 = 3,7 t. LAW = ZFW réelle + carburant restant = 57 100 + 3 700 = 60 800 kg. Retirer l’étape prévue (5,1 t) de la TOW réelle donne 61 100 kg et oublie la surconsommation déjà notée ; ajouter l’EFOB du plan, 3,5 t, donne 60 600 kg ; partir de la ZFW estimée, 60 000 kg.
+
+![Un avion en croisière devant trois portes successives, piste, météo et carburant, puis un aérodrome.](/illustrations/pro-033-117.svg)', 'From PUSTA to DEST, the plan is to burn 5.8 − 3.5 = 2.3 t. There will be 6.0 − 2.3 = 3.7 t left. LAW = actual ZFW + fuel left = 57,100 + 3,700 = 60,800 kg. Subtracting the planned trip fuel (5.1 t) from the actual TOW gives 61,100 kg and forgets the extra consumption already logged; adding the planned EFOB, 3.5 t, gives 60,600 kg; starting from the estimated ZFW, 60,000 kg.
+
+![An aeroplane in cruise facing three successive gates, runway, weather and fuel, then an aerodrome.](/illustrations/en/pro-033-117.svg)', '["ATPL", "exam-mcq", "exam-subject:033", "exam-topic:06"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('27d7da7c-0000-4000-8000-000027d7da7c', '139f6761-0000-4000-8000-0000139f6761', 'ATPL', 'flight_planning', 'flight_planning', 'Réviser l’heure d’arrivée', 2, 2, 'Au passage de PUSTA, le contrôle autorise une route directe vers le TOD : 288 NM. La vitesse sol reste celle du plan ; la descente dure le temps prévu. Quelle est l’heure d’arrivée révisée (ETA) à DEST ?
+
+| MASS (kg) | ZFW | TOW | LAW |
+|---|---|---|---|
+| MAXIMUM | 62000 | 74000 | 65500 |
+| ESTIMATED | 56300 | 64900 | 59800 |
+| ACTUAL | 57100 | 66200 | …… |
+
+ESTIMATED : valeurs du plan. ACTUAL : valeurs réelles.
+
+| WAYPOINT | DIS (NM) | GS (kt) | ETO | ATO | EFOB (t) | AFOB (t) |
+|---|---|---|---|---|---|---|
+| RWY | — | — | 09:01 | 09:02 | 8,6 | 9,1 |
+| TOC | 110 | — | 09:21 | 09:23 | 6,9 | 7,3 |
+| ORLEK | 94 | 434 | 09:34 | 09:37 | 6,4 | 6,7 |
+| PUSTA | 108 | 432 | 09:49 | 09:52 | 5,8 | 6,0 |
+| RIVOL | 137 | 432 | 10:08 | …… | 5,0 | …… |
+| TOD | 194 | 432 | 10:35 | …… | 3,9 | …… |
+| DEST | 102 | — | 10:56 | …… | 3,5 | …… |
+
+ETO / ATO : heure estimée / réelle. EFOB / AFOB : carburant à bord prévu / réel. DIS et GS : tronçon qui finit au repère.', 'On passing PUSTA, ATC clears the aeroplane direct to the TOD: 288 NM. The ground speed stays as planned; the descent takes the planned time. What is the revised arrival time (ETA) at DEST?
+
+| MASS (kg) | ZFW | TOW | LAW |
+|---|---|---|---|
+| MAXIMUM | 62000 | 74000 | 65500 |
+| ESTIMATED | 56300 | 64900 | 59800 |
+| ACTUAL | 57100 | 66200 | …… |
+
+ESTIMATED: planned values. ACTUAL: actual values.
+
+| WAYPOINT | DIS (NM) | GS (kt) | ETO | ATO | EFOB (t) | AFOB (t) |
+|---|---|---|---|---|---|---|
+| RWY | — | — | 09:01 | 09:02 | 8.6 | 9.1 |
+| TOC | 110 | — | 09:21 | 09:23 | 6.9 | 7.3 |
+| ORLEK | 94 | 434 | 09:34 | 09:37 | 6.4 | 6.7 |
+| PUSTA | 108 | 432 | 09:49 | 09:52 | 5.8 | 6.0 |
+| RIVOL | 137 | 432 | 10:08 | …… | 5.0 | …… |
+| TOD | 194 | 432 | 10:35 | …… | 3.9 | …… |
+| DEST | 102 | — | 10:56 | …… | 3.5 | …… |
+
+ETO / ATO: estimated / actual time over. EFOB / AFOB: estimated / actual fuel on board. DIS and GS: leg ending at the waypoint.', '["10 h 53", "10 h 50", "10 h 56", "10 h 59"]', '["10:53", "10:50", "10:56", "10:59"]', '10 h 53', 'Route directe : 288 × 60 ÷ 432 = 40 min. Du TOD à DEST, le plan compte 10 h 56 − 10 h 35 = 21 min. À partir de l’heure réelle à PUSTA : 9 h 52 + 40 + 21 = 10 h 53. Partir de l’heure estimée, 9 h 49, donne 10 h 50 et efface le retard. Garder l’heure du plan laisse 10 h 56 ; ajouter les 3 min de retard sans compter le raccourci, 10 h 59.
+
+![Un avion en croisière devant trois portes successives, piste, météo et carburant, puis un aérodrome.](/illustrations/pro-033-117.svg)', 'Direct route: 288 × 60 ÷ 432 = 40 min. From the TOD to DEST, the plan has 10:56 − 10:35 = 21 min. From the actual time at PUSTA: 09:52 + 40 + 21 = 10:53. Starting from the estimated time, 09:49, gives 10:50 and wipes out the delay. Keeping the planned time leaves 10:56; adding the 3 min of delay without counting the short cut, 10:59.
+
+![An aeroplane in cruise facing three successive gates, runway, weather and fuel, then an aerodrome.](/illustrations/en/pro-033-117.svg)', '["ATPL", "exam-mcq", "exam-subject:033", "exam-topic:06"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('27d9379a-0000-4000-8000-000027d9379a', '139f6761-0000-4000-8000-0000139f6761', 'ATPL', 'flight_planning', 'flight_planning', 'La masse à l’atterrissage révisée', 3, 3, 'Un avion doit se dérouter. D’après ce document, sur quel aérodrome peut-il se poser directement, sans attente, en respectant toutes les limites de masse et la réserve finale (FINRES) ?
+
+| DATA | VALUE |
+|---|---|
+| PRESENT MASS | 61900 kg |
+| AFOB | 6100 kg |
+| FINRES | 1150 kg |
+| MLAW (STRUCTURAL) | 60200 kg |
+
+AFOB : carburant à bord. MLAW : masse maximale de structure à l’atterrissage.
+
+| APT | DST (NM) | W/C | TIME | FUEL (kg) | RLAW (kg) |
+|---|---|---|---|---|---|
+| NARVO | 118 | P006 | 0:20 | 1070 | 60500 |
+| PELTA | 236 | M012 | 0:36 | 1650 | 61800 |
+| QUORN | 352 | P003 | 0:50 | 2210 | 60900 |
+| TOLMA | 410 | M004 | 0:58 | 2490 | 58900 |
+| SILDE | 945 | M010 | 2:11 | 5100 | 62400 |
+
+FUEL : carburant pour rejoindre l’aérodrome et s’y poser. RLAW : masse maximale permise par la piste du jour. Météo et services : convenables partout.', 'An aeroplane has to divert. From this document, at which aerodrome can it land directly, without holding, while complying with all mass limits and the final reserve (FINRES)?
+
+| DATA | VALUE |
+|---|---|
+| PRESENT MASS | 61900 kg |
+| AFOB | 6100 kg |
+| FINRES | 1150 kg |
+| MLAW (STRUCTURAL) | 60200 kg |
+
+AFOB: actual fuel on board. MLAW: maximum structural landing mass.
+
+| APT | DST (NM) | W/C | TIME | FUEL (kg) | RLAW (kg) |
+|---|---|---|---|---|---|
+| NARVO | 118 | P006 | 0:20 | 1070 | 60500 |
+| PELTA | 236 | M012 | 0:36 | 1650 | 61800 |
+| QUORN | 352 | P003 | 0:50 | 2210 | 60900 |
+| TOLMA | 410 | M004 | 0:58 | 2490 | 58900 |
+| SILDE | 945 | M010 | 2:11 | 5100 | 62400 |
+
+FUEL: fuel to reach the aerodrome and land there. RLAW: maximum mass allowed by the runway on the day. Weather and services: suitable everywhere.', '["QUORN", "PELTA", "NARVO", "SILDE"]', '["QUORN", "PELTA", "NARVO", "SILDE"]', 'QUORN', 'Masse à l’atterrissage = 61 900 − FUEL ; elle doit respecter la MLAW, 60 200 kg, et la RLAW. QUORN : 59 690 kg, sous 60 200 et 60 900 ; il reste 3 890 kg de carburant. PELTA : 60 250 kg, permis par la piste mais au-dessus de la MLAW. NARVO, le plus proche : 60 830 kg, trop lourd. SILDE : masse correcte, mais il ne resterait que 1 000 kg, moins que les 1 150 kg de FINRES. TOLMA : 59 410 kg, plus que les 58 900 kg de sa piste.
+
+![Un avion en croisière devant trois portes successives, piste, météo et carburant, puis un aérodrome.](/illustrations/pro-033-117.svg)', 'Landing mass = 61,900 − FUEL; it must comply with the MLAW, 60,200 kg, and with the RLAW. QUORN: 59,690 kg, below 60,200 and 60,900; 3,890 kg of fuel are left. PELTA: 60,250 kg, allowed by the runway but above the MLAW. NARVO, the nearest: 60,830 kg, too heavy. SILDE: the mass is correct, but only 1,000 kg would be left, less than the 1,150 kg of FINRES. TOLMA: 59,410 kg, more than the 58,900 kg of its runway.
 
 ![An aeroplane in cruise facing three successive gates, runway, weather and fuel, then an aerodrome.](/illustrations/en/pro-033-117.svg)', '["ATPL", "exam-mcq", "exam-subject:033", "exam-topic:06"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
@@ -75036,6 +76486,17 @@ Deux précautions : convertir le carburant en kilogrammes (litres × densité), 
 
 Un **hélicoptère** se calcule de la même façon, mais sa plage de centrage est plus étroite et l’on vérifie souvent aussi le centrage **latéral**, avec des bras mesurés à gauche et à droite de l’axe.
 
+### Le formulaire complet d’un bimoteur
+Il descend dans l’ordre du vol, et **chaque masse a sa propre limite** :
+- **sans carburant** : à vide + occupants + bagages ;
+- **à la rampe** (ramp mass), avant la mise en route : + tout le carburant chargé ;
+- **au décollage** : − mise en route et roulage ;
+- **à l’atterrissage** : − carburant d’étape.
+
+Une charge ajoutée augmente les quatre masses. Du carburant ajouté **et non consommé** en augmente trois : la masse sans carburant ne change pas. La plus petite marge concernée décide.
+
+**Exemple.** Marges : rampe 80 kg, décollage 65 kg, atterrissage 54 kg. Réserve ajoutée au plus : 54 kg, soit 54 ÷ 0,72 = 75 l.
+
 **À retenir**
 
 - La feuille montre la charge du jour, sa répartition et les limites à respecter.
@@ -75132,6 +76593,8 @@ Un **changement de dernière minute** (LMC, last-minute change) est une modifica
 
 Un changement qui **allège** l’avion se contrôle aussi : la masse baisse, mais le CG bouge, et davantage sur un avion peu chargé.
 
+La limite avant recule souvent quand la masse augmente. Après un changement, on relit donc les limites **à la nouvelle masse**, pas à l’ancienne.
+
 **À retenir**
 
 - Contrôler la ZFM et la TOM, chacune à sa masse.
@@ -75226,6 +76689,17 @@ Light aeroplane, datum at the nose, arms in metres:
 Two precautions: convert the fuel to kilograms (litres × density), and remove the taxi fuel, already burnt at take-off.
 
 A **helicopter** is calculated in the same way, but its CG range is narrower and the **lateral** CG is often checked too, with arms measured left and right of the centre line.
+
+### The complete form of a twin
+It follows the order of the flight, and **each mass has its own limit**:
+- **zero fuel mass**: empty + occupants + baggage;
+- **ramp mass**, before start-up: + all the fuel loaded;
+- **take-off mass**: − start-up and taxi;
+- **landing mass**: − trip fuel.
+
+An added load increases all four masses. Fuel that is added **and not used** increases three of them: the zero fuel mass does not change. The smallest margin concerned decides.
+
+**Example.** Margins: ramp 80 kg, take-off 65 kg, landing 54 kg. Greatest added reserve: 54 kg, that is 54 ÷ 0.72 = 75 l.
 
 **Key points**
 
@@ -75322,6 +76796,8 @@ A **last-minute change** (LMC) is a change to the load after the document has be
 **Example.** On the aeroplane of the table (1,120 kg; 2,599.8 kg·m at take-off), a 15 kg bag is added to the locker, at 3.70 m. Mass: 1,135 kg; moment: 2,599.8 + 55.5 = 2,655.3 kg·m; CG: 2.34 m. The same addition is made on the zero fuel line: 1,025 kg; 2,385.8 kg·m; 2.33 m. The masses **and** both points are then checked.
 
 A change that makes the aeroplane **lighter** is checked too: the mass falls, but the CG moves, and more so on a lightly loaded aeroplane.
+
+The forward limit often moves aft as mass increases. After a change, the limits are therefore read again **at the new mass**, not at the old one.
 
 **Key points**
 
@@ -75558,6 +77034,144 @@ INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, diffic
 ('00cf355e-0000-4000-8000-000000cf355e', '1383383f-0000-4000-8000-00001383383f', 'ATPL', 'mass_and_balance', 'mass_and_balance', 'Le devis de masse et de centrage', 1, 1, 'En transport aérien commercial, combien de temps l’exploitant doit-il conserver la documentation de masse et de centrage d’un vol ?', 'In commercial air transport, for how long must the operator keep the mass and balance documentation of a flight?', '["Trois mois", "Quinze mois", "Cinq ans", "Trois ans"]', '["Three months", "Fifteen months", "Five years", "Three years"]', 'Trois mois', 'Le règlement européen (ORO.MLR.115) fait conserver trois mois les documents de préparation et d’exécution d’un vol, dont la documentation de masse et de centrage et le plan de vol exploitation. Les autres durées existent pour d’autres dossiers : quinze mois pour l’expérience récente de l’équipage, trois ans pour sa formation et ses contrôles, cinq ans pour le système de gestion.
 
 ![Avion léger de profil avec les charges, leurs bras et le centre de gravité](/illustrations/pro-031-106.svg)', 'The European regulation (ORO.MLR.115) requires the documents used to prepare and carry out a flight to be kept for three months, including the mass and balance documentation and the operational flight plan. The other periods exist for other records: fifteen months for crew recent experience, three years for crew training and checking, five years for the management system.
+
+![Side view of a light aeroplane with the loads, their arms and the centre of gravity](/illustrations/en/pro-031-106.svg)', '["ATPL", "exam-mcq", "exam-subject:031", "exam-topic:05"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('00cec115-0000-4000-8000-000000cec115', '1383383f-0000-4000-8000-00001383383f', 'ATPL', 'mass_and_balance', 'mass_and_balance', 'La méthode arithmétique', 2, 2, 'Le devis de masse et de centrage d’un bimoteur à pistons est à compléter. Où se trouve le centre de gravité à l’atterrissage ?
+
+| Poste | Masse (kg) | Bras (m) | Moment (kg·m) |
+|---|---|---|---|
+| Masse à vide de base | 1 460 | 2,38 |   |
+| Sièges avant | 172 | 2,20 |   |
+| Rangée 2 | 158 | 3,15 |   |
+| Rangée 3 | 134 | 3,95 |   |
+| Coffre du nez (45 kg max.) | 40 | 0,70 |   |
+| Coffre arrière (80 kg max.) | 55 | 4,60 |   |
+| **Masse sans carburant** (2 060 kg max.) |   |   |   |
+| Carburant chargé : 400 l |   | 3,30 |   |
+| **Masse à la rampe** (2 390 kg max.) |   |   |   |
+| Mise en route et roulage | −10 | 3,30 |   |
+| **Masse au décollage** (2 370 kg max.) |   |   |   |
+| Carburant d’étape | −170 | 3,30 |   |
+| **Masse à l’atterrissage** (2 175 kg max.) |   |   |   |
+
+Densité du carburant : 0,72. Réservoirs : 560 l utilisables. Les bras se mesurent vers l’arrière depuis la référence.', 'The mass and balance form of a twin piston aeroplane is to be completed. Where is the centre of gravity on landing?
+
+| Item | Mass (kg) | Arm (m) | Moment (kg·m) |
+|---|---|---|---|
+| Basic empty mass | 1,460 | 2.38 |   |
+| Front seats | 172 | 2.20 |   |
+| Row 2 | 158 | 3.15 |   |
+| Row 3 | 134 | 3.95 |   |
+| Nose locker (45 kg max.) | 40 | 0.70 |   |
+| Aft locker (80 kg max.) | 55 | 4.60 |   |
+| **Zero fuel mass** (2,060 kg max.) |   |   |   |
+| Fuel loaded: 400 l |   | 3.30 |   |
+| **Ramp mass** (2,390 kg max.) |   |   |   |
+| Start-up and taxi | −10 | 3.30 |   |
+| **Take-off mass** (2,370 kg max.) |   |   |   |
+| Trip fuel | −170 | 3.30 |   |
+| **Landing mass** (2,175 kg max.) |   |   |   |
+
+Fuel density: 0.72. Tanks: 560 l usable. Arms are measured aft of the datum.', '["À 2,56 m", "À 2,86 m", "À 2,59 m", "À 2,65 m"]', '["At 2.56 m", "At 2.86 m", "At 2.59 m", "At 2.65 m"]', 'À 2,59 m', 'Sans carburant : 2 019 kg et 5 161 kg·m. Le carburant pèse 400 × 0,72 = 288 kg ; après 10 kg de roulage et 170 kg d’étape, il en reste 108 kg, soit 356 kg·m à 3,30 m. À l’atterrissage : 5 518 ÷ 2 127 = 2,59 m. S’arrêter au décollage donne 2,65 m ; oublier le carburant restant donne 2,56 m, le centrage sans carburant ; retirer la masse du carburant d’étape sans retirer son moment conduit à 2,86 m.
+
+![Avion léger de profil avec les charges, leurs bras et le centre de gravité](/illustrations/pro-031-106.svg)', 'Without fuel: 2,019 kg and 5,161 kg·m. The fuel weighs 400 × 0.72 = 288 kg; after 10 kg of taxi and 170 kg of trip fuel, 108 kg remains, that is 356 kg·m at 3.30 m. On landing: 5,518 ÷ 2,127 = 2.59 m. Stopping at take-off gives 2.65 m; forgetting the remaining fuel gives 2.56 m, the zero fuel position; removing the mass of the trip fuel without removing its moment leads to 2.86 m.
+
+![Side view of a light aeroplane with the loads, their arms and the centre of gravity](/illustrations/en/pro-031-106.svg)', '["ATPL", "exam-mcq", "exam-subject:031", "exam-topic:05"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('00cf3575-0000-4000-8000-000000cf3575', '1383383f-0000-4000-8000-00001383383f', 'ATPL', 'mass_and_balance', 'mass_and_balance', 'Le devis de masse et de centrage', 3, 3, 'Le commandant veut emporter une réserve de carburant en plus, qui ne sera pas consommée pendant le vol. D’après ce devis de bimoteur, à compléter, quel volume peut-il ajouter au plus sans dépasser aucune masse maximale ?
+
+| Poste | Masse (kg) | Bras (m) | Moment (kg·m) |
+|---|---|---|---|
+| Masse à vide de base | 1 460 | 2,38 |   |
+| Sièges avant | 172 | 2,20 |   |
+| Rangée 2 | 158 | 3,15 |   |
+| Rangée 3 | 134 | 3,95 |   |
+| Coffre du nez (45 kg max.) | 40 | 0,70 |   |
+| Coffre arrière (80 kg max.) | 55 | 4,60 |   |
+| **Masse sans carburant** (2 060 kg max.) |   |   |   |
+| Carburant chargé : 400 l |   | 3,30 |   |
+| **Masse à la rampe** (2 390 kg max.) |   |   |   |
+| Mise en route et roulage | −10 | 3,30 |   |
+| **Masse au décollage** (2 370 kg max.) |   |   |   |
+| Carburant d’étape | −170 | 3,30 |   |
+| **Masse à l’atterrissage** (2 175 kg max.) |   |   |   |
+
+Densité du carburant : 0,72. Réservoirs : 560 l utilisables. Les bras se mesurent vers l’arrière depuis la référence.', 'The commander wants to carry an extra reserve of fuel, which will not be used during the flight. From this twin-engine form, to be completed, what volume can be added at most without exceeding any maximum mass?
+
+| Item | Mass (kg) | Arm (m) | Moment (kg·m) |
+|---|---|---|---|
+| Basic empty mass | 1,460 | 2.38 |   |
+| Front seats | 172 | 2.20 |   |
+| Row 2 | 158 | 3.15 |   |
+| Row 3 | 134 | 3.95 |   |
+| Nose locker (45 kg max.) | 40 | 0.70 |   |
+| Aft locker (80 kg max.) | 55 | 4.60 |   |
+| **Zero fuel mass** (2,060 kg max.) |   |   |   |
+| Fuel loaded: 400 l |   | 3.30 |   |
+| **Ramp mass** (2,390 kg max.) |   |   |   |
+| Start-up and taxi | −10 | 3.30 |   |
+| **Take-off mass** (2,370 kg max.) |   |   |   |
+| Trip fuel | −170 | 3.30 |   |
+| **Landing mass** (2,175 kg max.) |   |   |   |
+
+Fuel density: 0.72. Tanks: 560 l usable. Arms are measured aft of the datum.', '["101 l", "66 l", "35 l", "57 l"]', '["101 l", "66 l", "35 l", "57 l"]', '66 l', 'Masses : sans carburant 2 019 kg ; rampe 2 019 + 288 = 2 307 kg ; décollage 2 297 kg ; atterrissage 2 127 kg. Le carburant ajouté reste à bord : il augmente la rampe (marge 83 kg), le décollage (73 kg) et l’atterrissage (48 kg). La plus petite marge décide : 48 ÷ 0,72 = 66 l, et les réservoirs ont la place. Ne regarder que le décollage donne 101 l. La marge sans carburant, 41 kg ou 57 l, ne limite que la charge. Multiplier 48 kg par 0,72 au lieu de diviser donne 35.
+
+![Avion léger de profil avec les charges, leurs bras et le centre de gravité](/illustrations/pro-031-106.svg)', 'Masses: zero fuel 2,019 kg; ramp 2,019 + 288 = 2,307 kg; take-off 2,297 kg; landing 2,127 kg. The added fuel stays on board: it increases the ramp mass (83 kg of margin), the take-off mass (73 kg) and the landing mass (48 kg). The smallest margin decides: 48 ÷ 0.72 = 66 l, and the tanks have room. Looking only at take-off gives 101 l. The zero fuel margin, 41 kg or 57 l, limits only the load. Multiplying 48 kg by 0.72 instead of dividing gives 35.
+
+![Side view of a light aeroplane with the loads, their arms and the centre of gravity](/illustrations/en/pro-031-106.svg)', '["ATPL", "exam-mcq", "exam-subject:031", "exam-topic:05"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('00d09293-0000-4000-8000-000000d09293', '1383383f-0000-4000-8000-00001383383f', 'ATPL', 'mass_and_balance', 'mass_and_balance', 'Contrôler le domaine et les derniers changements', 3, 3, 'Le devis de ce bimoteur est terminé. Au dernier moment, un passager de la rangée 3 renonce au voyage ; on débarque aussi son sac de 14 kg, rangé dans le coffre arrière. Que donne le contrôle au décollage ?
+
+| Poste | Masse (kg) | Bras (m) | Moment (kg·m) |
+|---|---|---|---|
+| Masse à vide de base | 1 380 | 2,19 | 3 022,2 |
+| Sièges avant | 168 | 2,15 | 361,2 |
+| Rangée 2 (2 × 82 kg) | 164 | 3,00 | 492,0 |
+| Rangée 3 (2 × 86 kg) | 172 | 3,90 | 670,8 |
+| Coffre du nez | 30 | 0,60 | 18,0 |
+| Coffre arrière | 46 | 4,50 | 207,0 |
+| **Masse sans carburant** | 1 960 | 2,43 | 4 771,2 |
+| Carburant au décollage | 340 | 2,15 | 731,0 |
+| **Masse au décollage** | 2 300 | 2,39 | 5 502,2 |
+
+Limites du centre de gravité, interpolation admise :
+
+| Masse (kg) | Limite avant (m) | Limite arrière (m) |
+|---|---|---|
+| 1 800 | 2,16 | 2,62 |
+| 2 000 | 2,22 | 2,62 |
+| 2 200 | 2,30 | 2,62 |
+| 2 400 | 2,38 | 2,62 |', 'The form of this twin-engine aeroplane is complete. At the last minute, a passenger in row 3 gives up the trip; their 14 kg bag, stowed in the aft locker, is also offloaded. What does the take-off check show?
+
+| Item | Mass (kg) | Arm (m) | Moment (kg·m) |
+|---|---|---|---|
+| Basic empty mass | 1,380 | 2.19 | 3,022.2 |
+| Front seats | 168 | 2.15 | 361.2 |
+| Row 2 (2 × 82 kg) | 164 | 3.00 | 492.0 |
+| Row 3 (2 × 86 kg) | 172 | 3.90 | 670.8 |
+| Nose locker | 30 | 0.60 | 18.0 |
+| Aft locker | 46 | 4.50 | 207.0 |
+| **Zero fuel mass** | 1,960 | 2.43 | 4,771.2 |
+| Take-off fuel | 340 | 2.15 | 731.0 |
+| **Take-off mass** | 2,300 | 2.39 | 5,502.2 |
+
+Centre of gravity limits, interpolation permitted:
+
+| Mass (kg) | Forward limit (m) | Aft limit (m) |
+|---|---|---|
+| 1,800 | 2.16 | 2.62 |
+| 2,000 | 2.22 | 2.62 |
+| 2,200 | 2.30 | 2.62 |
+| 2,400 | 2.38 | 2.62 |', '["2,32 m : dans les limites", "2,50 m : dans les limites", "2,22 m : trop avant", "2,32 m : trop avant"]', '["2.32 m: within limits", "2.50 m: within limits", "2.22 m: too far forward", "2.32 m: too far forward"]', '2,32 m : dans les limites', 'On retire 86 + 14 = 100 kg et 86 × 3,90 + 14 × 4,50 = 398,4 kg·m. Au décollage : (5 502,2 − 398,4) ÷ 2 200 = 2,32 m. À 2 200 kg, la limite avant est de 2,30 m : le point reste dans le domaine, de peu. Garder la limite de l’ancienne masse, 2,34 m à 2 300 kg, fait croire que le centrage est trop avant. Oublier de retirer le moment donne 2,50 m ; oublier de retirer la masse donne 2,22 m.
+
+![Avion léger de profil avec les charges, leurs bras et le centre de gravité](/illustrations/pro-031-106.svg)', 'Remove 86 + 14 = 100 kg and 86 × 3.90 + 14 × 4.50 = 398.4 kg·m. At take-off: (5,502.2 − 398.4) ÷ 2,200 = 2.32 m. At 2,200 kg, the forward limit is 2.30 m: the point stays inside the envelope, by a small margin. Keeping the limit of the old mass, 2.34 m at 2,300 kg, suggests that the CG is too far forward. Forgetting to remove the moment gives 2.50 m; forgetting to remove the mass gives 2.22 m.
 
 ![Side view of a light aeroplane with the loads, their arms and the centre of gravity](/illustrations/en/pro-031-106.svg)', '["ATPL", "exam-mcq", "exam-subject:031", "exam-topic:05"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
@@ -76085,6 +77699,11 @@ Si une ou plusieurs masses dépassent leur cadre, on débarque de la charge. Cha
 
 Quand on cherche une faute, on vérifie les lignes **dans l’ordre**. Une erreur de ZFM se transmet à la TOM puis à la LM, qui paraissent justes entre elles.
 
+### Après un changement de dernière minute
+**Nouvelle sous-charge = ancienne − masse ajoutée + masse retirée**. Un passager compte avec son bagage de soute.
+
+**Exemple.** Sous-charge 800 kg. On ajoute 3 passagers de 84 kg et leurs bagages de 14 kg : 3 × 98 = 294 kg. Il reste 506 kg.
+
 **À retenir**
 
 - Autorisée − OM = permise ; permise − réelle = sous-charge.
@@ -76113,6 +77732,11 @@ Dans les deux cas, une charge devant la station de référence donne une correct
 - Passagers, zone avant : −0,20 × 30 = −6,0 ; zone arrière : +0,30 × 40 = +12,0.
 - Indice sans carburant (ZFI) : 44,0 − 6,0 + 8,0 − 6,0 + 12,0 = 52,0.
 
+### Corriger le DOI et convertir en % MAC
+Un équipage renforcé ou un office (galley) moins rempli change la DOM **et** le DOI. **Retirer une charge à l’avant augmente l’indice.** Exemple : 50 kg de moins dans un office avant à −1,20 par 100 kg : +0,60.
+
+Pour passer de l’indice au % MAC, la feuille donne sa formule. Exemple, sur un autre type : % MAC = 30 + 25 000 × (indice − 50) ÷ masse. Indice 44 à 60 000 kg : 30 − 2,5 = 27,5 %. Masse et indice sont pris au **même instant** du vol.
+
 ### Le contrôle sans carburant
 On place le point à la hauteur de la **ZFM** et on le compare aux **limites sans carburant**. Elles forment un contour à part, qui s’arrête à la MZFM. Il est en général plus étroit que celui du décollage, ce qui laisse au CG la place de bouger quand le carburant se consomme. Un point admis pour le décollage n’est donc pas forcément admis sans carburant.
 
@@ -76138,6 +77762,8 @@ On la lit dans la **table de correction** (fuel index correction table), en entr
 ### Le contrôle au décollage
 On place le point TOI à la hauteur de la **TOM** et on vérifie qu’il est dans les limites de décollage **à cette masse**.
 
+Point hors limites ? On déplace du fret : on retire l’effet de la première soute, on ajoute celui de la seconde. Exemple : soute avant −0,90 par 100 kg, soute arrière +1,10. Déplacer 100 kg vers l’arrière donne +2,00 ; s’il manque 5,0, il faut 250 kg.
+
 ### Lire le pourcentage de corde
 Le domaine est traversé par des lignes de % MAC en éventail. Le point (TOI, TOM) donne le centrage au décollage ; entre deux lignes, on estime en suivant l’horizontale. Prendre l’indice à la mauvaise masse donne un pourcentage faux.
 
@@ -76149,6 +77775,8 @@ Le stabilisateur se règle en **unités à cabrer**, d’après le centrage **au
 - CG plus arrière : moins d’unités.
 
 **Exemple.** La table donne 5,0 unités à 20 % et 3,0 unités à 28 %. À 24 %, on règle 4,0 unités. Sur certains avions, l’échelle est graduée directement en % MAC.
+
+Une table plus complète dépend aussi de la **masse au décollage** : on choisit les volets, puis la ligne du centrage, puis on interpole entre deux masses.
 
 **À retenir**
 
@@ -76207,6 +77835,8 @@ Un logiciel calcule juste avec des données fausses. Une ZFM saisie à la place 
 - deux saisies et deux calculs **indépendants**, puis comparaison ; relire ensemble une seule saisie laisse passer l’erreur commune ;
 - un contrôle de vraisemblance avec le plan de vol et les vols habituels ;
 - la comparaison du numéro de vol, de l’immatriculation et de l’édition.
+
+Dans le système de gestion de vol (FMS), on saisit la masse et le centrage **sans carburant** de l’édition finale. L’erreur fréquente est d’y mettre les valeurs au décollage.
 
 **À retenir**
 
@@ -76299,6 +77929,11 @@ If one or more masses exceed their box, load is taken off. Each kilogram removed
 
 When looking for a mistake, check the lines **in order**. A ZFM error is passed on to the TOM and then to the LM, which look right with respect to each other.
 
+### After a last-minute change
+**New under load = old − mass added + mass removed**. A passenger counts together with their hold baggage.
+
+**Example.** Under load 800 kg. 3 passengers of 84 kg are added, with a bag of 14 kg each: 3 × 98 = 294 kg. 506 kg remains.
+
 **Key points**
 
 - Allowed mass − OM = allowed load; allowed load − actual load = under load.
@@ -76327,6 +77962,11 @@ In both cases, a load ahead of the reference station gives a negative correction
 - Passengers, forward zone: −0.20 × 30 = −6.0; aft zone: +0.30 × 40 = +12.0.
 - Zero fuel index (ZFI): 44.0 − 6.0 + 8.0 − 6.0 + 12.0 = 52.0.
 
+### Correcting the DOI and converting to % MAC
+A larger crew or a less heavily stocked galley changes the DOM **and** the DOI. **Removing a load at the front increases the index.** Example: 50 kg less in a forward galley at −1.20 per 100 kg: +0.60.
+
+To go from index to % MAC, the sheet gives its formula. Example, on another type: % MAC = 30 + 25,000 × (index − 50) ÷ mass. Index 44 at 60,000 kg: 30 − 2.5 = 27.5 %. Mass and index are taken at the **same moment** of the flight.
+
 ### The zero fuel check
 Plot the point at the height of the **ZFM** and compare it with the **zero fuel limits**. They form a separate outline, which stops at the MZFM. It is generally narrower than the take-off one, which leaves the CG room to move as the fuel is used. A point accepted for take-off is therefore not necessarily accepted without fuel.
 
@@ -76352,6 +77992,8 @@ It is read in the **fuel index correction table**, entered with the **take-off f
 ### The take-off check
 Plot the TOI point at the height of the **TOM** and check that it lies within the take-off limits **at that mass**.
 
+Point outside the limits? Freight is moved: the effect of the first hold is removed, that of the second is added. Example: forward hold −0.90 per 100 kg, aft hold +1.10. Moving 100 kg aft gives +2.00; if 5.0 is missing, 250 kg is needed.
+
 ### Reading the percentage of the chord
 The envelope is crossed by % MAC lines in a fan. The point (TOI, TOM) gives the take-off CG; between two lines, estimate along the horizontal. Taking the index at the wrong mass gives a wrong percentage.
 
@@ -76363,6 +78005,8 @@ The stabiliser is set in **nose-up units**, according to the **take-off** CG and
 - CG further aft: fewer units.
 
 **Example.** The table gives 5.0 units at 20 % and 3.0 units at 28 %. At 24 %, set 4.0 units. On some aeroplanes, the scale is graduated directly in % MAC.
+
+A fuller table also depends on the **take-off mass**: choose the flaps, then the CG line, then interpolate between two masses.
 
 **Key points**
 
@@ -76421,6 +78065,8 @@ Software calculates correctly with wrong data. A ZFM entered instead of the TOM 
 - two **independent** entries and calculations, then a comparison; reading a single entry together lets the shared error through;
 - a plausibility check against the flight plan and the usual flights;
 - a comparison of the flight number, registration and edition.
+
+In the flight management system (FMS), the **zero fuel** mass and CG of the final edition are entered. The common error is to enter the take-off values.
 
 **Key points**
 
@@ -76664,6 +78310,314 @@ INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, diffic
 ('69c54b95-0000-4000-8000-000069c54b95', '13833841-0000-4000-8000-000013833841', 'ATPL', 'mass_and_balance', 'mass_and_balance', 'ACARS, EFB et LPC : le devis à l’écran', 2, 2, 'Un équipage utilise des tablettes (EFB) pour calculer le centrage et le réglage du compensateur. Quelle méthode détecte le mieux une erreur de saisie ?', 'A crew uses tablets (EFB) to calculate the CG and the trim setting. Which method best detects a data entry error?', '["Chaque pilote saisit et calcule seul, puis les résultats sont comparés", "Chaque pilote contrôle que le résultat affiché est dans les limites", "Un pilote saisit les données, puis les transfère sur l’autre tablette", "Un pilote saisit et calcule, puis l’autre relit le résultat affiché"]', '["Each pilot enters and calculates alone, then the results are compared", "Each pilot checks that the displayed result is within the limits", "One pilot enters the data, then transfers them to the other tablet", "One pilot enters and calculates, then the other reads the displayed result"]', 'Chaque pilote saisit et calcule seul, puis les résultats sont comparés', 'Deux saisies séparées ont peu de chances de contenir la même faute : un écart entre les résultats la révèle. Relire le résultat ou transférer les données reproduit l’erreur de départ. Un résultat dans les limites peut être faux : une masse sans carburant saisie à la place de la masse au décollage donne souvent un centrage plausible.
 
 ![Feuille de centrage simplifiée : une ligne descend en escalier jusqu’au domaine](/illustrations/pro-031-108.svg)', 'Two separate entries are unlikely to contain the same mistake: a difference between the results reveals it. Reading the result or transferring the data reproduces the initial error. A result within limits can be wrong: a zero fuel mass entered instead of the take-off mass often gives a plausible CG.
+
+![Simplified trim sheet: a line steps down to the envelope](/illustrations/en/pro-031-108.svg)', '["ATPL", "exam-mcq", "exam-subject:031", "exam-topic:05"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('69c3ee79-0000-4000-8000-000069c3ee79', '13833841-0000-4000-8000-000013833841', 'ATPL', 'mass_and_balance', 'mass_and_balance', 'La feuille de centrage et le point sans carburant', 2, 2, 'La cabine d’un avion de ligne n’est pas équipée comme dans la version standard. D’après cet extrait de la feuille de centrage, quel est l’indice de base en opérations (DOI) à retenir pour ce vol ?
+
+| Poste | Masse standard (kg) | Masse du jour (kg) | Indice pour +100 kg | Indice pour −100 kg |
+|---|---|---|---|---|
+| Équipage de conduite | 170 | 170 | −1,32 | +1,32 |
+| Équipage de cabine, avant | 150 | 150 | −1,17 | +1,17 |
+| Équipage de cabine, arrière | 150 | 225 | +1,28 | −1,28 |
+| Office G1, avant | 320 | 180 | −1,21 | +1,21 |
+| Office G4, arrière | 540 | 800 | +1,34 | −1,34 |
+| Eau potable, arrière | 200 | 200 | +1,41 | −1,41 |
+
+Masse de base en opérations (DOM) standard : 42 380 kg, centrage 27,0 % MAC. Indice = 60 + (% MAC − 25) × masse ÷ 20 000.', 'The cabin of an airliner is not fitted out as in the standard version. From this extract of the trim sheet, which dry operating index (DOI) applies to this flight?
+
+| Item | Standard mass (kg) | Today’s mass (kg) | Index for +100 kg | Index for −100 kg |
+|---|---|---|---|---|
+| Flight crew | 170 | 170 | −1.32 | +1.32 |
+| Cabin crew, forward | 150 | 150 | −1.17 | +1.17 |
+| Cabin crew, aft | 150 | 225 | +1.28 | −1.28 |
+| Galley G1, forward | 320 | 180 | −1.21 | +1.21 |
+| Galley G4, aft | 540 | 800 | +1.34 | −1.34 |
+| Potable water, aft | 200 | 200 | +1.41 | −1.41 |
+
+Standard dry operating mass (DOM): 42,380 kg, CG 27.0 % MAC. Index = 60 + (% MAC − 25) × mass ÷ 20,000.', '["70,4", "66,1", "67,0", "58,1"]', '["70.4", "66.1", "67.0", "58.1"]', '70,4', 'Indice standard : 60 + 2,0 × 42 380 ÷ 20 000 = 64,2. Écarts du jour : équipage arrière +75 kg, soit +0,96 ; office avant −140 kg, soit +1,69, car retirer une charge à l’avant augmente l’indice ; office arrière +260 kg, soit +3,48. Total +6,1 : DOI = 70,4. Compter l’office avant en négatif donne 67,0. Partir de la constante 60 au lieu de l’indice standard donne 66,1. Inverser tous les signes donne 58,1.
+
+![Feuille de centrage simplifiée : une ligne descend en escalier jusqu’au domaine](/illustrations/pro-031-108.svg)', 'Standard index: 60 + 2.0 × 42,380 ÷ 20,000 = 64.2. Differences of the day: aft crew +75 kg, that is +0.96; forward galley −140 kg, that is +1.69, because removing a load at the front increases the index; aft galley +260 kg, that is +3.48. Total +6.1: DOI = 70.4. Counting the forward galley as negative gives 67.0. Starting from the constant 60 instead of the standard index gives 66.1. Reversing every sign gives 58.1.
+
+![Simplified trim sheet: a line steps down to the envelope](/illustrations/en/pro-031-108.svg)', '["ATPL", "exam-mcq", "exam-subject:031", "exam-topic:05"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('69c3ee7a-0000-4000-8000-000069c3ee7a', '13833841-0000-4000-8000-000013833841', 'ATPL', 'mass_and_balance', 'mass_and_balance', 'La feuille de centrage et le point sans carburant', 3, 3, 'D’après cet extrait de la feuille de centrage d’un avion de ligne, quel est le centrage sans carburant ?
+
+| Zone | Maximum | Chargé | Indice unitaire | Unité |
+|---|---|---|---|---|
+| Cabine 0A | 54 passagers | 48 passagers | −0,82 | par passager |
+| Cabine 0B | 54 passagers | 51 passagers | −0,11 | par passager |
+| Cabine 0C | 54 passagers | 43 passagers | +0,65 | par passager |
+| Soute 1 | 2 400 kg | 1 150 kg | −1,09 | par 100 kg |
+| Soute 3 | 2 600 kg | 1 400 kg | +0,59 | par 100 kg |
+| Soute 4 | 2 100 kg | 950 kg | +1,05 | par 100 kg |
+| Soute 5 (vrac) | 900 kg | 200 kg | +1,45 | par 100 kg |
+
+| Carburant au décollage (kg) | Correction d’indice |
+|---|---|
+| 4 000 | −1,2 |
+| 6 000 | −1,5 |
+| 8 000 | −1,1 |
+| 10 000 | +0,4 |
+| 12 000 | +2,3 |
+| 14 000 | −0,9 |
+| 16 000 | −5,1 |
+| 18 000 | −9,3 |
+
+DOM 42 600 kg ; indice de base (DOI) 62,5. Passager : 84 kg, bagage à main compris. Au parking 16 800 kg de carburant ; roulage 200 kg ; étape 9 800 kg. Interpolation admise. % MAC = 25 + 20 000 × (indice − 60) ÷ masse.', 'From this extract of the trim sheet of an airliner, what is the zero fuel centre of gravity?
+
+| Zone | Maximum | Loaded | Unit index | Unit |
+|---|---|---|---|---|
+| Cabin 0A | 54 passengers | 48 passengers | −0.82 | per passenger |
+| Cabin 0B | 54 passengers | 51 passengers | −0.11 | per passenger |
+| Cabin 0C | 54 passengers | 43 passengers | +0.65 | per passenger |
+| Hold 1 | 2,400 kg | 1,150 kg | −1.09 | per 100 kg |
+| Hold 3 | 2,600 kg | 1,400 kg | +0.59 | per 100 kg |
+| Hold 4 | 2,100 kg | 950 kg | +1.05 | per 100 kg |
+| Hold 5 (bulk) | 900 kg | 200 kg | +1.45 | per 100 kg |
+
+| Take-off fuel (kg) | Index correction |
+|---|---|
+| 4,000 | −1.2 |
+| 6,000 | −1.5 |
+| 8,000 | −1.1 |
+| 10,000 | +0.4 |
+| 12,000 | +2.3 |
+| 14,000 | −0.9 |
+| 16,000 | −5.1 |
+| 18,000 | −9.3 |
+
+DOM 42,600 kg; dry operating index (DOI) 62.5. Passenger: 84 kg, hand baggage included. Fuel on the stand 16,800 kg; taxi 200 kg; trip 9,800 kg. Interpolation permitted. % MAC = 25 + 20,000 × (index − 60) ÷ mass.', '["21,7 % MAC", "23,0 % MAC", "27,0 % MAC", "23,4 % MAC"]', '["21.7 % MAC", "23.0 % MAC", "27.0 % MAC", "23.4 % MAC"]', '23,0 % MAC', 'Passagers : 48 × (−0,82) + 51 × (−0,11) + 43 × 0,65 = −17,0. Soutes : −12,5 + 8,3 + 10,0 + 2,9 = +8,6. Indice sans carburant : 62,5 − 17,0 + 8,6 = 54,1. Masse sans carburant : 42 600 + 142 × 84 + 3 700 = 58 228 kg. Centrage : 25 − 20 000 × 5,9 ÷ 58 228 = 23,0 %. Diviser par la masse au décollage, 74 828 kg, donne 23,4 %. Ajouter aussi la correction du carburant donne 21,7 %, le centrage au décollage. Inverser le signe de l’écart à 60 donne 27,0 %.
+
+![Feuille de centrage simplifiée : une ligne descend en escalier jusqu’au domaine](/illustrations/pro-031-108.svg)', 'Passengers: 48 × (−0.82) + 51 × (−0.11) + 43 × 0.65 = −17.0. Holds: −12.5 + 8.3 + 10.0 + 2.9 = +8.6. Zero fuel index: 62.5 − 17.0 + 8.6 = 54.1. Zero fuel mass: 42,600 + 142 × 84 + 3,700 = 58,228 kg. CG: 25 − 20,000 × 5.9 ÷ 58,228 = 23.0 %. Dividing by the take-off mass, 74,828 kg, gives 23.4 %. Adding the fuel correction as well gives 21.7 %, the take-off CG. Reversing the sign of the difference from 60 gives 27.0 %.
+
+![Simplified trim sheet: a line steps down to the envelope](/illustrations/en/pro-031-108.svg)', '["ATPL", "exam-mcq", "exam-subject:031", "exam-topic:05"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('69c462da-0000-4000-8000-000069c462da', '13833841-0000-4000-8000-000013833841', 'ATPL', 'mass_and_balance', 'mass_and_balance', 'Du carburant au compensateur', 3, 3, 'D’après cet extrait de la feuille de centrage d’un avion de ligne, quel est le centrage au décollage ?
+
+| Zone | Maximum | Chargé | Indice unitaire | Unité |
+|---|---|---|---|---|
+| Cabine 0A | 54 passagers | 48 passagers | −0,82 | par passager |
+| Cabine 0B | 54 passagers | 51 passagers | −0,11 | par passager |
+| Cabine 0C | 54 passagers | 43 passagers | +0,65 | par passager |
+| Soute 1 | 2 400 kg | 1 150 kg | −1,09 | par 100 kg |
+| Soute 3 | 2 600 kg | 1 400 kg | +0,59 | par 100 kg |
+| Soute 4 | 2 100 kg | 950 kg | +1,05 | par 100 kg |
+| Soute 5 (vrac) | 900 kg | 200 kg | +1,45 | par 100 kg |
+
+| Carburant au décollage (kg) | Correction d’indice |
+|---|---|
+| 4 000 | −1,2 |
+| 6 000 | −1,5 |
+| 8 000 | −1,1 |
+| 10 000 | +0,4 |
+| 12 000 | +2,3 |
+| 14 000 | −0,9 |
+| 16 000 | −5,1 |
+| 18 000 | −9,3 |
+
+DOM 42 600 kg ; indice de base (DOI) 62,5. Passager : 84 kg, bagage à main compris. Au parking 16 800 kg de carburant ; roulage 200 kg ; étape 9 800 kg. Interpolation admise. % MAC = 25 + 20 000 × (indice − 60) ÷ masse.', 'From this extract of the trim sheet of an airliner, what is the take-off centre of gravity?
+
+| Zone | Maximum | Loaded | Unit index | Unit |
+|---|---|---|---|---|
+| Cabin 0A | 54 passengers | 48 passengers | −0.82 | per passenger |
+| Cabin 0B | 54 passengers | 51 passengers | −0.11 | per passenger |
+| Cabin 0C | 54 passengers | 43 passengers | +0.65 | per passenger |
+| Hold 1 | 2,400 kg | 1,150 kg | −1.09 | per 100 kg |
+| Hold 3 | 2,600 kg | 1,400 kg | +0.59 | per 100 kg |
+| Hold 4 | 2,100 kg | 950 kg | +1.05 | per 100 kg |
+| Hold 5 (bulk) | 900 kg | 200 kg | +1.45 | per 100 kg |
+
+| Take-off fuel (kg) | Index correction |
+|---|---|
+| 4,000 | −1.2 |
+| 6,000 | −1.5 |
+| 8,000 | −1.1 |
+| 10,000 | +0.4 |
+| 12,000 | +2.3 |
+| 14,000 | −0.9 |
+| 16,000 | −5.1 |
+| 18,000 | −9.3 |
+
+DOM 42,600 kg; dry operating index (DOI) 62.5. Passenger: 84 kg, hand baggage included. Fuel on the stand 16,800 kg; taxi 200 kg; trip 9,800 kg. Interpolation permitted. % MAC = 25 + 20,000 × (index − 60) ÷ mass.', '["23,4 % MAC", "20,8 % MAC", "25,1 % MAC", "21,7 % MAC"]', '["23.4 % MAC", "20.8 % MAC", "25.1 % MAC", "21.7 % MAC"]', '21,7 % MAC', 'Indice sans carburant : 62,5 − 17,0 (passagers) + 8,6 (soutes) = 54,1, pour 58 228 kg. Carburant au décollage : 16 800 − 200 = 16 600 kg. Correction : −5,1 − 0,3 × 4,2 = −6,4. Indice au décollage : 47,7 ; masse au décollage : 74 828 kg. Centrage : 25 − 20 000 × 12,3 ÷ 74 828 = 21,7 %. Garder la masse sans carburant au dénominateur donne 20,8 %. Oublier la correction, ou entrer avec le carburant d’étape, donne environ 23,4 %. Ajouter la correction au lieu de la retrancher donne 25,1 %.
+
+![Feuille de centrage simplifiée : une ligne descend en escalier jusqu’au domaine](/illustrations/pro-031-108.svg)', 'Zero fuel index: 62.5 − 17.0 (passengers) + 8.6 (holds) = 54.1, for 58,228 kg. Take-off fuel: 16,800 − 200 = 16,600 kg. Correction: −5.1 − 0.3 × 4.2 = −6.4. Take-off index: 47.7; take-off mass: 74,828 kg. CG: 25 − 20,000 × 12.3 ÷ 74,828 = 21.7 %. Keeping the zero fuel mass in the denominator gives 20.8 %. Forgetting the correction, or entering with the trip fuel, gives about 23.4 %. Adding the correction instead of subtracting it gives 25.1 %.
+
+![Simplified trim sheet: a line steps down to the envelope](/illustrations/en/pro-031-108.svg)', '["ATPL", "exam-mcq", "exam-subject:031", "exam-topic:05"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('69c462db-0000-4000-8000-000069c462db', '13833841-0000-4000-8000-000013833841', 'ATPL', 'mass_and_balance', 'mass_and_balance', 'Du carburant au compensateur', 3, 3, 'Le domaine de centrage au décollage d’un avion de ligne est présenté en annexe. Le fret peut passer de la soute 1 à la soute 4, à masse totale constante. Quelle masse faut-il déplacer au minimum, environ, pour que le décollage soit permis ?
+
+| Soute | Maximum (kg) | Chargé (kg) | Indice par +100 kg |
+|---|---|---|---|
+| Soute 1 | 2 400 | 2 100 | −1,09 |
+| Soute 3 | 2 600 | 900 | +0,59 |
+| Soute 4 | 2 100 | 600 | +1,05 |
+| Soute 5 (vrac) | 900 | 150 | +1,45 |
+
+| Carburant au décollage (kg) | Correction d’indice |
+|---|---|
+| 4 000 | −1,2 |
+| 6 000 | −1,5 |
+| 8 000 | −1,1 |
+| 10 000 | +0,4 |
+| 12 000 | +2,3 |
+| 14 000 | −0,9 |
+| 16 000 | −5,1 |
+| 18 000 | −9,3 |
+
+Masse sans carburant 56 400 kg, indice sans carburant 26,8. Carburant au décollage 15 600 kg ; étape 10 400 kg. Interpolation admise.
+
+![Annexe : domaine de centrage au décollage en indice, avec les lignes en % MAC](/illustrations/quiz-pro-031-108-f4.svg)', 'The take-off CG envelope of an airliner is shown in the appendix. Freight can be moved from hold 1 to hold 4, at constant total mass. What is the approximate minimum mass to move for the take-off to be permitted?
+
+| Hold | Maximum (kg) | Loaded (kg) | Index per +100 kg |
+|---|---|---|---|
+| Hold 1 | 2,400 | 2,100 | −1.09 |
+| Hold 3 | 2,600 | 900 | +0.59 |
+| Hold 4 | 2,100 | 600 | +1.05 |
+| Hold 5 (bulk) | 900 | 150 | +1.45 |
+
+| Take-off fuel (kg) | Index correction |
+|---|---|
+| 4,000 | −1.2 |
+| 6,000 | −1.5 |
+| 8,000 | −1.1 |
+| 10,000 | +0.4 |
+| 12,000 | +2.3 |
+| 14,000 | −0.9 |
+| 16,000 | −5.1 |
+| 18,000 | −9.3 |
+
+Zero fuel mass 56,400 kg, zero fuel index 26.8. Take-off fuel 15,600 kg; trip fuel 10,400 kg. Interpolation permitted.
+
+![Appendix: take-off CG envelope in index units, with the % MAC lines](/illustrations/en/quiz-pro-031-108-f4.svg)', '["690 kg", "540 kg", "350 kg", "150 kg"]', '["690 kg", "540 kg", "350 kg", "150 kg"]', '350 kg', 'Carburant 15 600 kg : correction −0,9 − 0,8 × 4,2 = −4,3. Indice au décollage : 26,8 − 4,3 = 22,5, à 56,4 + 15,6 = 72 t. À cette masse, la limite avant de l’annexe est à 30 : il manque 7,5. Déplacer 100 kg retire −1,09 à l’avant et ajoute +1,05 à l’arrière, soit +2,14 : 7,5 ÷ 2,14 × 100 = 350 kg. Compter seulement le retrait de la soute 1 donne 690 kg. Viser la limite à 78 t, soit 34, donne 540 kg. Oublier la correction du carburant laisse l’indice à 26,8 et donne 150 kg.
+
+![Feuille de centrage simplifiée : une ligne descend en escalier jusqu’au domaine](/illustrations/pro-031-108.svg)', 'Fuel 15,600 kg: correction −0.9 − 0.8 × 4.2 = −4.3. Take-off index: 26.8 − 4.3 = 22.5, at 56.4 + 15.6 = 72 t. At this mass, the forward limit in the appendix is at 30: 7.5 is missing. Moving 100 kg removes −1.09 at the front and adds +1.05 at the rear, that is +2.14: 7.5 ÷ 2.14 × 100 = 350 kg. Counting only the removal from hold 1 gives 690 kg. Aiming for the limit at 78 t, that is 34, gives 540 kg. Forgetting the fuel correction leaves the index at 26.8 and gives 150 kg.
+
+![Simplified trim sheet: a line steps down to the envelope](/illustrations/en/pro-031-108.svg)', '["ATPL", "exam-mcq", "exam-subject:031", "exam-topic:05"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('69c462dc-0000-4000-8000-000069c462dc', '13833841-0000-4000-8000-000013833841', 'ATPL', 'mass_and_balance', 'mass_and_balance', 'Du carburant au compensateur', 3, 3, 'Le diagramme de centrage d’un avion de ligne est présenté en annexe. Avec cette table, quel réglage du stabilisateur faut-il afficher pour le décollage ?
+
+| Centrage (% MAC) | Volets 5, 60 t | Volets 5, 70 t | Volets 5, 80 t | Volets 15, 60 t | Volets 15, 70 t | Volets 15, 80 t |
+|---|---|---|---|---|---|---|
+| 14 % | 6,2 | 6,7 | 7,2 | 5,0 | 5,5 | 6,0 |
+| 18 % | 5,4 | 5,9 | 6,4 | 4,2 | 4,7 | 5,2 |
+| 22 % | 4,6 | 5,1 | 5,6 | 3,4 | 3,9 | 4,4 |
+| 26 % | 3,8 | 4,3 | 4,8 | 2,6 | 3,1 | 3,6 |
+| 30 % | 3,0 | 3,5 | 4,0 | 1,8 | 2,3 | 2,8 |
+| 34 % | 2,2 | 2,7 | 3,2 | 1,0 | 1,5 | 2,0 |
+
+Réglage du stabilisateur en unités à cabrer, interpolation admise. Masse sans carburant 60,0 t, indice sans carburant 57,0. Masse au décollage 72,0 t, indice au décollage 49,2. Décollage volets 5.
+
+![Annexe : domaine de centrage au décollage en indice, avec les lignes en % MAC](/illustrations/quiz-pro-031-108-f4.svg)', 'The CG diagram of an airliner is shown in the appendix. With this table, which stabiliser setting must be selected for take-off?
+
+| CG (% MAC) | Flaps 5, 60 t | Flaps 5, 70 t | Flaps 5, 80 t | Flaps 15, 60 t | Flaps 15, 70 t | Flaps 15, 80 t |
+|---|---|---|---|---|---|---|
+| 14 % | 6.2 | 6.7 | 7.2 | 5.0 | 5.5 | 6.0 |
+| 18 % | 5.4 | 5.9 | 6.4 | 4.2 | 4.7 | 5.2 |
+| 22 % | 4.6 | 5.1 | 5.6 | 3.4 | 3.9 | 4.4 |
+| 26 % | 3.8 | 4.3 | 4.8 | 2.6 | 3.1 | 3.6 |
+| 30 % | 3.0 | 3.5 | 4.0 | 1.8 | 2.3 | 2.8 |
+| 34 % | 2.2 | 2.7 | 3.2 | 1.0 | 1.5 | 2.0 |
+
+Stabiliser setting in units nose-up, interpolation permitted. Zero fuel mass 60.0 t, zero fuel index 57.0. Take-off mass 72.0 t, take-off index 49.2. Flaps 5 take-off.
+
+![Appendix: take-off CG envelope in index units, with the % MAC lines](/illustrations/en/quiz-pro-031-108-f4.svg)', '["4,8 unités", "3,6 unités", "5,2 unités", "4,0 unités"]', '["4.8 units", "3.6 units", "5.2 units", "4.0 units"]', '5,2 unités', 'Sur l’annexe, le point au décollage (indice 49,2 ; 72 t) est aux deux cinquièmes du chemin entre les lignes 20 % et 25 %, soit 22 %. Volets 5, ligne 22 % : 5,1 unités à 70 t et 5,6 à 80 t, donc 5,2 à 72 t. Les colonnes volets 15 donnent 4,0. Le point sans carburant (57,0 ; 60 t) est à 24 % : garder ce centrage donne 4,8 unités volets 5 et 3,6 volets 15, alors que le stabilisateur se règle sur le centrage au décollage.
+
+![Feuille de centrage simplifiée : une ligne descend en escalier jusqu’au domaine](/illustrations/pro-031-108.svg)', 'In the appendix, the take-off point (index 49.2; 72 t) lies two fifths of the way between the 20 % and 25 % lines, that is 22 %. Flaps 5, 22 % line: 5.1 units at 70 t and 5.6 at 80 t, hence 5.2 at 72 t. The flaps 15 columns give 4.0. The zero fuel point (57.0; 60 t) is at 24 %: keeping that CG gives 4.8 units with flaps 5 and 3.6 with flaps 15, although the stabiliser is set for the take-off CG.
+
+![Simplified trim sheet: a line steps down to the envelope](/illustrations/en/pro-031-108.svg)', '["ATPL", "exam-mcq", "exam-subject:031", "exam-topic:05"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('69c37a34-0000-4000-8000-000069c37a34', '13833841-0000-4000-8000-000013833841', 'ATPL', 'mass_and_balance', 'mass_and_balance', 'Compléter et contrôler la feuille', 2, 2, 'La feuille de chargement d’un avion de ligne est close, puis modifiée au dernier moment. Quelle est la sous-charge (under load) après cette modification ?
+
+| Ligne | Réelle (kg) | Maximum (kg) |
+|---|---|---|
+| Masse de base en opérations | 42 600 |   |
+| 146 passagers | 12 264 |   |
+| Bagages en soute | 1 890 |   |
+| Fret | 4 166 |   |
+| **Masse sans carburant** | 60 920 | 61 700 |
+| Carburant au décollage | 14 460 |   |
+| **Masse au décollage** | 75 380 | 76 000 |
+| Carburant d’étape | 10 650 |   |
+| **Masse à l’atterrissage** | 64 730 | 65 100 |
+
+| Changement de dernière minute (LMC) | Quantité | Masse unitaire (kg) |
+|---|---|---|
+| Passagers embarqués | 4 | 84 |
+| Leurs bagages en soute | 4 sacs | 13 |
+| Fret débarqué | 1 palette | 250 |
+
+Le changement reste sous le maximum fixé par l’exploitant. Le carburant ne change pas.', 'The load sheet of an airliner is closed, then changed at the last minute. What is the under load after this change?
+
+| Line | Actual (kg) | Maximum (kg) |
+|---|---|---|
+| Dry operating mass | 42,600 |   |
+| 146 passengers | 12,264 |   |
+| Hold baggage | 1,890 |   |
+| Freight | 4,166 |   |
+| **Zero fuel mass** | 60,920 | 61,700 |
+| Take-off fuel | 14,460 |   |
+| **Take-off mass** | 75,380 | 76,000 |
+| Trip fuel | 10,650 |   |
+| **Landing mass** | 64,730 | 65,100 |
+
+| Last-minute change (LMC) | Quantity | Unit mass (kg) |
+|---|---|---|
+| Passengers boarded | 4 | 84 |
+| Their hold baggage | 4 bags | 13 |
+| Freight offloaded | 1 pallet | 250 |
+
+The change stays below the maximum set by the operator. The fuel does not change.', '["508 kg", "232 kg", "642 kg", "284 kg"]', '["508 kg", "232 kg", "642 kg", "284 kg"]', '232 kg', 'Marges avant le changement : sans carburant 780 kg, décollage 620 kg, atterrissage 370 kg. La plus petite est la sous-charge : 370 kg. Le changement ajoute 4 × (84 + 13) = 388 kg et retire 250 kg, soit +138 kg. Il reste 370 − 138 = 232 kg. Oublier les bagages des quatre passagers donne 284 kg. Ajouter 138 kg à la marge donne 508 kg. Partir de la marge sans carburant donne 642 kg, alors que l’atterrissage est plus contraignant.
+
+![Feuille de centrage simplifiée : une ligne descend en escalier jusqu’au domaine](/illustrations/pro-031-108.svg)', 'Margins before the change: zero fuel 780 kg, take-off 620 kg, landing 370 kg. The smallest is the under load: 370 kg. The change adds 4 × (84 + 13) = 388 kg and removes 250 kg, that is +138 kg. 370 − 138 = 232 kg remains. Forgetting the baggage of the four passengers gives 284 kg. Adding 138 kg to the margin gives 508 kg. Starting from the zero fuel margin gives 642 kg, whereas landing is more restrictive.
+
+![Simplified trim sheet: a line steps down to the envelope](/illustrations/en/pro-031-108.svg)', '["ATPL", "exam-mcq", "exam-subject:031", "exam-topic:05"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('69c54bb1-0000-4000-8000-000069c54bb1', '13833841-0000-4000-8000-000013833841', 'ATPL', 'mass_and_balance', 'mass_and_balance', 'ACARS, EFB et LPC : le devis à l’écran', 2, 2, 'Un équipage a reçu par ACARS deux éditions de sa feuille de chargement, puis il a rempli les pages de son système de gestion de vol (FMS). Quelle saisie faut-il corriger avant le départ ?
+
+| Donnée | Édition 1, provisoire | Édition 2, finale | Saisie FMS |
+|---|---|---|---|
+| Masse sans carburant (kg) | 57 940 | 58 420 | 58,4 t |
+| Centrage sans carburant (% MAC) | 25,1 | 24,3 | 22,9 |
+| Carburant au parking (kg) | 15 300 | 15 300 | 15,3 t |
+| Carburant de roulage (kg) | 200 | 200 | 0,2 t |
+| Masse au décollage (kg) | 73 040 | 73 520 | 73,5 t |
+| Carburant d’étape (kg) | 11 200 | 11 200 | 11,2 t |
+| Masse à l’atterrissage (kg) | 61 840 | 62 320 | 62,3 t |
+| Centrage au décollage (% MAC) | 23,6 | 22,9 | – |
+| Stabilisateur (unités à cabrer) | 4,9 | 5,1 | 5,1 |
+
+Les masses du FMS sont arrondies à 0,1 t. Le FMS calcule lui-même les masses au décollage et à l’atterrissage.', 'A crew has received two editions of its load sheet by ACARS, then filled in the pages of its flight management system (FMS). Which entry must be corrected before departure?
+
+| Item | Edition 1, provisional | Edition 2, final | FMS entry |
+|---|---|---|---|
+| Zero fuel mass (kg) | 57,940 | 58,420 | 58.4 t |
+| Zero fuel CG (% MAC) | 25.1 | 24.3 | 22.9 |
+| Block fuel (kg) | 15,300 | 15,300 | 15.3 t |
+| Taxi fuel (kg) | 200 | 200 | 0.2 t |
+| Take-off mass (kg) | 73,040 | 73,520 | 73.5 t |
+| Trip fuel (kg) | 11,200 | 11,200 | 11.2 t |
+| Landing mass (kg) | 61,840 | 62,320 | 62.3 t |
+| Take-off CG (% MAC) | 23.6 | 22.9 | – |
+| Stabiliser (units nose-up) | 4.9 | 5.1 | 5.1 |
+
+FMS masses are rounded to 0.1 t. The FMS itself calculates the take-off and landing masses.', '["Le centrage sans carburant", "Le carburant au parking", "Le réglage du stabilisateur", "La masse sans carburant"]', '["The zero fuel CG", "The block fuel", "The stabiliser setting", "The zero fuel mass"]', 'Le centrage sans carburant', 'Seule l’édition finale compte : le centrage sans carburant y est de 24,3 %. L’équipage a saisi 22,9 %, qui est le centrage au décollage. La masse sans carburant, 58,4 t, est bien celle de l’édition finale, et non les 57,9 t de l’édition provisoire. Le carburant au parking, 15,3 t, comprend le roulage : il ne se compare pas au carburant au décollage, 15,1 t. Le stabilisateur, 5,1 unités, suit l’édition finale et non les 4,9 unités de la première.
+
+![Feuille de centrage simplifiée : une ligne descend en escalier jusqu’au domaine](/illustrations/pro-031-108.svg)', 'Only the final edition counts: its zero fuel CG is 24.3 %. The crew entered 22.9 %, which is the take-off CG. The zero fuel mass, 58.4 t, is indeed that of the final edition, not the 57.9 t of the provisional one. The block fuel, 15.3 t, includes taxi: it is not to be compared with the take-off fuel, 15.1 t. The stabiliser setting, 5.1 units, follows the final edition and not the 4.9 units of the first.
 
 ![Simplified trim sheet: a line steps down to the envelope](/illustrations/en/pro-031-108.svg)', '["ATPL", "exam-mcq", "exam-subject:031", "exam-topic:05"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
@@ -95407,6 +97361,12 @@ Le **journal de navigation** (flight log, ou plan de vol exploitation) porte, br
 
 Exemple : branche de 180 NM prévue à 360 kt, 30 min. GS réelle 300 kt : 36 min, soit 6 min de perte. Avec un débit de 1 500 kg/h, 150 kg de plus.
 
+Deux colonnes suivent les heures : **ETO** (estimated time over), l’heure prévue, et **ATO** (actual time over), l’heure relevée au passage. La suite se calcule depuis la dernière **ATO**, avec la GS révisée. Exemple : ATO 14:20, 150 NM restants, TAS 400 kt, vent réel de face de 50 kt : 150 × 60 / 350 = 26 min, donc ETO révisée 14:46.
+
+L’écart entre la TAS et la GS observée donne la composante réelle du vent ; l’écart entre la GS prévue et la GS observée dit seulement que la prévision était fausse.
+
+Pour vérifier un journal, refaites chaque ligne dans l’ordre : cap vrai, cap magnétique (déclinaison est à retrancher, ouest à ajouter), GS, puis temps avec la **GS**.
+
 Piège : une GS plus faible de 10 % n’allonge pas le temps de 10 %, mais de 11 % : recalculez le temps.
 
 **À retenir**
@@ -95628,6 +97588,12 @@ The **flight log** (or operational flight plan) shows, leg by leg, the planned t
 4. carry the difference to the arrival time and to the remaining fuel of all following legs.
 
 Example: a leg of 180 NM planned at 360 kt, 30 min. Actual GS 300 kt: 36 min, that is a loss of 6 min. With a fuel flow of 1,500 kg/h, 150 kg more.
+
+Two columns follow the times: **ETO** (estimated time over), the planned time, and **ATO** (actual time over), the time recorded on passing. What follows is calculated from the last **ATO**, with the revised GS. Example: ATO 14:20, 150 NM to go, TAS 400 kt, actual headwind of 50 kt: 150 × 60 / 350 = 26 min, so revised ETO 14:46.
+
+The difference between TAS and observed GS gives the actual wind component; the difference between planned GS and observed GS only says that the forecast was wrong.
+
+To check a log, redo each line in order: true heading, magnetic heading (subtract east variation, add west), GS, then time with the **GS**.
 
 Trap: a GS lower by 10 % does not lengthen the time by 10 %, but by 11 %: recalculate the time.
 
@@ -95874,6 +97840,94 @@ INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, diffic
 ('68ef8936-0000-4000-8000-000068ef8936', '18a1c21a-0000-4000-8000-000018a1c21a', 'ATPL', 'navigation', 'navigation', 'Calculer la TAS : depuis la CAS, depuis le Mach', 3, 3, 'En croisière au FL 330, la vitesse propre (TAS) est de 480 kt à Mach 0,80. Quel est environ l’écart de température avec l’atmosphère type ?', 'In cruise at FL 330, the true airspeed (TAS) is 480 kt at Mach 0.80. What is the approximate temperature deviation from the standard atmosphere?', '["ISA +20 °C", "ISA −15 °C", "ISA −20 °C", "ISA +15 °C"]', '["ISA +20 °C", "ISA −15 °C", "ISA −20 °C", "ISA +15 °C"]', 'ISA +15 °C', 'Vitesse du son : 480 / 0,80 = 600 kt. Température : (600 / 39)² = 237 K, soit −36 °C. L’ISA au FL 330 vaut 15 − 66 = −51 °C : l’air est 15 °C plus chaud. Soustraire dans l’autre sens change le signe. Comparer avec −56,5 °C, valeur de la tropopause, donne 20 °C d’écart.
 
 ![Chaîne de quatre vitesses, CAS, TAS, vitesse sol et vitesse verticale, avec la correction qui mène de l’une à l’autre.](/illustrations/pro-061-104.svg)', 'Speed of sound: 480 / 0.80 = 600 kt. Temperature: (600 / 39)² = 237 K, that is −36 °C. ISA at FL 330 is 15 − 66 = −51 °C: the air is 15 °C warmer. Subtracting the other way round changes the sign. Comparing with −56.5 °C, the tropopause value, gives a 20 °C deviation.
+
+![A chain of four speeds, CAS, TAS, ground speed and vertical speed, with the correction leading from each to the next.](/illustrations/en/pro-061-104.svg)', '["ATPL", "exam-mcq", "exam-subject:061", "exam-topic:01"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('68f0e654-0000-4000-8000-000068f0e654', '18a1c21a-0000-4000-8000-000018a1c21a', 'ATPL', 'navigation', 'navigation', 'Temps, vitesse à tenir et journal de navigation', 3, 3, 'Extrait d’un journal de navigation. Après CORVA, le vent réel est du 130°, vrai, pour 70 kt, et la TAS ne change pas. Quelle heure de passage révisée faut-il inscrire pour ELVOR ?
+
+| Tronçon | TAS (kt) | TRK (T) | W/V prévu | GS (kt) | DIST (NM) | TIME (min) | ETO | ATO |
+|---|---|---|---|---|---|---|---|---|
+| VARNE–TOC | 330 | 072° | 220/30 | 355 | 76 | 13 | 09:25 | 09:26 |
+| TOC–BELIN | 430 | 072° | 210/40 | 459 | 118 | 15 | 09:40 | 09:41 |
+| BELIN–CORVA | 430 | 072° | 210/40 | 459 | 133 | 17 | 09:57 | 10:01 |
+| CORVA–DOMEK | 430 | 104° | 200/45 | 432 | 172 | 24 | 10:21 |   |
+| DOMEK–ELVOR | 430 | 104° | 200/45 | 432 | 96 | 13 | 10:34 |   |
+| ELVOR–FARGO | 430 | 051° | 200/45 | 468 | 141 | 18 | 10:52 |   |
+
+Décollage à 09:12. TRK (T) : route vraie ; W/V : direction vraie et force du vent en kt ; ETO : heure de passage estimée ; ATO : heure de passage réelle.', 'Extract from a flight log. After CORVA, the actual wind is from 130° true at 70 kt, and TAS does not change. What revised time over ELVOR must be entered?
+
+| Leg | TAS (kt) | TRK (T) | Forecast W/V | GS (kt) | DIST (NM) | TIME (min) | ETO | ATO |
+|---|---|---|---|---|---|---|---|---|
+| VARNE–TOC | 330 | 072° | 220/30 | 355 | 76 | 13 | 09:25 | 09:26 |
+| TOC–BELIN | 430 | 072° | 210/40 | 459 | 118 | 15 | 09:40 | 09:41 |
+| BELIN–CORVA | 430 | 072° | 210/40 | 459 | 133 | 17 | 09:57 | 10:01 |
+| CORVA–DOMEK | 430 | 104° | 200/45 | 432 | 172 | 24 | 10:21 |   |
+| DOMEK–ELVOR | 430 | 104° | 200/45 | 432 | 96 | 13 | 10:34 |   |
+| ELVOR–FARGO | 430 | 051° | 200/45 | 468 | 141 | 18 | 10:52 |   |
+
+Take-off at 09:12. TRK (T): true track; W/V: true wind direction and speed in kt; ETO: estimated time over; ATO: actual time over.', '["10:38", "10:45", "10:34", "10:41"]', '["10:38", "10:45", "10:34", "10:41"]', '10:45', 'Angle au vent : 130 − 104 = 26°, soit 70 × cos 26° = 63 kt de face. Vitesse sol révisée : 430 − 63 = 367 kt environ. De CORVA à ELVOR : 172 + 96 = 268 NM, soit 44 min. On repart du dernier passage réel, 10:01 : ELVOR à 10:45. Repartir de l’heure prévue, 09:57, donne 10:41. Reporter seulement les 4 min de retard donne 10:38. Prendre le vent comme arrière donne 10:34.
+
+![Chaîne de quatre vitesses, CAS, TAS, vitesse sol et vitesse verticale, avec la correction qui mène de l’une à l’autre.](/illustrations/pro-061-104.svg)', 'Wind angle: 130 − 104 = 26°, that is 70 × cos 26° = 63 kt of headwind. Revised ground speed: 430 − 63 = 367 kt approximately. From CORVA to ELVOR: 172 + 96 = 268 NM, that is 44 min. The calculation starts from the last actual passage, 10:01: ELVOR at 10:45. Starting from the planned time, 09:57, gives 10:41. Carrying forward only the 4 min of delay gives 10:38. Taking the wind as a tailwind gives 10:34.
+
+![A chain of four speeds, CAS, TAS, ground speed and vertical speed, with the correction leading from each to the next.](/illustrations/en/pro-061-104.svg)', '["ATPL", "exam-mcq", "exam-subject:061", "exam-topic:01"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('68f0e655-0000-4000-8000-000068f0e655', '18a1c21a-0000-4000-8000-000018a1c21a', 'ATPL', 'navigation', 'navigation', 'Temps, vitesse à tenir et journal de navigation', 2, 2, 'Extrait d’un journal de navigation. D’après les heures relevées, quelle composante de vent moyenne l’avion a-t-il réellement rencontrée entre BELIN et CORVA ?
+
+| Tronçon | TAS (kt) | TRK (T) | W/V prévu | GS (kt) | DIST (NM) | TIME (min) | ETO | ATO |
+|---|---|---|---|---|---|---|---|---|
+| VARNE–TOC | 330 | 072° | 220/30 | 355 | 76 | 13 | 09:25 | 09:26 |
+| TOC–BELIN | 430 | 072° | 210/40 | 459 | 118 | 15 | 09:40 | 09:41 |
+| BELIN–CORVA | 430 | 072° | 210/40 | 459 | 133 | 17 | 09:57 | 10:01 |
+| CORVA–DOMEK | 430 | 104° | 200/45 | 432 | 172 | 24 | 10:21 |   |
+| DOMEK–ELVOR | 430 | 104° | 200/45 | 432 | 96 | 13 | 10:34 |   |
+| ELVOR–FARGO | 430 | 051° | 200/45 | 468 | 141 | 18 | 10:52 |   |
+
+Décollage à 09:12. TRK (T) : route vraie ; W/V : direction vraie et force du vent en kt ; ETO : heure de passage estimée ; ATO : heure de passage réelle.', 'Extract from a flight log. From the recorded times, what average wind component did the aeroplane actually meet between BELIN and CORVA?
+
+| Leg | TAS (kt) | TRK (T) | Forecast W/V | GS (kt) | DIST (NM) | TIME (min) | ETO | ATO |
+|---|---|---|---|---|---|---|---|---|
+| VARNE–TOC | 330 | 072° | 220/30 | 355 | 76 | 13 | 09:25 | 09:26 |
+| TOC–BELIN | 430 | 072° | 210/40 | 459 | 118 | 15 | 09:40 | 09:41 |
+| BELIN–CORVA | 430 | 072° | 210/40 | 459 | 133 | 17 | 09:57 | 10:01 |
+| CORVA–DOMEK | 430 | 104° | 200/45 | 432 | 172 | 24 | 10:21 |   |
+| DOMEK–ELVOR | 430 | 104° | 200/45 | 432 | 96 | 13 | 10:34 |   |
+| ELVOR–FARGO | 430 | 051° | 200/45 | 468 | 141 | 18 | 10:52 |   |
+
+Take-off at 09:12. TRK (T): true track; W/V: true wind direction and speed in kt; ETO: estimated time over; ATO: actual time over.', '["31 kt de face", "39 kt arrière", "50 kt de face", "60 kt de face"]', '["31 kt headwind", "39 kt tailwind", "50 kt headwind", "60 kt headwind"]', '31 kt de face', 'Passages réels : BELIN 09:41, CORVA 10:01, soit 20 min pour 133 NM. Vitesse sol : 133 × 60 ÷ 20 = 399 kt. La TAS est de 430 kt : l’écart est de 31 kt, de face. Comparer à la vitesse sol prévue, 459 kt, donne 60 kt : c’est l’écart avec la prévision, pas le vent. Partir de l’heure prévue à BELIN, 09:40, donne 380 kt et 50 kt de face. Utiliser les 17 min prévues donne 469 kt et 39 kt arrière.
+
+![Chaîne de quatre vitesses, CAS, TAS, vitesse sol et vitesse verticale, avec la correction qui mène de l’une à l’autre.](/illustrations/pro-061-104.svg)', 'Actual passages: BELIN 09:41, CORVA 10:01, that is 20 min for 133 NM. Ground speed: 133 × 60 ÷ 20 = 399 kt. TAS is 430 kt: the difference is 31 kt, a headwind. Comparing with the planned ground speed, 459 kt, gives 60 kt: that is the difference from the forecast, not the wind. Starting from the planned time at BELIN, 09:40, gives 380 kt and 50 kt of headwind. Using the planned 17 min gives 469 kt and 39 kt of tailwind.
+
+![A chain of four speeds, CAS, TAS, ground speed and vertical speed, with the correction leading from each to the next.](/illustrations/en/pro-061-104.svg)', '["ATPL", "exam-mcq", "exam-subject:061", "exam-topic:01"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('68f0e656-0000-4000-8000-000068f0e656', '18a1c21a-0000-4000-8000-000018a1c21a', 'ATPL', 'navigation', 'navigation', 'Temps, vitesse à tenir et journal de navigation', 3, 3, 'Le journal de navigation d’un biturbopropulseur contient une seule erreur. La TAS prévue est de 240 kt et le triangle des vitesses a été résolu au calculateur. Quelle correction faut-il faire ?
+
+| Tronçon | TRK (T) | W/V | HDG (T) | VAR | HDG (M) | GS (kt) | DIST (NM) | TIME (min) |
+|---|---|---|---|---|---|---|---|---|
+| PALEN–QUIRO | 042° | 250/40 | 038° | 4° E | 034° | 275 | 84 | 18 |
+| QUIRO–RIVAL | 118° | 203/60 | 132° | 4° E | 128° | 227 | 102 | 27 |
+| RIVAL–SOMBA | 176° | 230/45 | 185° | 3° E | 182° | 211 | 71 | 20 |
+| SOMBA–TAVEL | 265° | 240/45 | 260° | 3° E | 257° | 198 | 93 | 23 |
+| TAVEL–ULMEN | 331° | 255/50 | 319° | 2° E | 317° | 223 | 66 | 18 |
+
+TRK (T) : route vraie ; HDG (T) et HDG (M) : cap vrai et cap magnétique ; VAR : déclinaison ; W/V : vent vrai, en kt.', 'The flight log of a twin turboprop contains a single error. The planned TAS is 240 kt and the triangle of velocities was solved with the flight computer. Which correction is needed?
+
+| Leg | TRK (T) | W/V | HDG (T) | VAR | HDG (M) | GS (kt) | DIST (NM) | TIME (min) |
+|---|---|---|---|---|---|---|---|---|
+| PALEN–QUIRO | 042° | 250/40 | 038° | 4° E | 034° | 275 | 84 | 18 |
+| QUIRO–RIVAL | 118° | 203/60 | 132° | 4° E | 128° | 227 | 102 | 27 |
+| RIVAL–SOMBA | 176° | 230/45 | 185° | 3° E | 182° | 211 | 71 | 20 |
+| SOMBA–TAVEL | 265° | 240/45 | 260° | 3° E | 257° | 198 | 93 | 23 |
+| TAVEL–ULMEN | 331° | 255/50 | 319° | 2° E | 317° | 223 | 66 | 18 |
+
+TRK (T): true track; HDG (T) and HDG (M): true and magnetic heading; VAR: variation; W/V: true wind, in kt.', '["RIVAL–SOMBA, TIME : 18 min", "PALEN–QUIRO, HDG (M) : 042°", "SOMBA–TAVEL, TIME : 28 min", "QUIRO–RIVAL, GS : 235 kt"]', '["RIVAL–SOMBA, TIME: 18 min", "PALEN–QUIRO, HDG (M): 042°", "SOMBA–TAVEL, TIME: 28 min", "QUIRO–RIVAL, GS: 235 kt"]', 'SOMBA–TAVEL, TIME : 28 min', 'De SOMBA à TAVEL, 93 NM à 198 kt de vitesse sol demandent 93 × 60 ÷ 198 = 28 min. Les 23 min inscrites viennent de la TAS, 240 kt. De RIVAL à SOMBA, 71 NM à 211 kt font bien 20 min ; 18 min serait la même faute. De PALEN à QUIRO, la déclinaison est est, donc 038 − 4 = 034° : l’ajouter donnerait 042°. De QUIRO à RIVAL, 235 kt oublie que la correction de dérive de 14° réduit aussi la vitesse sol, ici 227 kt.
+
+![Chaîne de quatre vitesses, CAS, TAS, vitesse sol et vitesse verticale, avec la correction qui mène de l’une à l’autre.](/illustrations/pro-061-104.svg)', 'From SOMBA to TAVEL, 93 NM at a ground speed of 198 kt take 93 × 60 ÷ 198 = 28 min. The 23 min entered come from TAS, 240 kt. From RIVAL to SOMBA, 71 NM at 211 kt do take 20 min; 18 min would be the same mistake. From PALEN to QUIRO, variation is east, so 038 − 4 = 034°: adding it would give 042°. From QUIRO to RIVAL, 235 kt forgets that the wind correction angle of 14° also reduces ground speed, here 227 kt.
 
 ![A chain of four speeds, CAS, TAS, ground speed and vertical speed, with the correction leading from each to the next.](/illustrations/en/pro-061-104.svg)', '["ATPL", "exam-mcq", "exam-subject:061", "exam-topic:01"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
@@ -129791,6 +131845,14 @@ La MRC d’un réacteur est plus proche que la LRC de la vitesse de traînée mi
 
 Les deux vitesses diminuent à mesure que l’avion s’allège.
 
+### Comparer les deux vitesses dans un tableau
+Lisez les titres : le débit est souvent donné **par moteur**, la distance spécifique pour l’**avion entier**. Pour une étape comptée au sol :
+- temps = distance sol ÷ vitesse sol ;
+- distance air = distance sol × TAS ÷ vitesse sol ;
+- carburant = distance air ÷ SR.
+
+**Exemple.** 1 000 NM au sol, TAS 440 kt, vent de face 40 kt, SR 200 NM/t. Temps : 2 h 30. Distance air : 1 100 NM. Carburant : 5,5 t. Avec un vent de face, voler un peu plus vite réduit la distance air : l’avantage de la MRC en carburant diminue.
+
 **À retenir**
 
 - LRC : plus rapide que la MRC, 99 % de la SR maximale.
@@ -129823,6 +131885,15 @@ L’idéal serait une montée continue très lente (cruise climb). Le contrôle 
 - **Vent** plus favorable au niveau actuel.
 - **Turbulence** prévue plus haut, ou marge au tremblement insuffisante.
 - **Contrôle aérien** : niveau occupé ou non accordé.
+
+### Choisir le niveau avec un tableau de croisière
+En air calme, le meilleur niveau est celui qui a la plus grande SR à la masse du moment. Avec du vent, on compare la **distance spécifique au sol** :
+
+SR au sol = SR × vitesse sol ÷ TAS
+
+**Exemple.** Niveau haut : SR 190, TAS 450, vent de face 90 kt, soit 152 NM/t. Niveau bas : SR 180, TAS 440, vent de face 22 kt, soit 171 NM/t. Le niveau bas gagne.
+
+La montée devient rentable à la masse où les deux SR sont **égales**. Entre deux lignes, on interpole sur l’écart. **Exemple.** À 54 t, le niveau bas gagne de 3 NM/t ; à 50 t, il perd de 1 NM/t : égalité à 51 t. Le temps d’attente est le carburant à brûler, divisé par le débit **total**.
 
 **À retenir**
 
@@ -129981,6 +132052,14 @@ The MRC of a jet is closer than LRC to the minimum-drag speed. The drag curve is
 
 Both speeds decrease as the aeroplane becomes lighter.
 
+### Comparing the two speeds in a table
+Read the headings: fuel flow is often given **per engine**, specific range for the **whole aeroplane**. For a leg measured over the ground:
+- time = ground distance ÷ ground speed;
+- air distance = ground distance × TAS ÷ ground speed;
+- fuel = air distance ÷ SR.
+
+**Example.** 1,000 NM over the ground, TAS 440 kt, headwind 40 kt, SR 200 NM/t. Time: 2 h 30. Air distance: 1,100 NM. Fuel: 5.5 t. In a headwind, flying slightly faster reduces the air distance: the fuel advantage of MRC becomes smaller.
+
 **Key points**
 
 - LRC: faster than MRC, 99 % of the maximum SR.
@@ -130013,6 +132092,15 @@ The ideal would be a very slow continuous climb (cruise climb). Air traffic cont
 - **Wind** more favourable at the present level.
 - **Turbulence** forecast higher up, or insufficient buffet margin.
 - **Air traffic control**: level occupied or not granted.
+
+### Choosing the level with a cruise table
+In still air, the best level is the one with the greatest SR at the present mass. With wind, compare the **specific range over the ground**:
+
+SR over the ground = SR × ground speed ÷ TAS
+
+**Example.** High level: SR 190, TAS 450, headwind 90 kt, that is 152 NM/t. Low level: SR 180, TAS 440, headwind 22 kt, that is 171 NM/t. The low level wins.
+
+The climb pays off at the mass where the two SR values are **equal**. Between two rows, interpolate on the difference. **Example.** At 54 t, the low level is better by 3 NM/t; at 50 t, it is worse by 1 NM/t: equal at 51 t. The waiting time is the fuel to be burnt divided by the **total** fuel flow.
 
 **Key points**
 
@@ -130282,6 +132370,102 @@ Which consequences are correct?', '["2 et 3", "1 et 4", "2 et 4", "1 et 3"]', '[
 ![Climb profile of an aeroplane with the crossover altitude and arrows for IAS, TAS and Mach](/illustrations/en/pro-032-115.svg)', '["ATPL", "exam-mcq", "exam-subject:032", "exam-topic:04"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('3301a35c-0000-4000-8000-00003301a35c', '13914fde-0000-4000-8000-000013914fde', 'ATPL', 'performance', 'performance', 'Croisière de rayon maximal et croisière long rayon', 3, 3, 'Un biréacteur parcourt 1 600 NM au sol au FL 370, avec 45 kt de vent de face. Sa masse moyenne est de 60 t. D’après ce tableau, que change le choix de la vitesse long rayon (LRC) plutôt que de la vitesse de rayon d’action maximal (MRC) ?
+
+| Masse (t) | MRC TAS (kt) | MRC FF/ENG (kg/h) | MRC SR (NM/t) | LRC TAS (kt) | LRC FF/ENG (kg/h) | LRC SR (NM/t) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 56 | 428 | 1 021 | 209,5 | 444 | 1 070 | 207,4 |
+| 60 | 432 | 1 099 | 196,5 | 448 | 1 152 | 194,5 |
+| 64 | 436 | 1 178 | 185,1 | 452 | 1 234 | 183,2 |
+| 68 | 441 | 1 261 | 174,9 | 455 | 1 314 | 173,2 |
+| 72 | 445 | 1 341 | 165,9 | 459 | 1 398 | 164,2 |
+
+FL 370, atmosphère type, antigivrage coupé. FF/ENG : débit de carburant par moteur ; SR : distance spécifique dans l’air, pour l’avion entier.', 'A twin-jet flies 1,600 NM over the ground at FL 370, with a 45 kt headwind. Its average mass is 60 t. According to this table, what does choosing long-range cruise speed (LRC) rather than maximum-range speed (MRC) change?
+
+| Mass (t) | MRC TAS (kt) | MRC FF/ENG (kg/h) | MRC SR (NM/t) | LRC TAS (kt) | LRC FF/ENG (kg/h) | LRC SR (NM/t) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 56 | 428 | 1,021 | 209.5 | 444 | 1,070 | 207.4 |
+| 60 | 432 | 1,099 | 196.5 | 448 | 1,152 | 194.5 |
+| 64 | 436 | 1,178 | 185.1 | 452 | 1,234 | 183.2 |
+| 68 | 441 | 1,261 | 174.9 | 455 | 1,314 | 173.2 |
+| 72 | 445 | 1,341 | 165.9 | 459 | 1,398 | 164.2 |
+
+FL 370, standard atmosphere, anti-ice off. FF/ENG: fuel flow per engine; SR: specific range through the air, for the whole aeroplane.', '["environ 8 min de moins et 85 kg de plus", "environ 10 min de moins et 30 kg de plus", "environ 10 min de moins et 55 kg de plus", "environ 8 min de moins et 40 kg de plus"]', '["about 8 min less and 85 kg more", "about 10 min less and 30 kg more", "about 10 min less and 55 kg more", "about 8 min less and 40 kg more"]', 'environ 10 min de moins et 55 kg de plus', 'Vitesses sol : 432 − 45 = 387 kt et 448 − 45 = 403 kt. Temps : 4 h 08 à la MRC et 3 h 58 à la LRC, soit 10 min de moins. Distances dans l’air : 1 600 × 432 ÷ 387 = 1 786 NM et 1 600 × 448 ÷ 403 = 1 779 NM. Divisées par 196,5 et 194,5 NM/t : 9 089 kg et 9 145 kg, soit environ 55 kg de plus. Négliger le vent donne 8 min et 85 kg. Prendre le débit d’un seul moteur divise l’écart par deux : 30 kg, ou 40 kg sans vent.
+
+![Profil de montée d’un avion avec l’altitude de conjonction et des flèches pour l’IAS, la TAS et le Mach](/illustrations/pro-032-115.svg)', 'Ground speeds: 432 − 45 = 387 kt and 448 − 45 = 403 kt. Times: 4 h 08 at MRC and 3 h 58 at LRC, that is 10 min less. Distances through the air: 1,600 × 432 ÷ 387 = 1,786 NM and 1,600 × 448 ÷ 403 = 1,779 NM. Divided by 196.5 and 194.5 NM/t: 9,089 kg and 9,145 kg, that is about 55 kg more. Ignoring the wind gives 8 min and 85 kg. Using the flow of one engine only halves the difference: 30 kg, or 40 kg without wind.
+
+![Climb profile of an aeroplane with the crossover altitude and arrows for IAS, TAS and Mach](/illustrations/en/pro-032-115.svg)', '["ATPL", "exam-mcq", "exam-subject:032", "exam-topic:04"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('330217bc-0000-4000-8000-0000330217bc', '13914fde-0000-4000-8000-000013914fde', 'ATPL', 'performance', 'performance', 'Altitude optimale et montées par paliers', 2, 2, 'Un biréacteur de 64 t choisit son niveau de croisière ; les vents prévus figurent dans le second tableau. Tous les niveaux sont disponibles. Quel niveau demande le moins de carburant par mille marin parcouru au sol ?
+
+| Masse (t) | FL 310 | FL 330 | FL 350 | FL 370 | FL 390 |
+| --- | --- | --- | --- | --- | --- |
+| 56 | 431 / 1 159 / 186,0 | 434 / 1 107 / 196,0 | 436 / 1 072 / 203,4 | 440 / 1 057 / 208,2 | 446 / 1 060 / 210,4 |
+| 60 | 435 / 1 204 / 180,6 | 438 / 1 162 / 188,4 | 440 / 1 135 / 193,9 | 444 / 1 127 / 196,9 | 449 / 1 137 / 197,4 |
+| 64 | 439 / 1 255 / 174,9 | 442 / 1 222 / 180,9 | 444 / 1 203 / 184,6 | 448 / 1 204 / 186,0 | 449 / 1 213 / 185,1 |
+| 68 | 443 / 1 310 / 169,1 | 446 / 1 286 / 173,4 | 448 / 1 276 / 175,6 | 449 / 1 279 / 175,5 | 449 / 1 295 / 173,3 |
+| 72 | 447 / 1 370 / 163,1 | 450 / 1 356 / 165,9 | 451 / 1 353 / 166,7 | 449 / 1 357 / 165,4 | — |
+| 76 | 451 / 1 436 / 157,0 | 454 / 1 432 / 158,5 | 451 / 1 427 / 158,0 | — | — |
+
+| Niveau | FL 310 | FL 330 | FL 350 | FL 370 | FL 390 |
+| --- | --- | --- | --- | --- | --- |
+| Vent de face | 15 kt | 25 kt | 45 kt | 70 kt | 85 kt |
+
+Croisière long rayon (LRC), atmosphère type, antigivrage coupé. Chaque case : TAS (kt) / débit par moteur (kg/h) / distance spécifique dans l’air de l’avion entier (NM/t). Tiret : niveau non permis à cette masse.', 'A twin-jet of 64 t is choosing its cruise level; the forecast winds are in the second table. All levels are available. Which level requires the least fuel per nautical mile flown over the ground?
+
+| Mass (t) | FL 310 | FL 330 | FL 350 | FL 370 | FL 390 |
+| --- | --- | --- | --- | --- | --- |
+| 56 | 431 / 1,159 / 186.0 | 434 / 1,107 / 196.0 | 436 / 1,072 / 203.4 | 440 / 1,057 / 208.2 | 446 / 1,060 / 210.4 |
+| 60 | 435 / 1,204 / 180.6 | 438 / 1,162 / 188.4 | 440 / 1,135 / 193.9 | 444 / 1,127 / 196.9 | 449 / 1,137 / 197.4 |
+| 64 | 439 / 1,255 / 174.9 | 442 / 1,222 / 180.9 | 444 / 1,203 / 184.6 | 448 / 1,204 / 186.0 | 449 / 1,213 / 185.1 |
+| 68 | 443 / 1,310 / 169.1 | 446 / 1,286 / 173.4 | 448 / 1,276 / 175.6 | 449 / 1,279 / 175.5 | 449 / 1,295 / 173.3 |
+| 72 | 447 / 1,370 / 163.1 | 450 / 1,356 / 165.9 | 451 / 1,353 / 166.7 | 449 / 1,357 / 165.4 | — |
+| 76 | 451 / 1,436 / 157.0 | 454 / 1,432 / 158.5 | 451 / 1,427 / 158.0 | — | — |
+
+| Level | FL 310 | FL 330 | FL 350 | FL 370 | FL 390 |
+| --- | --- | --- | --- | --- | --- |
+| Headwind | 15 kt | 25 kt | 45 kt | 70 kt | 85 kt |
+
+Long-range cruise (LRC), standard atmosphere, anti-ice off. Each cell: TAS (kt) / fuel flow per engine (kg/h) / specific range through the air for the whole aeroplane (NM/t). Dash: level not allowed at this mass.', '["FL 330", "FL 350", "FL 370", "FL 310"]', '["FL 330", "FL 350", "FL 370", "FL 310"]', 'FL 330', 'La distance spécifique au sol vaut SR × vitesse sol ÷ TAS. FL 310 : 174,9 × 424 ÷ 439 = 168,9 NM/t. FL 330 : 180,9 × 417 ÷ 442 = 170,7 NM/t. FL 350 : 184,6 × 399 ÷ 444 = 165,9 NM/t. FL 370 : 186,0 × 378 ÷ 448 = 156,9 NM/t. FL 390 : 150,1 NM/t. Le FL 330 est donc le meilleur. Le FL 370 a la plus grande distance spécifique dans l’air, mais le vent la réduit. Le FL 310 donne la plus grande vitesse sol, et le FL 350 le plus petit débit : aucun des deux ne suffit seul.
+
+![Profil de montée d’un avion avec l’altitude de conjonction et des flèches pour l’IAS, la TAS et le Mach](/illustrations/pro-032-115.svg)', 'Specific range over the ground is SR × ground speed ÷ TAS. FL 310: 174.9 × 424 ÷ 439 = 168.9 NM/t. FL 330: 180.9 × 417 ÷ 442 = 170.7 NM/t. FL 350: 184.6 × 399 ÷ 444 = 165.9 NM/t. FL 370: 186.0 × 378 ÷ 448 = 156.9 NM/t. FL 390: 150.1 NM/t. FL 330 is therefore the best. FL 370 has the greatest specific range through the air, but the wind reduces it. FL 310 gives the greatest ground speed, and FL 350 the smallest fuel flow: neither is enough on its own.
+
+![Climb profile of an aeroplane with the crossover altitude and arrows for IAS, TAS and Mach](/illustrations/en/pro-032-115.svg)', '["ATPL", "exam-mcq", "exam-subject:032", "exam-topic:04"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('330217d2-0000-4000-8000-0000330217d2', '13914fde-0000-4000-8000-000013914fde', 'ATPL', 'performance', 'performance', 'Altitude optimale et montées par paliers', 3, 3, 'Un biréacteur de 70,2 t croise au FL 350 en air calme. Le contrôle ne peut lui offrir ensuite que le FL 390. Pour la meilleure distance, il monte dès que la distance spécifique y égale celle du FL 350. Il brûle son carburant au débit lu à 68 t au FL 350. D’après ce tableau, il monte dans environ :
+
+| Masse (t) | FL 310 | FL 330 | FL 350 | FL 370 | FL 390 |
+| --- | --- | --- | --- | --- | --- |
+| 56 | 431 / 1 159 / 186,0 | 434 / 1 107 / 196,0 | 436 / 1 072 / 203,4 | 440 / 1 057 / 208,2 | 446 / 1 060 / 210,4 |
+| 60 | 435 / 1 204 / 180,6 | 438 / 1 162 / 188,4 | 440 / 1 135 / 193,9 | 444 / 1 127 / 196,9 | 449 / 1 137 / 197,4 |
+| 64 | 439 / 1 255 / 174,9 | 442 / 1 222 / 180,9 | 444 / 1 203 / 184,6 | 448 / 1 204 / 186,0 | 449 / 1 213 / 185,1 |
+| 68 | 443 / 1 310 / 169,1 | 446 / 1 286 / 173,4 | 448 / 1 276 / 175,6 | 449 / 1 279 / 175,5 | 449 / 1 295 / 173,3 |
+| 72 | 447 / 1 370 / 163,1 | 450 / 1 356 / 165,9 | 451 / 1 353 / 166,7 | 449 / 1 357 / 165,4 | — |
+| 76 | 451 / 1 436 / 157,0 | 454 / 1 432 / 158,5 | 451 / 1 427 / 158,0 | — | — |
+
+Croisière long rayon (LRC), atmosphère type, antigivrage coupé. Chaque case : TAS (kt) / débit par moteur (kg/h) / distance spécifique dans l’air de l’avion entier (NM/t). Tiret : niveau non permis à cette masse. Interpolation admise.', 'A twin-jet of 70.2 t is cruising at FL 350 in still air. Air traffic control can then offer it only FL 390. For the best range, it climbs as soon as the specific range there equals that at FL 350. It burns fuel at the flow read at 68 t at FL 350. According to this table, it climbs in about:
+
+| Mass (t) | FL 310 | FL 330 | FL 350 | FL 370 | FL 390 |
+| --- | --- | --- | --- | --- | --- |
+| 56 | 431 / 1,159 / 186.0 | 434 / 1,107 / 196.0 | 436 / 1,072 / 203.4 | 440 / 1,057 / 208.2 | 446 / 1,060 / 210.4 |
+| 60 | 435 / 1,204 / 180.6 | 438 / 1,162 / 188.4 | 440 / 1,135 / 193.9 | 444 / 1,127 / 196.9 | 449 / 1,137 / 197.4 |
+| 64 | 439 / 1,255 / 174.9 | 442 / 1,222 / 180.9 | 444 / 1,203 / 184.6 | 448 / 1,204 / 186.0 | 449 / 1,213 / 185.1 |
+| 68 | 443 / 1,310 / 169.1 | 446 / 1,286 / 173.4 | 448 / 1,276 / 175.6 | 449 / 1,279 / 175.5 | 449 / 1,295 / 173.3 |
+| 72 | 447 / 1,370 / 163.1 | 450 / 1,356 / 165.9 | 451 / 1,353 / 166.7 | 449 / 1,357 / 165.4 | — |
+| 76 | 451 / 1,436 / 157.0 | 454 / 1,432 / 158.5 | 451 / 1,427 / 158.0 | — | — |
+
+Long-range cruise (LRC), standard atmosphere, anti-ice off. Each cell: TAS (kt) / fuel flow per engine (kg/h) / specific range through the air for the whole aeroplane (NM/t). Dash: level not allowed at this mass. Interpolation may be used.', '["260 min", "130 min", "145 min", "50 min"]', '["260 min", "130 min", "145 min", "50 min"]', '130 min', 'À 68 t, le FL 350 est meilleur de 175,6 − 173,3 = 2,3 NM/t. À 64 t, le FL 390 est meilleur de 185,1 − 184,6 = 0,5 NM/t. L’égalité se trouve à 64 + 4 × 0,5 ÷ 2,8 = 64,7 t. Il faut brûler 70,2 − 64,7 = 5,5 t à 2 × 1 276 = 2 552 kg/h, soit environ 130 min. Avec le débit d’un seul moteur, on trouve 260 min. Attendre 64 t, sans interpoler, donne 145 min. Comparer le FL 350 au FL 370 donne l’égalité vers 68 t, donc 50 min, mais ce niveau n’est pas offert.
+
+![Profil de montée d’un avion avec l’altitude de conjonction et des flèches pour l’IAS, la TAS et le Mach](/illustrations/pro-032-115.svg)', 'At 68 t, FL 350 is better by 175.6 − 173.3 = 2.3 NM/t. At 64 t, FL 390 is better by 185.1 − 184.6 = 0.5 NM/t. They are equal at 64 + 4 × 0.5 ÷ 2.8 = 64.7 t. The aeroplane must burn 70.2 − 64.7 = 5.5 t at 2 × 1,276 = 2,552 kg/h, that is about 130 min. With the flow of one engine only, the result is 260 min. Waiting for 64 t, without interpolating, gives 145 min. Comparing FL 350 with FL 370 gives equality at about 68 t, hence 50 min, but that level is not offered.
+
+![Climb profile of an aeroplane with the crossover altitude and arrows for IAS, TAS and Mach](/illustrations/en/pro-032-115.svg)', '["ATPL", "exam-mcq", "exam-subject:032", "exam-topic:04"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
 INSERT INTO lessons (id, license, category, theme, title_fr, title_en, content_fr, content_en, difficulty, order_index, level, duration_minutes, tags, learning_objectives) VALUES
 ('13914fdf-0000-4000-8000-000013914fdf', 'ATPL', 'performance', 'performance', 'Classe A : panne d’un moteur en route et descente', 'Class A: engine failure en route and descent', '**Objectif :** Prévoir une descente progressive au-dessus du relief et gérer la vitesse, l’énergie et le profil d’une descente normale.
 
@@ -130316,6 +132500,16 @@ La règle CAT.POL.A.215 laisse deux possibilités, dans une bande de **5 NM** de
 Dans le second cas, la panne est supposée au **point le plus critique**, le vent compte, et l’on peut vider du carburant en gardant la réserve exigée. Dans tous les cas, la pente nette doit être positive à **1 500 ft** au-dessus de l’aérodrome d’atterrissage.
 
 **Exemple.** Bimoteur, pente brute de descente 0,9 %, obstacle à 50 NM. Pente nette : 2,0 %. Perte de hauteur : 50 × 6 076 × 0,02 = 6 076 ft.
+
+### Poursuivre ou faire demi-tour
+Un tableau donne l’altitude nette de stabilisation selon la masse, l’écart à l’ISA et l’antigivrage. On la compare au relief **dans chaque sens** :
+1. lire la bonne colonne, en interpolant sur la masse ;
+2. retrancher 1 000 ft : c’est le plus haut relief que l’avion stabilisé peut passer ;
+3. chercher le plus haut sommet devant, puis derrière.
+
+**Exemple.** Altitude nette 16 900 ft : l’avion passe jusqu’à 15 900 ft. Sommet de 16 300 ft devant, de 14 500 ft derrière : demi-tour, avec 2 400 ft de marge.
+
+Entre deux massifs trop hauts, aucun sens ne convient : la zone sans issue commence au premier relief trop haut et finit au dernier. L’exploitant change alors la route, réduit la masse, ou prévoit une descente progressive avec 2 000 ft de marge.
 
 **À retenir**
 
@@ -130498,6 +132692,16 @@ Rule CAT.POL.A.215 leaves two possibilities, within a band of **5 NM** either si
 In the second case, the failure is assumed at the **most critical point**, wind is counted, and fuel may be jettisoned while keeping the required reserve. In all cases, the net gradient must be positive at **1,500 ft** above the landing aerodrome.
 
 **Example.** Twin, gross descent gradient 0.9 %, obstacle at 50 NM. Net gradient: 2.0 %. Height lost: 50 × 6,076 × 0.02 = 6,076 ft.
+
+### Continue or turn back
+A table gives the net level-off altitude against mass, ISA deviation and anti-ice. Compare it with the terrain **in each direction**:
+1. read the correct column, interpolating for mass;
+2. subtract 1,000 ft: this is the highest terrain the aeroplane can clear in level flight;
+3. look for the highest summit ahead, then behind.
+
+**Example.** Net altitude 16,900 ft: the aeroplane clears terrain up to 15,900 ft. Summit of 16,300 ft ahead, of 14,500 ft behind: turn back, with a 2,400 ft margin.
+
+Between two ranges that are too high, neither direction is suitable: the area with no way out begins at the first terrain that is too high and ends at the last. The operator then changes the route, reduces the mass, or plans a drift-down with a 2,000 ft margin.
 
 **Key points**
 
@@ -130798,6 +133002,70 @@ INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, diffic
 ('277cae76-0000-4000-8000-0000277cae76', '13914fdf-0000-4000-8000-000013914fdf', 'ATPL', 'performance', 'performance', 'Tenir le profil : vent, transition, excès d’énergie', 3, 3, 'Un avion se trouve 12 000 ft au-dessus du seuil, à 40 NM de celui-ci, à 300 kt. Il doit passer le seuil à 160 kt. L’équipage compte 3 NM par 1 000 ft à perdre et 1 NM par 10 kt à perdre. Par rapport à ce profil, l’avion est :', 'An aeroplane is 12,000 ft above the threshold, 40 NM from it, at 300 kt. It must cross the threshold at 160 kt. The crew counts 3 NM per 1,000 ft to lose and 1 NM per 10 kt to lose. Compared with this profile, the aeroplane is:', '["trop haut d’environ 3 300 ft", "trop bas d’environ 1 300 ft", "trop haut d’environ 4 700 ft", "trop bas d’environ 3 300 ft"]', '["too high by about 3,300 ft", "too low by about 1,300 ft", "too high by about 4,700 ft", "too low by about 3,300 ft"]', 'trop haut d’environ 3 300 ft', 'Il faut 12 × 3 = 36 NM pour descendre et 14 NM pour ralentir, soit 50 NM. Il en reste 40 : 10 NM manquent, ce qui vaut 10 ÷ 3 × 1 000 = 3 300 ft en trop. Oublier la décélération fait croire à 4 NM de réserve, soit 1 300 ft trop bas. Convertir seulement les 14 NM de décélération donne 4 700 ft. Aérofreins, train sorti ou route rallongée peuvent rattraper l’écart.
 
 ![Coupe d’un relief avec deux trajectoires de descente progressive](/illustrations/pro-032-116.svg)', 'It takes 12 × 3 = 36 NM to descend and 14 NM to slow down, that is 50 NM. Only 40 remain: 10 NM are missing, which is worth 10 ÷ 3 × 1,000 = 3,300 ft in excess. Forgetting the deceleration suggests 4 NM in hand, that is 1,300 ft too low. Converting only the 14 NM of deceleration gives 4,700 ft. Speed brakes, landing gear down or a longer route can make up for the deviation.
+
+![Section of high ground with two drift-down paths](/illustrations/en/pro-032-116.svg)', '["ATPL", "exam-mcq", "exam-subject:032", "exam-topic:04"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('277adcfb-0000-4000-8000-0000277adcfb', '13914fdf-0000-4000-8000-000013914fdf', 'ATPL', 'performance', 'performance', 'La trajectoire nette en route, un moteur en panne', 2, 2, 'Un biréacteur vole de A vers B, dont le relief figure en annexe. À 190 NM de A, un moteur tombe en panne. L’avion se stabilise au-dessus de la vallée, à 63 t, à ISA +10, antigivrage en marche ; le QNH est de 1 013 hPa. Il doit franchir le relief avec la marge réglementaire du vol stabilisé. Si les deux sens conviennent, il poursuit. Quelle décision, et quelle marge nette au-dessus du plus haut sommet à franchir ?
+
+| Masse (t) | ISA, A/I arrêt | ISA, A/I marche | ISA +10, A/I arrêt | ISA +10, A/I marche | ISA +20, A/I arrêt | ISA +20, A/I marche |
+| --- | --- | --- | --- | --- | --- | --- |
+| 56 | 25 100 | 23 400 | 24 200 | 22 300 | 22 600 | 20 200 |
+| 60 | 23 100 | 21 400 | 22 200 | 20 200 | 20 500 | 18 100 |
+| 64 | 21 100 | 19 200 | 20 100 | 18 100 | 18 400 | 15 800 |
+| 68 | 18 900 | 17 000 | 17 900 | 15 800 | 16 100 | 13 500 |
+| 72 | 16 700 | 14 700 | 15 600 | 13 500 | 13 800 | 11 100 |
+
+Altitude-pression nette de stabilisation en ft, un moteur en panne, poussée maximale continue. A/I : antigivrage des moteurs et de la voilure. Interpolation admise.
+
+![Annexe : profil du relief entre A et B](/illustrations/quiz-pro-032-116-f3.svg)', 'A twin-jet flies from A to B; the terrain is shown in the appendix. At 190 NM from A, an engine fails. The aeroplane levels off above the valley at 63 t, at ISA +10, with the anti-ice on; the QNH is 1,013 hPa. It must clear the terrain with the regulatory margin for level flight. If both directions are suitable, it continues. What is the decision, and what is the net margin above the highest summit to be crossed?
+
+| Mass (t) | ISA, A/I OFF | ISA, A/I ON | ISA +10, A/I OFF | ISA +10, A/I ON | ISA +20, A/I OFF | ISA +20, A/I ON |
+| --- | --- | --- | --- | --- | --- | --- |
+| 56 | 25,100 | 23,400 | 24,200 | 22,300 | 22,600 | 20,200 |
+| 60 | 23,100 | 21,400 | 22,200 | 20,200 | 20,500 | 18,100 |
+| 64 | 21,100 | 19,200 | 20,100 | 18,100 | 18,400 | 15,800 |
+| 68 | 18,900 | 17,000 | 17,900 | 15,800 | 16,100 | 13,500 |
+| 72 | 16,700 | 14,700 | 15,600 | 13,500 | 13,800 | 11,100 |
+
+Net level-off pressure altitude in ft, one engine inoperative, maximum continuous thrust. A/I: engine and wing anti-ice. Interpolation may be used.
+
+![Appendix: terrain profile between A and B](/illustrations/en/quiz-pro-032-116-f3.svg)', '["poursuite, avec environ 2 100 ft", "demi-tour, avec environ 1 600 ft", "poursuite, avec environ 1 100 ft", "demi-tour, avec environ 2 800 ft"]', '["continue, with about 2,100 ft", "turn back, with about 1,600 ft", "continue, with about 1,100 ft", "turn back, with about 2,800 ft"]', 'demi-tour, avec environ 1 600 ft', 'À ISA +10, antigivrage en marche : 20 200 ft à 60 t et 18 100 ft à 64 t, donc environ 18 600 ft à 63 t. Vers B, le sommet est à 19 500 ft : l’avion ne passe pas. Vers A, le sommet est à 17 000 ft : la marge est de 1 600 ft, plus que les 1 000 ft exigés en vol stabilisé. Lire la colonne ISA donne 19 750 ft et 2 800 ft. Oublier l’antigivrage donne 20 600 ft et fait poursuivre avec 1 100 ft ; oublier aussi l’écart à l’ISA donne 2 100 ft.
+
+![Coupe d’un relief avec deux trajectoires de descente progressive](/illustrations/pro-032-116.svg)', 'At ISA +10 with the anti-ice on: 20,200 ft at 60 t and 18,100 ft at 64 t, hence about 18,600 ft at 63 t. Towards B, the summit is at 19,500 ft: the aeroplane does not clear it. Towards A, the summit is at 17,000 ft: the margin is 1,600 ft, more than the 1,000 ft required in level flight. Reading the ISA column gives 19,750 ft and 2,800 ft. Forgetting the anti-ice gives 20,600 ft and leads to continuing with 1,100 ft; forgetting the ISA deviation as well gives 2,100 ft.
+
+![Section of high ground with two drift-down paths](/illustrations/en/pro-032-116.svg)', '["ATPL", "exam-mcq", "exam-subject:032", "exam-topic:04"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('277adcfc-0000-4000-8000-0000277adcfc', '13914fdf-0000-4000-8000-000013914fdf', 'ATPL', 'performance', 'performance', 'La trajectoire nette en route, un moteur en panne', 3, 3, 'Un biréacteur doit voler de A vers B, dont le relief figure en annexe. En cas de panne d’un moteur, il pèserait 69 t, à ISA +10, antigivrage en marche ; le QNH est de 1 013 hPa. On raisonne comme si l’avion se trouvait dès la panne à son altitude nette de stabilisation, avec la marge réglementaire du vol stabilisé. Sur quelle partie de la route une panne ne lui permettrait-elle de rejoindre ni A ni B ?
+
+| Masse (t) | ISA, A/I arrêt | ISA, A/I marche | ISA +10, A/I arrêt | ISA +10, A/I marche | ISA +20, A/I arrêt | ISA +20, A/I marche |
+| --- | --- | --- | --- | --- | --- | --- |
+| 56 | 25 100 | 23 400 | 24 200 | 22 300 | 22 600 | 20 200 |
+| 60 | 23 100 | 21 400 | 22 200 | 20 200 | 20 500 | 18 100 |
+| 64 | 21 100 | 19 200 | 20 100 | 18 100 | 18 400 | 15 800 |
+| 68 | 18 900 | 17 000 | 17 900 | 15 800 | 16 100 | 13 500 |
+| 72 | 16 700 | 14 700 | 15 600 | 13 500 | 13 800 | 11 100 |
+
+Altitude-pression nette de stabilisation en ft, un moteur en panne, poussée maximale continue. A/I : antigivrage des moteurs et de la voilure. Interpolation admise.
+
+![Annexe : profil du relief entre A et B](/illustrations/quiz-pro-032-116-f3.svg)', 'A twin-jet is to fly from A to B; the terrain is shown in the appendix. If an engine failed, it would weigh 69 t, at ISA +10, with the anti-ice on; the QNH is 1,013 hPa. Assume that the aeroplane is at its net level-off altitude from the moment of the failure, and use the regulatory margin for level flight. Over which part of the route would a failure allow it to reach neither A nor B?
+
+| Mass (t) | ISA, A/I OFF | ISA, A/I ON | ISA +10, A/I OFF | ISA +10, A/I ON | ISA +20, A/I OFF | ISA +20, A/I ON |
+| --- | --- | --- | --- | --- | --- | --- |
+| 56 | 25,100 | 23,400 | 24,200 | 22,300 | 22,600 | 20,200 |
+| 60 | 23,100 | 21,400 | 22,200 | 20,200 | 20,500 | 18,100 |
+| 64 | 21,100 | 19,200 | 20,100 | 18,100 | 18,400 | 15,800 |
+| 68 | 18,900 | 17,000 | 17,900 | 15,800 | 16,100 | 13,500 |
+| 72 | 16,700 | 14,700 | 15,600 | 13,500 | 13,800 | 11,100 |
+
+Net level-off pressure altitude in ft, one engine inoperative, maximum continuous thrust. A/I: engine and wing anti-ice. Interpolation may be used.
+
+![Appendix: terrain profile between A and B](/illustrations/en/quiz-pro-032-116-f3.svg)', '["de 95 à 310 NM environ", "de 95 à 140 NM environ", "de 240 à 310 NM environ", "de 107 à 295 NM environ"]', '["from about 95 to 310 NM", "from about 95 to 140 NM", "from about 240 to 310 NM", "from about 107 to 295 NM"]', 'de 95 à 310 NM environ', 'À ISA +10, antigivrage en marche : 15 800 ft à 68 t et 13 500 ft à 72 t, donc environ 15 200 ft à 69 t. Avec 1 000 ft de marge, l’avion ne passe que les reliefs de moins de 14 200 ft. En annexe, le relief dépasse cette altitude de 95 à 140 NM, puis de 240 à 310 NM. Au-dessus de la vallée, l’avion est enfermé entre les deux massifs : la zone sans issue va donc de 95 à 310 NM. Ne garder que l’un des massifs, de 95 à 140 NM ou de 240 à 310 NM, oublie la vallée et l’autre massif. Lire la colonne « antigivrage à l’arrêt » donne 17 300 ft, donc des reliefs de moins de 16 300 ft, et une zone trop courte, de 107 à 295 NM.
+
+![Coupe d’un relief avec deux trajectoires de descente progressive](/illustrations/pro-032-116.svg)', 'At ISA +10 with the anti-ice on: 15,800 ft at 68 t and 13,500 ft at 72 t, hence about 15,200 ft at 69 t. With a 1,000 ft margin, the aeroplane clears only terrain below 14,200 ft. In the appendix, the terrain exceeds this altitude from 95 to 140 NM, then from 240 to 310 NM. Above the valley, the aeroplane is trapped between the two ranges: the area with no way out therefore runs from 95 to 310 NM. Keeping only one of the ranges, from 95 to 140 NM or from 240 to 310 NM, leaves out the valley and the other range. Reading the “anti-ice off” column gives 17,300 ft, hence terrain below 16,300 ft, and an area that is too short, from 107 to 295 NM.
 
 ![Section of high ground with two drift-down paths](/illustrations/en/pro-032-116.svg)', '["ATPL", "exam-mcq", "exam-subject:032", "exam-topic:04"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
@@ -131323,6 +133591,19 @@ Pour trouver la longueur nécessaire à une masse connue, on part de la **droite
 ### Le vent
 La règle ne permet de compter que **50 %** du vent de face et impose **150 %** du vent arrière. Une note dit si l’abaque le fait déjà. Si oui, on entre avec le vent annoncé, sinon la correction serait faite deux fois.
 
+### Lire un résultat de calculateur
+Un calculateur affiche V1 et des distances. Chacune se compare à **sa** distance déclarée :
+
+| Distance calculée | Distance déclarée |
+| --- | --- |
+| TOR, longueur de roulement au décollage | TORA |
+| TOD, distance de décollage, tous moteurs ou un moteur en panne | TODA = TORA + prolongement dégagé (CWY) |
+| ASD, distance accélération-arrêt | ASDA = TORA + prolongement d’arrêt (SWY) |
+
+La plus petite marge montre ce qui limite. Avec un moteur en panne, une V1 plus **faible** allonge la TOD et la TOR, et raccourcit l’ASD. Une V1 plus **forte** fait l’inverse, sans jamais dépasser VR.
+
+**Exemple.** ASD 2 210 m, TORA 2 300 m, SWY 60 m : ASDA 2 360 m, marge 150 m. Si l’ASD gagne 20 m par kt, V1 peut monter de 7 kt.
+
 **À retenir**
 
 - La plus petite des masses limites commande.
@@ -131355,6 +133636,11 @@ On entre avec la **distance** de l’obstacle et sa **hauteur** au-dessus de la 
 - La hauteur se compte depuis le niveau de la piste, pas depuis le niveau de la mer.
 
 **Exemple avec le graphique.** Obstacle de 100 m à 4 km : 61,5 t à 0 °C. À 30 °C, les guides conduisent à 56 t.
+
+### Quand le manuel donne un tableau
+Une ligne par limite, une colonne par braquage. On corrige d’abord les lignes concernées, on écarte la ligne de piste sèche si la piste est mouillée, on prend le **minimum de chaque colonne**, puis la **meilleure colonne**.
+
+Couper la climatisation n’aide que si la montée ou l’obstacle limite. **Exemple.** Volets 15° : piste 66,0 t, montée 64,9 t climatisation en marche, 66,7 t sans elle. On ne gagne que 1,1 t, car la piste prend le relais. Un autre braquage peut aussi devenir le meilleur.
 
 **À retenir**
 
@@ -131419,6 +133705,13 @@ On termine par les contrôles : V1 au moins égale à la V1 **minimale** (liée 
 
 ### Trouver la température fictive
 Pour une poussée réduite, on descend dans la colonne du vent jusqu’à la ligne dont la RTOM vaut encore **au moins** la masse réelle. Entre deux lignes, on interpole et on arrondit la température vers le **bas**. Les vitesses se prennent à cette température, sauf si le manuel fixe une autre méthode. Il reste à vérifier que la température ne dépasse pas le maximum permis par le manuel.
+
+### Quand les corrections portent aussi sur les vitesses
+Certaines tables donnent, pour chaque correction, un effet sur la RTOM et un effet sur les vitesses. On corrige les deux. On compte ensuite les tonnes depuis la RTOM **corrigée**.
+
+**Exemple.** Case : 61,0 t, 126/131/137 kt. Climatisation : −1,5 t et −1 kt partout, donc 59,5 t et 125/130/136 kt. Masse réelle 57,5 t, à −1 kt par tonne : 123/128/134 kt.
+
+Pour la température fictive, on travaille à l’envers : on **ajoute** à la masse réelle ce que les corrections retirent à la RTOM. **Exemple.** Masse réelle 58,0 t, corrections −2,0 t : on cherche 60,0 t. La table donne 60,9 t à 42 °C et 58,9 t à 46 °C : 43,8 °C, donc 43 °C.
 
 **À retenir**
 
@@ -131496,6 +133789,19 @@ To find the length needed for a known mass, start from the **right**. Place the 
 ### Wind
 The rule allows only **50 %** of a headwind to be counted and requires **150 %** of a tailwind. A note says whether the chart already does so. If it does, enter with the reported wind; otherwise the correction would be made twice.
 
+### Reading a computer result
+A computer displays V1 and distances. Each is compared with **its own** declared distance:
+
+| Computed distance | Declared distance |
+| --- | --- |
+| TOR, take-off run | TORA |
+| TOD, take-off distance, all engines or one engine out | TODA = TORA + clearway (CWY) |
+| ASD, accelerate-stop distance | ASDA = TORA + stopway (SWY) |
+
+The smallest margin shows what limits. With one engine out, a **lower** V1 lengthens the TOD and the TOR, and shortens the ASD. A **higher** V1 does the opposite, but never exceeds VR.
+
+**Example.** ASD 2,210 m, TORA 2,300 m, SWY 60 m: ASDA 2,360 m, margin 150 m. If the ASD grows by 20 m per kt, V1 can go up by 7 kt.
+
 **Key points**
 
 - The smallest of the limiting masses governs.
@@ -131528,6 +133834,11 @@ Enter with the **distance** of the obstacle and its **height** above the runway.
 - The height is counted from the runway level, not from sea level.
 
 **Example with the graph.** Obstacle of 100 m at 4 km: 61.5 t at 0 °C. At 30 °C, the guides lead to 56 t.
+
+### When the manual gives a table
+One row per limit, one column per flap setting. First correct the rows concerned, discard the dry runway row if the runway is wet, take the **minimum of each column**, then the **best column**.
+
+Switching the air conditioning off helps only if the climb or the obstacle limits. **Example.** Flaps 15°: field 66.0 t, climb 64.9 t with air conditioning on, 66.7 t without it. Only 1.1 t is gained, because the runway takes over. Another setting may also become the best one.
 
 **Key points**
 
@@ -131592,6 +133903,13 @@ Finish with the checks: V1 not less than the **minimum** V1 (linked to VMCG), an
 
 ### Finding the assumed temperature
 For reduced thrust, go down the wind column to the row whose RTOM is still **at least** the actual mass. Between two rows, interpolate and round the temperature **down**. The speeds are taken at that temperature, unless the manual sets another method. It remains to check that the temperature does not exceed the maximum allowed by the manual.
+
+### When the corrections also apply to the speeds
+Some tables give, for each correction, an effect on the RTOM and an effect on the speeds. Correct both. Then count the tonnes from the **corrected** RTOM.
+
+**Example.** Cell: 61.0 t, 126/131/137 kt. Air conditioning: −1.5 t and −1 kt on each speed, hence 59.5 t and 125/130/136 kt. Actual mass 57.5 t, at −1 kt per tonne: 123/128/134 kt.
+
+For the assumed temperature, work backwards: **add** to the actual mass what the corrections take from the RTOM. **Example.** Actual mass 58.0 t, corrections −2.0 t: look for 60.0 t. The table gives 60.9 t at 42 °C and 58.9 t at 46 °C: 43.8 °C, hence 43 °C.
 
 **Key points**
 
@@ -131860,6 +134178,296 @@ INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, diffic
 ![Runway and departure of a twin-jet, with the five take-off mass limits](/illustrations/en/pro-032-118.svg)', '["ATPL", "exam-mcq", "exam-subject:032", "exam-topic:05"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('10707ed8-0000-4000-8000-000010707ed8', '13914fe1-0000-4000-8000-000013914fe1', 'ATPL', 'performance', 'performance', 'Tableaux de RTOM, vitesses et température fictive', 3, 3, 'Un biréacteur se prépare au décollage. OAT 39 °C, vent annoncé de 10 kt de face, QNH 1 003 hPa, piste mouillée, climatisation en marche. D’après cette table de RTOM, la masse maximale au décollage est proche de :
+
+| OAT (°C) | −10 kt (arrière) | 0 kt (nul) | +10 kt (face) | +20 kt (face) |
+| --- | --- | --- | --- | --- |
+| 5 | 73,4 F · 135/143/148 | 77,8 C · 143/147/152 | 77,8 C · 144/147/152 | 77,8 C · 145/147/152 |
+| 15 | 72,3 F · 134/142/147 | 77,5 F · 143/147/152 | 77,8 C · 144/147/152 | 77,8 C · 145/147/152 |
+| 25 | 71,3 F · 133/141/146 | 76,5 F · 142/146/151 | 77,8 C · 144/147/152 | 77,8 C · 145/147/152 |
+| 30 | 70,8 F · 132/140/145 | 76,0 F · 141/145/150 | 77,7 F · 144/147/152 | 77,8 C · 145/147/152 |
+| 35 | 68,7 F · 130/138/143 | 73,9 F · 139/143/148 | 75,4 C · 142/145/150 | 75,4 C · 143/145/150 |
+| 40 | 66,6 F · 128/136/141 | 71,8 F · 137/141/146 | 72,9 C · 139/142/147 | 72,9 C · 140/142/147 |
+| 45 | 64,4 F · 125/133/138 | 69,6 F · 135/139/144 | 70,4 C · 137/140/145 | 70,4 C · 138/140/145 |
+| 50 | 62,2 F · 123/131/136 | 67,4 F · 132/136/141 | 67,8 C · 134/137/142 | 67,8 C · 135/137/142 |
+| 55 | 59,9 F · 120/128/133 | 65,0 C · 130/134/139 | 65,0 C · 131/134/139 | 65,0 C · 132/134/139 |
+
+Chaque case : RTOM en tonnes, code de limitation (F : longueur de piste ; C : montée), puis V1/VR/V2 en kt. Table établie pour un QNH de 1 013 hPa, climatisation coupée, piste sèche. Vents annoncés ; les facteurs réglementaires sont déjà appliqués. Interpolation admise.
+
+| Correction | RTOM | ΔV1/ΔVR/ΔV2 |
+| --- | --- | --- |
+| QNH, par 10 hPa sous 1 013 | −0,9 t | 0/0/0 kt |
+| QNH, par 10 hPa au-dessus de 1 013 | +0,2 t | 0/0/0 kt |
+| Climatisation en marche | −2,1 t | −2/−2/−2 kt |
+| Piste mouillée, toute limitation | −0,8 t | −8/−1/−1 kt |
+
+Les vitesses corrigées valent pour la RTOM corrigée. Par tonne sous cette RTOM : −1/−1/−1 kt. V1 minimale (VMCG) : 117 kt.', 'A twin-jet is being prepared for take-off. OAT 39 °C, reported wind 10 kt headwind, QNH 1,003 hPa, wet runway, air conditioning on. According to this RTOM table, the maximum take-off mass is close to:
+
+| OAT (°C) | −10 kt (tail) | 0 kt (nil) | +10 kt (head) | +20 kt (head) |
+| --- | --- | --- | --- | --- |
+| 5 | 73.4 F · 135/143/148 | 77.8 C · 143/147/152 | 77.8 C · 144/147/152 | 77.8 C · 145/147/152 |
+| 15 | 72.3 F · 134/142/147 | 77.5 F · 143/147/152 | 77.8 C · 144/147/152 | 77.8 C · 145/147/152 |
+| 25 | 71.3 F · 133/141/146 | 76.5 F · 142/146/151 | 77.8 C · 144/147/152 | 77.8 C · 145/147/152 |
+| 30 | 70.8 F · 132/140/145 | 76.0 F · 141/145/150 | 77.7 F · 144/147/152 | 77.8 C · 145/147/152 |
+| 35 | 68.7 F · 130/138/143 | 73.9 F · 139/143/148 | 75.4 C · 142/145/150 | 75.4 C · 143/145/150 |
+| 40 | 66.6 F · 128/136/141 | 71.8 F · 137/141/146 | 72.9 C · 139/142/147 | 72.9 C · 140/142/147 |
+| 45 | 64.4 F · 125/133/138 | 69.6 F · 135/139/144 | 70.4 C · 137/140/145 | 70.4 C · 138/140/145 |
+| 50 | 62.2 F · 123/131/136 | 67.4 F · 132/136/141 | 67.8 C · 134/137/142 | 67.8 C · 135/137/142 |
+| 55 | 59.9 F · 120/128/133 | 65.0 C · 130/134/139 | 65.0 C · 131/134/139 | 65.0 C · 132/134/139 |
+
+Each cell: RTOM in tonnes, limitation code (F: field length; C: climb), then V1/VR/V2 in kt. Table drawn up for a QNH of 1,013 hPa, air conditioning off, dry runway. Reported winds; the regulatory factors are already applied. Interpolation may be used.
+
+| Correction | RTOM | ΔV1/ΔVR/ΔV2 |
+| --- | --- | --- |
+| QNH, per 10 hPa below 1,013 | −0.9 t | 0/0/0 kt |
+| QNH, per 10 hPa above 1,013 | +0.2 t | 0/0/0 kt |
+| Air conditioning on | −2.1 t | −2/−2/−2 kt |
+| Wet runway, any limitation | −0.8 t | −8/−1/−1 kt |
+
+The corrected speeds apply to the corrected RTOM. Per tonne below that RTOM: −1/−1/−1 kt. Minimum V1 (VMCG): 117 kt.', '["70,4 t", "71,4 t", "68,4 t", "69,6 t"]', '["70.4 t", "71.4 t", "68.4 t", "69.6 t"]', '69,6 t', 'Colonne +10 kt : 75,4 t à 35 °C et 72,9 t à 40 °C, donc 75,4 − 2,5 × 4 ÷ 5 = 73,4 t à 39 °C. Corrections : −0,9 t (10 hPa sous 1 013), −2,1 t (climatisation), −0,8 t (piste mouillée), soit 69,6 t. La colonne du vent nul conduit à 68,4 t. Laisser de côté la piste mouillée parce que la case porte le code C donne 70,4 t : la note l’impose pour toute limitation. Ajouter la correction de QNH au lieu de la retrancher donne 71,4 t.
+
+![Piste et départ d’un biréacteur, avec les cinq limites de masse au décollage](/illustrations/pro-032-118.svg)', '+10 kt column: 75.4 t at 35 °C and 72.9 t at 40 °C, hence 75.4 − 2.5 × 4 ÷ 5 = 73.4 t at 39 °C. Corrections: −0.9 t (10 hPa below 1,013), −2.1 t (air conditioning), −0.8 t (wet runway), giving 69.6 t. The nil wind column leads to 68.4 t. Leaving out the wet runway because the cell carries code C gives 70.4 t: the note requires it for any limitation. Adding the QNH correction instead of subtracting it gives 71.4 t.
+
+![Runway and departure of a twin-jet, with the five take-off mass limits](/illustrations/en/pro-032-118.svg)', '["ATPL", "exam-mcq", "exam-subject:032", "exam-topic:05"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('10707ed9-0000-4000-8000-000010707ed9', '13914fe1-0000-4000-8000-000013914fe1', 'ATPL', 'performance', 'performance', 'Tableaux de RTOM, vitesses et température fictive', 3, 3, 'Pour ce décollage : OAT 40 °C, vent annoncé de 10 kt arrière, QNH 1 013 hPa, piste mouillée, climatisation en marche. La masse réelle est de 60,7 t. D’après cette table de RTOM, les vitesses V1, VR et V2 à afficher sont :
+
+| OAT (°C) | −10 kt (arrière) | 0 kt (nul) | +10 kt (face) | +20 kt (face) |
+| --- | --- | --- | --- | --- |
+| 5 | 73,4 F · 135/143/148 | 77,8 C · 143/147/152 | 77,8 C · 144/147/152 | 77,8 C · 145/147/152 |
+| 15 | 72,3 F · 134/142/147 | 77,5 F · 143/147/152 | 77,8 C · 144/147/152 | 77,8 C · 145/147/152 |
+| 25 | 71,3 F · 133/141/146 | 76,5 F · 142/146/151 | 77,8 C · 144/147/152 | 77,8 C · 145/147/152 |
+| 30 | 70,8 F · 132/140/145 | 76,0 F · 141/145/150 | 77,7 F · 144/147/152 | 77,8 C · 145/147/152 |
+| 35 | 68,7 F · 130/138/143 | 73,9 F · 139/143/148 | 75,4 C · 142/145/150 | 75,4 C · 143/145/150 |
+| 40 | 66,6 F · 128/136/141 | 71,8 F · 137/141/146 | 72,9 C · 139/142/147 | 72,9 C · 140/142/147 |
+| 45 | 64,4 F · 125/133/138 | 69,6 F · 135/139/144 | 70,4 C · 137/140/145 | 70,4 C · 138/140/145 |
+| 50 | 62,2 F · 123/131/136 | 67,4 F · 132/136/141 | 67,8 C · 134/137/142 | 67,8 C · 135/137/142 |
+| 55 | 59,9 F · 120/128/133 | 65,0 C · 130/134/139 | 65,0 C · 131/134/139 | 65,0 C · 132/134/139 |
+
+Chaque case : RTOM en tonnes, code de limitation (F : longueur de piste ; C : montée), puis V1/VR/V2 en kt. Table établie pour un QNH de 1 013 hPa, climatisation coupée, piste sèche. Vents annoncés ; les facteurs réglementaires sont déjà appliqués. Interpolation admise.
+
+| Correction | RTOM | ΔV1/ΔVR/ΔV2 |
+| --- | --- | --- |
+| QNH, par 10 hPa sous 1 013 | −0,9 t | 0/0/0 kt |
+| QNH, par 10 hPa au-dessus de 1 013 | +0,2 t | 0/0/0 kt |
+| Climatisation en marche | −2,1 t | −2/−2/−2 kt |
+| Piste mouillée, toute limitation | −0,8 t | −8/−1/−1 kt |
+
+Les vitesses corrigées valent pour la RTOM corrigée. Par tonne sous cette RTOM : −1/−1/−1 kt. V1 minimale (VMCG) : 117 kt.', 'For this take-off: OAT 40 °C, reported wind 10 kt tailwind, QNH 1,013 hPa, wet runway, air conditioning on. The actual mass is 60.7 t. According to this RTOM table, the V1, VR and V2 speeds to be set are:
+
+| OAT (°C) | −10 kt (tail) | 0 kt (nil) | +10 kt (head) | +20 kt (head) |
+| --- | --- | --- | --- | --- |
+| 5 | 73.4 F · 135/143/148 | 77.8 C · 143/147/152 | 77.8 C · 144/147/152 | 77.8 C · 145/147/152 |
+| 15 | 72.3 F · 134/142/147 | 77.5 F · 143/147/152 | 77.8 C · 144/147/152 | 77.8 C · 145/147/152 |
+| 25 | 71.3 F · 133/141/146 | 76.5 F · 142/146/151 | 77.8 C · 144/147/152 | 77.8 C · 145/147/152 |
+| 30 | 70.8 F · 132/140/145 | 76.0 F · 141/145/150 | 77.7 F · 144/147/152 | 77.8 C · 145/147/152 |
+| 35 | 68.7 F · 130/138/143 | 73.9 F · 139/143/148 | 75.4 C · 142/145/150 | 75.4 C · 143/145/150 |
+| 40 | 66.6 F · 128/136/141 | 71.8 F · 137/141/146 | 72.9 C · 139/142/147 | 72.9 C · 140/142/147 |
+| 45 | 64.4 F · 125/133/138 | 69.6 F · 135/139/144 | 70.4 C · 137/140/145 | 70.4 C · 138/140/145 |
+| 50 | 62.2 F · 123/131/136 | 67.4 F · 132/136/141 | 67.8 C · 134/137/142 | 67.8 C · 135/137/142 |
+| 55 | 59.9 F · 120/128/133 | 65.0 C · 130/134/139 | 65.0 C · 131/134/139 | 65.0 C · 132/134/139 |
+
+Each cell: RTOM in tonnes, limitation code (F: field length; C: climb), then V1/VR/V2 in kt. Table drawn up for a QNH of 1,013 hPa, air conditioning off, dry runway. Reported winds; the regulatory factors are already applied. Interpolation may be used.
+
+| Correction | RTOM | ΔV1/ΔVR/ΔV2 |
+| --- | --- | --- |
+| QNH, per 10 hPa below 1,013 | −0.9 t | 0/0/0 kt |
+| QNH, per 10 hPa above 1,013 | +0.2 t | 0/0/0 kt |
+| Air conditioning on | −2.1 t | −2/−2/−2 kt |
+| Wet runway, any limitation | −0.8 t | −8/−1/−1 kt |
+
+The corrected speeds apply to the corrected RTOM. Per tonne below that RTOM: −1/−1/−1 kt. Minimum V1 (VMCG): 117 kt.', '["117, 130 et 135 kt", "118, 133 et 138 kt", "112, 127 et 132 kt", "115, 130 et 135 kt"]', '["117, 130 and 135 kt", "118, 133 and 138 kt", "112, 127 and 132 kt", "115, 130 and 135 kt"]', '117, 130 et 135 kt', 'Case 40 °C, −10 kt : 66,6 t et 128/136/141 kt. RTOM corrigée : 66,6 − 2,1 − 0,8 = 63,7 t ; vitesses corrigées : 118/133/138 kt. La masse réelle est 3 t plus faible : 115/130/135 kt. V1 ne peut pas descendre sous 117 kt : on affiche 117/130/135 kt. Garder 115 kt oublie cette V1 minimale. S’arrêter à 118/133/138 kt donne les vitesses de la RTOM, pas celles de la masse réelle. Compter 6 t depuis la RTOM non corrigée retire deux fois l’effet des corrections : 112/127/132 kt.
+
+![Piste et départ d’un biréacteur, avec les cinq limites de masse au décollage](/illustrations/pro-032-118.svg)', 'Cell 40 °C, −10 kt: 66.6 t and 128/136/141 kt. Corrected RTOM: 66.6 − 2.1 − 0.8 = 63.7 t; corrected speeds: 118/133/138 kt. The actual mass is 3 t less: 115/130/135 kt. V1 cannot go below 117 kt: set 117/130/135 kt. Keeping 115 kt forgets this minimum V1. Stopping at 118/133/138 kt gives the speeds for the RTOM, not for the actual mass. Counting 6 t from the uncorrected RTOM removes the effect of the corrections twice: 112/127/132 kt.
+
+![Runway and departure of a twin-jet, with the five take-off mass limits](/illustrations/en/pro-032-118.svg)', '["ATPL", "exam-mcq", "exam-subject:032", "exam-topic:05"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('10707eda-0000-4000-8000-000010707eda', '13914fe1-0000-4000-8000-000013914fe1', 'ATPL', 'performance', 'performance', 'Tableaux de RTOM, vitesses et température fictive', 3, 3, 'Un biréacteur de 64,2 t décolle à poussée réduite. OAT 21 °C, vent nul, QNH 1 003 hPa, piste sèche, climatisation en marche. D’après cette table, la température fictive (assumed/flex temperature) la plus élevée permise est de :
+
+| T (°C) | −5 kt (arrière) | 0 kt (nul) | +10 kt (face) |
+| --- | --- | --- | --- |
+| 36 | 70,5 F | 72,9 F | 74,5 F |
+| 40 | 68,7 F | 71,1 F | 72,7 F |
+| 44 | 66,9 F | 69,3 F | 70,7 C |
+| 48 | 65,0 F | 67,4 F | 68,6 C |
+| 52 | 63,1 F | 65,5 F | 66,4 C |
+| 56 | 61,2 F | 63,6 F | 64,2 C |
+| 60 | 59,2 F | 61,6 F | 61,9 C |
+| 64 | 57,2 F | 59,5 C | 59,5 C |
+
+RTOM en tonnes ; F : limite de piste ; C : limite de montée. Table établie pour un QNH de 1 013 hPa, climatisation coupée. Corrections de la RTOM : −0,7 t par 10 hPa sous 1 013 ; −1,8 t avec la climatisation en marche. Température fictive maximale : 62 °C. Interpolation admise ; la température s’arrondit au degré inférieur.', 'A twin-jet of 64.2 t takes off with reduced thrust. OAT 21 °C, nil wind, QNH 1,003 hPa, dry runway, air conditioning on. According to this table, the highest assumed (flex) temperature allowed is:
+
+| T (°C) | −5 kt (tail) | 0 kt (nil) | +10 kt (head) |
+| --- | --- | --- | --- |
+| 36 | 70.5 F | 72.9 F | 74.5 F |
+| 40 | 68.7 F | 71.1 F | 72.7 F |
+| 44 | 66.9 F | 69.3 F | 70.7 C |
+| 48 | 65.0 F | 67.4 F | 68.6 C |
+| 52 | 63.1 F | 65.5 F | 66.4 C |
+| 56 | 61.2 F | 63.6 F | 64.2 C |
+| 60 | 59.2 F | 61.6 F | 61.9 C |
+| 64 | 57.2 F | 59.5 C | 59.5 C |
+
+RTOM in tonnes; F: field limit; C: climb limit. Table drawn up for a QNH of 1,013 hPa, air conditioning off. RTOM corrections: −0.7 t per 10 hPa below 1,013; −1.8 t with the air conditioning on. Maximum assumed temperature: 62 °C. Interpolation may be used; the temperature is rounded down to the whole degree.', '["49 °C", "59 °C", "54 °C", "51 °C"]', '["49 °C", "59 °C", "54 °C", "51 °C"]', '49 °C', 'La RTOM corrigée doit valoir au moins 64,2 t. Dans la table, il faut donc 64,2 + 0,7 + 1,8 = 66,7 t. Colonne du vent nul : 67,4 t à 48 °C et 65,5 t à 52 °C, soit 48 + 4 × 0,7 ÷ 1,9 = 49,5 °C, arrondi à 49 °C. La colonne de 10 kt de face donne 51 °C. Chercher 64,2 t sans correction donne 54 °C. Retrancher les corrections de la masse réelle (61,7 t) mène à 59 °C : la poussée serait trop faible.
+
+![Piste et départ d’un biréacteur, avec les cinq limites de masse au décollage](/illustrations/pro-032-118.svg)', 'The corrected RTOM must be at least 64.2 t. The table must therefore show 64.2 + 0.7 + 1.8 = 66.7 t. Nil wind column: 67.4 t at 48 °C and 65.5 t at 52 °C, that is 48 + 4 × 0.7 ÷ 1.9 = 49.5 °C, rounded to 49 °C. The 10 kt headwind column gives 51 °C. Looking for 64.2 t without correction gives 54 °C. Subtracting the corrections from the actual mass (61.7 t) leads to 59 °C: the thrust would be too low.
+
+![Runway and departure of a twin-jet, with the five take-off mass limits](/illustrations/en/pro-032-118.svg)', '["ATPL", "exam-mcq", "exam-subject:032", "exam-topic:05"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('106f961d-0000-4000-8000-0000106f961d', '13914fe1-0000-4000-8000-000013914fe1', 'ATPL', 'performance', 'performance', 'Les abaques de montée et d’obstacle', 2, 2, 'La piste est mouillée et la climatisation restera en marche au décollage. D’après ce tableau, la masse maximale au décollage et le braquage de volets qui la permet sont :
+
+| Masse limite (t) | Volets 5° | Volets 10° | Volets 15° | Volets 20° |
+| --- | --- | --- | --- | --- |
+| Piste sèche | 74,6 | 77,1 | 79,0 | 80,2 |
+| Piste mouillée | 71,8 | 74,6 | 76,9 | 78,3 |
+| Montée | 81,4 | 79,3 | 76,2 | 72,5 |
+| Obstacles | 78,0 | 77,2 | 75,4 | 72,9 |
+| Vitesse des pneus | 79,5 | 82,3 | 84,8 | 86,5 |
+| Énergie des freins | 80,6 | 82,0 | 83,1 | 83,9 |
+| Structure | 79,0 | 79,0 | 79,0 | 79,0 |
+
+Valeurs établies climatisation coupée. Climatisation en marche : −1,9 t sur la limite de montée et −1,5 t sur la limite d’obstacles ; les autres limites ne changent pas.', 'The runway is wet and the air conditioning will remain on for take-off. According to this table, the maximum take-off mass and the flap setting that allows it are:
+
+| Limit mass (t) | Flaps 5° | Flaps 10° | Flaps 15° | Flaps 20° |
+| --- | --- | --- | --- | --- |
+| Field, dry | 74.6 | 77.1 | 79.0 | 80.2 |
+| Field, wet | 71.8 | 74.6 | 76.9 | 78.3 |
+| Climb | 81.4 | 79.3 | 76.2 | 72.5 |
+| Obstacle | 78.0 | 77.2 | 75.4 | 72.9 |
+| Tyre speed | 79.5 | 82.3 | 84.8 | 86.5 |
+| Brake energy | 80.6 | 82.0 | 83.1 | 83.9 |
+| Structural | 79.0 | 79.0 | 79.0 | 79.0 |
+
+Values drawn up with the air conditioning off. Air conditioning on: −1.9 t on the climb limit and −1.5 t on the obstacle limit; the other limits do not change.', '["75,7 t, volets 10°", "75,4 t, volets 15°", "74,6 t, volets 10°", "73,9 t, volets 15°"]', '["75.7 t, flaps 10°", "75.4 t, flaps 15°", "74.6 t, flaps 10°", "73.9 t, flaps 15°"]', '74,6 t, volets 10°', 'On corrige la montée et les obstacles, on garde la ligne « piste mouillée », puis on prend la plus petite masse de chaque colonne : 71,8 t à 5°, 74,6 t à 10°, 73,9 t à 15°, 70,6 t à 20°. La plus grande de ces quatre masses est 74,6 t, volets 10°. Sans la correction de climatisation, on croit pouvoir partir à 75,4 t avec 15°. La ligne de piste sèche donne 75,7 t à 10°. 73,9 t est bien la limite à 15°, mais un autre braquage permet davantage.
+
+![Piste et départ d’un biréacteur, avec les cinq limites de masse au décollage](/illustrations/pro-032-118.svg)', 'Correct the climb and obstacle limits, use the “wet” row, then take the smallest mass in each column: 71.8 t at 5°, 74.6 t at 10°, 73.9 t at 15°, 70.6 t at 20°. The greatest of these four masses is 74.6 t, flaps 10°. Without the air conditioning correction, 75.4 t with 15° seems possible. The dry row gives 75.7 t at 10°. 73.9 t is indeed the limit at 15°, but another setting allows more.
+
+![Runway and departure of a twin-jet, with the five take-off mass limits](/illustrations/en/pro-032-118.svg)', '["ATPL", "exam-mcq", "exam-subject:032", "exam-topic:05"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('106f961e-0000-4000-8000-0000106f961e', '13914fe1-0000-4000-8000-000013914fe1', 'ATPL', 'performance', 'performance', 'Les abaques de montée et d’obstacle', 3, 3, 'La piste est mouillée. L’équipage choisit chaque fois le meilleur braquage de volets. D’après ce tableau, de combien la masse maximale au décollage augmente-t-elle s’il coupe la climatisation pour le décollage ?
+
+| Masse limite (t) | Volets 5° | Volets 10° | Volets 15° | Volets 20° |
+| --- | --- | --- | --- | --- |
+| Piste sèche | 74,6 | 77,1 | 79,0 | 80,2 |
+| Piste mouillée | 71,8 | 74,6 | 76,9 | 78,3 |
+| Montée | 81,4 | 79,3 | 76,2 | 72,5 |
+| Obstacles | 78,0 | 77,2 | 75,4 | 72,9 |
+| Vitesse des pneus | 79,5 | 82,3 | 84,8 | 86,5 |
+| Énergie des freins | 80,6 | 82,0 | 83,1 | 83,9 |
+| Structure | 79,0 | 79,0 | 79,0 | 79,0 |
+
+Valeurs établies climatisation coupée. Climatisation en marche : −1,9 t sur la limite de montée et −1,5 t sur la limite d’obstacles ; les autres limites ne changent pas.', 'The runway is wet. The crew chooses the best flap setting in each case. According to this table, by how much does the maximum take-off mass increase if they switch the air conditioning off for take-off?
+
+| Limit mass (t) | Flaps 5° | Flaps 10° | Flaps 15° | Flaps 20° |
+| --- | --- | --- | --- | --- |
+| Field, dry | 74.6 | 77.1 | 79.0 | 80.2 |
+| Field, wet | 71.8 | 74.6 | 76.9 | 78.3 |
+| Climb | 81.4 | 79.3 | 76.2 | 72.5 |
+| Obstacle | 78.0 | 77.2 | 75.4 | 72.9 |
+| Tyre speed | 79.5 | 82.3 | 84.8 | 86.5 |
+| Brake energy | 80.6 | 82.0 | 83.1 | 83.9 |
+| Structural | 79.0 | 79.0 | 79.0 | 79.0 |
+
+Values drawn up with the air conditioning off. Air conditioning on: −1.9 t on the climb limit and −1.5 t on the obstacle limit; the other limits do not change.', '["1,5 t", "0,8 t", "1,9 t", "0,0 t"]', '["1.5 t", "0.8 t", "1.9 t", "0.0 t"]', '0,8 t', 'Climatisation en marche, les minimums sont 71,8, 74,6, 73,9 et 70,6 t : le meilleur est 74,6 t, volets 10°, limité par la piste. Climatisation coupée : 71,8, 74,6, 75,4 et 72,5 t. Le meilleur devient 75,4 t, volets 15°. Le gain est de 0,8 t. Rester à 10° fait conclure à un gain nul, car la piste limite. 1,5 t et 1,9 t sont les corrections elles-mêmes : elles ne se retrouvent en entier que si la même limite commande avant et après.
+
+![Piste et départ d’un biréacteur, avec les cinq limites de masse au décollage](/illustrations/pro-032-118.svg)', 'With the air conditioning on, the minimums are 71.8, 74.6, 73.9 and 70.6 t: the best is 74.6 t, flaps 10°, limited by the runway. With it off: 71.8, 74.6, 75.4 and 72.5 t. The best becomes 75.4 t, flaps 15°. The gain is 0.8 t. Staying at 10° leads to no gain, because the runway limits. 1.5 t and 1.9 t are the corrections themselves: they are gained in full only if the same limit governs before and after.
+
+![Runway and departure of a twin-jet, with the five take-off mass limits](/illustrations/en/pro-032-118.svg)', '["ATPL", "exam-mcq", "exam-subject:032", "exam-topic:05"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('106f21d5-0000-4000-8000-0000106f21d5', '13914fe1-0000-4000-8000-000013914fe1', 'ATPL', 'performance', 'performance', 'Quelle limite, quel abaque : la piste', 2, 2, 'Un calculateur de performances donne trois résultats pour le même décollage. Avec le résultat 3, quelle est la plus petite marge entre une distance calculée et la distance déclarée qui lui correspond ?
+
+| Donnée | Résultat 1 | Résultat 2 | Résultat 3 |
+| --- | --- | --- | --- |
+| Poussée | TOGA | FLEX 44 °C | FLEX 52 °C |
+| V1 (kt) | 136 | 141 | 146 |
+| VR (kt) | 142 | 146 | 149 |
+| V2 (kt) | 148 | 151 | 153 |
+| TOR, un moteur en panne (m) | 2 010 | 2 340 | 2 690 |
+| TOD, tous moteurs, × 1,15 (m) | 2 050 | 2 330 | 2 610 |
+| TOD, un moteur en panne (m) | 2 180 | 2 540 | 2 920 |
+| ASD (m) | 2 190 | 2 480 | 2 785 |
+
+| Piste | TORA | CWY | SWY | VMCG |
+| --- | --- | --- | --- | --- |
+| 06 | 2 800 m | 250 m | 80 m | 109 kt |
+
+Même masse et mêmes volets dans les trois cas. CWY : prolongement dégagé ; SWY : prolongement d’arrêt ; TOR : longueur de roulement au décollage ; TOD : distance de décollage ; ASD : distance accélération-arrêt.', 'A performance computer gives three results for the same take-off. With result 3, what is the smallest margin between a computed distance and the declared distance that corresponds to it?
+
+| Item | Result 1 | Result 2 | Result 3 |
+| --- | --- | --- | --- |
+| Thrust | TOGA | FLEX 44 °C | FLEX 52 °C |
+| V1 (kt) | 136 | 141 | 146 |
+| VR (kt) | 142 | 146 | 149 |
+| V2 (kt) | 148 | 151 | 153 |
+| TOR, one engine out (m) | 2,010 | 2,340 | 2,690 |
+| TOD, all engines, × 1.15 (m) | 2,050 | 2,330 | 2,610 |
+| TOD, one engine out (m) | 2,180 | 2,540 | 2,920 |
+| ASD (m) | 2,190 | 2,480 | 2,785 |
+
+| Runway | TORA | CWY | SWY | VMCG |
+| --- | --- | --- | --- | --- |
+| 06 | 2,800 m | 250 m | 80 m | 109 kt |
+
+Same mass and same flaps in the three cases. CWY: clearway; SWY: stopway; TOR: take-off run; TOD: take-off distance; ASD: accelerate-stop distance.', '["130 m", "15 m", "95 m", "110 m"]', '["130 m", "15 m", "95 m", "110 m"]', '95 m', 'ASDA = 2 800 + 80 = 2 880 m ; TODA = 2 800 + 250 = 3 050 m. Marges : TOR 2 800 − 2 690 = 110 m ; TOD avec un moteur en panne 3 050 − 2 920 = 130 m ; TOD tous moteurs 440 m ; ASD 2 880 − 2 785 = 95 m. L’arrêt est donc le cas le plus serré. Comparer l’ASD à la TORA oublie le prolongement d’arrêt et donne 15 m. S’en tenir à la TOR ou à la TOD laisse 110 ou 130 m.
+
+![Piste et départ d’un biréacteur, avec les cinq limites de masse au décollage](/illustrations/pro-032-118.svg)', 'ASDA = 2,800 + 80 = 2,880 m; TODA = 2,800 + 250 = 3,050 m. Margins: TOR 2,800 − 2,690 = 110 m; TOD with one engine out 3,050 − 2,920 = 130 m; TOD all engines 440 m; ASD 2,880 − 2,785 = 95 m. Stopping is therefore the tightest case. Comparing the ASD with the TORA forgets the stopway and gives 15 m. Looking only at the TOR or the TOD leaves 110 or 130 m.
+
+![Runway and departure of a twin-jet, with the five take-off mass limits](/illustrations/en/pro-032-118.svg)', '["ATPL", "exam-mcq", "exam-subject:032", "exam-topic:05"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('10707ef3-0000-4000-8000-000010707ef3', '13914fe1-0000-4000-8000-000013914fe1', 'ATPL', 'performance', 'performance', 'Tableaux de RTOM, vitesses et température fictive', 3, 3, 'Un calculateur de performances donne trois résultats pour le même décollage. L’équipage retient le résultat 3. Autour de sa V1, chaque kt de plus allonge l’ASD de 18 m et raccourcit, un moteur en panne, la TOD de 30 m et la TOR de 28 m. L’énergie des freins (VMBE) ne limite pas. En kt entiers, quelles valeurs de V1 respectent toutes les limites ?
+
+| Donnée | Résultat 1 | Résultat 2 | Résultat 3 |
+| --- | --- | --- | --- |
+| Poussée | TOGA | FLEX 44 °C | FLEX 52 °C |
+| V1 (kt) | 136 | 141 | 146 |
+| VR (kt) | 142 | 146 | 149 |
+| V2 (kt) | 148 | 151 | 153 |
+| TOR, un moteur en panne (m) | 2 010 | 2 340 | 2 690 |
+| TOD, tous moteurs, × 1,15 (m) | 2 050 | 2 330 | 2 610 |
+| TOD, un moteur en panne (m) | 2 180 | 2 540 | 2 920 |
+| ASD (m) | 2 190 | 2 480 | 2 785 |
+
+| Piste | TORA | CWY | SWY | VMCG |
+| --- | --- | --- | --- | --- |
+| 06 | 2 800 m | 250 m | 80 m | 109 kt |
+
+Même masse et mêmes volets dans les trois cas. CWY : prolongement dégagé ; SWY : prolongement d’arrêt ; TOR : longueur de roulement au décollage ; TOD : distance de décollage ; ASD : distance accélération-arrêt.', 'A performance computer gives three results for the same take-off. The crew uses result 3. Around its V1, each extra kt lengthens the ASD by 18 m and shortens, with one engine out, the TOD by 30 m and the TOR by 28 m. Brake energy (VMBE) is not limiting. In whole kt, which V1 values comply with all the limits?
+
+| Item | Result 1 | Result 2 | Result 3 |
+| --- | --- | --- | --- |
+| Thrust | TOGA | FLEX 44 °C | FLEX 52 °C |
+| V1 (kt) | 136 | 141 | 146 |
+| VR (kt) | 142 | 146 | 149 |
+| V2 (kt) | 148 | 151 | 153 |
+| TOR, one engine out (m) | 2,010 | 2,340 | 2,690 |
+| TOD, all engines, × 1.15 (m) | 2,050 | 2,330 | 2,610 |
+| TOD, one engine out (m) | 2,180 | 2,540 | 2,920 |
+| ASD (m) | 2,190 | 2,480 | 2,785 |
+
+| Runway | TORA | CWY | SWY | VMCG |
+| --- | --- | --- | --- | --- |
+| 06 | 2,800 m | 250 m | 80 m | 109 kt |
+
+Same mass and same flaps in the three cases. CWY: clearway; SWY: stopway; TOR: take-off run; TOD: take-off distance; ASD: accelerate-stop distance.', '["de 143 à 151 kt", "de 143 à 149 kt", "de 142 à 149 kt", "de 142 à 151 kt"]', '["from 143 to 151 kt", "from 143 to 149 kt", "from 142 to 149 kt", "from 142 to 151 kt"]', 'de 143 à 149 kt', 'Vers le bas, la TOR et la TOD s’allongent. La TOR a 110 m de marge : 110 ÷ 28 = 3,9, donc 3 kt. La TOD a 3 050 − 2 920 = 130 m : 130 ÷ 30 = 4,3, donc 4 kt. La TOR commande : 146 − 3 = 143 kt. Vers le haut, l’ASD a 2 880 − 2 785 = 95 m : 95 ÷ 18 = 5,3, donc 151 kt ; mais V1 ne dépasse pas VR, soit 149 kt. Oublier la TOR fait descendre à 142 kt ; oublier VR fait monter à 151 kt.
+
+![Piste et départ d’un biréacteur, avec les cinq limites de masse au décollage](/illustrations/pro-032-118.svg)', 'Downwards, the TOR and the TOD become longer. The TOR has a 110 m margin: 110 ÷ 28 = 3.9, hence 3 kt. The TOD has 3,050 − 2,920 = 130 m: 130 ÷ 30 = 4.3, hence 4 kt. The TOR governs: 146 − 3 = 143 kt. Upwards, the ASD has 2,880 − 2,785 = 95 m: 95 ÷ 18 = 5.3, hence 151 kt; but V1 does not exceed VR, that is 149 kt. Forgetting the TOR leads down to 142 kt; forgetting VR leads up to 151 kt.
+
+![Runway and departure of a twin-jet, with the five take-off mass limits](/illustrations/en/pro-032-118.svg)', '["ATPL", "exam-mcq", "exam-subject:032", "exam-topic:05"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
 INSERT INTO lessons (id, license, category, theme, title_fr, title_en, content_fr, content_en, difficulty, order_index, level, duration_minutes, tags, learning_objectives) VALUES
 ('13914fe2-0000-4000-8000-000013914fe2', 'ATPL', 'performance', 'performance', 'Lire les abaques de classe A : descente progressive et atterrissage', 'Reading class A charts: drift-down and landing', '**Objectif :** Lire dans des abaques l’altitude nette de stabilisation, le profil de descente progressive, la distance et les masses limites à l’atterrissage, et le refroidissement des freins.
 
@@ -131893,6 +134501,13 @@ Avec le premier moyen, on calcule l’altitude voulue, puis on lit la masse :
 
 ### Si l’avion est trop lourd
 La masse qui compte est celle du **moment** où l’avion arrive à cette altitude. L’équipage peut prévoir une vidange de carburant en vol, si l’avion en est équipé et si une réserve sûre reste pour rejoindre l’aérodrome. La quantité à vidanger est la différence entre la masse prévue et la masse maximale lue.
+
+### Quand le manuel donne un tableau
+Chaque écart à l’ISA a souvent deux colonnes : antigivrage à l’arrêt (OFF) et en marche (ON). La colonne ON contient **déjà** la perte : on n’ajoute aucune correction. Entre deux masses, on interpole.
+
+**Exemple.** Colonne ISA +10, ON : 25 200 ft à 50 t, 23 200 ft à 54 t. À 51 t : 24 700 ft.
+
+Pour une masse **au décollage**, on remonte le vol : masse maximale au-dessus du relief, plus le carburant brûlé depuis le départ. **Exemple.** 55,0 t au relief, 4,2 t brûlées avant : 59,2 t au décollage.
 
 **À retenir**
 
@@ -131935,6 +134550,15 @@ avec un vent arrière compté en plus et un vent de face en moins. Le **temps** 
 
 ### Contrôler un relief sur la route
 On place le relief à sa distance de la panne, on lit le niveau net à cette distance, et on vérifie qu’il reste au moins **2 000 ft**. Le relief est donné en altitude, l’abaque en niveau de vol : par basse pression ou par grand froid, la hauteur réelle est plus faible que la hauteur lue.
+
+### Quand le manuel donne un tableau
+Pour chaque niveau de panne et chaque masse, le tableau donne le temps, la distance, le carburant et l’altitude finale, **jusqu’à la stabilisation**. On interpole les quatre valeurs dans la même proportion. Au-delà, on compte le reste du trajet en palier, à la vitesse **sol**.
+
+**Exemple.** 50 t : 24 min et 140 NM ; 54 t : 28 min et 164 NM. À 51 t : 25 min et 146 NM. Avec 48 kt de vent de face : 146 − 20 = 126 NM au sol.
+
+Un autre tableau donne le profil net : l’altitude selon la distance. On calcule la marge à **chaque** sommet. La plus petite décide : un sommet plus bas mais plus loin peut gêner plus que le plus haut.
+
+**QNH.** Sous 1 013 hPa, l’altitude vaut moins que l’altitude-pression : environ 30 ft par hPa. QNH 1 003 : 300 ft de moins.
 
 **À retenir**
 
@@ -132012,6 +134636,11 @@ Pour la piste, l’exploitant examine deux cas : la piste **la plus favorable** 
 
 **Exemple.** Approche 58,0 t, atterrissage 63,5 t, piste 60,5 t, structure 59,0 t. Climatisation en marche : −1,5 t sur les deux limites de montée. L’approche devient 56,5 t : c’est la masse maximale.
 
+### Avec plusieurs braquages de volets
+Volets plus sortis : la piste permet plus de masse, la montée en permet moins. On prend le **minimum de chaque colonne**, puis le braquage qui donne la **plus grande** de ces valeurs. Une panne peut interdire certaines colonnes.
+
+On compare ensuite à la masse prévue à l’atterrissage (LAW) : masse sans carburant (ZFW) + carburant au décollage − carburant d’étape (TRIP). **Exemple.** 52,0 + 9,4 − 4,8 = 56,6 t.
+
 **À retenir**
 
 - Deux limites de montée : lire les deux panneaux.
@@ -132046,6 +134675,11 @@ En vol, train **sorti**, l’air passe vite sur les freins : ils refroidissent p
 Une escale courte fixe le temps disponible. On part alors du temps, on lit l’énergie permise, on **retire** l’énergie du roulage, puis on lit la masse maximale sur la courbe de vitesse.
 
 Le temps lu dépend d’un freinage normal. Si une alarme de température s’affiche, la procédure du manuel passe avant l’abaque.
+
+### Quand le manuel donne des tableaux
+Certains tableaux interdisent d’interpoler : on prend la ligne et la colonne **supérieures** les plus proches, donc le temps le plus long. Le roulage compte deux fois : à l’arrivée, puis au départ suivant.
+
+**Exemple.** 8 MJ au freinage, 1 MJ par roulage : 10 MJ. Le tableau donne 12 MJ après 9 MJ : on entre à 12 MJ. S’il indique 34 min et que le dernier freinage finit à 9 h 50, l’avion est prêt à 10 h 24.
 
 **À retenir**
 
@@ -132094,6 +134728,13 @@ With the first way, work out the altitude needed, then read the mass:
 ### If the aeroplane is too heavy
 The mass that counts is the one at the **moment** the aeroplane reaches that altitude. The crew may plan to jettison fuel, if the aeroplane is equipped for it and a safe reserve remains to reach the aerodrome. The quantity to jettison is the difference between the expected mass and the maximum mass read.
 
+### When the manual gives a table
+Each ISA deviation often has two columns: anti-ice off (OFF) and on (ON). The ON column **already** contains the loss: add no correction. Between two masses, interpolate.
+
+**Example.** ISA +10, ON column: 25,200 ft at 50 t, 23,200 ft at 54 t. At 51 t: 24,700 ft.
+
+For a **take-off** mass, work back through the flight: maximum mass over the high ground, plus the fuel burnt since departure. **Example.** 55.0 t over the high ground, 4.2 t burnt before it: 59.2 t at take-off.
+
 **Key points**
 
 - Mass, ISA deviation, net altitude, then anti-ice.
@@ -132135,6 +134776,15 @@ with a tailwind added and a headwind subtracted. **Time** and **fuel** do not ch
 
 ### Checking high ground on the route
 Place the high ground at its distance from the failure, read the net level at that distance, and check that at least **2,000 ft** remain. The high ground is given as an altitude, the chart as a flight level: with low pressure or great cold, the true height is less than the height read.
+
+### When the manual gives a table
+For each level of failure and each mass, the table gives the time, distance, fuel and final altitude, **up to level-off**. Interpolate the four values in the same proportion. Beyond that, count the rest of the distance in level flight, at the **ground** speed.
+
+**Example.** 50 t: 24 min and 140 NM; 54 t: 28 min and 164 NM. At 51 t: 25 min and 146 NM. With a 48 kt headwind: 146 − 20 = 126 NM over the ground.
+
+Another table gives the net profile: altitude against distance. Work out the margin at **each** summit. The smallest one decides: a lower but more distant summit may be more restrictive than the highest one.
+
+**QNH.** Below 1,013 hPa, the altitude is less than the pressure altitude: about 30 ft per hPa. QNH 1,003: 300 ft less.
 
 **Key points**
 
@@ -132212,6 +134862,11 @@ For the runway, the operator examines two cases: the **most favourable** runway 
 
 **Example.** Approach 58.0 t, landing 63.5 t, field 60.5 t, structure 59.0 t. Air conditioning on: −1.5 t on both climb limits. The approach becomes 56.5 t: this is the maximum mass.
 
+### With several flap settings
+More flap: the runway allows more mass, the climb allows less. Take the **minimum of each column**, then the setting that gives the **greatest** of these values. A failure may rule out some columns.
+
+Then compare with the expected landing mass (LAW): zero fuel mass (ZFW) + take-off fuel − trip fuel (TRIP). **Example.** 52.0 + 9.4 − 4.8 = 56.6 t.
+
 **Key points**
 
 - Two climb limits: read both panels.
@@ -132246,6 +134901,11 @@ In flight, gear **down**, air passes quickly over the brakes: they cool several 
 A short turnaround fixes the time available. Start from the time, read the permitted energy, **subtract** the taxi energy, then read the maximum mass on the speed curve.
 
 The time read depends on normal braking. If a temperature warning appears, the procedure in the manual takes priority over the chart.
+
+### When the manual gives tables
+Some tables do not allow interpolation: use the next **higher** row and column, therefore the longest time. Taxiing counts twice: on arrival, then for the next departure.
+
+**Example.** 8 MJ for braking, 1 MJ per taxi phase: 10 MJ. The table goes from 9 MJ to 12 MJ: enter at 12 MJ. If it shows 34 min and the last braking ends at 9:50, the aeroplane is ready at 10:24.
 
 **Key points**
 
@@ -132452,6 +135112,354 @@ INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, diffic
 ![Appendix: energy per brake after landing, then cooling time](/illustrations/en/quiz-pro-032-119-f5.svg)', '["57 t", "62 t", "71 t", "52 t"]', '["57 t", "62 t", "71 t", "52 t"]', '52 t', 'En 60 min au sol, les freins peuvent évacuer 24 MJ. Le roulage en prend 2 : il reste 22 MJ pour l’atterrissage. À 140 kt, 22 MJ correspond à 52 t. 57 t oublie le roulage, 62 t l’ajoute au lieu de le retrancher, et 71 t est lu sur la courbe 120 kt.
 
 ![Coupe d’un vol avec panne de moteur : descente progressive, relief, approche et piste](/illustrations/pro-032-119.svg)', 'In 60 min on the ground, the brakes can get rid of 24 MJ. The taxi takes 2 of them: 22 MJ remain for the landing. At 140 kt, 22 MJ corresponds to 52 t. 57 t forgets the taxi, 62 t adds it instead of subtracting it, and 71 t is read on the 120 kt curve.
+
+![Section of a flight with an engine failure: drift-down, high ground, approach and runway](/illustrations/en/pro-032-119.svg)', '["ATPL", "exam-mcq", "exam-subject:032", "exam-topic:05"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('04e9441b-0000-4000-8000-000004e9441b', '13914fe2-0000-4000-8000-000013914fe2', 'ATPL', 'performance', 'performance', 'L’altitude nette de stabilisation', 2, 2, 'Après une panne de moteur, un biréacteur pèsera 63 t au moment de la stabilisation. À 19 000 ft, la température prévue est de −8 °C, et l’antigivrage restera en marche. D’après ce tableau, l’altitude nette de stabilisation est proche de :
+
+| Masse (t) | ISA, A/I OFF | ISA, A/I ON | ISA +10, A/I OFF | ISA +10, A/I ON | ISA +15, A/I OFF | ISA +15, A/I ON | ISA +20, A/I OFF | ISA +20, A/I ON |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 52 | 28 400 | 26 700 | 28 000 | 26 200 | 27 000 | 25 000 | 25 700 | 23 200 |
+| 56 | 26 500 | 24 800 | 26 100 | 24 300 | 25 100 | 23 000 | 23 700 | 21 100 |
+| 60 | 24 600 | 22 700 | 24 200 | 22 200 | 23 100 | 20 800 | 21 600 | 18 900 |
+| 64 | 22 600 | 20 600 | 22 100 | 20 000 | 21 000 | 18 700 | 19 400 | 16 700 |
+| 68 | 20 500 | 18 400 | 19 900 | 17 800 | 18 800 | 16 400 | 17 200 | 14 300 |
+| 72 | 18 300 | 16 200 | 17 700 | 15 500 | 16 500 | 14 000 | 14 800 | 11 900 |
+
+Altitude-pression nette de stabilisation en ft, un moteur en panne, poussée maximale continue, climatisation en marche. A/I : antigivrage des moteurs et de la voilure (OFF : arrêt ; ON : marche). Interpolation admise.', 'After an engine failure, a twin-jet will weigh 63 t when it levels off. At 19,000 ft, the forecast temperature is −8 °C, and the anti-ice will remain on. According to this table, the net level-off altitude is close to:
+
+| Mass (t) | ISA, A/I OFF | ISA, A/I ON | ISA +10, A/I OFF | ISA +10, A/I ON | ISA +15, A/I OFF | ISA +15, A/I ON | ISA +20, A/I OFF | ISA +20, A/I ON |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 52 | 28,400 | 26,700 | 28,000 | 26,200 | 27,000 | 25,000 | 25,700 | 23,200 |
+| 56 | 26,500 | 24,800 | 26,100 | 24,300 | 25,100 | 23,000 | 23,700 | 21,100 |
+| 60 | 24,600 | 22,700 | 24,200 | 22,200 | 23,100 | 20,800 | 21,600 | 18,900 |
+| 64 | 22,600 | 20,600 | 22,100 | 20,000 | 21,000 | 18,700 | 19,400 | 16,700 |
+| 68 | 20,500 | 18,400 | 19,900 | 17,800 | 18,800 | 16,400 | 17,200 | 14,300 |
+| 72 | 18,300 | 16,200 | 17,700 | 15,500 | 16,500 | 14,000 | 14,800 | 11,900 |
+
+Net level-off pressure altitude in ft, one engine inoperative, maximum continuous thrust, air conditioning on. A/I: engine and wing anti-ice. Interpolation may be used.', '["22 600 ft", "20 600 ft", "19 200 ft", "21 500 ft"]', '["22,600 ft", "20,600 ft", "19,200 ft", "21,500 ft"]', '19 200 ft', 'À 19 000 ft, la température type est de 15 − 38 = −23 °C : avec −8 °C, on est à ISA +15. Colonne A/I en marche : 20 800 ft à 60 t et 18 700 ft à 64 t, soit 20 800 − 2 100 × 3 ÷ 4 ≈ 19 200 ft à 63 t. La colonne ISA +10 donne 20 600 ft. Lire l’antigivrage à l’arrêt donne 21 500 ft à ISA +15, et 22 600 ft à ISA +10.
+
+![Coupe d’un vol avec panne de moteur : descente progressive, relief, approche et piste](/illustrations/pro-032-119.svg)', 'At 19,000 ft, the standard temperature is 15 − 38 = −23 °C: with −8 °C, the air is at ISA +15. A/I on column: 20,800 ft at 60 t and 18,700 ft at 64 t, that is 20,800 − 2,100 × 3 ÷ 4 ≈ 19,200 ft at 63 t. The ISA +10 column gives 20,600 ft. Reading with the anti-ice off gives 21,500 ft at ISA +15, and 22,600 ft at ISA +10.
+
+![Section of a flight with an engine failure: drift-down, high ground, approach and runway](/illustrations/en/pro-032-119.svg)', '["ATPL", "exam-mcq", "exam-subject:032", "exam-topic:05"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('04e9441c-0000-4000-8000-000004e9441c', '13914fe2-0000-4000-8000-000013914fe2', 'ATPL', 'performance', 'performance', 'L’altitude nette de stabilisation', 3, 3, 'Une route passe sur un sommet de 19 600 ft. En cas de panne d’un moteur, l’exploitant veut que l’avion s’y stabilise avec la marge réglementaire, sans vidange de carburant. Air à ISA +10, sans givrage prévu (antigivrage à l’arrêt), QNH 1 013 hPa. Du décollage au passage du sommet, l’avion brûle 5,9 t. D’après ce tableau, la masse maximale au décollage imposée par ce relief est proche de :
+
+| Masse (t) | ISA, A/I OFF | ISA, A/I ON | ISA +10, A/I OFF | ISA +10, A/I ON | ISA +15, A/I OFF | ISA +15, A/I ON | ISA +20, A/I OFF | ISA +20, A/I ON |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 52 | 28 400 | 26 700 | 28 000 | 26 200 | 27 000 | 25 000 | 25 700 | 23 200 |
+| 56 | 26 500 | 24 800 | 26 100 | 24 300 | 25 100 | 23 000 | 23 700 | 21 100 |
+| 60 | 24 600 | 22 700 | 24 200 | 22 200 | 23 100 | 20 800 | 21 600 | 18 900 |
+| 64 | 22 600 | 20 600 | 22 100 | 20 000 | 21 000 | 18 700 | 19 400 | 16 700 |
+| 68 | 20 500 | 18 400 | 19 900 | 17 800 | 18 800 | 16 400 | 17 200 | 14 300 |
+| 72 | 18 300 | 16 200 | 17 700 | 15 500 | 16 500 | 14 000 | 14 800 | 11 900 |
+
+Altitude-pression nette de stabilisation en ft, un moteur en panne, poussée maximale continue, climatisation en marche. A/I : antigivrage des moteurs et de la voilure (OFF : arrêt ; ON : marche). Interpolation admise.', 'A route passes over a summit of 19,600 ft. If an engine fails, the operator wants the aeroplane to level off there with the regulatory margin, without jettisoning fuel. Air at ISA +10, no icing forecast (anti-ice off), QNH 1,013 hPa. From take-off to passing the summit, the aeroplane burns 5.9 t. According to this table, the maximum take-off mass imposed by this terrain is close to:
+
+| Mass (t) | ISA, A/I OFF | ISA, A/I ON | ISA +10, A/I OFF | ISA +10, A/I ON | ISA +15, A/I OFF | ISA +15, A/I ON | ISA +20, A/I OFF | ISA +20, A/I ON |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 52 | 28,400 | 26,700 | 28,000 | 26,200 | 27,000 | 25,000 | 25,700 | 23,200 |
+| 56 | 26,500 | 24,800 | 26,100 | 24,300 | 25,100 | 23,000 | 23,700 | 21,100 |
+| 60 | 24,600 | 22,700 | 24,200 | 22,200 | 23,100 | 20,800 | 21,600 | 18,900 |
+| 64 | 22,600 | 20,600 | 22,100 | 20,000 | 21,000 | 18,700 | 19,400 | 16,700 |
+| 68 | 20,500 | 18,400 | 19,900 | 17,800 | 18,800 | 16,400 | 17,200 | 14,300 |
+| 72 | 18,300 | 16,200 | 17,700 | 15,500 | 16,500 | 14,000 | 14,800 | 11,900 |
+
+Net level-off pressure altitude in ft, one engine inoperative, maximum continuous thrust, air conditioning on. A/I: engine and wing anti-ice. Interpolation may be used.', '["72,6 t", "66,7 t", "70,8 t", "68,8 t"]', '["72.6 t", "66.7 t", "70.8 t", "68.8 t"]', '72,6 t', 'Il faut une altitude nette de 19 600 + 1 000 = 20 600 ft. Colonne ISA +10, A/I à l’arrêt : 22 100 ft à 64 t et 19 900 ft à 68 t, soit 64 + 4 × 1 500 ÷ 2 200 = 66,7 t au sommet. Au décollage : 66,7 + 5,9 = 72,6 t. S’arrêter à 66,7 t oublie le carburant brûlé avant le relief. Prendre 2 000 ft, la marge du passage en descente, donne 70,8 t. Lire la colonne « antigivrage en marche » donne 68,8 t.
+
+![Coupe d’un vol avec panne de moteur : descente progressive, relief, approche et piste](/illustrations/pro-032-119.svg)', 'A net altitude of 19,600 + 1,000 = 20,600 ft is needed. ISA +10, A/I off column: 22,100 ft at 64 t and 19,900 ft at 68 t, that is 64 + 4 × 1,500 ÷ 2,200 = 66.7 t at the summit. At take-off: 66.7 + 5.9 = 72.6 t. Stopping at 66.7 t forgets the fuel burnt before the terrain. Using 2,000 ft, the margin for passing in the descent, gives 70.8 t. Reading the “anti-ice on” column gives 68.8 t.
+
+![Section of a flight with an engine failure: drift-down, high ground, approach and runway](/illustrations/en/pro-032-119.svg)', '["ATPL", "exam-mcq", "exam-subject:032", "exam-topic:05"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('04e9b87c-0000-4000-8000-000004e9b87c', '13914fe2-0000-4000-8000-000013914fe2', 'ATPL', 'performance', 'performance', 'Distance, temps et carburant en descente progressive', 3, 3, 'Un biréacteur de 63 t perd un moteur au FL 350, en atmosphère type. L’aérodrome de dégagement est à 330 NM au sol. Le vent de face est de 30 kt pendant tout le trajet. Une fois stabilisé, l’avion vole à 330 kt de TAS et brûle 2 600 kg/h. En négligeant la descente finale, le carburant brûlé en palier, de la stabilisation à l’aérodrome, est proche de :
+
+| Panne au | Masse (t) | Temps (min) | Distance air (NM) | Carburant (kg) | Altitude finale nette (ft) |
+| --- | --- | --- | --- | --- | --- |
+| FL 370 | 56 | 25 | 143 | 890 | 26 760 |
+| FL 370 | 60 | 29 | 169 | 1 090 | 24 860 |
+| FL 370 | 64 | 33 | 197 | 1 320 | 22 840 |
+| FL 370 | 68 | 38 | 226 | 1 570 | 20 740 |
+| FL 350 | 56 | 23 | 132 | 830 | 26 720 |
+| FL 350 | 60 | 27 | 158 | 1 040 | 24 820 |
+| FL 350 | 64 | 32 | 186 | 1 260 | 22 820 |
+| FL 350 | 68 | 36 | 215 | 1 510 | 20 720 |
+| FL 330 | 56 | 21 | 121 | 770 | 26 700 |
+| FL 330 | 60 | 26 | 147 | 980 | 24 800 |
+| FL 330 | 64 | 30 | 175 | 1 200 | 22 780 |
+| FL 330 | 68 | 35 | 204 | 1 450 | 20 680 |
+
+De la panne à la stabilisation, un moteur en panne, atmosphère type, antigivrage à l’arrêt ; la masse est celle du moment de la panne. Corrections de l’altitude finale : ISA +10, −500 ft ; antigivrage en marche, −1 400 ft. Interpolation admise.', 'A twin-jet of 63 t loses an engine at FL 350, in standard atmosphere. The diversion aerodrome is 330 NM away over the ground. The headwind is 30 kt for the whole distance. Once level, the aeroplane flies at a TAS of 330 kt and burns 2,600 kg/h. Neglecting the final descent, the fuel burnt in level flight, from level-off to the aerodrome, is close to:
+
+| Failure at | Mass (t) | Time (min) | Air distance (NM) | Fuel (kg) | Net final altitude (ft) |
+| --- | --- | --- | --- | --- | --- |
+| FL 370 | 56 | 25 | 143 | 890 | 26,760 |
+| FL 370 | 60 | 29 | 169 | 1,090 | 24,860 |
+| FL 370 | 64 | 33 | 197 | 1,320 | 22,840 |
+| FL 370 | 68 | 38 | 226 | 1,570 | 20,740 |
+| FL 350 | 56 | 23 | 132 | 830 | 26,720 |
+| FL 350 | 60 | 27 | 158 | 1,040 | 24,820 |
+| FL 350 | 64 | 32 | 186 | 1,260 | 22,820 |
+| FL 350 | 68 | 36 | 215 | 1,510 | 20,720 |
+| FL 330 | 56 | 21 | 121 | 770 | 26,700 |
+| FL 330 | 60 | 26 | 147 | 980 | 24,800 |
+| FL 330 | 64 | 30 | 175 | 1,200 | 22,780 |
+| FL 330 | 68 | 35 | 204 | 1,450 | 20,680 |
+
+From the failure to level-off, one engine inoperative, standard atmosphere, anti-ice off; the mass is that at the time of the failure. Corrections to the final altitude: ISA +10, −500 ft; anti-ice on, −1,400 ft. Interpolation may be used.', '["1 190 kg", "1 440 kg", "980 kg", "1 310 kg"]', '["1,190 kg", "1,440 kg", "980 kg", "1,310 kg"]', '1 440 kg', 'À 63 t, aux trois quarts entre 60 et 64 t : 30,75 min et 179 NM dans l’air. Au sol : 179 − 30 × 30,75 ÷ 60 = 163,6 NM. Il reste 166,4 NM à 300 kt, soit 0,555 h, et 0,555 × 2 600 ≈ 1 440 kg. Prendre 179 NM comme une distance au sol, ou voler le palier à 330 kt, donne 1 310 kg. Négliger le vent partout donne 1 190 kg. Le compter comme un vent arrière donne 980 kg.
+
+![Coupe d’un vol avec panne de moteur : descente progressive, relief, approche et piste](/illustrations/pro-032-119.svg)', 'At 63 t, three quarters of the way from 60 to 64 t: 30.75 min and 179 NM through the air. Over the ground: 179 − 30 × 30.75 ÷ 60 = 163.6 NM. 166.4 NM remain at 300 kt, that is 0.555 h, and 0.555 × 2,600 ≈ 1,440 kg. Treating 179 NM as a ground distance, or flying the level part at 330 kt, gives 1,310 kg. Neglecting the wind throughout gives 1,190 kg. Counting it as a tailwind gives 980 kg.
+
+![Section of a flight with an engine failure: drift-down, high ground, approach and runway](/illustrations/en/pro-032-119.svg)', '["ATPL", "exam-mcq", "exam-subject:032", "exam-topic:05"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('04e9b87d-0000-4000-8000-000004e9b87d', '13914fe2-0000-4000-8000-000013914fe2', 'ATPL', 'performance', 'performance', 'Distance, temps et carburant en descente progressive', 3, 3, 'Un biréacteur de 67 t perd un moteur au FL 370. L’air est à ISA +10, l’antigivrage est en marche et le QNH est de 993 hPa. Un sommet de 17 300 ft se trouve sur la route, à 300 NM au sol ; il n’y a pas de vent. Avec 30 ft par hPa, sans autre correction altimétrique, la trajectoire nette passe au-dessus du sommet avec une marge proche de :
+
+| Panne au | Masse (t) | Temps (min) | Distance air (NM) | Carburant (kg) | Altitude finale nette (ft) |
+| --- | --- | --- | --- | --- | --- |
+| FL 370 | 56 | 25 | 143 | 890 | 26 760 |
+| FL 370 | 60 | 29 | 169 | 1 090 | 24 860 |
+| FL 370 | 64 | 33 | 197 | 1 320 | 22 840 |
+| FL 370 | 68 | 38 | 226 | 1 570 | 20 740 |
+| FL 350 | 56 | 23 | 132 | 830 | 26 720 |
+| FL 350 | 60 | 27 | 158 | 1 040 | 24 820 |
+| FL 350 | 64 | 32 | 186 | 1 260 | 22 820 |
+| FL 350 | 68 | 36 | 215 | 1 510 | 20 720 |
+| FL 330 | 56 | 21 | 121 | 770 | 26 700 |
+| FL 330 | 60 | 26 | 147 | 980 | 24 800 |
+| FL 330 | 64 | 30 | 175 | 1 200 | 22 780 |
+| FL 330 | 68 | 35 | 204 | 1 450 | 20 680 |
+
+De la panne à la stabilisation, un moteur en panne, atmosphère type, antigivrage à l’arrêt ; la masse est celle du moment de la panne. Corrections de l’altitude finale : ISA +10, −500 ft ; antigivrage en marche, −1 400 ft. Interpolation admise.', 'A twin-jet of 67 t loses an engine at FL 370. The air is at ISA +10, the anti-ice is on and the QNH is 993 hPa. A summit of 17,300 ft lies on the route, 300 NM away over the ground; there is no wind. Using 30 ft per hPa, with no other altimetry correction, the net flight path passes above the summit with a margin close to:
+
+| Failure at | Mass (t) | Time (min) | Air distance (NM) | Fuel (kg) | Net final altitude (ft) |
+| --- | --- | --- | --- | --- | --- |
+| FL 370 | 56 | 25 | 143 | 890 | 26,760 |
+| FL 370 | 60 | 29 | 169 | 1,090 | 24,860 |
+| FL 370 | 64 | 33 | 197 | 1,320 | 22,840 |
+| FL 370 | 68 | 38 | 226 | 1,570 | 20,740 |
+| FL 350 | 56 | 23 | 132 | 830 | 26,720 |
+| FL 350 | 60 | 27 | 158 | 1,040 | 24,820 |
+| FL 350 | 64 | 32 | 186 | 1,260 | 22,820 |
+| FL 350 | 68 | 36 | 215 | 1,510 | 20,720 |
+| FL 330 | 56 | 21 | 121 | 770 | 26,700 |
+| FL 330 | 60 | 26 | 147 | 980 | 24,800 |
+| FL 330 | 64 | 30 | 175 | 1,200 | 22,780 |
+| FL 330 | 68 | 35 | 204 | 1,450 | 20,680 |
+
+From the failure to level-off, one engine inoperative, standard atmosphere, anti-ice off; the mass is that at the time of the failure. Corrections to the final altitude: ISA +10, −500 ft; anti-ice on, −1,400 ft. Interpolation may be used.', '["3 470 ft", "2 870 ft", "2 070 ft", "1 470 ft"]', '["3,470 ft", "2,870 ft", "2,070 ft", "1,470 ft"]', '1 470 ft', 'L’avion se stabilise après environ 220 NM, donc avant le sommet. Altitude finale à 67 t : 22 840 − 2 100 × 3 ÷ 4 = 21 265 ft. Corrections : −500 ft et −1 400 ft, soit 19 365 ft d’altitude-pression. Le QNH est 20 hPa sous 1 013 : l’altitude est plus faible de 600 ft, soit 18 765 ft. Marge : 1 465 ft. Négliger le QNH donne 2 070 ft. Oublier l’antigivrage donne 2 870 ft ; oublier les deux donne 3 470 ft.
+
+![Coupe d’un vol avec panne de moteur : descente progressive, relief, approche et piste](/illustrations/pro-032-119.svg)', 'The aeroplane levels off after about 220 NM, therefore before the summit. Final altitude at 67 t: 22,840 − 2,100 × 3 ÷ 4 = 21,265 ft. Corrections: −500 ft and −1,400 ft, giving a pressure altitude of 19,365 ft. The QNH is 20 hPa below 1,013: the altitude is 600 ft lower, that is 18,765 ft. Margin: 1,465 ft. Neglecting the QNH gives 2,070 ft. Forgetting the anti-ice gives 2,870 ft; forgetting both gives 3,470 ft.
+
+![Section of a flight with an engine failure: drift-down, high ground, approach and runway](/illustrations/en/pro-032-119.svg)', '["ATPL", "exam-mcq", "exam-subject:032", "exam-topic:05"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('04e9b87e-0000-4000-8000-000004e9b87e', '13914fe2-0000-4000-8000-000013914fe2', 'ATPL', 'performance', 'performance', 'Distance, temps et carburant en descente progressive', 3, 3, 'Un moteur est supposé tomber en panne au FL 370, au point le plus critique de la route. L’avion franchit les trois sommets en descente progressive, en air calme, avec un QNH de 1 013 hPa. D’après ces tableaux, la plus grande de ces quatre masses qui respecte partout la marge réglementaire est :
+
+| Distance (NM) | 58 t | 62 t | 66 t | 70 t |
+| --- | --- | --- | --- | --- |
+| 0 | 37 000 | 37 000 | 37 000 | 37 000 |
+| 20 | 34 000 | 33 500 | 32 900 | 32 300 |
+| 40 | 31 600 | 30 700 | 29 700 | 28 700 |
+| 60 | 29 700 | 28 500 | 27 200 | 25 800 |
+| 80 | 28 200 | 26 800 | 25 300 | 23 700 |
+| 100 | 26 900 | 25 400 | 23 700 | 22 000 |
+| 120 | 25 900 | 24 300 | 22 500 | 20 700 |
+| 160 | 24 500 | 22 700 | 20 800 | 18 900 |
+| 200 | 23 500 | 21 700 | 19 800 | 17 900 |
+
+| Sommet | Distance (NM) | Altitude (ft) |
+| --- | --- | --- |
+| K | 45 | 22 400 |
+| L | 85 | 22 800 |
+| M | 130 | 20 600 |
+
+Premier tableau : altitude-pression de la trajectoire nette en ft, selon la distance depuis la panne et la masse. Second tableau : sommets, distances comptées depuis la panne. Interpolation admise.', 'An engine is assumed to fail at FL 370, at the most critical point of the route. The aeroplane passes the three summits during the drift-down, in still air, with a QNH of 1,013 hPa. According to these tables, the greatest of these four masses that meets the regulatory margin everywhere is:
+
+| Distance (NM) | 58 t | 62 t | 66 t | 70 t |
+| --- | --- | --- | --- | --- |
+| 0 | 37,000 | 37,000 | 37,000 | 37,000 |
+| 20 | 34,000 | 33,500 | 32,900 | 32,300 |
+| 40 | 31,600 | 30,700 | 29,700 | 28,700 |
+| 60 | 29,700 | 28,500 | 27,200 | 25,800 |
+| 80 | 28,200 | 26,800 | 25,300 | 23,700 |
+| 100 | 26,900 | 25,400 | 23,700 | 22,000 |
+| 120 | 25,900 | 24,300 | 22,500 | 20,700 |
+| 160 | 24,500 | 22,700 | 20,800 | 18,900 |
+| 200 | 23,500 | 21,700 | 19,800 | 17,900 |
+
+| Summit | Distance (NM) | Altitude (ft) |
+| --- | --- | --- |
+| K | 45 | 22,400 |
+| L | 85 | 22,800 |
+| M | 130 | 20,600 |
+
+First table: pressure altitude of the net flight path in ft, against distance from the failure and mass. Second table: summits, distances measured from the failure. Interpolation may be used.', '["70 t", "58 t", "62 t", "66 t"]', '["70 t", "58 t", "62 t", "66 t"]', '62 t', 'En descente, la trajectoire nette doit passer 2 000 ft au-dessus de chaque sommet. Il faut donc au moins 24 400 ft à 45 NM, 24 800 ft à 85 NM et 22 600 ft à 130 NM. À 66 t, on trouve 24 900 ft à 85 NM, ce qui convient, mais 22 075 ft à 130 NM : la marge n’y est que de 1 475 ft. À 62 t, on trouve 26 450 ft et 23 900 ft : tout convient. Le sommet le plus haut n’est pas le plus gênant : ne vérifier que L, ou se contenter de 1 000 ft, conduit à 66 t. Exiger encore à 130 NM les 24 800 ft nécessaires au-dessus de L écarte 62 t à tort et conduit à 58 t.
+
+![Coupe d’un vol avec panne de moteur : descente progressive, relief, approche et piste](/illustrations/pro-032-119.svg)', 'In the descent, the net flight path must pass 2,000 ft above each summit. At least 24,400 ft is therefore needed at 45 NM, 24,800 ft at 85 NM and 22,600 ft at 130 NM. At 66 t, the result is 24,900 ft at 85 NM, which is suitable, but 22,075 ft at 130 NM: the margin there is only 1,475 ft. At 62 t, the results are 26,450 ft and 23,900 ft: everything is suitable. The highest summit is not the most restrictive: checking only L, or accepting 1,000 ft, leads to 66 t. Still requiring at 130 NM the 24,800 ft needed above L wrongly rules out 62 t and leads to 58 t.
+
+![Section of a flight with an engine failure: drift-down, high ground, approach and runway](/illustrations/en/pro-032-119.svg)', '["ATPL", "exam-mcq", "exam-subject:032", "exam-topic:05"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('04eaa152-0000-4000-8000-000004eaa152', '13914fe2-0000-4000-8000-000013914fe2', 'ATPL', 'performance', 'performance', 'Limites de remise de gaz et masse à retenir', 2, 2, 'À l’arrivée, la piste sera mouillée ; la climatisation et l’antigivrage seront en marche. D’après ce tableau, la masse maximale à l’atterrissage et le braquage de volets qui la permet sont :
+
+| Masse limite (t) | Volets 25° | Volets 30° | Volets 35° | Volets 40° |
+| --- | --- | --- | --- | --- |
+| Montée en approche | 69,0 | 68,2 | 67,4 | 65,3 |
+| Montée à l’atterrissage | 80,1 | 77,6 | 74,9 | 71,2 |
+| Piste sèche | 64,6 | 69,2 | 73,7 | 78,6 |
+| Piste mouillée | 56,2 | 60,2 | 64,1 | 68,4 |
+| Piste contaminée | 51,5 | 55,2 | 58,8 | 62,4 |
+| Structure | 66,0 | 66,0 | 66,0 | 66,0 |
+
+Limites de montée établies climatisation et antigivrage à l’arrêt. À retrancher de ces deux limites : 1,1 t avec la climatisation en marche ; 1,5 t avec l’antigivrage en marche. Les marges réglementaires de longueur de piste sont déjà comptées.', 'On arrival, the runway will be wet; the air conditioning and the anti-ice will be on. According to this table, the maximum landing mass and the flap setting that allows it are:
+
+| Limit mass (t) | Flaps 25° | Flaps 30° | Flaps 35° | Flaps 40° |
+| --- | --- | --- | --- | --- |
+| Approach climb | 69.0 | 68.2 | 67.4 | 65.3 |
+| Landing climb | 80.1 | 77.6 | 74.9 | 71.2 |
+| Field, dry | 64.6 | 69.2 | 73.7 | 78.6 |
+| Field, wet | 56.2 | 60.2 | 64.1 | 68.4 |
+| Field, contaminated | 51.5 | 55.2 | 58.8 | 62.4 |
+| Structural | 66.0 | 66.0 | 66.0 | 66.0 |
+
+Climb limits drawn up with air conditioning and anti-ice off. To be subtracted from these two limits: 1.1 t with the air conditioning on; 1.5 t with the anti-ice on. The regulatory field length margins are already included.', '["62,7 t, volets 40°", "64,8 t, volets 35°", "65,3 t, volets 40°", "64,1 t, volets 35°"]', '["62.7 t, flaps 40°", "64.8 t, flaps 35°", "65.3 t, flaps 40°", "64.1 t, flaps 35°"]', '64,1 t, volets 35°', 'On retranche 2,6 t des deux limites de montée et on garde la ligne « piste mouillée ». Minimum de chaque colonne : 56,2 t à 25°, 60,2 t à 30°, 64,1 t à 35° (piste), 62,7 t à 40° (montée en approche). La plus grande valeur est 64,1 t, volets 35°. 64,8 t est la limite de montée à 35° : elle ne commande que sur piste sèche. Oublier les corrections fait choisir 40° avec 65,3 t. 62,7 t est juste à 40°, mais 35° permet davantage.
+
+![Coupe d’un vol avec panne de moteur : descente progressive, relief, approche et piste](/illustrations/pro-032-119.svg)', 'Subtract 2.6 t from the two climb limits and use the “wet” row. Minimum of each column: 56.2 t at 25°, 60.2 t at 30°, 64.1 t at 35° (field), 62.7 t at 40° (approach climb). The greatest value is 64.1 t, flaps 35°. 64.8 t is the climb limit at 35°: it governs only on a dry runway. Forgetting the corrections leads to choosing 40° with 65.3 t. 62.7 t is correct at 40°, but 35° allows more.
+
+![Section of a flight with an engine failure: drift-down, high ground, approach and runway](/illustrations/en/pro-032-119.svg)', '["ATPL", "exam-mcq", "exam-subject:032", "exam-topic:05"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('04eaa153-0000-4000-8000-000004eaa153', '13914fe2-0000-4000-8000-000013914fe2', 'ATPL', 'performance', 'performance', 'Limites de remise de gaz et masse à retenir', 3, 3, 'Une panne limite le braquage des volets à 30°. À l’arrivée, la piste sera mouillée, la climatisation en marche et l’antigivrage à l’arrêt. Au départ : masse sans carburant (ZFW) 60,6 t, carburant au décollage 12,1 t, dont 5,9 t pour l’étape (TRIP). D’après ce tableau, sans changer le carburant, de combien faut-il réduire la charge au minimum pour respecter les limites d’atterrissage ?
+
+| Masse limite (t) | Volets 25° | Volets 30° | Volets 35° | Volets 40° |
+| --- | --- | --- | --- | --- |
+| Montée en approche | 69,0 | 68,2 | 67,4 | 65,3 |
+| Montée à l’atterrissage | 80,1 | 77,6 | 74,9 | 71,2 |
+| Piste sèche | 64,6 | 69,2 | 73,7 | 78,6 |
+| Piste mouillée | 56,2 | 60,2 | 64,1 | 68,4 |
+| Piste contaminée | 51,5 | 55,2 | 58,8 | 62,4 |
+| Structure | 66,0 | 66,0 | 66,0 | 66,0 |
+
+Limites de montée établies climatisation et antigivrage à l’arrêt. À retrancher de ces deux limites : 1,1 t avec la climatisation en marche ; 1,5 t avec l’antigivrage en marche. Les marges réglementaires de longueur de piste sont déjà comptées.', 'A failure limits the flap setting to 30°. On arrival, the runway will be wet, the air conditioning on and the anti-ice off. At departure: zero fuel mass (ZFW) 60.6 t, take-off fuel 12.1 t, of which 5.9 t is for the trip (TRIP). According to this table, without changing the fuel, by how much must the load be reduced at least to comply with the landing limits?
+
+| Limit mass (t) | Flaps 25° | Flaps 30° | Flaps 35° | Flaps 40° |
+| --- | --- | --- | --- | --- |
+| Approach climb | 69.0 | 68.2 | 67.4 | 65.3 |
+| Landing climb | 80.1 | 77.6 | 74.9 | 71.2 |
+| Field, dry | 64.6 | 69.2 | 73.7 | 78.6 |
+| Field, wet | 56.2 | 60.2 | 64.1 | 68.4 |
+| Field, contaminated | 51.5 | 55.2 | 58.8 | 62.4 |
+| Structural | 66.0 | 66.0 | 66.0 | 66.0 |
+
+Climb limits drawn up with air conditioning and anti-ice off. To be subtracted from these two limits: 1.1 t with the air conditioning on; 1.5 t with the anti-ice on. The regulatory field length margins are already included.', '["0,8 t", "6,6 t", "11,6 t", "2,7 t"]', '["0.8 t", "6.6 t", "11.6 t", "2.7 t"]', '6,6 t', 'Masse prévue à l’atterrissage : 60,6 + 12,1 − 5,9 = 66,8 t. À 30° : montée en approche 68,2 − 1,1 = 67,1 t, piste mouillée 60,2 t, structure 66,0 t ; la limite est 60,2 t. À 25°, la piste mouillée ne permet que 56,2 t. Il faut donc retirer 66,8 − 60,2 = 6,6 t. Ne regarder que la structure, ou la piste sèche, donne 0,8 t. Lire la colonne 35°, interdite ici, donne 2,7 t. La ligne de piste contaminée donne 11,6 t.
+
+![Coupe d’un vol avec panne de moteur : descente progressive, relief, approche et piste](/illustrations/pro-032-119.svg)', 'Expected landing mass: 60.6 + 12.1 − 5.9 = 66.8 t. At 30°: approach climb 68.2 − 1.1 = 67.1 t, wet field 60.2 t, structural 66.0 t; the limit is 60.2 t. At 25°, the wet field allows only 56.2 t. Therefore 66.8 − 60.2 = 6.6 t must be removed. Looking only at the structural limit, or at the dry field, gives 0.8 t. Reading the 35° column, not allowed here, gives 2.7 t. The contaminated field row gives 11.6 t.
+
+![Section of a flight with an engine failure: drift-down, high ground, approach and runway](/illustrations/en/pro-032-119.svg)', '["ATPL", "exam-mcq", "exam-subject:032", "exam-topic:05"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('04eb15b3-0000-4000-8000-000004eb15b3', '13914fe2-0000-4000-8000-000013914fe2', 'ATPL', 'performance', 'performance', 'Refroidissement des freins après l’atterrissage', 2, 2, 'Un avion se pose à 60 t et commence à freiner à une vitesse sol de 120 kt. L’OAT est de 22 °C. Le roulage d’arrivée et celui du départ suivant sont à compter. D’après ces tableaux, de combien les ventilateurs de freins raccourcissent-ils le refroidissement ?
+
+| Masse (t) | 110 kt | 120 kt | 130 kt | 140 kt | 150 kt |
+| --- | --- | --- | --- | --- | --- |
+| 52 | 10 | 11 | 13 | 16 | 18 |
+| 56 | 10 | 12 | 14 | 17 | 19 |
+| 60 | 11 | 13 | 15 | 18 | 21 |
+| 64 | 12 | 14 | 16 | 19 | 22 |
+| 68 | 13 | 15 | 17 | 20 | 23 |
+
+| Énergie (MJ) | OAT 0 °C | OAT 15 °C | OAT 30 °C | OAT 45 °C |
+| --- | --- | --- | --- | --- |
+| 10 | 3 / 1 | 7 / 2 | 11 / 4 | 16 / 5 |
+| 15 | 36 / 12 | 40 / 13 | 45 / 15 | 49 / 16 |
+| 20 | 60 / 20 | 64 / 21 | 68 / 22 | 73 / 24 |
+| 25 | 78 / 26 | 82 / 27 | 86 / 28 | 91 / 30 |
+| 30 | 93 / 31 | 97 / 32 | 101 / 33 | 106 / 35 |
+| 35 | 105 / 35 | 110 / 36 | 114 / 38 | 119 / 39 |
+| 40 | 116 / 38 | 121 / 40 | 125 / 41 | 130 / 43 |
+
+Premier tableau : énergie par frein (MJ) selon la masse à l’atterrissage et la vitesse sol au début du freinage. Second tableau : temps de refroidissement au sol en min, sans / avec ventilateurs de freins. Roulage : ajouter 2 MJ pour l’arrivée et 2 MJ pour le départ. Sans interpolation : si l’énergie ou la température ne figure pas dans le second tableau, prendre la valeur supérieure la plus proche.', 'An aeroplane lands at 60 t and begins braking at a ground speed of 120 kt. The OAT is 22 °C. Both the arrival taxi and the taxi for the next departure are to be counted. According to these tables, by how much do the brake fans shorten the cooling?
+
+| Mass (t) | 110 kt | 120 kt | 130 kt | 140 kt | 150 kt |
+| --- | --- | --- | --- | --- | --- |
+| 52 | 10 | 11 | 13 | 16 | 18 |
+| 56 | 10 | 12 | 14 | 17 | 19 |
+| 60 | 11 | 13 | 15 | 18 | 21 |
+| 64 | 12 | 14 | 16 | 19 | 22 |
+| 68 | 13 | 15 | 17 | 20 | 23 |
+
+| Energy (MJ) | OAT 0 °C | OAT 15 °C | OAT 30 °C | OAT 45 °C |
+| --- | --- | --- | --- | --- |
+| 10 | 3 / 1 | 7 / 2 | 11 / 4 | 16 / 5 |
+| 15 | 36 / 12 | 40 / 13 | 45 / 15 | 49 / 16 |
+| 20 | 60 / 20 | 64 / 21 | 68 / 22 | 73 / 24 |
+| 25 | 78 / 26 | 82 / 27 | 86 / 28 | 91 / 30 |
+| 30 | 93 / 31 | 97 / 32 | 101 / 33 | 106 / 35 |
+| 35 | 105 / 35 | 110 / 36 | 114 / 38 | 119 / 39 |
+| 40 | 116 / 38 | 121 / 40 | 125 / 41 | 130 / 43 |
+
+First table: energy per brake (MJ) against landing mass and ground speed when braking begins. Second table: ground cooling time in min, without / with brake fans. Taxiing: add 2 MJ for arrival and 2 MJ for departure. No interpolation: if the energy or the temperature is not in the second table, use the next higher value.', '["46 min", "43 min", "30 min", "22 min"]', '["46 min", "43 min", "30 min", "22 min"]', '46 min', 'Énergie : 13 MJ à 60 t et 120 kt, plus 2 + 2 MJ de roulage, soit 17 MJ. Ni 17 MJ ni 22 °C ne figurent dans le second tableau : on prend 20 MJ et 30 °C. On lit 68 min sans ventilateurs et 22 min avec : le gain est de 46 min. Prendre la colonne 15 °C, inférieure à l’OAT, donne 64 − 21 = 43 min. Oublier le roulage, ou n’en compter qu’un, fait entrer à 15 MJ et donne 45 − 15 = 30 min. 22 min est le temps avec ventilateurs, pas le gain.
+
+![Coupe d’un vol avec panne de moteur : descente progressive, relief, approche et piste](/illustrations/pro-032-119.svg)', 'Energy: 13 MJ at 60 t and 120 kt, plus 2 + 2 MJ for taxiing, that is 17 MJ. Neither 17 MJ nor 22 °C appears in the second table: use 20 MJ and 30 °C. The readings are 68 min without fans and 22 min with fans: the gain is 46 min. Using the 15 °C column, below the OAT, gives 64 − 21 = 43 min. Forgetting the taxiing, or counting only one taxi phase, means entering at 15 MJ and gives 45 − 15 = 30 min. 22 min is the time with fans, not the gain.
+
+![Section of a flight with an engine failure: drift-down, high ground, approach and runway](/illustrations/en/pro-032-119.svg)', '["ATPL", "exam-mcq", "exam-subject:032", "exam-topic:05"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('04eb15b4-0000-4000-8000-000004eb15b4', '13914fe2-0000-4000-8000-000013914fe2', 'ATPL', 'performance', 'performance', 'Refroidissement des freins après l’atterrissage', 3, 3, 'Un avion se pose à 14 h 12, à 68 t, et commence à freiner à une vitesse sol de 130 kt. Le dernier freinage du roulage d’arrivée se termine à 14 h 20. L’OAT est de 33 °C et les ventilateurs de freins sont hors service. Le départ du parking est prévu à 15 h 20. D’après ces tableaux, le refroidissement des freins impose un retard de :
+
+| Masse (t) | 110 kt | 120 kt | 130 kt | 140 kt | 150 kt |
+| --- | --- | --- | --- | --- | --- |
+| 52 | 10 | 11 | 13 | 16 | 18 |
+| 56 | 10 | 12 | 14 | 17 | 19 |
+| 60 | 11 | 13 | 15 | 18 | 21 |
+| 64 | 12 | 14 | 16 | 19 | 22 |
+| 68 | 13 | 15 | 17 | 20 | 23 |
+
+| Énergie (MJ) | OAT 0 °C | OAT 15 °C | OAT 30 °C | OAT 45 °C |
+| --- | --- | --- | --- | --- |
+| 10 | 3 / 1 | 7 / 2 | 11 / 4 | 16 / 5 |
+| 15 | 36 / 12 | 40 / 13 | 45 / 15 | 49 / 16 |
+| 20 | 60 / 20 | 64 / 21 | 68 / 22 | 73 / 24 |
+| 25 | 78 / 26 | 82 / 27 | 86 / 28 | 91 / 30 |
+| 30 | 93 / 31 | 97 / 32 | 101 / 33 | 106 / 35 |
+| 35 | 105 / 35 | 110 / 36 | 114 / 38 | 119 / 39 |
+| 40 | 116 / 38 | 121 / 40 | 125 / 41 | 130 / 43 |
+
+Premier tableau : énergie par frein (MJ) selon la masse à l’atterrissage et la vitesse sol au début du freinage. Second tableau : temps de refroidissement au sol en min, sans / avec ventilateurs de freins. Roulage : ajouter 2 MJ pour l’arrivée et 2 MJ pour le départ. Sans interpolation : si l’énergie ou la température ne figure pas dans le second tableau, prendre la valeur supérieure la plus proche. Le temps se compte depuis la fin du dernier freinage.', 'An aeroplane lands at 14:12, at 68 t, and begins braking at a ground speed of 130 kt. The last braking of the arrival taxi ends at 14:20. The OAT is 33 °C and the brake fans are out of service. Departure from the stand is planned at 15:20. According to these tables, brake cooling imposes a delay of:
+
+| Mass (t) | 110 kt | 120 kt | 130 kt | 140 kt | 150 kt |
+| --- | --- | --- | --- | --- | --- |
+| 52 | 10 | 11 | 13 | 16 | 18 |
+| 56 | 10 | 12 | 14 | 17 | 19 |
+| 60 | 11 | 13 | 15 | 18 | 21 |
+| 64 | 12 | 14 | 16 | 19 | 22 |
+| 68 | 13 | 15 | 17 | 20 | 23 |
+
+| Energy (MJ) | OAT 0 °C | OAT 15 °C | OAT 30 °C | OAT 45 °C |
+| --- | --- | --- | --- | --- |
+| 10 | 3 / 1 | 7 / 2 | 11 / 4 | 16 / 5 |
+| 15 | 36 / 12 | 40 / 13 | 45 / 15 | 49 / 16 |
+| 20 | 60 / 20 | 64 / 21 | 68 / 22 | 73 / 24 |
+| 25 | 78 / 26 | 82 / 27 | 86 / 28 | 91 / 30 |
+| 30 | 93 / 31 | 97 / 32 | 101 / 33 | 106 / 35 |
+| 35 | 105 / 35 | 110 / 36 | 114 / 38 | 119 / 39 |
+| 40 | 116 / 38 | 121 / 40 | 125 / 41 | 130 / 43 |
+
+First table: energy per brake (MJ) against landing mass and ground speed when braking begins. Second table: ground cooling time in min, without / with brake fans. Taxiing: add 2 MJ for arrival and 2 MJ for departure. No interpolation: if the energy or the temperature is not in the second table, use the next higher value. The time is counted from the end of the last braking.', '["31 min", "26 min", "23 min", "13 min"]', '["31 min", "26 min", "23 min", "13 min"]', '31 min', 'Énergie : 17 MJ à 68 t et 130 kt, plus 4 MJ de roulage, soit 21 MJ. On entre à 25 MJ et 45 °C, les valeurs supérieures les plus proches : 91 min sans ventilateurs. 14 h 20 + 91 min = 15 h 51, soit 31 min de retard. Oublier un des deux roulages, ou arrondir à 20 MJ, donne 73 min et 13 min de retard. Prendre la colonne 30 °C donne 86 min, donc 26 min. Compter depuis l’atterrissage donne 23 min.
+
+![Coupe d’un vol avec panne de moteur : descente progressive, relief, approche et piste](/illustrations/pro-032-119.svg)', 'Energy: 17 MJ at 68 t and 130 kt, plus 4 MJ for taxiing, that is 21 MJ. Enter at 25 MJ and 45 °C, the next higher values: 91 min without fans. 14:20 + 91 min = 15:51, that is a 31 min delay. Forgetting one of the two taxi phases, or rounding to 20 MJ, gives 73 min and a 13 min delay. Using the 30 °C column gives 86 min, hence 26 min. Counting from the landing gives 23 min.
 
 ![Section of a flight with an engine failure: drift-down, high ground, approach and runway](/illustrations/en/pro-032-119.svg)', '["ATPL", "exam-mcq", "exam-subject:032", "exam-topic:05"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
@@ -138674,6 +141682,13 @@ C’est l’altitude-pression la plus élevée où l’avion peut subir **1,3 g*
 
 Exemple : n = 1,20 au tremblement. cos φ = 0,833, donc φ = 34°. En turbulence, on garde moins que cela.
 
+### Le diagramme à deux volets
+Certains manuels ajoutent un volet pour la masse et le facteur de charge. L’échelle verticale commune est la **masse équivalente** = masse × facteur de charge : à 1,5 g, un avion de 50 t demande autant de portance qu’un avion de 75 t à 1 g.
+- **Trouver les Mach limites** : facteur de charge, droite de la masse, puis à l’horizontale jusqu’à la courbe du niveau, coupée deux fois.
+- **Trouver le facteur de charge** : Mach, courbe du niveau, puis à l’horizontale jusqu’à la droite de la masse.
+
+Une autre présentation donne, à un Mach fixé, le **niveau selon la masse**, avec une courbe par facteur de charge. La courbe 1,0 g est le plafond aérodynamique, la courbe 1,3 g l’altitude de marge. Lue à l’envers, elle donne la masse à atteindre avant de monter.
+
 ### Pourquoi descendre élargit la plage
 Plus bas, la pression statique est plus forte. Au **même Mach**, la pression dynamique est plus grande et le **CL nécessaire diminue** : on s’éloigne des deux limites. La limite basse recule vers les petits Mach, la limite haute avance un peu. Descendre est donc le remède naturel quand la marge manque. S’alléger en brûlant du carburant fait de même, mais lentement.
 
@@ -138691,7 +141706,7 @@ Aucun équipage ne veut décrocher. Il y arrive par une erreur, par l’atmosph�
 
 ### Provoquées par le pilote
 - **Mauvaise configuration de décollage** : becs ou volets oubliés. Sans les **becs**, αCRIT et CLMAX sont plus petits : l’assiette de rotation habituelle peut suffire à décrocher. Un bec sorti d’un seul côté donne un roulis brutal. Parade : check-list, alarme de configuration, vitesses correspondant aux volets.
-- **Virage serré** : le facteur de charge augmente la vitesse de décrochage. Parade : limiter l’inclinaison à basse vitesse.
+- **Virage serré** : le facteur de charge augmente la vitesse de décrochage. Cette vitesse, comme celle du vibreur, varie avec la **racine carrée** du facteur de charge : 130 kt en ligne droite deviennent, à 30° (1,15), 130 × 1,07 = 139 kt. Parade : limiter l’inclinaison à basse vitesse.
 - **Remise de gaz en pleine poussée (TOGA), réacteurs sous l’aile** : la poussée passe sous le centre de gravité et crée un fort moment **à cabrer**. Il s’ajoute à une compensation à cabrer laissée par l’approche. À faible vitesse, la profondeur peut ne pas suffire. Parade : **pousser**, compenser à piquer, et réduire la poussée si le nez monte encore.
 
 ### À basse altitude
@@ -138860,6 +141875,13 @@ At a given Mach number and CL, lift is proportional to **static pressure**. A pr
 
 Example: n = 1.20 at buffet. cos φ = 0.833, so φ = 34°. In turbulence, stay below that.
 
+### The two-panel chart
+Some manuals add a panel for mass and load factor. The common vertical scale is the **equivalent mass** = mass × load factor: at 1.5 g, an aeroplane of 50 t needs as much lift as one of 75 t at 1 g.
+- **Finding the limiting Mach numbers**: load factor, mass line, then horizontally to the curve of the level, crossed twice.
+- **Finding the load factor**: Mach number, curve of the level, then horizontally to the mass line.
+
+Another layout gives, at a fixed Mach number, the **level against mass**, with one curve per load factor. The 1.0 g curve is the aerodynamic ceiling, the 1.3 g curve the margin altitude. Read backwards, it gives the mass to reach before climbing.
+
 ### Why descending widens the range
 Lower down, static pressure is higher. At the **same Mach number**, dynamic pressure is greater and the **required CL decreases**: both limits move away. The low-speed limit shifts to lower Mach numbers, the high-speed one advances slightly. Descending is therefore the natural remedy when the margin is short. Getting lighter by burning fuel does the same, but slowly.
 
@@ -138877,7 +141899,7 @@ No crew wants to stall. They get there through an error, the atmosphere or a mis
 
 ### Induced by the pilot
 - **Wrong take-off configuration**: slats or flaps forgotten. Without the **slats**, αCRIT and CLMAX are smaller: the usual rotation attitude may be enough to stall. A slat extended on one side only gives an abrupt roll. Mitigation: checklist, configuration warning, speeds matching the flaps.
-- **Steep turn**: the load factor increases stall speed. Mitigation: limit bank at low speed.
+- **Steep turn**: the load factor increases stall speed. This speed, like the stick shaker speed, varies with the **square root** of the load factor: 130 kt in straight flight becomes, at 30° (1.15), 130 × 1.07 = 139 kt. Mitigation: limit bank at low speed.
 - **Go-around at full thrust (TOGA), engines under the wing**: thrust passes below the centre of gravity and creates a strong **nose-up** moment. It adds to the nose-up trim left by the approach. At low speed, the elevator may not be enough. Mitigation: **push**, trim nose-down, and reduce thrust if the nose keeps rising.
 
 ### At low altitude
@@ -139102,6 +142124,102 @@ INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, diffic
 ![Appendix: buffet onset boundary of an aeroplane at 1 g, in Mach number and flight level, for three masses](/illustrations/en/quiz-pro-081-113-f1.svg)', '["0,05", "0,10", "0,24", "0,13"]', '["0.05", "0.10", "0.24", "0.13"]', '0,05', 'Sur la courbe de 70 t, le FL 390 coupe environ Mach 0,745 et 0,795 : l’écart est de 0,05. Le sommet de la courbe, le plafond aérodynamique, est à peine plus haut, l’avion est dans le coin du cercueil (coffin corner) : ralentir ou accélérer un peu fait trembler l’avion. Lire au FL 370 donne 0,10. La courbe de 60 t donne 0,13 et celle de 50 t donne 0,24.
 
 ![À gauche, un avion en vrille descend presque à la verticale en tournant sur lui-même ; à droite, un avion en virage engagé suit une large spirale de plus en plus rapide.](/illustrations/pro-081-113.svg)', 'On the 70 t curve, FL 390 crosses about Mach 0.745 and 0.795: the difference is 0.05. The top of the curve, the aerodynamic ceiling, is only just above, and the aeroplane is in the coffin corner: slowing down or accelerating a little makes the aeroplane buffet. Reading at FL 370 gives 0.10. The 60 t curve gives 0.13 and the 50 t curve gives 0.24.
+
+![On the left, a spinning aeroplane descends almost vertically while rotating; on the right, an aeroplane in a spiral dive follows a wide, ever faster spiral.](/illustrations/en/pro-081-113.svg)', '["ATPL", "exam-mcq", "exam-subject:081", "exam-topic:03"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('6ff92c5d-0000-4000-8000-00006ff92c5d', '1c0b7376-0000-4000-8000-00001c0b7376', 'ATPL', 'principles_of_flight', 'principles_of_flight', '(ATPL) Lire l’abaque de tremblement', 3, 3, 'Le diagramme de début de tremblement d’un avion de transport est présenté en annexe. L’avion a une masse de 60 t et vole au FL 370, en virage horizontal à 40° d’inclinaison. Dans quelle plage de Mach environ vole-t-il sans tremblement ?
+
+![Annexe : diagramme de début de tremblement, masse équivalente selon le nombre de Mach et selon le facteur de charge](/illustrations/quiz-pro-081-113-f3.svg)', 'The buffet onset chart of a transport aeroplane is shown in the appendix. The aeroplane has a mass of 60 t and is at FL 370 in a level turn with 40° of bank. In which approximate Mach range does it fly free of buffet?
+
+![Appendix: buffet onset chart, equivalent mass against Mach number and against load factor](/illustrations/en/quiz-pro-081-113-f3.svg)', '["0,69 à 0,80", "0,62 à 0,82", "0,50 à 0,84", "0,53 à 0,83"]', '["0.69 to 0.80", "0.62 to 0.82", "0.50 to 0.84", "0.53 to 0.83"]', '0,69 à 0,80', 'Facteur de charge : 1 ÷ cos 40° = 1,3. Dans le volet de droite, la droite 60 t donne à 1,3 une masse équivalente de 78 t. À cette hauteur, la courbe FL 370 du volet de gauche est coupée vers Mach 0,69 et Mach 0,80. Oublier le virage revient à lire à 60 t : 0,53 à 0,83. Prendre la courbe FL 350 donne 0,62 à 0,82. Cumuler les deux erreurs donne 0,50 à 0,84.
+
+![À gauche, un avion en vrille descend presque à la verticale en tournant sur lui-même ; à droite, un avion en virage engagé suit une large spirale de plus en plus rapide.](/illustrations/pro-081-113.svg)', 'Load factor: 1 ÷ cos 40° = 1.3. In the right-hand panel, the 60 t line gives an equivalent mass of 78 t at 1.3. At that height, the FL 370 curve of the left-hand panel is crossed near Mach 0.69 and Mach 0.80. Forgetting the turn means reading at 60 t: 0.53 to 0.83. Taking the FL 350 curve gives 0.62 to 0.82. Making both errors gives 0.50 to 0.84.
+
+![On the left, a spinning aeroplane descends almost vertically while rotating; on the right, an aeroplane in a spiral dive follows a wide, ever faster spiral.](/illustrations/en/pro-081-113.svg)', '["ATPL", "exam-mcq", "exam-subject:081", "exam-topic:03"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('6ff92c73-0000-4000-8000-00006ff92c73', '1c0b7376-0000-4000-8000-00001c0b7376', 'ATPL', 'principles_of_flight', 'principles_of_flight', '(ATPL) Lire l’abaque de tremblement', 3, 3, 'Le diagramme de début de tremblement d’un avion de transport est présenté en annexe. L’avion a une masse de 55 t et vole à Mach 0,80 au FL 350. En virage horizontal, à quelle inclinaison environ le tremblement commence-t-il ?
+
+![Annexe : diagramme de début de tremblement, masse équivalente selon le nombre de Mach et selon le facteur de charge](/illustrations/quiz-pro-081-113-f3.svg)', 'The buffet onset chart of a transport aeroplane is shown in the appendix. The aeroplane has a mass of 55 t and flies at Mach 0.80 at FL 350. In a level turn, at approximately what angle of bank does buffet begin?
+
+![Appendix: buffet onset chart, equivalent mass against Mach number and against load factor](/illustrations/en/quiz-pro-081-113-f3.svg)', '["55°", "45°", "50°", "40°"]', '["55°", "45°", "50°", "40°"]', '50°', 'À Mach 0,80, la courbe FL 350 donne une masse équivalente de 86 t. En suivant cette hauteur vers la droite jusqu’à la droite 55 t, on lit un facteur de charge de 1,56. cos φ = 1 ÷ 1,56 = 0,64, donc φ = 50°. Prendre la courbe FL 370, ou la droite 60 t, donne 45°. Prendre la courbe FL 330, ou la droite 50 t, donne 55°. Utiliser le sinus au lieu du cosinus donne 40°.
+
+![À gauche, un avion en vrille descend presque à la verticale en tournant sur lui-même ; à droite, un avion en virage engagé suit une large spirale de plus en plus rapide.](/illustrations/pro-081-113.svg)', 'At Mach 0.80, the FL 350 curve gives an equivalent mass of 86 t. Following that height to the right as far as the 55 t line, a load factor of 1.56 is read. cos φ = 1 ÷ 1.56 = 0.64, so φ = 50°. Taking the FL 370 curve, or the 60 t line, gives 45°. Taking the FL 330 curve, or the 50 t line, gives 55°. Using the sine instead of the cosine gives 40°.
+
+![On the left, a spinning aeroplane descends almost vertically while rotating; on the right, an aeroplane in a spiral dive follows a wide, ever faster spiral.](/illustrations/en/pro-081-113.svg)', '["ATPL", "exam-mcq", "exam-subject:081", "exam-topic:03"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('6ff92c74-0000-4000-8000-00006ff92c74', '1c0b7376-0000-4000-8000-00001c0b7376', 'ATPL', 'principles_of_flight', 'principles_of_flight', '(ATPL) Lire l’abaque de tremblement', 3, 3, 'Le graphique en annexe donne, pour un biréacteur en croisière à Mach 0,78, le niveau où commence le tremblement. L’avion pèse 74 t et chaque moteur consomme 1 250 kg/h. Dans combien de temps environ pourra-t-il croiser au FL 370 avec une marge de 1,3 g ?
+
+![Annexe : niveau de vol où commence le tremblement, selon la masse et le facteur de charge](/illustrations/quiz-pro-081-113-f4.svg)', 'The graph in the appendix gives, for a twin-jet cruising at Mach 0.78, the level at which buffet begins. The aeroplane has a mass of 74 t and each engine burns 1,250 kg/h. In approximately how long will it be able to cruise at FL 370 with a 1.3 g margin?
+
+![Appendix: flight level at which buffet begins, against mass and load factor](/illustrations/en/quiz-pro-081-113-f4.svg)', '["8 h", "4 h", "6 h", "2 h"]', '["8 h", "4 h", "6 h", "2 h"]', '4 h', 'La courbe 1,3 g coupe le FL 370 à 64 t : c’est la masse à atteindre. Il faut brûler 74 − 64 = 10 t. Les deux moteurs consomment 2 500 kg/h : 10 000 ÷ 2 500 = 4 h. Ne compter qu’un moteur donne 8 h. Lire la courbe 1,2 g, vers 69 t, donne 2 h ; lire la courbe 1,4 g, vers 59 t, donne 6 h.
+
+![À gauche, un avion en vrille descend presque à la verticale en tournant sur lui-même ; à droite, un avion en virage engagé suit une large spirale de plus en plus rapide.](/illustrations/pro-081-113.svg)', 'The 1.3 g curve crosses FL 370 at 64 t: that is the mass to reach. 74 − 64 = 10 t must be burned. The two engines burn 2,500 kg/h: 10,000 ÷ 2,500 = 4 h. Counting only one engine gives 8 h. Reading the 1.2 g curve, near 69 t, gives 2 h; reading the 1.4 g curve, near 59 t, gives 6 h.
+
+![On the left, a spinning aeroplane descends almost vertically while rotating; on the right, an aeroplane in a spiral dive follows a wide, ever faster spiral.](/illustrations/en/pro-081-113.svg)', '["ATPL", "exam-mcq", "exam-subject:081", "exam-topic:03"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('6ff92c75-0000-4000-8000-00006ff92c75', '1c0b7376-0000-4000-8000-00001c0b7376', 'ATPL', 'principles_of_flight', 'principles_of_flight', '(ATPL) Lire l’abaque de tremblement', 2, 2, 'Le graphique en annexe donne, à Mach 0,78, le niveau où commence le tremblement. Un avion de 72 t vole au FL 330. À quelle inclinaison environ le tremblement commence-t-il en virage horizontal, et quel est le plafond aérodynamique à cette masse ?
+
+![Annexe : niveau de vol où commence le tremblement, selon la masse et le facteur de charge](/illustrations/quiz-pro-081-113-f4.svg)', 'The graph in the appendix gives, at Mach 0.78, the level at which buffet begins. An aeroplane of 72 t flies at FL 330. At approximately what angle of bank does buffet begin in a level turn, and what is the aerodynamic ceiling at this mass?
+
+![Appendix: flight level at which buffet begins, against mass and load factor](/illustrations/en/quiz-pro-081-113-f4.svg)', '["44° ; FL 345", "40° ; FL 345", "40° ; FL 400", "44° ; FL 400"]', '["44°; FL 345", "40°; FL 345", "40°; FL 400", "44°; FL 400"]', '44° ; FL 400', 'Le point (72 t ; FL 330) est sur la courbe 1,4 g : cos φ = 1 ÷ 1,4 = 0,71, donc φ = 44°. Le plafond aérodynamique est le niveau où l’avion tremble déjà à 1 g : la courbe 1,0 g donne FL 400 à 72 t. L’angle de 40° correspond à 1,3 g, la marge usuelle, et non à la courbe où se trouve l’avion. Le FL 345 est l’altitude de marge 1,3 g, plus basse que le plafond.
+
+![À gauche, un avion en vrille descend presque à la verticale en tournant sur lui-même ; à droite, un avion en virage engagé suit une large spirale de plus en plus rapide.](/illustrations/pro-081-113.svg)', 'The point (72 t; FL 330) is on the 1.4 g curve: cos φ = 1 ÷ 1.4 = 0.71, so φ = 44°. The aerodynamic ceiling is the level at which the aeroplane already buffets at 1 g: the 1.0 g curve gives FL 400 at 72 t. The angle of 40° corresponds to 1.3 g, the usual margin, and not to the curve on which the aeroplane lies. FL 345 is the 1.3 g margin altitude, lower than the ceiling.
+
+![On the left, a spinning aeroplane descends almost vertically while rotating; on the right, an aeroplane in a spiral dive follows a wide, ever faster spiral.](/illustrations/en/pro-081-113.svg)', '["ATPL", "exam-mcq", "exam-subject:081", "exam-topic:03"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('6ff9a0d5-0000-4000-8000-00006ff9a0d5', '1c0b7376-0000-4000-8000-00001c0b7376', 'ATPL', 'principles_of_flight', 'principles_of_flight', 'Les situations qui mènent au décrochage', 2, 2, 'En attente à basse altitude, un avion de 60 t vole volets 5. L’équipage veut pouvoir virer en palier à 40° d’inclinaison en restant 10 kt au-dessus de la vitesse de déclenchement du vibreur de manche. D’après ces tableaux, quelle vitesse indiquée minimale faut-il tenir ?
+
+| Masse (t) | Lisse | Volets 1 | Volets 5 | Volets 15 | Volets 30 |
+|---|---|---|---|---|---|
+| 52 | 147 | 129 | 115 | 110 | 105 |
+| 56 | 153 | 134 | 120 | 114 | 109 |
+| 60 | 158 | 139 | 124 | 119 | 112 |
+| 64 | 163 | 143 | 128 | 122 | 116 |
+| 68 | 168 | 148 | 132 | 126 | 120 |
+
+Vitesses de déclenchement du vibreur en kt, en vol rectiligne en palier, train rentré.
+
+| Inclinaison, virage horizontal | Facteur de charge |
+|---|---|
+| 0° | 1,00 |
+| 15° | 1,04 |
+| 25° | 1,10 |
+| 30° | 1,15 |
+| 35° | 1,22 |
+| 40° | 1,31 |
+| 45° | 1,41 |', 'In a low-altitude hold, an aeroplane of 60 t flies with flaps 5. The crew wants to be able to turn level at 40° of bank while staying 10 kt above the stick shaker speed. From these tables, what minimum indicated airspeed must be held?
+
+| Mass (t) | Clean | Flaps 1 | Flaps 5 | Flaps 15 | Flaps 30 |
+|---|---|---|---|---|---|
+| 52 | 147 | 129 | 115 | 110 | 105 |
+| 56 | 153 | 134 | 120 | 114 | 109 |
+| 60 | 158 | 139 | 124 | 119 | 112 |
+| 64 | 163 | 143 | 128 | 122 | 116 |
+| 68 | 168 | 148 | 132 | 126 | 120 |
+
+Stick shaker speeds in kt, straight and level flight, gear up.
+
+| Bank angle, level turn | Load factor |
+|---|---|
+| 0° | 1.00 |
+| 15° | 1.04 |
+| 25° | 1.10 |
+| 30° | 1.15 |
+| 35° | 1.22 |
+| 40° | 1.31 |
+| 45° | 1.41 |', '["152 kt", "142 kt", "134 kt", "172 kt"]', '["152 kt", "142 kt", "134 kt", "172 kt"]', '152 kt', 'À 60 t, volets 5, le vibreur se déclenche à 124 kt en ligne droite. À 40° d’inclinaison, le facteur de charge est de 1,31 et cette vitesse augmente comme sa racine carrée : 124 × 1,145 = 142 kt. Avec 10 kt de marge : 152 kt. Oublier le virage donne 134 kt ; oublier la marge donne 142 kt. Multiplier par 1,31 sans prendre la racine donne 172 kt.
+
+![À gauche, un avion en vrille descend presque à la verticale en tournant sur lui-même ; à droite, un avion en virage engagé suit une large spirale de plus en plus rapide.](/illustrations/pro-081-113.svg)', 'At 60 t with flaps 5, the shaker operates at 124 kt in straight flight. At 40° of bank, the load factor is 1.31 and this speed increases with its square root: 124 × 1.145 = 142 kt. With a 10 kt margin: 152 kt. Forgetting the turn gives 134 kt; forgetting the margin gives 142 kt. Multiplying by 1.31 without taking the square root gives 172 kt.
 
 ![On the left, a spinning aeroplane descends almost vertically while rotating; on the right, an aeroplane in a spiral dive follows a wide, ever faster spiral.](/illustrations/en/pro-081-113.svg)', '["ATPL", "exam-mcq", "exam-subject:081", "exam-topic:03"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
