@@ -30,6 +30,10 @@
       {
         "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
         "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "CAA — CAP 697 : manuel de préparation des vols des examens JAR-FCL (en anglais)",
+        "url": "https://www.caa.co.uk/publication/download/12554"
       }
     ],
     "illustration": {
@@ -245,23 +249,23 @@
       "concept_id": "ATPL_033_103_C01",
       "concept_title": "Trouver la vitesse propre",
       "level": 2,
-      "question": "Se reporter au graphique en annexe. Un avion sans carénages de roues vole à 8 000 ft d’altitude-pression, en atmosphère type, au régime de 65 %. Quelle vitesse propre (TAS) porter au journal ?\n\n![Annexe : vitesse propre selon l’altitude-pression et le régime](/illustrations/quiz-pro-033-103-f1.svg)",
-      "question_en": "Refer to the graph in the appendix. An aeroplane without wheel fairings flies at 8,000 ft pressure altitude, in the standard atmosphere, at 65 % power. What true airspeed (TAS) should be entered in the log?\n\n![Appendix: true airspeed against pressure altitude and power](/illustrations/en/quiz-pro-033-103-f1.svg)",
+      "question": "Se reporter au graphique en annexe. Un bimoteur à pistons vole à 8 000 ft d’altitude-pression, au régime de 55 %, dans un air 20 °C plus chaud que l’atmosphère type. Quelle vitesse propre (TAS) porter au journal ?\n\n![Annexe : vitesse propre selon l’altitude-pression et le régime](/illustrations/quiz-pro-033-103-f1.svg)",
+      "question_en": "Refer to the graph in the appendix. A piston twin flies at 8,000 ft pressure altitude, at 55 % power, in air 20 °C warmer than the standard atmosphere. What true airspeed (TAS) should be entered in the log?\n\n![Appendix: true airspeed against pressure altitude and power](/illustrations/en/quiz-pro-033-103-f1.svg)",
       "options": [
-        "145 kt",
-        "126 kt",
-        "139 kt",
-        "149 kt"
+        "151 kt",
+        "155 kt",
+        "159 kt",
+        "175 kt"
       ],
       "options_en": [
-        "145 kt",
-        "126 kt",
-        "139 kt",
-        "149 kt"
+        "151 kt",
+        "155 kt",
+        "159 kt",
+        "175 kt"
       ],
-      "correct_answer": "139 kt",
-      "explanation": "À 8 000 ft, la courbe de 65 % donne environ 145 kt. La note demande de retrancher 6 kt sans carénages de roues : 139 kt. S’arrêter à 145 kt, c’est oublier la note. La courbe de 75 % donne 155 kt, soit 149 kt après correction ; celle de 55 % donne 132 kt, soit 126 kt. Le régime et les notes se vérifient avant la lecture.\n\n![Chaîne de six cases : altitude et température, vitesse propre, vent, cap et vitesse sol, temps de la branche, temps cumulé.](/illustrations/pro-033-103.svg)",
-      "explanation_en": "At 8,000 ft the 65 % curve gives about 145 kt. The note requires subtracting 6 kt without wheel fairings: 139 kt. Stopping at 145 kt means forgetting the note. The 75 % curve gives 155 kt, that is 149 kt after correction; the 55 % curve gives 132 kt, that is 126 kt. Power and notes are checked before reading.\n\n![Chain of six boxes: altitude and temperature, true airspeed, wind, heading and ground speed, leg time, accumulated time.](/illustrations/en/pro-033-103.svg)",
+      "correct_answer": "159 kt",
+      "explanation": "À 8 000 ft, la courbe de 55 % donne environ 155 kt en atmosphère type. La note demande d’ajouter 4 kt pour un air plus chaud de 20 °C : 159 kt. S’arrêter à 155 kt, c’est oublier la note. Retrancher les 4 kt donne 151 kt : à puissance égale, l’air chaud, moins dense, freine moins et la TAS augmente. La courbe de 65 % donne 171 kt, soit 175 kt après correction.\n\n![Chaîne de six cases : altitude et température, vitesse propre, vent, cap et vitesse sol, temps de la branche, temps cumulé.](/illustrations/pro-033-103.svg)",
+      "explanation_en": "At 8,000 ft the 55 % curve gives about 155 kt in the standard atmosphere. The note requires adding 4 kt in air 20 °C warmer: 159 kt. Stopping at 155 kt means forgetting the note. Subtracting the 4 kt gives 151 kt: at the same power, warm air is less dense, drag is lower and the TAS increases. The 65 % curve gives 171 kt, that is 175 kt after correction.\n\n![Chain of six boxes: altitude and temperature, true airspeed, wind, heading and ground speed, leg time, accumulated time.](/illustrations/en/pro-033-103.svg)",
       "tags": [
         "ATPL",
         "exam-mcq",
@@ -281,9 +285,9 @@
         "https://www.easa.europa.eu/en/downloads/120771/en"
       ],
       "check": {
-        "expr": "130+1.85*8-6",
-        "value": 139,
-        "tol": 0.5
+        "expr": "155.4+4",
+        "value": 159,
+        "tol": 0.6
       }
     },
     {
@@ -1011,8 +1015,8 @@
         "y": {
           "label": "Vitesse propre (kt)",
           "label_en": "True airspeed (kt)",
-          "min": 110,
-          "max": 170,
+          "min": 135,
+          "max": 190,
           "step": 5
         },
         "curves": [
@@ -1022,23 +1026,31 @@
             "pts": [
               [
                 0,
-                139.0
+                159.1
               ],
               [
                 2000,
-                143.0
+                163.1
               ],
               [
                 4000,
-                147.0
+                166.9
               ],
               [
                 6000,
-                151.0
+                170.7
               ],
               [
                 8000,
-                155.0
+                174.6
+              ],
+              [
+                10000,
+                178.8
+              ],
+              [
+                12000,
+                182.6
               ]
             ]
           },
@@ -1048,31 +1060,31 @@
             "pts": [
               [
                 0,
-                130.0
+                155.1
               ],
               [
                 2000,
-                133.7
+                159.0
               ],
               [
                 4000,
-                137.4
+                162.8
               ],
               [
                 6000,
-                141.1
+                166.7
               ],
               [
                 8000,
-                144.8
+                170.5
               ],
               [
                 10000,
-                148.5
+                174.7
               ],
               [
                 12000,
-                152.2
+                178.5
               ]
             ]
           },
@@ -1082,37 +1094,39 @@
             "pts": [
               [
                 0,
-                119.0
+                141.1
               ],
               [
                 2000,
-                122.2
+                144.8
               ],
               [
                 4000,
-                125.4
+                148.2
               ],
               [
                 6000,
-                128.6
+                151.8
               ],
               [
                 8000,
-                131.8
+                155.4
               ],
               [
                 10000,
-                135.0
+                159.3
               ],
               [
                 12000,
-                138.2
+                162.8
               ]
             ]
           }
         ],
-        "note": "Atmosphère type. Sans carénages de roues : retrancher 6 kt",
-        "note_en": "Standard atmosphere. Without wheel fairings: subtract 6 kt"
+        "note": "Atmosphère type. Air plus chaud de 20 °C : ajouter 4 kt",
+        "note_en": "Standard atmosphere. Air 20 °C warmer: add 4 kt",
+        "source": "le CAP 697 de la CAA (MEP1)",
+        "source_en": "UK CAA CAP 697 (MEP1)"
       }
     },
     {

@@ -808,6 +808,7 @@ Format de la matière dans le [tableau EASA cité](https://www.easa.europa.eu/en
 - [FAA — Instrument Flying Handbook](https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf)
 - [GPS.gov — le système GPS et ses performances](https://www.gps.gov/)
 - [Météo-France — Guide aviation](https://aviation.meteo.fr/documentation/guide_aviation.pdf)
+- [CAA — CAP 697 : manuel de préparation des vols des examens JAR-FCL (en anglais)](https://www.caa.co.uk/publication/download/12554)
 - [FAA — AIM, facteurs médicaux](https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap8_section_1.html)
 - [OACI — Annexe 19 : gestion de la sécurité](https://www.bazl.admin.ch/dam/fr/sd-web/oOXBOqNfEsWb/icao_annex_19_second-edition.pdf)
 - [Règlement (UE) n° 376/2014](https://eur-lex.europa.eu/eli/reg/2014/376/oj)

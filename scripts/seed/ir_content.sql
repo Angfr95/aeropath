@@ -20992,14 +20992,16 @@ Contrôler ensuite la masse au décollage : ce supplément peut la porter à sa 
 Un changement de dernière minute n’oblige pas à recalculer tout le plan. Beaucoup de plans de compagnie donnent, sous le bilan, un tableau de **corrections de l’étape** (operational impacts) : par tonne de masse sans carburant (ZFW), par changement de niveau, de Mach ou de vent.
 
 Quatre réflexes :
-- choisir la **bonne ligne** : plus lourd et plus léger n’ont pas la même correction ;
+- choisir la **bonne ligne** : plus lourd et plus léger, vent de face et vent arrière, n’ont pas toujours la même correction ;
 - appliquer la **proportion** : 2 t, c’est deux fois la ligne « par tonne » ;
 - garder le **signe**, en carburant comme en temps ;
 - refaire ensuite la **réserve de route**, si elle est un pourcentage de l’étape.
 
 Pour le vent, on compte l’**écart** entre les deux composantes : de P015 (15 kt arrière) à M015 (15 kt de face), il y a 30 kt.
 
-Exemple : étape 6 000 kg, réserve de 5 %. ZFW +2 t à 50 kg par tonne ; niveau plus bas : +120 kg. Étape révisée : 6 000 + 100 + 120 = 6 220 kg ; réserve : 311 kg au lieu de 300. Total : 231 kg de plus.
+Exemple : étape 6 000 kg, réserve de 5 %. ZFW +2 t à 80 kg par tonne ; croisière 2 000 ft plus bas : +160 kg. Étape révisée : 6 000 + 160 + 160 = 6 320 kg ; réserve : 316 kg au lieu de 300. Total : 336 kg de plus.
+
+L’ordre de grandeur à garder en tête : une tonne de plus coûte environ 3 à 4 % de sa masse par heure de vol, soit une centaine de kilogrammes sur une étape de trois heures et demie.
 
 **À retenir**
 
@@ -21011,6 +21013,7 @@ Exemple : étape 6 000 kg, réserve de 5 %. ZFW +2 t à 50 kg par tonne ; niveau
 
 - [AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)](https://www.easa.europa.eu/en/downloads/120771/en)
 - [Météo-France — Guide aviation](https://aviation.meteo.fr/documentation/guide_aviation.pdf)
+- [CAA — CAP 697 : manuel de préparation des vols des examens JAR-FCL (en anglais)](https://www.caa.co.uk/publication/download/12554)
 
 **Support de révision IR(A).** À faire valider par votre instructeur. Pour un vol réel, utiliser le manuel de l’avion et les publications en vigueur. Les exemples chiffrés sont pédagogiques.', '**Objective:** Read the forecast charts and recalculate heading, times, true altitude, level and fuel with the weather of the day.
 
@@ -21197,14 +21200,16 @@ Then check the take-off mass: this increase may bring it to its limit.
 A last-minute change does not mean reworking the whole plan. Below the fuel summary, many airline plans give a table of **trip corrections** (operational impacts): per tonne of zero fuel mass (ZFW), per change of level, Mach number or wind.
 
 Four reflexes:
-- choose the **right line**: heavier and lighter do not have the same correction;
+- choose the **right line**: heavier and lighter, headwind and tailwind, do not always have the same correction;
 - apply the **proportion**: 2 t is twice the “per tonne” line;
 - keep the **sign**, for fuel and for time;
 - then rework the **contingency fuel**, if it is a percentage of the trip fuel.
 
 For the wind, count the **difference** between the two components: from P015 (15 kt tailwind) to M015 (15 kt headwind), there are 30 kt.
 
-Example: trip fuel 6,000 kg, contingency 5 %. ZFW +2 t at 50 kg per tonne; lower level: +120 kg. Revised trip fuel: 6,000 + 100 + 120 = 6,220 kg; contingency: 311 kg instead of 300. Total: 231 kg more.
+Example: trip fuel 6,000 kg, contingency 5 %. ZFW +2 t at 80 kg per tonne; cruise 2,000 ft lower: +160 kg. Revised trip fuel: 6,000 + 160 + 160 = 6,320 kg; contingency: 316 kg instead of 300. Total: 336 kg more.
+
+The order of magnitude to keep in mind: one extra tonne costs about 3 to 4 % of its mass per hour of flight, that is about a hundred kilograms on a sector of three and a half hours.
 
 **Key points**
 
@@ -21216,6 +21221,7 @@ Example: trip fuel 6,000 kg, contingency 5 %. ZFW +2 t at 50 kg per tonne; lower
 
 - [Reference 1](https://www.easa.europa.eu/en/downloads/120771/en)
 - [Reference 2](https://aviation.meteo.fr/documentation/guide_aviation.pdf)
+- [Reference 3](https://www.caa.co.uk/publication/download/12554)
 
 **IR(A) revision material.** To be reviewed by your instructor. For an actual flight, use the aircraft manual and current publications. Numerical examples are for training.', 3, 13, 1, 60, '["IR", "mcq-four-options"]', '["Lire les cartes prévues et recalculer cap, temps, altitude vraie, niveau et carburant avec la météo du jour."]')
 ON CONFLICT (id) DO UPDATE SET license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, title_fr = EXCLUDED.title_fr, title_en = EXCLUDED.title_en, content_fr = EXCLUDED.content_fr, content_en = EXCLUDED.content_en, difficulty = EXCLUDED.difficulty, order_index = EXCLUDED.order_index, level = EXCLUDED.level, duration_minutes = EXCLUDED.duration_minutes, tags = EXCLUDED.tags, learning_objectives = EXCLUDED.learning_objectives;
@@ -21389,9 +21395,9 @@ INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, diffic
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('69408217-0000-4000-8000-000069408217', '23ea321d-0000-4000-8000-000023ea321d', 'IR', 'flight_planning', 'flight_planning', 'Mettre à jour le bilan carburant', 3, 3, 'Le dégagement est à 130 NM de la destination. Sur ce trajet, le vent prévu passe de 20 kt arrière à 40 kt de face ; rien d’autre ne change. TAS 240 kt, consommation 1 800 kg/h, réserve de route de 5 % de l’étape. Sans compter l’effet de la masse ajoutée, de combien augmente le carburant total à prévoir ?', 'The alternate is 130 NM from the destination. On this segment, the forecast wind changes from a 20 kt tailwind to a 40 kt headwind; nothing else changes. TAS 240 kt, fuel flow 1,800 kg/h, contingency fuel of 5 % of the trip fuel. Without counting the effect of the added mass, by how much does the total planned fuel increase?', '["285 kg", "270 kg", "230 kg", "195 kg"]', '["285 kg", "270 kg", "230 kg", "195 kg"]', '270 kg', 'Avant : 130 ÷ 260 = 0,50 h. Après : 130 ÷ 200 = 0,65 h. L’écart, 0,15 h, coûte 0,15 × 1 800 = 270 kg, tous dans le carburant de dégagement. Ajouter 5 % donne 285 kg, mais la réserve de route suit l’étape, qui ne change pas. Comparer au vent nul donne 195 kg, et inverser les deux vents environ 230 kg.
+('69408217-0000-4000-8000-000069408217', '23ea321d-0000-4000-8000-000023ea321d', 'IR', 'flight_planning', 'flight_planning', 'Mettre à jour le bilan carburant', 3, 3, 'Le dégagement est à 180 NM de la destination. Sur ce trajet, le vent prévu passe de 20 kt arrière à 40 kt de face ; rien d’autre ne change. TAS 340 kt, consommation 1 900 kg/h, réserve de route de 5 % de l’étape. Sans compter l’effet de la masse ajoutée, de combien augmente le carburant total à prévoir ?', 'The alternate is 180 NM from the destination. On this segment, the forecast wind changes from a 20 kt tailwind to a 40 kt headwind; nothing else changes. TAS 340 kt, fuel flow 1,900 kg/h, contingency fuel of 5 % of the trip fuel. Without counting the effect of the added mass, by how much does the total planned fuel increase?', '["200 kg", "190 kg", "169 kg", "134 kg"]', '["200 kg", "190 kg", "169 kg", "134 kg"]', '190 kg', 'Avant : 180 ÷ 360 = 0,50 h. Après : 180 ÷ 300 = 0,60 h. L’écart, 0,10 h, coûte 0,10 × 1 900 = 190 kg, tous dans le carburant de dégagement. Ajouter 5 % donne environ 200 kg, mais la réserve de route suit l’étape, qui ne change pas. Comparer au vent nul donne environ 134 kg, et inverser les deux vents environ 169 kg.
 
-![Chaîne de calcul : le vent et la température révisés modifient le cap, la vitesse sol, le temps et le carburant.](/illustrations/pro-033-113.svg)', 'Before: 130 ÷ 260 = 0.50 h. After: 130 ÷ 200 = 0.65 h. The difference, 0.15 h, costs 0.15 × 1,800 = 270 kg, all of it in the alternate fuel. Adding 5 % gives 285 kg, but contingency fuel follows the trip, which does not change. Comparing with zero wind gives 195 kg, and reversing both winds about 230 kg.
+![Chaîne de calcul : le vent et la température révisés modifient le cap, la vitesse sol, le temps et le carburant.](/illustrations/pro-033-113.svg)', 'Before: 180 ÷ 360 = 0.50 h. After: 180 ÷ 300 = 0.60 h. The difference, 0.10 h, costs 0.10 × 1,900 = 190 kg, all of it in the alternate fuel. Adding 5 % gives about 200 kg, but contingency fuel follows the trip, which does not change. Comparing with zero wind gives about 134 kg, and reversing both winds about 169 kg.
 
 ![Calculation chain: the revised wind and temperature change heading, ground speed, time and fuel.](/illustrations/en/pro-033-113.svg)', '["IR", "exam-mcq", "exam-subject:033", "exam-topic:04"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
@@ -21419,113 +21425,113 @@ INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, diffic
 
 | PLANNED FUEL | FUEL (kg) | TIME |
 |---|---|---|
-| TRIP | 9640 | 3:32 |
-| CONT 5 % | 482 | 0:11 |
-| ALTN | 1420 | 0:29 |
-| FINRES | 1260 | 0:30 |
-| MIN T/O FUEL | 12802 | 4:42 |
-| TAXI | 210 | 0:13 |
-| MIN BLOCK FUEL | 13012 |  |
+| TRIP | 8940 | 3:53 |
+| CONT 5 % | 447 | 0:12 |
+| ALTN | 1260 | 0:30 |
+| FINRES | 1090 | 0:30 |
+| MIN T/O FUEL | 11737 | 5:05 |
+| TAXI | 143 | 0:13 |
+| MIN BLOCK FUEL | 11880 |  |
 
-Plan établi au FL 370, M .78, AVG W/C P010 (composante moyenne de vent en kt ; P = arrière, M = de face).
+Plan établi au FL 330, croisière long range (LRC), AVG W/C P010 (composante moyenne de vent en kt ; P = arrière, M = de face).
 
 | OPERATIONAL IMPACTS | TRIP FUEL (kg) | TRIP TIME |
 |---|---|---|
-| ZFW +1000 kg | +78 | 0:00 |
-| ZFW −1000 kg | −74 | 0:00 |
-| FL −2000 ft | +160 | −0:01 |
-| FL −4000 ft | +410 | −0:02 |
-| FL +2000 ft | NOT AVAILABLE | — |
-| SPEED M .80 | +390 | −0:05 |
-| HEADWIND +10 kt | +205 | +0:05 |
-| TAILWIND +10 kt | −190 | −0:04 |
+| ZFW +1000 kg | +120 | 0:00 |
+| ZFW −1000 kg | −120 | 0:00 |
+| FL −4000 ft | +510 | 0:00 |
+| FL −8000 ft | +1120 | +0:08 |
+| FL +4000 ft | −260 | 0:00 |
+| SPEED M .78 | +680 | −0:06 |
+| HEADWIND +10 kt | +240 | +0:06 |
+| TAILWIND +10 kt | −210 | −0:05 |
 
-Chaque ligne donne la correction à appliquer à TRIP. Les corrections s’ajoutent et sont proportionnelles à l’écart.', 'Just before departure, the zero fuel mass (ZFW) goes up by 3,000 kg. ALTN and FINRES do not change; contingency fuel stays at 5 % of the trip fuel. The new MIN BLOCK FUEL is:
+Chaque ligne donne la correction à appliquer à TRIP. Les corrections s’ajoutent et sont proportionnelles à l’écart. Biréacteur MRJT1, valeurs lues sur les graphiques du CAP 697 de la CAA et arrondies.', 'Just before departure, the zero fuel mass (ZFW) goes up by 3,000 kg. ALTN and FINRES do not change; contingency fuel stays at 5 % of the trip fuel. The new MIN BLOCK FUEL is:
 
 | PLANNED FUEL | FUEL (kg) | TIME |
 |---|---|---|
-| TRIP | 9640 | 3:32 |
-| CONT 5 % | 482 | 0:11 |
-| ALTN | 1420 | 0:29 |
-| FINRES | 1260 | 0:30 |
-| MIN T/O FUEL | 12802 | 4:42 |
-| TAXI | 210 | 0:13 |
-| MIN BLOCK FUEL | 13012 |  |
+| TRIP | 8940 | 3:53 |
+| CONT 5 % | 447 | 0:12 |
+| ALTN | 1260 | 0:30 |
+| FINRES | 1090 | 0:30 |
+| MIN T/O FUEL | 11737 | 5:05 |
+| TAXI | 143 | 0:13 |
+| MIN BLOCK FUEL | 11880 |  |
 
-Plan based on FL 370, M .78, AVG W/C P010 (mean wind component in kt; P = tailwind, M = headwind).
+Plan based on FL 330, long range cruise (LRC), AVG W/C P010 (mean wind component in kt; P = tailwind, M = headwind).
 
 | OPERATIONAL IMPACTS | TRIP FUEL (kg) | TRIP TIME |
 |---|---|---|
-| ZFW +1000 kg | +78 | 0:00 |
-| ZFW −1000 kg | −74 | 0:00 |
-| FL −2000 ft | +160 | −0:01 |
-| FL −4000 ft | +410 | −0:02 |
-| FL +2000 ft | NOT AVAILABLE | — |
-| SPEED M .80 | +390 | −0:05 |
-| HEADWIND +10 kt | +205 | +0:05 |
-| TAILWIND +10 kt | −190 | −0:04 |
+| ZFW +1000 kg | +120 | 0:00 |
+| ZFW −1000 kg | −120 | 0:00 |
+| FL −4000 ft | +510 | 0:00 |
+| FL −8000 ft | +1120 | +0:08 |
+| FL +4000 ft | −260 | 0:00 |
+| SPEED M .78 | +680 | −0:06 |
+| HEADWIND +10 kt | +240 | +0:06 |
+| TAILWIND +10 kt | −210 | −0:05 |
 
-Each line gives the correction to be applied to TRIP. Corrections add up and are proportional to the change.', '["13 094 kg", "13 246 kg", "13 258 kg", "12 779 kg"]', '["13,094 kg", "13,246 kg", "13,258 kg", "12,779 kg"]', '13 258 kg', 'Ligne ZFW +1000 kg : 3 × 78 = 234 kg de plus sur l’étape. La réserve de route suit : 5 % de 234 ≈ 12 kg. Nouveau bloc : 13 012 + 234 + 12 = 13 258 kg. Oublier la réserve de route donne 13 246 kg ; compter une seule tonne, 13 094 kg ; prendre la ligne ZFW −1000 kg, avec son signe, 12 779 kg.
+Each line gives the correction to be applied to TRIP. Corrections add up and are proportional to the change. MRJT1 twin-jet, values read from the graphs of UK CAA CAP 697 and rounded.', '["12 006 kg", "12 240 kg", "12 258 kg", "11 502 kg"]', '["12,006 kg", "12,240 kg", "12,258 kg", "11,502 kg"]', '12 258 kg', 'Ligne ZFW +1000 kg : 3 × 120 = 360 kg de plus sur l’étape. La réserve de route suit : 5 % de 360 ≈ 18 kg. Nouveau bloc : 11 880 + 360 + 18 = 12 258 kg. Oublier la réserve de route donne 12 240 kg ; compter une seule tonne, 12 006 kg ; prendre la ligne ZFW −1000 kg, avec son signe, 11 502 kg.
 
-![Chaîne de calcul : le vent et la température révisés modifient le cap, la vitesse sol, le temps et le carburant.](/illustrations/pro-033-113.svg)', 'ZFW +1000 kg line: 3 × 78 = 234 kg more trip fuel. Contingency fuel follows: 5 % of 234 ≈ 12 kg. New block fuel: 13,012 + 234 + 12 = 13,258 kg. Forgetting the contingency fuel gives 13,246 kg; counting a single tonne, 13,094 kg; taking the ZFW −1000 kg line, with its sign, 12,779 kg.
+![Chaîne de calcul : le vent et la température révisés modifient le cap, la vitesse sol, le temps et le carburant.](/illustrations/pro-033-113.svg)', 'ZFW +1000 kg line: 3 × 120 = 360 kg more trip fuel. Contingency fuel follows: 5 % of 360 ≈ 18 kg. New block fuel: 11,880 + 360 + 18 = 12,258 kg. Forgetting the contingency fuel gives 12,240 kg; counting a single tonne, 12,006 kg; taking the ZFW −1000 kg line, with its sign, 11,502 kg.
 
 ![Calculation chain: the revised wind and temperature change heading, ground speed, time and fuel.](/illustrations/en/pro-033-113.svg)', '["IR", "exam-mcq", "exam-subject:033", "exam-topic:04"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('6940821a-0000-4000-8000-00006940821a', '23ea321d-0000-4000-8000-000023ea321d', 'IR', 'flight_planning', 'flight_planning', 'Mettre à jour le bilan carburant', 3, 3, 'L’avion quitte le parking avec 13 900 kg de carburant et une masse sans carburant (ZFW) inférieure de 1 500 kg au plan. Le contrôle impose toute la croisière 4 000 ft plus bas que prévu. Le roulage est conforme et l’on néglige l’effet du carburant ajouté sur la consommation. Quel carburant restera-t-il à l’atterrissage à destination ?
+('6940821a-0000-4000-8000-00006940821a', '23ea321d-0000-4000-8000-000023ea321d', 'IR', 'flight_planning', 'flight_planning', 'Mettre à jour le bilan carburant', 3, 3, 'L’avion quitte le parking avec 13 000 kg de carburant et une masse sans carburant (ZFW) inférieure de 1 500 kg au plan. Le contrôle impose toute la croisière 4 000 ft plus bas que prévu. Le roulage est conforme et l’on néglige l’effet du carburant ajouté sur la consommation. Quel carburant restera-t-il à l’atterrissage à destination ?
 
 | PLANNED FUEL | FUEL (kg) | TIME |
 |---|---|---|
-| TRIP | 9640 | 3:32 |
-| CONT 5 % | 482 | 0:11 |
-| ALTN | 1420 | 0:29 |
-| FINRES | 1260 | 0:30 |
-| MIN T/O FUEL | 12802 | 4:42 |
-| TAXI | 210 | 0:13 |
-| MIN BLOCK FUEL | 13012 |  |
+| TRIP | 8940 | 3:53 |
+| CONT 5 % | 447 | 0:12 |
+| ALTN | 1260 | 0:30 |
+| FINRES | 1090 | 0:30 |
+| MIN T/O FUEL | 11737 | 5:05 |
+| TAXI | 143 | 0:13 |
+| MIN BLOCK FUEL | 11880 |  |
 
-Plan établi au FL 370, M .78, AVG W/C P010 (composante moyenne de vent en kt ; P = arrière, M = de face).
+Plan établi au FL 330, croisière long range (LRC), AVG W/C P010 (composante moyenne de vent en kt ; P = arrière, M = de face).
 
 | OPERATIONAL IMPACTS | TRIP FUEL (kg) | TRIP TIME |
 |---|---|---|
-| ZFW +1000 kg | +78 | 0:00 |
-| ZFW −1000 kg | −74 | 0:00 |
-| FL −2000 ft | +160 | −0:01 |
-| FL −4000 ft | +410 | −0:02 |
-| FL +2000 ft | NOT AVAILABLE | — |
-| SPEED M .80 | +390 | −0:05 |
-| HEADWIND +10 kt | +205 | +0:05 |
-| TAILWIND +10 kt | −190 | −0:04 |
+| ZFW +1000 kg | +120 | 0:00 |
+| ZFW −1000 kg | −120 | 0:00 |
+| FL −4000 ft | +510 | 0:00 |
+| FL −8000 ft | +1120 | +0:08 |
+| FL +4000 ft | −260 | 0:00 |
+| SPEED M .78 | +680 | −0:06 |
+| HEADWIND +10 kt | +240 | +0:06 |
+| TAILWIND +10 kt | −210 | −0:05 |
 
-Chaque ligne donne la correction à appliquer à TRIP. Les corrections s’ajoutent et sont proportionnelles à l’écart.', 'The aeroplane leaves the stand with 13,900 kg of fuel and a zero fuel mass (ZFW) 1,500 kg below the plan. ATC requires the whole cruise to be flown 4,000 ft lower than planned. Taxi is as planned, and the effect of the added fuel on consumption is neglected. How much fuel will be left on landing at the destination?
+Chaque ligne donne la correction à appliquer à TRIP. Les corrections s’ajoutent et sont proportionnelles à l’écart. Biréacteur MRJT1, valeurs lues sur les graphiques du CAP 697 de la CAA et arrondies.', 'The aeroplane leaves the stand with 13,000 kg of fuel and a zero fuel mass (ZFW) 1,500 kg below the plan. ATC requires the whole cruise to be flown 4,000 ft lower than planned. Taxi is as planned, and the effect of the added fuel on consumption is neglected. How much fuel will be left on landing at the destination?
 
 | PLANNED FUEL | FUEL (kg) | TIME |
 |---|---|---|
-| TRIP | 9640 | 3:32 |
-| CONT 5 % | 482 | 0:11 |
-| ALTN | 1420 | 0:29 |
-| FINRES | 1260 | 0:30 |
-| MIN T/O FUEL | 12802 | 4:42 |
-| TAXI | 210 | 0:13 |
-| MIN BLOCK FUEL | 13012 |  |
+| TRIP | 8940 | 3:53 |
+| CONT 5 % | 447 | 0:12 |
+| ALTN | 1260 | 0:30 |
+| FINRES | 1090 | 0:30 |
+| MIN T/O FUEL | 11737 | 5:05 |
+| TAXI | 143 | 0:13 |
+| MIN BLOCK FUEL | 11880 |  |
 
-Plan based on FL 370, M .78, AVG W/C P010 (mean wind component in kt; P = tailwind, M = headwind).
+Plan based on FL 330, long range cruise (LRC), AVG W/C P010 (mean wind component in kt; P = tailwind, M = headwind).
 
 | OPERATIONAL IMPACTS | TRIP FUEL (kg) | TRIP TIME |
 |---|---|---|
-| ZFW +1000 kg | +78 | 0:00 |
-| ZFW −1000 kg | −74 | 0:00 |
-| FL −2000 ft | +160 | −0:01 |
-| FL −4000 ft | +410 | −0:02 |
-| FL +2000 ft | NOT AVAILABLE | — |
-| SPEED M .80 | +390 | −0:05 |
-| HEADWIND +10 kt | +205 | +0:05 |
-| TAILWIND +10 kt | −190 | −0:04 |
+| ZFW +1000 kg | +120 | 0:00 |
+| ZFW −1000 kg | −120 | 0:00 |
+| FL −4000 ft | +510 | 0:00 |
+| FL −8000 ft | +1120 | +0:08 |
+| FL +4000 ft | −260 | 0:00 |
+| SPEED M .78 | +680 | −0:06 |
+| HEADWIND +10 kt | +240 | +0:06 |
+| TAILWIND +10 kt | −210 | −0:05 |
 
-Each line gives the correction to be applied to TRIP. Corrections add up and are proportional to the change.', '["3 640 kg", "3 751 kg", "3 523 kg", "3 961 kg"]', '["3,640 kg", "3,751 kg", "3,523 kg", "3,961 kg"]', '3 751 kg', 'Étape révisée : 9 640 + 410 − 1,5 × 74 = 9 939 kg. Carburant au décollage : 13 900 − 210 = 13 690 kg. Reste : 13 690 − 9 939 = 3 751 kg. Oublier le roulage donne 3 961 kg ; ignorer la baisse de masse, 3 640 kg ; appliquer la ligne ZFW +1000 kg à une masse plus faible, 3 523 kg. Les 3 751 kg couvrent bien ALTN et FINRES, 2 680 kg.
+Each line gives the correction to be applied to TRIP. Corrections add up and are proportional to the change. MRJT1 twin-jet, values read from the graphs of UK CAA CAP 697 and rounded.', '["3 407 kg", "3 587 kg", "3 227 kg", "3 730 kg"]', '["3,407 kg", "3,587 kg", "3,227 kg", "3,730 kg"]', '3 587 kg', 'Étape révisée : 8 940 + 510 − 1,5 × 120 = 9 270 kg. Carburant au décollage : 13 000 − 143 = 12 857 kg. Reste : 12 857 − 9 270 = 3 587 kg. Oublier le roulage donne 3 730 kg ; ignorer la baisse de masse, 3 407 kg ; appliquer la ligne ZFW +1000 kg à une masse plus faible, 3 227 kg. Les 3 587 kg couvrent bien ALTN et FINRES, 2 350 kg.
 
-![Chaîne de calcul : le vent et la température révisés modifient le cap, la vitesse sol, le temps et le carburant.](/illustrations/pro-033-113.svg)', 'Revised trip fuel: 9,640 + 410 − 1.5 × 74 = 9,939 kg. Take-off fuel: 13,900 − 210 = 13,690 kg. Left: 13,690 − 9,939 = 3,751 kg. Forgetting the taxi fuel gives 3,961 kg; ignoring the lower mass, 3,640 kg; applying the ZFW +1000 kg line to a lower mass, 3,523 kg. The 3,751 kg do cover ALTN and FINRES, 2,680 kg.
+![Chaîne de calcul : le vent et la température révisés modifient le cap, la vitesse sol, le temps et le carburant.](/illustrations/pro-033-113.svg)', 'Revised trip fuel: 8,940 + 510 − 1.5 × 120 = 9,270 kg. Take-off fuel: 13,000 − 143 = 12,857 kg. Left: 12,857 − 9,270 = 3,587 kg. Forgetting the taxi fuel gives 3,730 kg; ignoring the lower mass, 3,407 kg; applying the ZFW +1000 kg line to a lower mass, 3,227 kg. The 3,587 kg do cover ALTN and FINRES, 2,350 kg.
 
 ![Calculation chain: the revised wind and temperature change heading, ground speed, time and fuel.](/illustrations/en/pro-033-113.svg)', '["IR", "exam-mcq", "exam-subject:033", "exam-topic:04"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
@@ -21535,55 +21541,55 @@ INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, diffic
 
 | PLANNED FUEL | FUEL (kg) | TIME |
 |---|---|---|
-| TRIP | 9640 | 3:32 |
-| CONT 5 % | 482 | 0:11 |
-| ALTN | 1420 | 0:29 |
-| FINRES | 1260 | 0:30 |
-| MIN T/O FUEL | 12802 | 4:42 |
-| TAXI | 210 | 0:13 |
-| MIN BLOCK FUEL | 13012 |  |
+| TRIP | 8940 | 3:53 |
+| CONT 5 % | 447 | 0:12 |
+| ALTN | 1260 | 0:30 |
+| FINRES | 1090 | 0:30 |
+| MIN T/O FUEL | 11737 | 5:05 |
+| TAXI | 143 | 0:13 |
+| MIN BLOCK FUEL | 11880 |  |
 
-Plan établi au FL 370, M .78, AVG W/C P010 (composante moyenne de vent en kt ; P = arrière, M = de face).
+Plan établi au FL 330, croisière long range (LRC), AVG W/C P010 (composante moyenne de vent en kt ; P = arrière, M = de face).
 
 | OPERATIONAL IMPACTS | TRIP FUEL (kg) | TRIP TIME |
 |---|---|---|
-| ZFW +1000 kg | +78 | 0:00 |
-| ZFW −1000 kg | −74 | 0:00 |
-| FL −2000 ft | +160 | −0:01 |
-| FL −4000 ft | +410 | −0:02 |
-| FL +2000 ft | NOT AVAILABLE | — |
-| SPEED M .80 | +390 | −0:05 |
-| HEADWIND +10 kt | +205 | +0:05 |
-| TAILWIND +10 kt | −190 | −0:04 |
+| ZFW +1000 kg | +120 | 0:00 |
+| ZFW −1000 kg | −120 | 0:00 |
+| FL −4000 ft | +510 | 0:00 |
+| FL −8000 ft | +1120 | +0:08 |
+| FL +4000 ft | −260 | 0:00 |
+| SPEED M .78 | +680 | −0:06 |
+| HEADWIND +10 kt | +240 | +0:06 |
+| TAILWIND +10 kt | −210 | −0:05 |
 
-Chaque ligne donne la correction à appliquer à TRIP. Les corrections s’ajoutent et sont proportionnelles à l’écart.', 'The latest forecast gives a mean wind component of M010 instead of the planned one. Nothing else changes. What are the revised trip fuel and trip time?
+Chaque ligne donne la correction à appliquer à TRIP. Les corrections s’ajoutent et sont proportionnelles à l’écart. Biréacteur MRJT1, valeurs lues sur les graphiques du CAP 697 de la CAA et arrondies.', 'The latest forecast gives a mean wind component of M010 instead of the planned one. Nothing else changes. What are the revised trip fuel and trip time?
 
 | PLANNED FUEL | FUEL (kg) | TIME |
 |---|---|---|
-| TRIP | 9640 | 3:32 |
-| CONT 5 % | 482 | 0:11 |
-| ALTN | 1420 | 0:29 |
-| FINRES | 1260 | 0:30 |
-| MIN T/O FUEL | 12802 | 4:42 |
-| TAXI | 210 | 0:13 |
-| MIN BLOCK FUEL | 13012 |  |
+| TRIP | 8940 | 3:53 |
+| CONT 5 % | 447 | 0:12 |
+| ALTN | 1260 | 0:30 |
+| FINRES | 1090 | 0:30 |
+| MIN T/O FUEL | 11737 | 5:05 |
+| TAXI | 143 | 0:13 |
+| MIN BLOCK FUEL | 11880 |  |
 
-Plan based on FL 370, M .78, AVG W/C P010 (mean wind component in kt; P = tailwind, M = headwind).
+Plan based on FL 330, long range cruise (LRC), AVG W/C P010 (mean wind component in kt; P = tailwind, M = headwind).
 
 | OPERATIONAL IMPACTS | TRIP FUEL (kg) | TRIP TIME |
 |---|---|---|
-| ZFW +1000 kg | +78 | 0:00 |
-| ZFW −1000 kg | −74 | 0:00 |
-| FL −2000 ft | +160 | −0:01 |
-| FL −4000 ft | +410 | −0:02 |
-| FL +2000 ft | NOT AVAILABLE | — |
-| SPEED M .80 | +390 | −0:05 |
-| HEADWIND +10 kt | +205 | +0:05 |
-| TAILWIND +10 kt | −190 | −0:04 |
+| ZFW +1000 kg | +120 | 0:00 |
+| ZFW −1000 kg | −120 | 0:00 |
+| FL −4000 ft | +510 | 0:00 |
+| FL −8000 ft | +1120 | +0:08 |
+| FL +4000 ft | −260 | 0:00 |
+| SPEED M .78 | +680 | −0:06 |
+| HEADWIND +10 kt | +240 | +0:06 |
+| TAILWIND +10 kt | −210 | −0:05 |
 
-Each line gives the correction to be applied to TRIP. Corrections add up and are proportional to the change.', '["10 050 kg et 3 h 42", "10 050 kg et 3 h 24", "9 845 kg et 3 h 37", "9 260 kg et 3 h 24"]', '["10,050 kg and 3 h 42", "10,050 kg and 3 h 24", "9,845 kg and 3 h 37", "9,260 kg and 3 h 24"]', '10 050 kg et 3 h 42', 'Le plan compte 10 kt de vent arrière (P010) ; la prévision en donne 10 de face (M010) : le vent est plus défavorable de 20 kt. Ligne HEADWIND +10 kt, deux fois : +410 kg et +10 min, soit 10 050 kg et 3 h 42. Compter un écart de 10 kt donne 9 845 kg et 3 h 37 ; prendre la ligne du vent arrière, 9 260 kg et 3 h 24. Un vent plus défavorable ne peut pas à la fois augmenter le carburant et raccourcir l’étape.
+Each line gives the correction to be applied to TRIP. Corrections add up and are proportional to the change. MRJT1 twin-jet, values read from the graphs of UK CAA CAP 697 and rounded.', '["9 420 kg et 4 h 05", "9 420 kg et 3 h 43", "9 180 kg et 3 h 59", "8 520 kg et 3 h 43"]', '["9,420 kg and 4 h 05", "9,420 kg and 3 h 43", "9,180 kg and 3 h 59", "8,520 kg and 3 h 43"]', '9 420 kg et 4 h 05', 'Le plan compte 10 kt de vent arrière (P010) ; la prévision en donne 10 de face (M010) : le vent est plus défavorable de 20 kt. Ligne HEADWIND +10 kt, deux fois : +480 kg et +12 min, soit 9 420 kg et 4 h 05. Compter un écart de 10 kt donne 9 180 kg et 3 h 59 ; prendre la ligne du vent arrière, 8 520 kg et 3 h 43. Un vent plus défavorable ne peut pas à la fois augmenter le carburant et raccourcir l’étape.
 
-![Chaîne de calcul : le vent et la température révisés modifient le cap, la vitesse sol, le temps et le carburant.](/illustrations/pro-033-113.svg)', 'The plan has a 10 kt tailwind (P010); the forecast gives a 10 kt headwind (M010): the wind is 20 kt less favourable. HEADWIND +10 kt line, twice: +410 kg and +10 min, that is 10,050 kg and 3 h 42. Counting a change of 10 kt gives 9,845 kg and 3 h 37; taking the tailwind line, 9,260 kg and 3 h 24. A less favourable wind cannot both increase the fuel and shorten the trip.
+![Chaîne de calcul : le vent et la température révisés modifient le cap, la vitesse sol, le temps et le carburant.](/illustrations/pro-033-113.svg)', 'The plan has a 10 kt tailwind (P010); the forecast gives a 10 kt headwind (M010): the wind is 20 kt less favourable. HEADWIND +10 kt line, twice: +480 kg and +12 min, that is 9,420 kg and 4 h 05. Counting a change of 10 kt gives 9,180 kg and 3 h 59; taking the tailwind line, 8,520 kg and 3 h 43. A less favourable wind cannot both increase the fuel and shorten the trip.
 
 ![Calculation chain: the revised wind and temperature change heading, ground speed, time and fuel.](/illustrations/en/pro-033-113.svg)', '["IR", "exam-mcq", "exam-subject:033", "exam-topic:04"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;

@@ -98,7 +98,9 @@ compagnie. La comparaison a montré que nos annexes étaient trop simples et que
 le plan de vol exploitation et le suivi du carburant. 68 questions originales ont été ajoutées à seize leçons de l’ATPL,
 dont dix servent aussi au CPL et trois à l’IR : plans et suivis de carburant, tables de croisière, masses maximales au décollage, plafond
 et descente avec un moteur en panne, refroidissement des freins, feuilles de charge et de centrage, diagramme de
-tremblement, journal de navigation, réservoirs, ATIS par liaison de données. Les données sont inventées.
+tremblement, journal de navigation, réservoirs, ATIS par liaison de données. Les données, d’abord inventées, viennent maintenant autant que possible de manuels publics,
+surtout les CAP 696, 697 et 698 de l’aviation civile britannique, qui servaient d’annexes aux examens. Le contrôle a porté
+aussi sur les annexes plus anciennes : 25 leçons corrigées. Ce qui reste estimé ou fictif est listé dans les points à vérifier.
 Chaque question a été résolue sans la correction par un second relecteur : 68 réponses justes sur 68.
 Toute image d’une question ou d’une leçon s’ouvre maintenant en grand quand on la touche.
 

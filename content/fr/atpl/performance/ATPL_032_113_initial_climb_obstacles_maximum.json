@@ -37,6 +37,10 @@
       {
         "title": "AESA — Air Operations, Part-CAT : transport aérien commercial",
         "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      },
+      {
+        "title": "CAA — CAP 698 : manuel de performances des examens JAR-FCL (en anglais)",
+        "url": "https://www.caa.co.uk/publication/download/12556"
       }
     ],
     "illustration": {
@@ -137,8 +141,8 @@
       "concept_id": "ATPL_032_113_C06",
       "title": "De la PLTOM à la RTOM : tableaux et EFB",
       "title_en": "From PLTOM to RTOM: tables and EFB",
-      "content": "### Deux masses à distinguer\n- **PLTOM** (performance-limited take-off mass) : la plus grande masse que permettent les **performances du jour**. C’est la plus faible des limites de piste, de montée, d’obstacles, de freins et de pneus.\n- **RTOM** (regulated take-off mass) : la plus faible entre la PLTOM et la masse maximale **structurale** (MSTOM).\n\nLe jour où la piste est longue et l’air froid, la PLTOM peut dépasser la MSTOM. La structure commande alors.\n\n### Lire un tableau de RTOM\nUn tableau est établi pour **une piste**, un braquage de volets et un état de surface. On entre avec la température et le vent. Chaque case donne une masse, un **code de limitation** et souvent V1, VR et V2.\n\nLe code dit **quoi faire** pour gagner de la masse :\n\n| Limite | Ce qui aide | Ce qui n’aide pas |\n| --- | --- | --- |\n| Piste | plus de volets, vent de face, intersection plus en amont | montée à vitesse plus grande |\n| Montée | moins de volets, air plus froid, conditionnement coupé | vent de face, piste plus longue |\n| Obstacle | vent de face, autre piste, trajectoire différente | MSTOM plus grande |\n| Structure | rien sur le plan des performances | tout le reste |\n\nLisez les **notes** : vent déjà corrigé ou non, QNH de référence, corrections pour l’antigivrage ou un équipement en panne. Entre deux températures, prenez la valeur la plus défavorable, ou interpolez si le manuel le permet.\n\n### Pourquoi l’EFB donne une autre valeur\nL’**EFB** (electronic flight bag) calcule la même chose avec le même modèle d’avion. Pourtant, sa masse est souvent un peu **plus forte**.\n- Il utilise les conditions **exactes** : température, vent, QNH, intersection. Le tableau procède par pas, et l’on arrondit du côté défavorable.\n- Il **optimise** volets et vitesses pour ce cas, quand le tableau impose un choix.\n- Sa base de données de pistes et d’obstacles peut avoir une **autre date**.\n\nUn écart important se vérifie : la cause la plus fréquente est une **erreur de saisie**.\n\n**À retenir**\n\n- PLTOM : performances. RTOM : performances **et** structure.\n- Le code de limitation indique le bon remède.\n- EFB et tableau diffèrent par les arrondis, l’optimisation et la date des données.",
-      "content_en": "### Two masses to tell apart\n- **PLTOM** (performance-limited take-off mass): the greatest mass allowed by the **performance of the day**. It is the lowest of the field, climb, obstacle, brake and tyre limits.\n- **RTOM** (regulated take-off mass): the lower of the PLTOM and the maximum **structural** mass (MSTOM).\n\nOn a day when the runway is long and the air cold, the PLTOM may exceed the MSTOM. The structure then governs.\n\n### Reading an RTOM table\nA table is made for **one runway**, one flap setting and one surface condition. It is entered with temperature and wind. Each cell gives a mass, a **limitation code** and often V1, VR and V2.\n\nThe code tells **what to do** to gain mass:\n\n| Limit | What helps | What does not help |\n| --- | --- | --- |\n| Field | more flap, headwind, an intersection further back | climbing at a higher speed |\n| Climb | less flap, colder air, packs off | headwind, longer runway |\n| Obstacle | headwind, another runway, a different track | a greater MSTOM |\n| Structure | nothing in terms of performance | everything else |\n\nRead the **notes**: wind already corrected or not, reference QNH, corrections for anti-icing or unserviceable equipment. Between two temperatures, take the more unfavourable value, or interpolate if the manual allows it.\n\n### Why the EFB gives another value\nThe **EFB** (electronic flight bag) calculates the same thing with the same aeroplane model. Yet its mass is often slightly **greater**.\n- It uses the **exact** conditions: temperature, wind, QNH, intersection. The table works in steps, and values are rounded to the unfavourable side.\n- It **optimises** flaps and speeds for this case, whereas the table imposes a choice.\n- Its runway and obstacle database may have **another date**.\n\nA large difference must be checked: the most frequent cause is an **input error**.\n\n**Key points**\n\n- PLTOM: performance. RTOM: performance **and** structure.\n- The limitation code points to the right remedy.\n- EFB and table differ through rounding, optimisation and the date of the data.",
+      "content": "### Deux masses à distinguer\n- **PLTOM** (performance-limited take-off mass) : la plus grande masse que permettent les **performances du jour**. C’est la plus faible des limites de piste, de montée, d’obstacles, de freins et de pneus.\n- **RTOM** (regulated take-off mass) : la plus faible entre la PLTOM et la masse maximale **structurale** (MSTOM).\n\nLe jour où la piste est longue et l’air froid, la PLTOM peut dépasser la MSTOM. La structure commande alors.\n\n### Lire un tableau de RTOM\nUn tableau est établi pour **une piste**, un braquage de volets et un état de surface. On entre avec la température et le vent. Chaque case donne une masse, un **code de limitation** et souvent V1, VR et V2.\n\nLe code dit **quoi faire** pour gagner de la masse :\n\n| Limite | Ce qui aide | Ce qui n’aide pas |\n| --- | --- | --- |\n| Piste | plus de volets, vent de face, intersection plus en amont, conditionnement coupé (un peu) | montée à vitesse plus grande |\n| Montée | moins de volets, air plus froid, conditionnement coupé | vent de face, piste plus longue |\n| Obstacle | vent de face, autre piste, trajectoire différente | MSTOM plus grande |\n| Structure | rien sur le plan des performances | tout le reste |\n\nLisez les **notes** : vent déjà corrigé ou non, QNH de référence, corrections pour l’antigivrage ou un équipement en panne. Entre deux températures, prenez la valeur la plus défavorable, ou interpolez si le manuel le permet.\n\n### Pourquoi l’EFB donne une autre valeur\nL’**EFB** (electronic flight bag) calcule la même chose avec le même modèle d’avion. Pourtant, sa masse est souvent un peu **plus forte**.\n- Il utilise les conditions **exactes** : température, vent, QNH, intersection. Le tableau procède par pas, et l’on arrondit du côté défavorable.\n- Il **optimise** volets et vitesses pour ce cas, quand le tableau impose un choix.\n- Sa base de données de pistes et d’obstacles peut avoir une **autre date**.\n\nUn écart important se vérifie : la cause la plus fréquente est une **erreur de saisie**.\n\n**À retenir**\n\n- PLTOM : performances. RTOM : performances **et** structure.\n- Le code de limitation indique le bon remède.\n- EFB et tableau diffèrent par les arrondis, l’optimisation et la date des données.",
+      "content_en": "### Two masses to tell apart\n- **PLTOM** (performance-limited take-off mass): the greatest mass allowed by the **performance of the day**. It is the lowest of the field, climb, obstacle, brake and tyre limits.\n- **RTOM** (regulated take-off mass): the lower of the PLTOM and the maximum **structural** mass (MSTOM).\n\nOn a day when the runway is long and the air cold, the PLTOM may exceed the MSTOM. The structure then governs.\n\n### Reading an RTOM table\nA table is made for **one runway**, one flap setting and one surface condition. It is entered with temperature and wind. Each cell gives a mass, a **limitation code** and often V1, VR and V2.\n\nThe code tells **what to do** to gain mass:\n\n| Limit | What helps | What does not help |\n| --- | --- | --- |\n| Field | more flap, headwind, an intersection further back, packs off (a little) | climbing at a higher speed |\n| Climb | less flap, colder air, packs off | headwind, longer runway |\n| Obstacle | headwind, another runway, a different track | a greater MSTOM |\n| Structure | nothing in terms of performance | everything else |\n\nRead the **notes**: wind already corrected or not, reference QNH, corrections for anti-icing or unserviceable equipment. Between two temperatures, take the more unfavourable value, or interpolate if the manual allows it.\n\n### Why the EFB gives another value\nThe **EFB** (electronic flight bag) calculates the same thing with the same aeroplane model. Yet its mass is often slightly **greater**.\n- It uses the **exact** conditions: temperature, wind, QNH, intersection. The table works in steps, and values are rounded to the unfavourable side.\n- It **optimises** flaps and speeds for this case, whereas the table imposes a choice.\n- Its runway and obstacle database may have **another date**.\n\nA large difference must be checked: the most frequent cause is an **input error**.\n\n**Key points**\n\n- PLTOM: performance. RTOM: performance **and** structure.\n- The limitation code points to the right remedy.\n- EFB and table differ through rounding, optimisation and the date of the data.",
       "difficulty": "advanced",
       "tags": [
         "ATPL"
@@ -322,20 +326,20 @@
       "question": "L’annexe donne la masse limitée par la montée, volets 15. L’aérodrome est à 3 100 ft, le QNH est de 983 hPa et la température de 35 °C. Avec 30 ft par hPa, cette masse est proche de :\n\n![Annexe : masse limitée par la montée selon la température et l’altitude-pression](/illustrations/quiz-pro-032-113-f2.svg)",
       "question_en": "The appendix gives the climb-limited mass, flaps 15. The aerodrome elevation is 3,100 ft, the QNH is 983 hPa and the temperature is 35 °C. With 30 ft per hPa, this mass is close to:\n\n![Appendix: climb-limited mass against temperature and pressure altitude](/illustrations/en/quiz-pro-032-113-f2.svg)",
       "options": [
-        "56 100 kg",
-        "58 500 kg",
-        "60 900 kg",
-        "53 700 kg"
+        "50 600 kg",
+        "52 200 kg",
+        "53 900 kg",
+        "48 900 kg"
       ],
       "options_en": [
-        "56,100 kg",
-        "58,500 kg",
-        "60,900 kg",
-        "53,700 kg"
+        "50,600 kg",
+        "52,200 kg",
+        "53,900 kg",
+        "48,900 kg"
       ],
-      "correct_answer": "53 700 kg",
-      "explanation": "Altitude-pression : 3 100 + (1013 − 983) × 30 = 4 000 ft. À 35 °C, la courbe de 4 000 ft donne 53 700 kg. 56 100 kg oublie la correction de QNH et interpole à 3 100 ft. 58 500 kg la retranche et lit à 2 200 ft. 60 900 kg prend la partie presque horizontale de la bonne courbe, valable seulement par temps froid.\n\n![Deux trajectoires de montée au-dessus d’une colline, la nette passant sous la brute](/illustrations/pro-032-113.svg)",
-      "explanation_en": "Pressure altitude: 3,100 + (1013 − 983) × 30 = 4,000 ft. At 35 °C, the 4,000 ft curve gives 53,700 kg. 56,100 kg forgets the QNH correction and interpolates at 3,100 ft. 58,500 kg subtracts it and reads at 2,200 ft. 60,900 kg takes the almost horizontal part of the right curve, valid only in cold weather.\n\n![Two climb paths above a hill, the net one passing below the gross one](/illustrations/en/pro-032-113.svg)",
+      "correct_answer": "48 900 kg",
+      "explanation": "Altitude-pression : 3 100 + (1013 − 983) × 30 = 4 000 ft. À 35 °C, la courbe de 4 000 ft donne 48 900 kg. 50 600 kg oublie la correction de QNH et interpole à 3 100 ft. 52 200 kg la retranche et lit à 2 200 ft. 53 900 kg prend la partie presque horizontale de la bonne courbe, valable seulement par temps froid.\n\n![Deux trajectoires de montée au-dessus d’une colline, la nette passant sous la brute](/illustrations/pro-032-113.svg)",
+      "explanation_en": "Pressure altitude: 3,100 + (1013 − 983) × 30 = 4,000 ft. At 35 °C, the 4,000 ft curve gives 48,900 kg. 50,600 kg forgets the QNH correction and interpolates at 3,100 ft. 52,200 kg subtracts it and reads at 2,200 ft. 53,900 kg takes the almost horizontal part of the right curve, valid only in cold weather.\n\n![Two climb paths above a hill, the net one passing below the gross one](/illustrations/en/pro-032-113.svg)",
       "tags": [
         "ATPL",
         "exam-mcq",
@@ -354,8 +358,8 @@
         "https://www.easa.europa.eu/en/downloads/120771/en"
       ],
       "check": {
-        "expr": "60736+(35-22)/(50-22)*(45424-60736)",
-        "value": 53700,
+        "expr": "48907",
+        "value": 48900,
         "tol": 150
       }
     },
@@ -705,8 +709,8 @@
       "concept_id": "ATPL_032_113_C06",
       "concept_title": "De la PLTOM à la RTOM : tableaux et EFB",
       "level": 2,
-      "question": "Un tableau donne la masse maximale au décollage (kg) d’une piste sèche. P : limite de piste ; M : limite de montée. Les vents de l’en-tête sont les vents annoncés ; les facteurs réglementaires sont déjà appliqués.\n\n| OAT | −10 kt | 0 kt | +10 kt |\n| --- | --- | --- | --- |\n| 25 °C | 65 000 P | 67 700 P | 67 900 M |\n| 30 °C | 64 500 P | 67 400 P | 67 900 M |\n| 35 °C | 62 300 P | 64 800 M | 64 800 M |\n| 40 °C | 60 000 P | 61 800 M | 61 800 M |\n\nLa température est de 35 °C et le vent arrière annoncé de 10 kt. Quelle action permettrait d’augmenter la masse ?",
-      "question_en": "A table gives the maximum take-off mass (kg) for a dry runway. F: field limit; C: climb limit. The winds in the heading are the reported winds; the regulatory factors are already applied.\n\n| OAT | −10 kt | 0 kt | +10 kt |\n| --- | --- | --- | --- |\n| 25 °C | 65,000 F | 67,700 F | 67,900 C |\n| 30 °C | 64,500 F | 67,400 F | 67,900 C |\n| 35 °C | 62,300 F | 64,800 C | 64,800 C |\n| 40 °C | 60,000 F | 61,800 C | 61,800 C |\n\nThe temperature is 35 °C and the reported tailwind is 10 kt. Which action would increase the mass?",
+      "question": "Un tableau donne la masse maximale au décollage (kg) d’un biréacteur MRJT1 sur une piste sèche de 1 950 m au niveau de la mer, volets 15 (valeurs tirées du CAP 698 de la CAA et arrondies). P : limite de piste ; M : limite de montée. Les vents de l’en-tête sont les vents annoncés ; les facteurs réglementaires sont déjà appliqués.\n\n| OAT | −10 kt | 0 kt | +10 kt |\n| --- | --- | --- | --- |\n| 25 °C | 54 600 P | 58 500 P | 58 600 M |\n| 30 °C | 54 200 P | 58 100 P | 58 500 M |\n| 35 °C | 53 000 P | 56 600 M | 56 600 M |\n| 40 °C | 51 700 P | 54 500 M | 54 500 M |\n\nLa température est de 35 °C et le vent arrière annoncé de 10 kt. Quelle action permettrait d’augmenter la masse ?",
+      "question_en": "A table gives the maximum take-off mass (kg) of an MRJT1 twin-jet on a dry 1,950 m runway at sea level, flaps 15 (values taken from UK CAA CAP 698 and rounded). F: field limit; C: climb limit. The winds in the heading are the reported winds; the regulatory factors are already applied.\n\n| OAT | −10 kt | 0 kt | +10 kt |\n| --- | --- | --- | --- |\n| 25 °C | 54,600 F | 58,500 F | 58,600 C |\n| 30 °C | 54,200 F | 58,100 F | 58,500 C |\n| 35 °C | 53,000 F | 56,600 C | 56,600 C |\n| 40 °C | 51,700 F | 54,500 C | 54,500 C |\n\nThe temperature is 35 °C and the reported tailwind is 10 kt. Which action would increase the mass?",
       "options": [
         "Garder ce sens et choisir un braquage de volets plus faible",
         "Garder ce sens et voler à une V2 plus grande pour mieux monter",
@@ -720,8 +724,8 @@
         "Switch on engine anti-icing before departure"
       ],
       "correct_answer": "Prendre le sens opposé, à longueurs déclarées égales",
-      "explanation": "La case donne 62 300 P : la piste limite. Dans l’autre sens, le vent devient de face : 64 800 kg, limite de montée. Des volets plus faibles allongent le décollage et aggravent la limite de piste ; ils n’aideraient que pour une case M. Une V2 plus grande améliore la montée, mais demande plus de piste. L’antigivrage prend de l’air aux moteurs et réduit la poussée.\n\n![Deux trajectoires de montée au-dessus d’une colline, la nette passant sous la brute](/illustrations/pro-032-113.svg)",
-      "explanation_en": "The cell gives 62,300 F: the field is limiting. In the other direction, the wind becomes a headwind: 64,800 kg, climb limit. A smaller flap setting lengthens the take-off and worsens the field limit; it would help only for a C cell. A higher V2 improves the climb, but needs more runway. Anti-icing takes air from the engines and reduces thrust.\n\n![Two climb paths above a hill, the net one passing below the gross one](/illustrations/en/pro-032-113.svg)",
+      "explanation": "La case donne 53 000 P : la piste limite. Dans l’autre sens, le vent devient de face : 56 600 kg, limite de montée. Des volets plus faibles allongent le décollage et aggravent la limite de piste ; ils n’aideraient que pour une case M. Une V2 plus grande améliore la montée, mais demande plus de piste. L’antigivrage prend de l’air aux moteurs et réduit la poussée.\n\n![Deux trajectoires de montée au-dessus d’une colline, la nette passant sous la brute](/illustrations/pro-032-113.svg)",
+      "explanation_en": "The cell gives 53,000 F: the field is limiting. In the other direction, the wind becomes a headwind: 56,600 kg, climb limit. A smaller flap setting lengthens the take-off and worsens the field limit; it would help only for a C cell. A higher V2 improves the climb, but needs more runway. Anti-icing takes air from the engines and reduces thrust.\n\n![Two climb paths above a hill, the net one passing below the gross one](/illustrations/en/pro-032-113.svg)",
       "tags": [
         "ATPL",
         "exam-mcq",
@@ -950,8 +954,8 @@
         "y": {
           "label": "Masse limitée par la montée (kg)",
           "label_en": "Climb-limited mass (kg)",
-          "min": 40000,
-          "max": 70000,
+          "min": 38000,
+          "max": 62000,
           "step": 2000
         },
         "curves": [
@@ -961,15 +965,47 @@
             "pts": [
               [
                 0,
-                68439
+                58965
+              ],
+              [
+                5,
+                58965
+              ],
+              [
+                10,
+                58965
+              ],
+              [
+                15,
+                58857
+              ],
+              [
+                20,
+                58749
+              ],
+              [
+                25,
+                58641
               ],
               [
                 30,
-                67852
+                58533
+              ],
+              [
+                35,
+                56561
+              ],
+              [
+                40,
+                54518
+              ],
+              [
+                45,
+                52531
               ],
               [
                 50,
-                55626
+                50465
               ]
             ]
           },
@@ -979,15 +1015,51 @@
             "pts": [
               [
                 0,
-                64707
+                56323
+              ],
+              [
+                5,
+                56323
+              ],
+              [
+                10,
+                56323
+              ],
+              [
+                15,
+                56212
+              ],
+              [
+                20,
+                56101
+              ],
+              [
+                25,
+                55990
               ],
               [
                 26,
-                64220
+                55968
+              ],
+              [
+                30,
+                54491
+              ],
+              [
+                35,
+                52597
+              ],
+              [
+                40,
+                50626
+              ],
+              [
+                45,
+                48650
               ],
               [
                 50,
-                50342
+                46673
               ]
             ]
           },
@@ -997,15 +1069,51 @@
             "pts": [
               [
                 0,
-                61131
+                53952
+              ],
+              [
+                5,
+                53952
+              ],
+              [
+                10,
+                53952
+              ],
+              [
+                15,
+                53878
+              ],
+              [
+                20,
+                53804
               ],
               [
                 22,
-                60736
+                53774
+              ],
+              [
+                25,
+                52779
+              ],
+              [
+                30,
+                50849
+              ],
+              [
+                35,
+                48907
+              ],
+              [
+                40,
+                46968
+              ],
+              [
+                45,
+                45082
               ],
               [
                 50,
-                45424
+                42717
               ]
             ]
           },
@@ -1015,21 +1123,51 @@
             "pts": [
               [
                 0,
-                57704
+                51273
+              ],
+              [
+                15,
+                51273
               ],
               [
                 18,
-                57396
+                51210
+              ],
+              [
+                20,
+                50585
+              ],
+              [
+                25,
+                48803
+              ],
+              [
+                30,
+                47020
+              ],
+              [
+                35,
+                45283
+              ],
+              [
+                40,
+                43570
+              ],
+              [
+                45,
+                41559
               ],
               [
                 50,
-                40947
+                39306
               ]
             ]
           }
         ],
-        "note": "Biréacteur fictif, volets 15, conditionnement en marche ; courbes repérées par l’altitude-pression",
-        "note_en": "Fictitious twin-jet, flaps 15, packs on; curves marked with pressure altitude"
+        "note": "MRJT1, volets 15, conditionnement en marche ; courbes repérées par l’altitude-pression",
+        "note_en": "MRJT1, flaps 15, packs on; curves marked with pressure altitude",
+        "source": "le CAP 698 de la CAA (MRJT1)",
+        "source_en": "UK CAA CAP 698 (MRJT1)"
       }
     }
   ]

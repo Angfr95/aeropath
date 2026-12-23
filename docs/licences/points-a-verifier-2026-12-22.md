@@ -38,12 +38,31 @@ Points d’examen laissés de côté, faute de texte officiel accessible : déri
 limite de 6,2 h de la RNAV 10, attente majorée de 5 % en consommation, décalage des seuils de pistes
 parallèles, seuils d’humidité de la brume.
 
-## Questions sur documents d’exploitation (23 décembre 2026)
+## Tableaux et graphiques comparés à de vrais manuels (23 décembre 2026)
 
-Les 68 dernières questions de seize leçons (021_113, 031_106 et 108, 032_115, 116, 118 et 119, 033_109 à 111, 113, 116 et 117,
-061_104, 081_113, 090_107) reposent sur des tableaux inventés. Les calculs et les règles sont vérifiés ; le réalisme des
-valeurs face à un vrai manuel de constructeur reste à juger par un instructeur, ainsi que quelques abréviations du
-message ATIS de 090_107 (« DEMAND CONTRACT », « COND CODE »), dont aucune réponse ne dépend.
+Les données chiffrées des leçons de masse et centrage, de performances, de préparation du vol, de carburant et de
+tremblement ont été comparées à des documents publics : les manuels d’examen CAP 696, 697 et 698 de l’aviation civile
+britannique (CAA, 2006), le document aéroportuaire du Boeing 737NG, les fiches de type de l’AESA pour l’A320 et l’A330 et
+quatre rapports d’enquête. Les valeurs qui s’en écartaient ont été refaites, dans 25 leçons. Une annexe tirée d’un de ces
+manuels le dit dans son bandeau ; les autres portent « données fictives d’entraînement ». Ce sont nos propres relevés, pas des copies.
+
+Points sans document public trouvé, donc estimés ou génériques. À faire relire par un instructeur :
+
+| Où | Ce qui n’est pas tiré d’un manuel |
+|---|---|
+| 081_113 f1 à f4 | courbes de tremblement d’un avion de ligne : aucune n’est publique ; les quatre figures suivent une même loi |
+| 033_108 f1 et f2 | courbes de carburant fictives ; données de turbopropulseur génériques |
+| 032_111 f0 à f2 | le point d’équilibre est lu ; le partage des pentes entre arrêt et poursuite, et la droite « tous moteurs », sont estimés |
+| 032_118 Q22 | effet de V1 : 38 m et 43 m par kt, estimés pour 54 t |
+| 032_114 f1 et Q8 | volets 5 et 15 lus, volets 1, 10 et 25 estimés |
+| 032_108 f3 | la distance de poursuite est un calcul simplifié, dit dans la note de la figure |
+| 032_118 Q12 | V1 diminuée de 9 kt sur piste mouillée |
+| 032_119 f3 et f4 | avion générique ; panneau de montée en approche donné en exemple |
+| 032_119 | pertes de plafond dues à l’antigivrage (1 300 et 3 800 ft), déduites |
+| 032_108, 032_109, 032_118 | les abaques comptent déjà 50 % du vent de face et 150 % du vent arrière : déduit de l’écart des guides |
+| 032_115 | tables de croisière calculées, à moins de 5 % des distances du 737-800 |
+| 021_113 | ordre de vidange « ailes d’abord », donné dans l’énoncé |
+| 090_107 | abréviations du message ATIS (« DEMAND CONTRACT », « COND CODE ») ; aucune réponse n’en dépend |
 
 ## Manuels de la FAA
 
