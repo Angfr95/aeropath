@@ -937,7 +937,7 @@ Si vous ne parlez plus au contrôle, il doit pouvoir **prévoir** ce que vous fe
 ### Chercher d’abord à rétablir le contact
 1. Essayer le **canal précédent**, puis un **autre canal** adapté à la route.
 2. Appeler l’organisme concerné, d’autres organismes ou **d’autres avions**, par tout moyen : liaison de données, téléphone.
-3. Transmettre **deux fois** le message sur le canal prévu, précédé de « TRANSMITTING BLIND ». Si le récepteur seul est en panne, annoncer aussi l’heure de la prochaine émission.
+3. Transmettre **deux fois** le message sur le canal prévu, précédé de « TRANSMITTING BLIND ». Si le récepteur seul est en panne, annoncer aussi l’heure de la prochaine émission. Ces mots veulent dire « transmission en l’air » : vous parlez sans entendre de réponse, en supposant que le contrôle vous reçoit.
 
 ### Puis appliquer la procédure
 Transpondeur sur **7600**. En circulation d’aérodrome, surveiller les signaux visuels.
@@ -956,7 +956,7 @@ Transpondeur sur **7600**. En circulation d’aérodrome, surveiller les signaux
 L’Annexe 2 de l’OACI donne **7 minutes** au lieu de 20 en espace radar : cette valeur reste utile hors d’Europe. Une procédure propre à une carte de départ ou d’arrivée passe avant la règle générale.
 
 ### Exemple
-7600 affiché à 10 h 10, niveau assigné 90, niveau 130 au plan de vol : montée à 10 h 30. Heure d’approche prévue 11 h 05 : descente à 11 h 05, atterrissage visé avant 11 h 35.
+7600 affiché à 10 h 10, niveau assigné 90, niveau 130 au plan de vol : montée à 10 h 30. Heure d’approche prévue 11 h 05 : descente à 11 h 05, atterrissage visé avant 11 h 35. L’heure d’approche prévue est celle à laquelle le contrôle compte vous faire quitter l’attente pour commencer l’approche.
 
 **À retenir**
 
@@ -1100,7 +1100,7 @@ If you can no longer talk to control, it must be able to **predict** what you wi
 ### First try to restore contact
 1. Try the **previous channel**, then **another channel** appropriate to the route.
 2. Call the unit concerned, other units or **other aircraft**, by any means: data link, telephone.
-3. Transmit the message **twice** on the designated channel, preceded by "TRANSMITTING BLIND". If only the receiver has failed, also state the time of the next transmission.
+3. Transmit the message **twice** on the designated channel, preceded by "TRANSMITTING BLIND". If only the receiver has failed, also state the time of the next transmission. These words mean that you are speaking without hearing any reply, on the assumption that air traffic control can receive you.
 
 ### Then apply the procedure
 Transponder on **7600**. In aerodrome traffic, watch for visual signals.
@@ -1119,7 +1119,7 @@ Transponder on **7600**. In aerodrome traffic, watch for visual signals.
 ICAO Annex 2 gives **7 minutes** instead of 20 in radar airspace: that value is still useful outside Europe. A procedure specific to a departure or arrival chart takes precedence over the general rule.
 
 ### Example
-7600 set at 10:10, assigned level 90, level 130 in the flight plan: climb at 10:30. Expected approach time 11:05: descent at 11:05, landing aimed for before 11:35.
+7600 set at 10:10, assigned level 90, level 130 in the flight plan: climb at 10:30. Expected approach time 11:05: descent at 11:05, landing aimed for before 11:35. The expected approach time is the time at which air traffic control expects you to leave the hold and begin the approach.
 
 **Key points**
 
@@ -6245,7 +6245,7 @@ Pour des avions qui vont au même aérodrome, le contrôle attribue autant que p
 Un avion qui occupe un niveau a priorité sur ceux qui le demandent. Entre deux avions au même niveau, celui qui précède a la priorité.
 
 ### Pendant la montée ou la descente
-Un avion peut être autorisé vers un niveau dès que l’occupant a signalé qu’il le **quitte**. Le contrôle attend plus longtemps en cas de forte turbulence, de croisière ascendante, ou si les performances des deux avions diffèrent trop.
+Un avion peut être autorisé vers un niveau dès que l’occupant a signalé qu’il le **quitte**. Le contrôle attend plus longtemps en cas de forte turbulence, de croisière ascendante, ou si les performances des deux avions diffèrent trop. En croisière ascendante, l’avion monte lentement, sans palier fixe, à mesure qu’il brûle son carburant et s’allège.
 
 Il peut aussi autoriser deux avions à garder entre eux un écart vertical précis pendant la montée ou la descente. Condition : les deux pilotes sont en **communication directe** l’un avec l’autre, et ils acceptent. Chacun annonce alors ses niveaux à l’autre, ce que le contrôleur ne pourrait pas suivre assez vite.
 
@@ -6434,7 +6434,7 @@ For aeroplanes going to the same aerodrome, control assigns as far as practicabl
 An aeroplane occupying a level has priority over those requesting it. Between two aeroplanes at the same level, the preceding one has priority.
 
 ### During climb or descent
-An aeroplane may be cleared to a level as soon as the occupant has reported **vacating** it. Control waits longer in severe turbulence, in cruise climb, or if the performance of the two aeroplanes differs too much.
+An aeroplane may be cleared to a level as soon as the occupant has reported **vacating** it. Control waits longer in severe turbulence, in cruise climb, or if the performance of the two aeroplanes differs too much. In a cruise climb, the aeroplane climbs slowly, without holding a fixed level, as it burns fuel and becomes lighter.
 
 It may also clear two aeroplanes to keep a specified vertical distance between them during climb or descent. Condition: the two pilots are in **direct communication** with each other, and they agree. Each then announces its levels to the other, which the controller could not follow fast enough.
 
@@ -6709,13 +6709,13 @@ Avant le décollage, le contrôle vous propose une piste et vous signale ce qui 
 On décolle et on atterrit normalement **face au vent** : la vitesse sol est plus faible et la distance plus courte. Le contrôle peut préférer une autre direction pour ces raisons :
 - la **sécurité** ;
 - la **configuration des pistes** ;
-- la **météo** et les **procédures d’approche aux instruments disponibles** : un ILS n’existe parfois que d’un côté ;
+- la **météo** et les **procédures d’approche aux instruments disponibles** : un ILS (guidage radio vers la piste) n’existe parfois que d’un côté ;
 - la **circulation aérienne** ;
 - la réduction du **bruit**, sous conditions.
 
 Le bruit **ne décide pas** du choix de la piste dans ces cas :
 - la piste est contaminée (eau, neige, glace) ;
-- un cisaillement du vent ou des orages touchent l’approche ou le départ ;
+- un cisaillement du vent (changement brusque du vent sur une courte distance) ou des orages touchent l’approche ou le départ ;
 - le vent traversier dépasse **15 kt**, rafales comprises ;
 - le vent arrière dépasse **5 kt**, rafales comprises ;
 - la visibilité ou le plafond sont trop bas, par exemple une visibilité inférieure à 1 900 m au décollage.
@@ -6907,13 +6907,13 @@ Before take-off, control offers you a runway and tells you what may hinder you. 
 Take-off and landing are normally **into the wind**: ground speed is lower and the distance shorter. Control may prefer another direction for these reasons:
 - **safety**;
 - the **runway configuration**;
-- the **weather** and the **available instrument approach procedures**: an ILS sometimes exists on one side only;
+- the **weather** and the **available instrument approach procedures**: an ILS (radio guidance to the runway) sometimes exists on one side only;
 - **air traffic**;
 - **noise** abatement, under conditions.
 
 Noise **does not decide** the choice of runway in these cases:
 - the runway is contaminated (water, snow, ice);
-- wind shear or thunderstorms affect the approach or departure;
+- wind shear (a sudden change of wind over a short distance) or thunderstorms affect the approach or departure;
 - the crosswind exceeds **15 kt**, gusts included;
 - the tailwind exceeds **5 kt**, gusts included;
 - visibility or ceiling is too low, for example a visibility below 1,900 m for take-off.
@@ -8960,7 +8960,7 @@ La **bande de piste** (runway strip) est une aire définie qui **contient la pis
 - **limiter les dégâts** si un avion sort de la piste ;
 - **protéger les avions qui la survolent** au décollage ou à l’atterrissage.
 
-Elle dépasse chaque bout de piste, ou le bout du prolongement d’arrêt, d’au moins **60 m** (30 m pour une piste à vue de code 1). Pour une piste avec approche de précision de code 3 ou 4, elle s’étend à au moins 140 m de chaque côté de l’axe. Les objets dangereux n’y ont pas leur place ; seules les aides nécessaires, montées sur des supports **frangibles**, y sont admises.
+Elle dépasse chaque bout de piste, ou le bout du prolongement d’arrêt, d’au moins **60 m** (30 m pour une piste à vue de code 1). Pour une piste avec approche de précision de code 3 ou 4, elle s’étend à au moins 140 m de chaque côté de l’axe. Les objets dangereux n’y ont pas leur place ; seules les aides nécessaires, montées sur des supports **frangibles**, y sont admises. Un support frangible casse ou se plie au choc, pour abîmer l’avion le moins possible.
 
 ### L’aire de sécurité d’extrémité de piste
 La **RESA** (runway-end safety area) est une aire symétrique par rapport au prolongement de l’axe, **accolée au bout de la bande**. Elle réduit les dégâts si l’avion **se pose trop court** ou **dépasse** la fin de piste.
@@ -9178,7 +9178,7 @@ The **runway strip** is a defined area that **contains the runway and its stopwa
 - **reducing damage** if an aeroplane runs off the runway;
 - **protecting aeroplanes flying over it** during take-off or landing.
 
-It extends beyond each runway end, or the end of the stopway, by at least **60 m** (30 m for a non-instrument runway of code 1). For a precision approach runway of code 3 or 4, it extends to at least 140 m on each side of the centre line. Dangerous objects have no place on it; only the necessary aids, mounted on **frangible** supports, are permitted.
+It extends beyond each runway end, or the end of the stopway, by at least **60 m** (30 m for a non-instrument runway of code 1). For a precision approach runway of code 3 or 4, it extends to at least 140 m on each side of the centre line. Dangerous objects have no place on it; only the necessary aids, mounted on **frangible** supports, are permitted. A frangible support breaks or bends on impact, so as to damage the aeroplane as little as possible.
 
 ### The runway-end safety area
 The **RESA** (runway-end safety area) is an area symmetrical about the extended centre line, **adjacent to the end of the strip**. It reduces damage if the aeroplane **undershoots** or **overruns** the runway.
@@ -9472,7 +9472,7 @@ Exemple : axe 124° et 304° magnétique, deux pistes parallèles. 12,4 donne 12
 - **Axe** : ligne de traits espacés, sur toute piste revêtue.
 - **Seuil** : bandes longitudinales symétriques, dont le nombre dépend de la largeur de piste. Seuil décalé : bande transversale et flèches avant le seuil.
 - **Point cible** : deux larges bandes, là où viser.
-- **Zone de toucher des roues** : paires de rectangles de part et d’autre de l’axe, sur les pistes à approche de précision de chiffre de code 2 et plus.
+- **Zone de toucher des roues** : paires de rectangles de part et d’autre de l’axe, sur les pistes à approche de précision de chiffre de code 2 et plus. Le chiffre de code va de 1 à 4 : plus il est grand, plus les avions prévus sur cette piste ont besoin de distance pour décoller.
 - **Marques latérales** : une bande sur chaque bord, quand le contraste avec le terrain est insuffisant. Elles sont recommandées sur toute piste à approche de précision.
 
 ### Marques hors piste
@@ -9692,7 +9692,7 @@ Example: centre line 124° and 304° magnetic, two parallel runways. 12.4 gives 
 - **Centre line**: a line of spaced stripes, on every paved runway.
 - **Threshold**: symmetrical longitudinal stripes, whose number depends on the runway width. Displaced threshold: transverse stripe and arrows before the threshold.
 - **Aiming point**: two broad stripes, where to aim.
-- **Touchdown zone**: pairs of rectangles on either side of the centre line, on precision approach runways of code number 2 and above.
+- **Touchdown zone**: pairs of rectangles on either side of the centre line, on precision approach runways of code number 2 and above. The code number runs from 1 to 4: the higher it is, the more take-off distance the aeroplanes intended for that runway need.
 - **Side stripes**: one stripe on each edge, when the contrast with the terrain is insufficient. They are recommended on every precision approach runway.
 
 ### Markings off the runway
@@ -10029,7 +10029,7 @@ Les panneaux d’identification de piste et de point d’attente se trouvent **d
 Les panneaux sont **éclairés** s’ils servent :
 - quand la portée visuelle de piste (RVR) est inférieure à 800 m ;
 - de nuit, avec une piste **aux instruments** ;
-- de nuit, avec une piste **à vue de chiffre de code 3 ou 4**.
+- de nuit, avec une piste **à vue de chiffre de code 3 ou 4**. Le chiffre de code va de 1 à 4 : 3 et 4 désignent les pistes prévues pour des avions qui ont besoin d’au moins 1 200 m pour décoller.
 
 De nuit, avec une piste à vue de chiffre 1 ou 2, être **rétroréfléchissant** suffit : le panneau renvoie la lumière de vos phares.
 
@@ -10230,7 +10230,7 @@ Runway designation and holding position signs are located **on each side** of th
 Signs are **illuminated** when they are used:
 - with a runway visual range (RVR) of less than 800 m;
 - at night, with an **instrument** runway;
-- at night, with a **visual runway of code number 3 or 4**.
+- at night, with a **visual runway of code number 3 or 4**. The code number runs from 1 to 4: 3 and 4 denote runways intended for aeroplanes that need at least 1,200 m to take off.
 
 At night, with a visual runway of number 1 or 2, being **retroreflective** is enough: the sign returns the light of your taxi lights.
 
@@ -13921,7 +13921,7 @@ Sous radar, vous exécutez des caps et des codes : il faut savoir ce que chaque 
 | **IDENTIFIED** ou **RADAR CONTACT** | Votre plot est reconnu |
 | **IDENTIFICATION LOST** | Votre plot n’est plus reconnu |
 
-IDENT ne s’emploie que **sur demande** du contrôle.
+IDENT ne s’emploie que **sur demande** du contrôle. Le plot est le point qui représente votre avion sur l’écran du contrôleur.
 
 ### Guider
 Le **guidage radar** (vectoring) donne des caps.
@@ -13978,7 +13978,7 @@ Le même nombre, dit avec le mauvais mot, place l’avion à une autre distance 
 ### Quel mot employer
 - À l’**altitude de transition** ou au-dessous : **altitude**.
 - Au **niveau de transition** ou au-dessus : **niveau de vol**.
-- Entre les deux, dans la **couche de transition** : **niveau de vol en montée**, **altitude en descente**.
+- Entre les deux, dans la **couche de transition** : **niveau de vol en montée**, **altitude en descente**. L’altitude de transition est celle où, en montée, on passe du QNH à 1 013,2 hPa ; au niveau de transition, en descente, on fait l’inverse.
 - La **hauteur** s’emploie avec le QFE, sur demande du pilote ou selon des accords locaux.
 
 Le premier « autorisé à descendre » vers une altitude s’accompagne du **QNH**. L’unité, FEET, suit une altitude ou une hauteur, jamais un niveau de vol.
@@ -14166,7 +14166,7 @@ Under radar, you carry out headings and codes: you must know what each word chan
 | **IDENTIFIED** or **RADAR CONTACT** | Your radar return is recognised |
 | **IDENTIFICATION LOST** | Your radar return is no longer recognised |
 
-IDENT is used only **at the request** of air traffic control.
+IDENT is used only **at the request** of air traffic control. The radar return is the spot that represents your aircraft on the controller’s screen.
 
 ### Guiding
 **Vectoring** gives headings.
@@ -14223,7 +14223,7 @@ The same number, spoken with the wrong word, puts the aircraft at a different di
 ### Which word to use
 - At or below the **transition altitude**: **altitude**.
 - At or above the **transition level**: **flight level**.
-- Between the two, in the **transition layer**: **flight level when climbing**, **altitude when descending**.
+- Between the two, in the **transition layer**: **flight level when climbing**, **altitude when descending**. The transition altitude is where, when climbing, you change from QNH to 1,013.2 hPa; at the transition level, when descending, you do the opposite.
 - **Height** is used with QFE, at the pilot’s request or by local agreement.
 
 The first clearance to descend to an altitude comes with the **QNH**. The unit, FEET, follows an altitude or a height, never a flight level.
@@ -14914,7 +14914,7 @@ Avant l’approche, chaque chiffre du bulletin sert à une décision : piste, mi
 - **Vent** : la direction est celle d’où il **vient**. Elle est **vraie** dans le METAR et **magnétique** quand l’ATC ou l’ATIS la donne, pour se comparer à la piste. Exemple : METAR 180°, déclinaison 6° E, la tour annonce 174°, soit environ 170°.
 - **Variations** : les rafales sont données si elles dépassent le vent moyen de 10 kt ou plus. Les deux directions extrêmes le sont si l’écart atteint 60°.
 - **RVR** : si trois valeurs arrivent sans leur position, l’ordre est fixe : zone de toucher des roues, milieu de piste, extrémité d’arrêt.
-- **Nuages** : **FEW** 1 à 2 octas, **SCATTERED** 3 à 4, **BROKEN** 5 à 7, **OVERCAST** 8. Seuls les types **CB** (cumulonimbus) et **TCU** (cumulus bourgeonnant) sont nommés. Le **plafond** est la plus basse couche BROKEN ou OVERCAST.
+- **Nuages** : **FEW** 1 à 2 octas, **SCATTERED** 3 à 4, **BROKEN** 5 à 7, **OVERCAST** 8. Seuls les types **CB** (cumulonimbus) et **TCU** (cumulus bourgeonnant) sont nommés. Le **plafond** est la plus basse couche BROKEN ou OVERCAST. Un octa est un huitième du ciel.
 - **QNH** : l’altimètre lit l’altitude. **QFE** : il lit la hauteur au-dessus de l’aérodrome.
 
 ### CAVOK
@@ -15137,7 +15137,7 @@ Before the approach, each figure in the report serves a decision: runway, minima
 - **Wind**: the direction is that from which it **blows**. It is **true** in the METAR and **magnetic** when given by ATC or the ATIS, for comparison with the runway. Example: METAR 180°, variation 6° E, the tower gives 174°, about 170°.
 - **Variations**: gusts are given if they exceed the mean wind by 10 kt or more. The two extreme directions are given if the difference reaches 60°.
 - **RVR**: if three values come without their position, the order is fixed: touchdown zone, midpoint, stop end.
-- **Cloud**: **FEW** 1 to 2 oktas, **SCATTERED** 3 to 4, **BROKEN** 5 to 7, **OVERCAST** 8. Only the types **CB** (cumulonimbus) and **TCU** (towering cumulus) are named. The **ceiling** is the lowest BROKEN or OVERCAST layer.
+- **Cloud**: **FEW** 1 to 2 oktas, **SCATTERED** 3 to 4, **BROKEN** 5 to 7, **OVERCAST** 8. Only the types **CB** (cumulonimbus) and **TCU** (towering cumulus) are named. The **ceiling** is the lowest BROKEN or OVERCAST layer. One okta is one eighth of the sky.
 - **QNH**: the altimeter reads altitude. **QFE**: it reads height above the aerodrome.
 
 ### CAVOK
@@ -15658,7 +15658,7 @@ INSERT INTO lessons (id, license, category, theme, title_fr, title_en, content_f
 La plupart des pannes radio n’en sont pas : une fréquence mal affichée ou un volume baissé suffit.
 
 ### D’abord à bord
-Vérifiez la **fréquence affichée**, le **volume**, le **squelch** (réglage du silencieux), le casque, l’alternat et le deuxième poste de radio.
+Vérifiez la **fréquence affichée**, le **volume**, le **squelch** (réglage du silencieux), le casque, l’alternat et le deuxième poste de radio. L’alternat est le bouton sur lequel vous appuyez pour parler et que vous relâchez pour écouter.
 
 ### Ensuite, l’ordre des appels
 - la **fréquence précédente** : le contrôleur qui vous a transféré y est encore ;
@@ -15847,7 +15847,7 @@ Exemple : deux avions collationnent ensemble la même descente. Le contrôleur n
 Most radio failures are not failures: a wrongly set frequency or a low volume is enough.
 
 ### First, on board
-Check the **frequency set**, the **volume**, the **squelch** (noise threshold setting), the headset, the push-to-talk switch and the second radio.
+Check the **frequency set**, the **volume**, the **squelch** (noise threshold setting), the headset, the push-to-talk switch and the second radio. The push-to-talk switch is the button you press to speak and release to listen.
 
 ### Then, the order of calls
 - the **previous frequency**: the controller who transferred you is still there;
@@ -16236,7 +16236,7 @@ Exemples :
 Si la situation s’aggrave, on passe de PAN PAN à MAYDAY.
 
 ### Le cas du carburant
-- **MINIMUM FUEL** : tout retard supplémentaire **pourrait** faire atterrir sous la réserve finale. C’est un **avertissement**, pas une urgence.
+- **MINIMUM FUEL** : tout retard supplémentaire **pourrait** faire atterrir sous la réserve finale. C’est un **avertissement**, pas une urgence. En transport commercial, la réserve finale vaut 30 minutes de vol pour un avion à turbine et 45 minutes pour un avion à pistons.
 - **MAYDAY** trois fois, puis **FUEL** : l’atterrissage au terrain sûr le plus proche se **fera** sous la réserve finale. C’est une **détresse**.
 
 ### Autres signaux
@@ -16425,7 +16425,7 @@ Examples:
 If the situation worsens, change from PAN PAN to MAYDAY.
 
 ### The fuel case
-- **MINIMUM FUEL**: any further delay **could** lead to landing below final reserve. This is a **warning**, not an emergency.
+- **MINIMUM FUEL**: any further delay **could** lead to landing below final reserve. This is a **warning**, not an emergency. In commercial air transport, the final reserve is 30 minutes of flight for a turbine aeroplane and 45 minutes for a piston aeroplane.
 - **MAYDAY** three times, then **FUEL**: landing at the nearest safe aerodrome **will** take place below final reserve. This is **distress**.
 
 ### Other signals
@@ -17526,7 +17526,7 @@ Une **route ATS** (route des services de la circulation aérienne) est une route
 ### Comment on la suit
 - **Route conventionnelle** : elle passe d’une balise au sol à l’autre (VOR, NDB) ; on suit un radial ou un relèvement.
 - **Route RNAV** (navigation de surface) : elle relie des points définis par leurs coordonnées. Le nombre donne la précision exigée : **RNAV 5** demande de rester à moins de 5 NM pendant au moins 95 % du temps de vol.
-- **Route RNP** (qualité de navigation requise) : même principe, avec en plus une **surveillance et une alerte à bord**. Le système vérifie lui-même sa performance et prévient l’équipage. C’est la seule différence de principe entre RNAV et RNP.
+- **Route RNP** (qualité de navigation requise) : même principe, avec en plus une **surveillance et une alerte à bord**. Le système vérifie lui-même sa performance et prévient l’équipage. C’est la seule différence de principe entre RNAV et RNP. Deux voitures peuvent tenir leur voie avec la même précision ; la seconde, en plus, sonne dès qu’elle n’en est plus sûre.
 
 ### L’indicatif
 Une lettre et un nombre de 1 à 999 :
@@ -17671,7 +17671,7 @@ An **ATS route** (air traffic services route) is a specified route that channels
 ### How it is followed
 - **Conventional route**: it runs from one ground beacon to the next (VOR, NDB); you follow a radial or a bearing.
 - **RNAV route** (area navigation): it joins points defined by their coordinates. The number gives the accuracy required: **RNAV 5** means staying within 5 NM for at least 95 % of the flight time.
-- **RNP route** (required navigation performance): same principle, with **on-board monitoring and alerting** added. The system checks its own performance and warns the crew. This is the only difference of principle between RNAV and RNP.
+- **RNP route** (required navigation performance): same principle, with **on-board monitoring and alerting** added. The system checks its own performance and warns the crew. This is the only difference of principle between RNAV and RNP. Two cars may hold their lane with the same accuracy; the second one also sounds an alarm as soon as it is no longer sure.
 
 ### The designator
 One letter and a number from 1 to 999:
@@ -17937,7 +17937,7 @@ Chaque sigle garantit quelque chose de précis : un relief franchi, un signal re
 
 ### Sur une route
 - **MEA** (minimum en-route altitude, altitude minimale de croisière) : marge de franchissement des obstacles, **réception** des aides de navigation, communications avec les services de contrôle, et compatibilité avec la structure de l’espace.
-- **MOCA** (minimum obstacle clearance altitude) : elle garantit la **marge d’obstacles** sur le tronçon, sans promettre la réception radio sur toute sa longueur. Elle peut donc être plus basse que la MEA.
+- **MOCA** (minimum obstacle clearance altitude) : elle garantit la **marge d’obstacles** sur le tronçon, sans promettre la réception radio sur toute sa longueur. Elle peut donc être plus basse que la MEA. Pensez à une route de montagne : la MOCA dit que l’on ne touche pas la roche, la MEA ajoute que le téléphone capte partout.
 - **MAA** (maximum authorised altitude) : altitude **la plus haute** utilisable sur le tronçon. Trop haut, un récepteur capte deux balises éloignées de même fréquence : la réception d’un signal correct n’est plus assurée.
 - **MCA** (minimum crossing altitude) : altitude minimale au **passage d’un point**, imposée quand le tronçon suivant a une MEA plus élevée et qu’une montée commencée au point ne suffirait pas à franchir le relief.
 
@@ -18080,7 +18080,7 @@ Each abbreviation guarantees something precise: terrain cleared, a signal receiv
 
 ### On a route
 - **MEA** (minimum en-route altitude): obstacle clearance, **reception** of navigation aids, communications with the air traffic services, and compatibility with the airspace structure.
-- **MOCA** (minimum obstacle clearance altitude): it guarantees the **obstacle clearance** on the segment, without promising radio reception along its whole length. It may therefore be lower than the MEA.
+- **MOCA** (minimum obstacle clearance altitude): it guarantees the **obstacle clearance** on the segment, without promising radio reception along its whole length. It may therefore be lower than the MEA. Think of a mountain road: the MOCA says that you will not touch the rock, the MEA adds that the telephone has a signal all the way.
 - **MAA** (maximum authorised altitude): the **highest** altitude usable on the segment. Too high, a receiver picks up two distant beacons on the same frequency: reception of a correct signal is no longer assured.
 - **MCA** (minimum crossing altitude): minimum altitude when **passing a point**, imposed when the next segment has a higher MEA and a climb started at the point would not be enough to clear the terrain.
 
@@ -18411,7 +18411,7 @@ Le trait placé près de la valeur donne le sens :
 « MAX 220 kt » est une vitesse indiquée maximale au point. Au-dessus de l’altitude de transition (**TA**), les contraintes sont en niveaux de vol.
 
 ### Points de cheminement
-- **Fly-by** (par le travers) : on **anticipe** le virage, l’avion coupe l’angle et rejoint le tronçon suivant sans passer exactement au point. C’est le cas ordinaire.
+- **Fly-by** (par le travers) : on **anticipe** le virage, l’avion coupe l’angle et rejoint le tronçon suivant sans passer exactement au point. C’est le cas ordinaire. Un piéton fait de même quand il coupe le coin d’une pelouse au lieu d’aller jusqu’à l’angle des deux allées.
 - **Fly-over** (à survoler) : on passe **au-dessus** du point avant de commencer à tourner. Son symbole est entouré d’un cercle, ou la carte le signale. On l’emploie quand le virage anticipé rapprocherait du relief, ou d’une zone à éviter.
 - Une **intersection** conventionnelle se définit par des radials ou par un radial et une distance DME ; un point RNAV, par des coordonnées.
 
@@ -18608,7 +18608,7 @@ The line next to the value gives the meaning:
 “MAX 220 kt” is a maximum indicated airspeed at the point. Above the transition altitude (**TA**), the constraints are flight levels.
 
 ### Waypoints
-- **Fly-by**: the turn is **anticipated**, the aeroplane cuts the corner and joins the next segment without passing exactly over the point. This is the ordinary case.
+- **Fly-by**: the turn is **anticipated**, the aeroplane cuts the corner and joins the next segment without passing exactly over the point. This is the ordinary case. A pedestrian does the same when cutting across the corner of a lawn instead of walking to the point where the two paths meet.
 - **Fly-over**: the aeroplane passes **over** the point before starting the turn. Its symbol is surrounded by a circle, or the chart says so. It is used when an anticipated turn would bring the aeroplane closer to terrain, or to an area to avoid.
 - A conventional **intersection** is defined by radials, or by a radial and a DME distance; an RNAV point, by coordinates.
 
@@ -19122,7 +19122,7 @@ Temps en minutes = distance ÷ Vs × 60. On calcule **chaque tronçon avec sa vi
 | Croisière | 120 NM | 360 kt | 20 min | 35 min |
 | Descente | 30 NM | 200 kt | 9 min | 44 min |
 
-Ne divisez pas la distance totale par la moyenne des trois vitesses : on passe plus de temps dans les tronçons lents, le résultat serait faux.
+Ne divisez pas la distance totale par la moyenne des trois vitesses : on passe plus de temps dans les tronçons lents, le résultat serait faux. En voiture, 60 km à 60 km/h puis 60 km à 120 km/h prennent 1 h 30, soit 80 km/h de moyenne et non 90.
 
 ### Le dégagement
 Le trajet de la destination vers l’aérodrome de dégagement est un nouveau calcul : autre route, autre niveau, autre Vp. Un vent de face à l’aller devient un vent arrière si l’on revient sur ses pas. Ici, 90 NM à 270 kt prennent 20 min : cumul au dégagement 44 + 20 = 64 min.
@@ -19313,7 +19313,7 @@ Time in minutes = distance ÷ GS × 60. Calculate **each leg with its own ground
 | Cruise | 120 NM | 360 kt | 20 min | 35 min |
 | Descent | 30 NM | 200 kt | 9 min | 44 min |
 
-Do not divide the total distance by the average of the three speeds: more time is spent in the slow legs, so the result would be wrong.
+Do not divide the total distance by the average of the three speeds: more time is spent in the slow legs, so the result would be wrong. By car, 60 km at 60 km/h then 60 km at 120 km/h take 1 h 30 min, which is an average of 80 km/h and not 90.
 
 ### The alternate
 The route from the destination to the alternate aerodrome is a new calculation: another course, another level, another TAS. A headwind on the way out becomes a tailwind if you turn back. Here, 90 NM at 270 kt take 20 min: total time to the alternate 44 + 20 = 64 min.
@@ -19657,7 +19657,7 @@ Pendant le même temps, l’avion parcourt NAM à la vitesse propre et NGM à la
 
 **NAM = NGM × TAS ÷ GS**
 
-- Vent de face : GS plus petite que TAS, donc **NAM supérieur à NGM**. L’air recule sous l’avion, qui doit en traverser davantage.
+- Vent de face : GS plus petite que TAS, donc **NAM supérieur à NGM**. L’air recule sous l’avion, qui doit en traverser davantage. Sur un tapis roulant pris à contresens, vos pas couvrent de même plus de 100 m pour avancer de 100 m dans le couloir.
 - Vent arrière : NAM inférieur à NGM.
 - Air calme : les deux sont égaux.
 
@@ -19870,7 +19870,7 @@ In the same time, the aeroplane covers the NAM at true airspeed and the NGM at g
 
 **NAM = NGM × TAS ÷ GS**
 
-- Headwind: GS is less than TAS, so **NAM is greater than NGM**. The air moves back under the aeroplane, which has to cross more of it.
+- Headwind: GS is less than TAS, so **NAM is greater than NGM**. The air moves back under the aeroplane, which has to cross more of it. On a moving walkway taken the wrong way, your steps likewise cover more than 100 m to take you 100 m along the corridor.
 - Tailwind: NAM is less than NGM.
 - Still air: the two are equal.
 
@@ -20361,7 +20361,7 @@ Les satellites GPS se déplacent. À une heure donnée, leur nombre au-dessus de
 Le **RAIM** (contrôle autonome de l’intégrité par le récepteur) compare des mesures surabondantes entre elles, à bord, sans aide du sol.
 - **4** satellites : position, sans contrôle.
 - **5** satellites, ou 4 avec l’altitude barométrique : **détection** d’une anomalie.
-- **6** satellites, ou 5 avec l’altitude barométrique : détection et **exclusion** du satellite fautif (FDE).
+- **6** satellites, ou 5 avec l’altitude barométrique : détection et **exclusion** du satellite fautif (FDE). Il en va comme de témoins : avec un témoin de trop, on voit qu’un récit ne colle pas ; avec deux de trop, on trouve lequel.
 
 La géométrie doit aussi être bonne. Le RAIM n’est donc pas un message : c’est une fonction, dont on **prévoit** la disponibilité avec un outil de calcul.
 
@@ -20573,7 +20573,7 @@ GPS satellites move. At a given time, their number above the horizon and their a
 **RAIM** (receiver autonomous integrity monitoring) compares redundant measurements with one another, on board, without help from the ground.
 - **4** satellites: position, no monitoring.
 - **5** satellites, or 4 with barometric altitude: **detection** of an anomaly.
-- **6** satellites, or 5 with barometric altitude: detection and **exclusion** of the faulty satellite (FDE).
+- **6** satellites, or 5 with barometric altitude: detection and **exclusion** of the faulty satellite (FDE). It works as with witnesses: with one witness to spare, you see that one story does not fit; with two to spare, you find out which.
 
 The geometry must also be good. RAIM is therefore not a message: it is a function, whose availability is **predicted** with a calculation tool.
 
@@ -20914,7 +20914,7 @@ On part du relief : ajouter la marge exigée (en IFR, sans autre minimum publié
 Exemple : relief 6 000 ft, marge 2 000 ft, ISA −10, QNH 1 003. 8 000 ÷ 0,96 ≈ 8 330 ft ; + 300 = 8 630 ft ; premier niveau rond : FL 090. Multiplier par 1,04, au lieu de diviser par 0,96, donne presque le même résultat : 8 320 ft.
 
 ### Lire l’altitude sur une carte isobare
-Une carte à 500 hPa porte des **isohypses**, lignes d’égale hauteur de la surface 500 hPa, en décamètres : 552 signifie 5 520 m. Un avion à pression constante suit cette surface. S’il va de la ligne 560 à la ligne 548, son altitude vraie **baisse** de 120 m, soit environ 390 ft (1 m = 3,28 ft), sans que l’altimètre calé sur 1 013 bouge.
+Une carte à 500 hPa porte des **isohypses**, lignes d’égale hauteur de la surface 500 hPa, en décamètres : 552 signifie 5 520 m. Un avion à pression constante suit cette surface. S’il va de la ligne 560 à la ligne 548, son altitude vraie **baisse** de 120 m, soit environ 390 ft (1 m = 3,28 ft), sans que l’altimètre calé sur 1 013 bouge. Une voiture sur une route en pente douce fait de même : elle reste sur la chaussée, mais elle perd de l’altitude.
 
 **À retenir**
 
@@ -21122,7 +21122,7 @@ Start from the terrain: add the required clearance (under IFR, with no other pub
 Example: terrain 6,000 ft, clearance 2,000 ft, ISA −10, QNH 1,003. 8,000 ÷ 0.96 ≈ 8,330 ft; + 300 = 8,630 ft; first round level: FL 090. Multiplying by 1.04, instead of dividing by 0.96, gives almost the same result: 8,320 ft.
 
 ### Reading altitude on an isobaric chart
-A 500 hPa chart carries **contour lines**, lines of equal height of the 500 hPa surface, in decametres: 552 means 5,520 m. An aeroplane at constant pressure follows this surface. If it goes from the 560 line to the 548 line, its true altitude **falls** by 120 m, about 390 ft (1 m = 3.28 ft), without any movement of the altimeter set to 1,013.
+A 500 hPa chart carries **contour lines**, lines of equal height of the 500 hPa surface, in decametres: 552 means 5,520 m. An aeroplane at constant pressure follows this surface. If it goes from the 560 line to the 548 line, its true altitude **falls** by 120 m, about 390 ft (1 m = 3.28 ft), without any movement of the altimeter set to 1,013. A car on a gently sloping road does the same: it stays on the road surface, but it loses altitude.
 
 **Key points**
 
@@ -21647,7 +21647,7 @@ Avec Y ou Z, le point de changement figure en case 15.
 ### Case 9 : nombre, type, sillage
 - **Nombre** : écrit seulement s’il y a plus d’un avion.
 - **Type** : indicatif OACI de 2 à 4 caractères ; ZZZZ s’il n’existe pas, avec le type en clair en case 18 après TYP/.
-- **Sillage**, selon la masse maximale certifiée au décollage : **H** à partir de 136 000 kg ; **M** entre les deux limites ; **L** jusqu’à 7 000 kg ; **J** pour les types « super » désignés par l’OACI.
+- **Sillage**, selon la masse maximale certifiée au décollage : **H** à partir de 136 000 kg ; **M** entre les deux limites ; **L** jusqu’à 7 000 kg ; **J** pour les types « super » désignés par l’OACI. Le sillage est l’air que l’avion laisse tourbillonner derrière lui : plus l’avion est lourd, plus il peut secouer celui qui suit.
 
 ### Case 10 : équipement
 On indique ce qui est **à bord, en état de marche et que l’équipage est qualifié à utiliser**. Avant la barre, communication et navigation :
@@ -21816,7 +21816,7 @@ With Y or Z, the point of change appears in Item 15.
 ### Item 9: number, type, wake turbulence
 - **Number**: written only if there is more than one aircraft.
 - **Type**: ICAO designator of 2 to 4 characters; ZZZZ if there is none, with the type in plain language in Item 18 after TYP/.
-- **Wake turbulence**, by maximum certificated take-off mass: **H** from 136,000 kg; **M** between the two limits; **L** up to 7,000 kg; **J** for the “super” types designated by ICAO.
+- **Wake turbulence**, by maximum certificated take-off mass: **H** from 136,000 kg; **M** between the two limits; **L** up to 7,000 kg; **J** for the “super” types designated by ICAO. The wake is the air left swirling behind the aeroplane: the heavier the aeroplane, the more it can shake the one that follows.
 
 ### Item 10: equipment
 Indicate what is **on board, serviceable and that the crew is qualified to use**. Before the stroke, communication and navigation:
@@ -22163,7 +22163,7 @@ L’heure, la quantité restante et la quantité consommée sont **enregistrées
 **Carburant au départ = consommé (débitmètres) + restant (jauges)**
 
 - **La somme est juste, le consommé est trop élevé** : le vol consomme plus que prévu. Causes : vent de face, masse plus forte, niveau plus bas, vitesse plus grande, antigivrage, train ou volet mal rentré.
-- **La somme diminue d’un contrôle à l’autre** : du carburant disparaît sans passer par les débitmètres. Penser à une **fuite**, ou à une jauge fausse.
+- **La somme diminue d’un contrôle à l’autre** : du carburant disparaît sans passer par les débitmètres. Penser à une **fuite**, ou à une jauge fausse. Un seau se surveille de même : si l’eau versée et l’eau restante ne font plus le total du départ, le seau est percé.
 - **La somme est fausse d’une quantité constante dès le départ** : penser à la quantité embarquée ou à la jauge.
 
 On applique alors la procédure du manuel de vol. Ouvrir l’intercommunication des réservoirs avant d’avoir écarté la fuite pourrait perdre aussi le carburant de l’autre côté.
@@ -22370,7 +22370,7 @@ The time, the quantity remaining and the quantity used are **recorded**. Without
 **Fuel at departure = used (flowmeters) + remaining (gauges)**
 
 - **The sum is right, the fuel used is too high**: the flight uses more than planned. Causes: headwind, higher mass, lower level, higher speed, anti-icing, gear or flap not fully retracted.
-- **The sum falls from one check to the next**: fuel is disappearing without passing through the flowmeters. Think of a **leak**, or of a faulty gauge.
+- **The sum falls from one check to the next**: fuel is disappearing without passing through the flowmeters. Think of a **leak**, or of a faulty gauge. A bucket is watched in the same way: if the water poured out and the water left no longer add up to the starting total, the bucket has a hole.
 - **The sum is wrong by a constant amount from the start**: think of the quantity loaded or of the gauge.
 
 The procedure in the flight manual is then applied. Opening the crossfeed before a leak has been ruled out could also lose the fuel from the other side.
@@ -24829,7 +24829,7 @@ On note l’effet ressenti en multiples de la pesanteur, g.
 - **Gy** : d’un côté à l’autre. Rare en avion classique.
 - **Gz** : de la tête aux pieds. **C’est l’axe critique**, parce que les grands vaisseaux y sont alignés.
 
-En **+Gz**, le poids apparent pousse vers le siège : le sang s’accumule dans les **jambes et l’abdomen**, il en revient moins au cœur, et la pression baisse au niveau des yeux et du cerveau. En **−Gz** (manche poussé, vol dos), le sang afflue vers la **tête**.
+En **+Gz**, le poids apparent pousse vers le siège : le sang s’accumule dans les **jambes et l’abdomen**, il en revient moins au cœur, et la pression baisse au niveau des yeux et du cerveau. De même, l’eau d’un seau que l’on fait tourner vite à bout de bras reste plaquée au fond. En **−Gz** (manche poussé, vol dos), le sang afflue vers la **tête**.
 
 ### Un calcul simple
 Le cerveau est au-dessus du cœur. Pour vaincre cette hauteur, la pression perd environ 25 mmHg par g entre le cœur et le cerveau. Avec 120 mmHg au cœur :
@@ -25015,7 +25015,7 @@ The effect felt is expressed in multiples of gravity, g.
 - **Gy**: from one side to the other. Rare in conventional aeroplanes.
 - **Gz**: from head to feet. **This is the critical axis**, because the large vessels are aligned with it.
 
-In **+Gz**, apparent weight pushes towards the seat: blood pools in the **legs and abdomen**, less returns to the heart, and pressure falls at the level of the eyes and brain. In **−Gz** (control column pushed, inverted flight), blood rushes to the **head**.
+In **+Gz**, apparent weight pushes towards the seat: blood pools in the **legs and abdomen**, less returns to the heart, and pressure falls at the level of the eyes and brain. In the same way, water in a bucket swung quickly at arm’s length stays pressed against the bottom. In **−Gz** (control column pushed, inverted flight), blood rushes to the **head**.
 
 ### A simple calculation
 The brain is above the heart. To overcome this height, pressure falls by about 25 mmHg per g between the heart and the brain. With 120 mmHg at the heart:
@@ -25272,7 +25272,7 @@ L’œil voit net dans une zone minuscule et devine le reste. Tout l’art de re
 - **Cornée** : fenêtre transparente, à l’avant ; elle fait la plus grande part de la mise au point.
 - **Iris** et **pupille** : l’iris est un diaphragme ; il ouvre ou ferme la pupille selon la lumière.
 - **Cristallin** : lentille souple qui affine la mise au point.
-- **Rétine** : couche sensible, au fond de l’œil, qui change la lumière en signaux nerveux.
+- **Rétine** : couche sensible, au fond de l’œil, qui change la lumière en signaux nerveux. Dans un appareil photo, l’iris serait le diaphragme, la cornée et le cristallin l’objectif, et la rétine le capteur.
 - **Nerf optique** : il conduit ces signaux vers le **cortex visuel**, à l’arrière du cerveau. Une partie des fibres se croise en chemin, si bien que chaque moitié du cerveau reçoit des images des deux yeux.
 
 L’**accommodation** est le changement de courbure du cristallin, sous l’action du muscle ciliaire, pour voir net à différentes distances. De près, il se bombe. Passer des instruments à l’extérieur demande une à deux secondes, davantage avec l’âge ou la fatigue.
@@ -25463,7 +25463,7 @@ The eye sees sharply in a tiny area and guesses the rest. The whole art of looki
 - **Cornea**: transparent window at the front; it does most of the focusing.
 - **Iris** and **pupil**: the iris is a diaphragm; it opens or closes the pupil according to the light.
 - **Lens**: flexible, it refines the focus.
-- **Retina**: sensitive layer at the back of the eye that turns light into nerve signals.
+- **Retina**: sensitive layer at the back of the eye that turns light into nerve signals. In a camera, the iris would be the diaphragm, the cornea and the lens of the eye the camera lens, and the retina the sensor.
 - **Optic nerve**: it carries these signals to the **visual cortex**, at the back of the brain. Some of the fibres cross on the way, so that each half of the brain receives images from both eyes.
 
 **Accommodation** is the change in curvature of the lens, produced by the ciliary muscle, to see clearly at different distances. For near vision, it bulges. Moving from the instruments to the outside takes one to two seconds, more with age or fatigue.
@@ -25878,7 +25878,7 @@ Chaque canal est rempli d’un liquide, l’**endolymphe**. Dans un renflement, 
 
 - **Début de rotation** : la paroi tourne avec la tête, le liquide reste en retard par inertie et courbe la cupule. On sent la rotation.
 - **Rotation constante** : après 10 à 20 secondes environ, le liquide a rattrapé la paroi. La cupule se redresse : **on ne sent plus rien**, alors que l’avion tourne.
-- **Arrêt** : la paroi s’arrête, le liquide continue. La cupule se courbe à l’envers : on croit tourner **dans l’autre sens**.
+- **Arrêt** : la paroi s’arrête, le liquide continue. La cupule se courbe à l’envers : on croit tourner **dans l’autre sens**. L’eau d’un verre que l’on fait pivoter se comporte de même : elle part en retard, finit par suivre, puis continue quand le verre s’arrête.
 
 Une rotation trop lente n’est pas sentie du tout. Le seuil est d’environ 2° par seconde.
 
@@ -26070,7 +26070,7 @@ Each canal is filled with a fluid, the **endolymph**. In a swelling, the ampulla
 
 - **Rotation starts**: the wall turns with the head, the fluid lags behind through inertia and bends the cupula. The rotation is felt.
 - **Constant rotation**: after about 10 to 20 seconds the fluid has caught up with the wall. The cupula straightens: **nothing is felt any more**, although the aeroplane is turning.
-- **Rotation stops**: the wall stops, the fluid carries on. The cupula bends the other way: you believe you are turning **in the opposite direction**.
+- **Rotation stops**: the wall stops, the fluid carries on. The cupula bends the other way: you believe you are turning **in the opposite direction**. Water in a glass that is turned on its axis behaves in the same way: it starts late, ends up following, then carries on when the glass stops.
 
 A rotation that is too slow is not felt at all. The threshold is about 2° per second.
 
@@ -26820,7 +26820,7 @@ INSERT INTO lessons (id, license, category, theme, title_fr, title_en, content_f
 Une montée à 8 000 ft d’altitude cabine dilate d’environ un tiers les gaz du corps. S’ils sortent librement, on ne sent rien ; s’ils sont bloqués, la douleur peut empêcher de piloter.
 
 ### Le mécanisme
-À température constante, le volume d’un gaz varie à l’inverse de la pression (**loi de Boyle-Mariotte**) : P × V est constant. Vers 18 000 ft, la pression est divisée par deux et le volume double.
+À température constante, le volume d’un gaz varie à l’inverse de la pression (**loi de Boyle-Mariotte**) : P × V est constant. Vers 18 000 ft, la pression est divisée par deux et le volume double. Un paquet de chips fermé gonfle de même quand on l’emporte en montagne.
 
 Exemple : 0,6 litre de gaz intestinal à 1 000 hPa occupe, à 800 hPa, 0,6 × 1 000 ÷ 800 = 0,75 litre.
 
@@ -27045,7 +27045,7 @@ Un moustique infecté peut survivre dans une cabine et piquer à l’arrivée. L
 A climb to a cabin altitude of 8,000 ft expands the gases of the body by about one third. If they escape freely nothing is felt; if they are trapped, the pain may prevent you from flying.
 
 ### The mechanism
-At constant temperature, the volume of a gas varies inversely with pressure (**Boyle’s law**): P × V is constant. At about 18,000 ft pressure is halved and volume doubles.
+At constant temperature, the volume of a gas varies inversely with pressure (**Boyle’s law**): P × V is constant. At about 18,000 ft pressure is halved and volume doubles. A sealed packet of crisps swells in the same way when it is taken up a mountain.
 
 Example: 0.6 litre of intestinal gas at 1,000 hPa occupies, at 800 hPa, 0.6 × 1,000 ÷ 800 = 0.75 litre.
 
@@ -27465,7 +27465,7 @@ Une **unité** est une quantité fixe d’alcool pur, contenue à peu près dans
 Un grand verre, une bière forte ou une dose servie à la maison compte souvent pour deux.
 
 ### L’élimination
-Le foie élimine l’alcool à un rythme **constant**, d’environ **0,15 g par litre de sang et par heure** (0,15 pour mille), soit en gros **une unité par heure**. Rien ne l’accélère : ni café, ni douche, ni sport, ni oxygène.
+Le foie élimine l’alcool à un rythme **constant**, d’environ **0,15 g par litre de sang et par heure** (0,15 pour mille), soit en gros **une unité par heure**. Rien ne l’accélère : ni café, ni douche, ni sport, ni oxygène. Image : un réservoir qui se vide par un robinet au débit fixe ; plus il est plein, plus il faut attendre.
 
 Exemple : une alcoolémie de 1,1 g/l met (1,1 − 0,2) ÷ 0,15 = 6 heures pour descendre à 0,2 g/l.
 
@@ -27723,7 +27723,7 @@ A **unit** is a fixed quantity of pure alcohol, roughly contained in one glass s
 A large glass, a strong beer or a measure poured at home often counts as two.
 
 ### Elimination
-The liver eliminates alcohol at a **constant** rate, about **0.15 g per litre of blood per hour** (0.15 per thousand), or roughly **one unit per hour**. Nothing speeds it up: not coffee, a shower, exercise or oxygen.
+The liver eliminates alcohol at a **constant** rate, about **0.15 g per litre of blood per hour** (0.15 per thousand), or roughly **one unit per hour**. Nothing speeds it up: not coffee, a shower, exercise or oxygen. Picture a tank emptying through a tap with a fixed flow: the fuller it is, the longer the wait.
 
 Example: a blood alcohol level of 1.1 g/l takes (1.1 − 0.2) ÷ 0.15 = 6 hours to fall to 0.2 g/l.
 
@@ -28150,7 +28150,7 @@ La perception n’est donc pas une photographie. C’est une **hypothèse**, que
 Le traitement **ascendant** part **des données des sens**. On assemble des détails, sans idée préalable, jusqu’à reconnaître l’objet. Exemple : une odeur inconnue au poste ; vous en cherchez les caractères avant de conclure. C’est plus lent, mais plus fidèle à ce qui est réellement là.
 
 ### Du haut vers le bas (top-down)
-Le traitement **descendant** part **de ce que l’on sait et de ce que l’on attend**. Le cerveau complète les données incomplètes. Exemple : dans une transmission hachée, vous « entendez » une clairance entière, parce que vous la connaissez par cœur. C’est rapide et souvent juste, mais c’est la porte d’entrée des **erreurs d’attente**.
+Le traitement **descendant** part **de ce que l’on sait et de ce que l’on attend**. Le cerveau complète les données incomplètes. Exemple : dans une transmission hachée, vous « entendez » une clairance entière, parce que vous la connaissez par cœur. C’est rapide et souvent juste, mais c’est la porte d’entrée des **erreurs d’attente**. De même, on lit sans peine un mot auquel il manque une lettre, parfois sans remarquer le manque.
 
 | | Ascendant | Descendant |
 |---|---|---|
@@ -28361,7 +28361,7 @@ Perception is therefore not a photograph. It is a **hypothesis**, which the brai
 **Bottom-up** processing starts **from the data of the senses**. Details are assembled, without a prior idea, until the object is recognised. Example: an unknown smell on the flight deck; you look for its features before concluding. It is slower, but truer to what is really there.
 
 ### Top-down
-**Top-down** processing starts **from what you know and what you expect**. The brain completes the missing data. Example: in a broken transmission, you “hear” a full clearance, because you know it by heart. It is fast and often right, but it is the way in for **expectation errors**.
+**Top-down** processing starts **from what you know and what you expect**. The brain completes the missing data. Example: in a broken transmission, you “hear” a full clearance, because you know it by heart. It is fast and often right, but it is the way in for **expectation errors**. In the same way, a word with a missing letter is easy to read, sometimes without the gap being noticed.
 
 | | Bottom-up | Top-down |
 |---|---|---|
@@ -29216,7 +29216,7 @@ Chaque niveau s’appuie sur le précédent. Elle consomme de l’attention et d
 Personne ne pilote l’avion réel : chacun pilote l’image qu’il s’en fait. Quand l’image est juste, tout devient facile ; quand elle est fausse, tout paraît encore normal.
 
 ### Définition
-Un **modèle mental** est une représentation intérieure et **simplifiée** d’une situation complexe. Il est bâti avec l’expérience, les connaissances et les informations du moment. Il dit ce qui se passe et ce qui devrait arriver ensuite.
+Un **modèle mental** est une représentation intérieure et **simplifiée** d’une situation complexe. Il est bâti avec l’expérience, les connaissances et les informations du moment. Il dit ce qui se passe et ce qui devrait arriver ensuite. De même, un plan de métro suffit pour s’orienter, bien qu’il ne montre pas les vraies distances.
 
 Exemple : « Je suis en descente vers l’est, le vent me pousse vers le nord, la piste apparaîtra à gauche. »
 
@@ -29433,7 +29433,7 @@ Each level rests on the one before. It uses up attention and working memory: it 
 Nobody flies the real aeroplane: everyone flies their own picture of it. When the picture is right, everything becomes easy; when it is wrong, everything still seems normal.
 
 ### Definition
-A **mental model** is an internal, **simplified** representation of a complex situation. It is built from experience, knowledge and the information of the moment. It says what is going on and what should happen next.
+A **mental model** is an internal, **simplified** representation of a complex situation. It is built from experience, knowledge and the information of the moment. It says what is going on and what should happen next. In the same way, an underground map is enough to find the way, although it does not show true distances.
 
 Example: “I am descending eastwards, the wind is pushing me north, the runway will appear on the left.”
 
@@ -29787,7 +29787,7 @@ Le **risque perçu** peut donc s’éloigner du **risque réel**. Une prise de r
 ### Engagement et manque de temps
 Trois forces se combinent.
 
-- L’**engagement** (commitment) : plus on a investi de temps et d’efforts dans un plan, et plus le but est proche, plus il est difficile d’y renoncer. Un équipage poursuit une approche qui se dégrade par petites étapes, chacune semblant acceptable.
+- L’**engagement** (commitment) : plus on a investi de temps et d’efforts dans un plan, et plus le but est proche, plus il est difficile d’y renoncer. Un équipage poursuit une approche qui se dégrade par petites étapes, chacune semblant acceptable. De même, après vingt minutes d’attente à un arrêt de bus, on hésite à partir à pied, parce que l’on a déjà attendu.
 - La **pression du temps** : elle réduit la recherche d’options et pousse vers la solution la plus familière ou la plus risquée.
 - L’**évaluation du risque** : elle se dégrade justement à ce moment, car l’attention est prise.
 
@@ -30040,7 +30040,7 @@ The **perceived risk** may therefore differ from the **actual risk**. A risk tak
 ### Commitment and lack of time
 Three forces combine.
 
-- **Commitment**: the more time and effort we have invested in a plan, and the nearer the goal, the harder it is to give up. A crew continues an approach that deteriorates in small steps, each of which seems acceptable.
+- **Commitment**: the more time and effort we have invested in a plan, and the nearer the goal, the harder it is to give up. A crew continues an approach that deteriorates in small steps, each of which seems acceptable. In the same way, after waiting twenty minutes at a bus stop, people hesitate to walk away because they have already waited.
 - **Pressure of time**: it reduces the search for options and pushes towards the most familiar or the most risky solution.
 - **Risk assessment**: it deteriorates at precisely that moment, because attention is taken up.
 
@@ -30542,7 +30542,7 @@ Le **niveau d’activation** (arousal) est le degré de préparation du corps et
 Ne le confondez pas avec la charge de travail, qui est ce que la tâche demande, ni avec le stress, qui est la réponse à une exigence. Tous deux font varier l’activation.
 
 ### Une courbe en U renversé
-Quand l’activation augmente, la performance **augmente**, passe par un maximum, puis **diminue**. C’est la courbe en U renversé, dite de Yerkes et Dodson.
+Quand l’activation augmente, la performance **augmente**, passe par un maximum, puis **diminue**. C’est la courbe en U renversé, dite de Yerkes et Dodson. De même, une corde de guitare sonne mal quand elle est trop lâche ou trop tendue.
 
 | Activation | Ce qui se passe |
 |---|---|
@@ -30754,7 +30754,7 @@ Too sleepy, we see nothing; too excited, we see only one thing. Between the two 
 Do not confuse it with workload, which is what the task demands, or with stress, which is the response to a demand. Both make arousal vary.
 
 ### An inverted U curve
-As arousal increases, performance **increases**, passes through a maximum, then **decreases**. This is the inverted U curve, known as the Yerkes–Dodson curve.
+As arousal increases, performance **increases**, passes through a maximum, then **decreases**. This is the inverted U curve, known as the Yerkes–Dodson curve. In the same way, a guitar string sounds wrong when it is too slack or too tight.
 
 | Arousal | What happens |
 |---|---|
@@ -31742,7 +31742,7 @@ La saisie est un moment fragile. Deux points au nom presque identique, un chiffr
 - **Conscience des modes** (mode awareness) : savoir à tout moment quel mode est **engagé**, lequel est **armé**, et ce que l’avion va faire ensuite.
 
 ### Où lire la vérité
-La sélection faite sur le panneau n’est qu’une **demande**. L’**annonciateur de modes** (FMA, flight mode annunciator), en haut de l’écran principal de pilotage, dit ce que le système fait réellement. Un mode engagé est actif ; un mode armé attend une condition pour s’engager. Si aucune capture d’altitude n’est armée et que l’altitude sélectionnée n’est pas sur la trajectoire de l’avion, rien ne l’arrêtera.
+La sélection faite sur le panneau n’est qu’une **demande**. L’**annonciateur de modes** (FMA, flight mode annunciator), en haut de l’écran principal de pilotage, dit ce que le système fait réellement. Un mode engagé est actif ; un mode armé attend une condition pour s’engager. De même, un réveil réglé la veille est armé, et il ne sonne qu’à l’heure choisie. Si aucune capture d’altitude n’est armée et que l’altitude sélectionnée n’est pas sur la trajectoire de l’avion, rien ne l’arrêtera.
 
 ### Les annonces à voix haute
 La méthode des **annonces** (call-outs) combat la surveillance inefficace, car elle :
@@ -32002,7 +32002,7 @@ Data entry is a fragile moment. Two waypoints with almost identical names, one d
 - **Mode awareness**: knowing at all times which mode is **engaged**, which is **armed**, and what the aircraft will do next.
 
 ### Where to read the truth
-The selection made on the panel is only a **request**. The **flight mode annunciator** (FMA), at the top of the primary flight display, says what the system is really doing. An engaged mode is active; an armed mode is waiting for a condition before engaging. If no altitude capture is armed and the selected altitude does not lie on the path of the aircraft, nothing will stop it.
+The selection made on the panel is only a **request**. The **flight mode annunciator** (FMA), at the top of the primary flight display, says what the system is really doing. An engaged mode is active; an armed mode is waiting for a condition before engaging. In the same way, an alarm clock set the evening before is armed, and it rings only at the chosen time. If no altitude capture is armed and the selected altitude does not lie on the path of the aircraft, nothing will stop it.
 
 ### Call-outs
 The method of **call-outs** counteracts ineffective monitoring, because it:
@@ -32642,7 +32642,7 @@ Une **ADIRU** (air-data inertial reference unit) réunit dans un boîtier :
 
 Chaque partie a sa **commande séparée**. L’une peut tomber en panne et l’autre rester bonne : on coupe seulement la partie en défaut.
 
-Le piège est l’erreur de sélection. L’IR s’**aligne** au sol, avion immobile. Si on la coupe en vol par erreur, la navigation inertielle de cette unité est perdue pour le reste du vol, car l’alignement complet est impossible en mouvement ; au mieux, un mode dégradé rend l’attitude. Donc : lire le message, identifier l’unité **et** la partie, faire confirmer par l’autre pilote, puis agir.
+Le piège est l’erreur de sélection. L’IR s’**aligne** au sol, avion immobile. Si on la coupe en vol par erreur, la navigation inertielle de cette unité est perdue pour le reste du vol, car une centrale autonome, sans aide du GPS, ne peut pas s’aligner en mouvement ; au mieux, un mode dégradé rend l’attitude. Donc : lire le message, identifier l’unité **et** la partie, faire confirmer par l’autre pilote, puis agir.
 
 **À retenir**
 
@@ -32837,7 +32837,7 @@ An **ADIRU** (air-data inertial reference unit) combines in one box:
 
 Each part has its **separate control**. One may fail while the other remains good: only the faulty part is switched off.
 
-The trap is the selection error. The IR is **aligned** on the ground, with the aeroplane stationary. If it is switched off in flight by mistake, the inertial navigation of that unit is lost for the rest of the flight, because a full alignment is impossible while moving; at best, a degraded mode restores attitude. So: read the message, identify the unit **and** the part, have it confirmed by the other pilot, then act.
+The trap is the selection error. The IR is **aligned** on the ground, with the aeroplane stationary. If it is switched off in flight by mistake, the inertial navigation of that unit is lost for the rest of the flight, because an autonomous unit, without help from GPS, cannot align while moving; at best, a degraded mode restores attitude. So: read the message, identify the unit **and** the part, have it confirmed by the other pilot, then act.
 
 **Key points**
 
@@ -32973,9 +32973,9 @@ Correct answer:', '["1, 2 et 3", "1, 3 et 4", "2, 3 et 4", "1, 2 et 4"]', '["1, 
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('30f268b4-0000-4000-8000-000030f268b4', '222741de-0000-4000-8000-0000222741de', 'IR', 'instrumentation', 'instrumentation', 'ADIRU, architecture et pannes', 2, 2, 'En croisière, la partie aérodynamique (ADR) d’une ADIRU tombe en panne ; sa partie inertielle (IR) fonctionne. Par erreur, le pilote coupe la partie inertielle de cette unité. Quelle est la conséquence ?', 'In cruise, the air-data part (ADR) of an ADIRU fails; its inertial part (IR) is working. By mistake, the pilot switches off the inertial part of this unit. What is the consequence?', '["sa navigation inertielle continue, car elle reste alimentée par les données de pression", "sa navigation inertielle est perdue, car l’alignement complet demande un avion immobile", "sa navigation inertielle est coupée, mais elle se réaligne si l’avion reste en palier", "sa partie aérodynamique se rétablit, car les deux parties partagent une seule commande"]', '["its inertial navigation continues, because it is still fed by pressure data", "its inertial navigation is lost, because full alignment requires a stationary aeroplane", "its inertial navigation is cut off, but it realigns if the aeroplane stays in level flight", "its air-data part recovers, because the two parts share a single control"]', 'sa navigation inertielle est perdue, car l’alignement complet demande un avion immobile', 'Les deux parties ont des commandes séparées : il fallait couper la partie aérodynamique et garder l’autre. Une référence inertielle s’aligne avion immobile ; coupée en vol, elle ne retrouve pas sa position, et au mieux un mode dégradé rend l’attitude. Compter sur un réalignement en palier est l’illusion dangereuse. Les pressions n’alimentent pas la partie inertielle, qui repose sur des gyromètres et des accéléromètres.
+('30f268b4-0000-4000-8000-000030f268b4', '222741de-0000-4000-8000-0000222741de', 'IR', 'instrumentation', 'instrumentation', 'ADIRU, architecture et pannes', 2, 2, 'La partie inertielle (IR) d’une ADIRU est autonome : rien, pas même le GPS, ne l’aide à s’aligner. En croisière, la partie aérodynamique (ADR) de cette ADIRU tombe en panne ; sa partie inertielle fonctionne. Par erreur, le pilote coupe la partie inertielle de cette unité. Quelle est la conséquence ?', 'The inertial part (IR) of an ADIRU is autonomous: nothing, not even GPS, helps it to align. In cruise, the air-data part (ADR) of this ADIRU fails; its inertial part is working. By mistake, the pilot switches off the inertial part of this unit. What is the consequence?', '["sa navigation inertielle continue, car elle reste alimentée par les données de pression", "sa navigation inertielle est perdue, car l’alignement complet demande un avion immobile", "sa navigation inertielle est coupée, mais elle se réaligne si l’avion reste en palier", "sa partie aérodynamique se rétablit, car les deux parties partagent une seule commande"]', '["its inertial navigation continues, because it is still fed by pressure data", "its inertial navigation is lost, because full alignment requires a stationary aeroplane", "its inertial navigation is cut off, but it realigns if the aeroplane stays in level flight", "its air-data part recovers, because the two parts share a single control"]', 'sa navigation inertielle est perdue, car l’alignement complet demande un avion immobile', 'Les deux parties ont des commandes séparées : il fallait couper la partie aérodynamique et garder l’autre. Une référence inertielle autonome s’aligne avion immobile ; coupée en vol, elle ne retrouve pas sa position, et au mieux un mode dégradé rend l’attitude. Seuls certains modèles aidés par le GPS savent s’aligner en mouvement. Compter sur un réalignement en palier est l’illusion dangereuse. Les pressions n’alimentent pas la partie inertielle, qui repose sur des gyromètres et des accéléromètres.
 
-![Chaîne de mesure : sondes, centrale aérodynamique, écrans et systèmes](/illustrations/pro-022-103.svg)', 'The two parts have separate controls: the air-data part should have been switched off and the other kept. An inertial reference aligns with the aeroplane stationary; switched off in flight, it does not recover its position, and at best a degraded mode restores attitude. Counting on a realignment in level flight is the dangerous illusion. Pressures do not feed the inertial part, which relies on gyros and accelerometers.
+![Chaîne de mesure : sondes, centrale aérodynamique, écrans et systèmes](/illustrations/pro-022-103.svg)', 'The two parts have separate controls: the air-data part should have been switched off and the other kept. An autonomous inertial reference aligns with the aeroplane stationary; switched off in flight, it does not recover its position, and at best a degraded mode restores attitude. Only some models aided by GPS can align in motion. Counting on a realignment in level flight is the dangerous illusion. Pressures do not feed the inertial part, which relies on gyros and accelerometers.
 
 ![Measurement chain: probes, air-data computer, displays and systems](/illustrations/en/pro-022-103.svg)', '["IR", "exam-mcq", "exam-subject:022", "exam-topic:02"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
@@ -38818,14 +38818,14 @@ INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, diffic
 2. Les barres du directeur de vol.
 3. L’indication TO/FROM.
 4. L’écart par rapport au localizer.
-Lesquelles peuvent être affichées sur un ADI ?', 'Consider four items.
+Sur une paire classique d’instruments à aiguilles, ADI et HSI, lesquelles se trouvent sur l’ADI ?', 'Consider four items.
 1. The DME distance.
 2. The flight director bars.
 3. The TO/FROM indication.
 4. The deviation from the localizer.
-Which of them can be displayed on an ADI?', '["1 et 4", "2 et 4", "1 et 3", "2 et 3"]', '["1 and 4", "2 and 4", "1 and 3", "2 and 3"]', '2 et 4', 'L’ADI réunit l’attitude, les ordres du directeur de vol et les écarts d’ILS, pour garder tout le guidage d’approche sous les yeux. La distance DME et le TO/FROM décrivent la position par rapport à une balise : ils appartiennent au HSI. L’écart de localizer peut figurer sur les deux instruments, ce qui fait hésiter à tort sur l’ADI.
+On a conventional pair of mechanical instruments, ADI and HSI, which of them are found on the ADI?', '["1 et 4", "2 et 4", "1 et 3", "2 et 3"]', '["1 and 4", "2 and 4", "1 and 3", "2 and 3"]', '2 et 4', 'L’ADI réunit l’attitude, les ordres du directeur de vol et les écarts d’ILS, pour garder tout le guidage d’approche sous les yeux. La distance DME et le TO/FROM décrivent la position par rapport à une balise : ils appartiennent au HSI. Sur certains avions à écrans, le PFD affiche pourtant aussi la distance DME de l’ILS. L’écart de localizer peut figurer sur les deux instruments, ce qui fait hésiter à tort sur l’ADI.
 
-![Schéma en quatre étapes : capteurs, générateurs de symboles, écrans, et panneau de commande](/illustrations/pro-022-123.svg)', 'The ADI brings together the attitude, the flight director commands and the ILS deviations, to keep all the approach guidance in view. The DME distance and the TO/FROM describe the position relative to a station: they belong to the HSI. The localizer deviation can appear on both instruments, which wrongly raises doubts about the ADI.
+![Schéma en quatre étapes : capteurs, générateurs de symboles, écrans, et panneau de commande](/illustrations/pro-022-123.svg)', 'The ADI brings together the attitude, the flight director commands and the ILS deviations, to keep all the approach guidance in view. The DME distance and the TO/FROM describe the position relative to a station: they belong to the HSI. On some aeroplanes with screens, however, the PFD also displays the ILS DME distance. The localizer deviation can appear on both instruments, which wrongly raises doubts about the ADI.
 
 ![Four-step diagram: sensors, symbol generators, screens, and control panel](/illustrations/en/pro-022-123.svg)', '["IR", "exam-mcq", "exam-subject:022", "exam-topic:13"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
@@ -46055,7 +46055,7 @@ INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, diffic
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('489f0836-0000-4000-8000-0000489f0836', '27299cd8-0000-4000-8000-000027299cd8', 'IR', 'meteorology', 'meteorology', 'Du nuage à la précipitation : intensité et visibilité', 2, 2, 'Un METAR signale « +SHRA GR ». De quel nuage cette précipitation provient-elle ?', 'A METAR reports “+SHRA GR”. From which cloud does this precipitation come?', '["Un cumulonimbus", "Un nimbostratus", "Un altostratus", "Un stratocumulus"]', '["A cumulonimbus", "A nimbostratus", "An altostratus", "A stratocumulus"]', 'Un cumulonimbus', 'Le groupe se lit : forte averse de pluie avec grêle de 5 mm ou plus. Une averse vient d’un nuage convectif, et la grêle demande les fortes ascendances d’un cumulonimbus. Le nimbostratus peut donner une pluie forte, mais continue et sans grêle. Stratocumulus et altostratus donnent des précipitations faibles.
+('489f0836-0000-4000-8000-0000489f0836', '27299cd8-0000-4000-8000-000027299cd8', 'IR', 'meteorology', 'meteorology', 'Du nuage à la précipitation : intensité et visibilité', 2, 2, 'Un METAR signale « +SHRAGR ». De quel nuage cette précipitation provient-elle ?', 'A METAR reports “+SHRAGR”. From which cloud does this precipitation come?', '["Un cumulonimbus", "Un nimbostratus", "Un altostratus", "Un stratocumulus"]', '["A cumulonimbus", "A nimbostratus", "An altostratus", "A stratocumulus"]', 'Un cumulonimbus', 'Le groupe se lit : forte averse de pluie avec grêle de 5 mm ou plus. Une averse vient d’un nuage convectif, et la grêle demande les fortes ascendances d’un cumulonimbus. Le nimbostratus peut donner une pluie forte, mais continue et sans grêle. Stratocumulus et altostratus donnent des précipitations faibles.
 
 ![Trois colonnes d’air sous un même nuage, avec des couches froides et chaudes et la précipitation reçue au sol](/illustrations/pro-050-113.svg)', 'The group reads: heavy rain shower with hail of 5 mm or more. A shower comes from a convective cloud, and hail needs the strong updraughts of a cumulonimbus. Nimbostratus may give heavy rain, but continuous and without hail. Stratocumulus and altostratus give light precipitation.
 
@@ -52457,9 +52457,9 @@ INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, diffic
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('6b8aaa84-0000-4000-8000-00006b8aaa84', '27299cfd-0000-4000-8000-000027299cfd', 'IR', 'meteorology', 'meteorology', 'Le radar météorologique au sol', 2, 2, 'La mosaïque des radars météorologiques au sol ne montre aucun écho sur la destination. Que peut-on en conclure ?', 'The ground weather radar mosaic shows no echo at the destination. What can be concluded?', '["Il n’y a pas de nuage bas, mais un cirrus reste possible", "Il n’y pleut pas, mais un brouillard reste possible", "Il n’y a pas de nuage, mais une bruine reste possible", "Il n’y pleut pas, et le ciel y est dégagé"]', '["There is no low cloud there, but cirrus remains possible", "It is not raining there, but fog remains possible", "There is no cloud there, but drizzle remains possible", "It is not raining there, and the sky is clear"]', 'Il n’y pleut pas, mais un brouillard reste possible', 'Le radar au sol répond aux gouttes de précipitation. Les gouttelettes d’un brouillard ou d’un stratus sont trop petites pour lui : la destination peut être bouchée sans aucun écho. Conclure à un ciel dégagé, ou à l’absence de nuages, confond le radar avec l’image satellite. La visibilité et le plafond se lisent dans le METAR et le TAF.
+('6b8aaa84-0000-4000-8000-00006b8aaa84', '27299cfd-0000-4000-8000-000027299cfd', 'IR', 'meteorology', 'meteorology', 'Le radar météorologique au sol', 2, 2, 'La mosaïque des radars météorologiques au sol ne montre aucun écho sur la destination, située en plaine et près d’un radar. Que peut-on en conclure ?', 'The ground weather radar mosaic shows no echo at the destination, which lies on a plain and close to a radar. What can be concluded?', '["Il n’y a pas de nuage bas, mais un cirrus reste possible", "Il n’y pleut pas, mais un brouillard reste possible", "Il n’y a pas de nuage, mais une bruine reste possible", "Il n’y pleut pas, et le ciel y est dégagé"]', '["There is no low cloud there, but cirrus remains possible", "It is not raining there, but fog remains possible", "There is no cloud there, but drizzle remains possible", "It is not raining there, and the sky is clear"]', 'Il n’y pleut pas, mais un brouillard reste possible', 'Le radar au sol répond aux gouttes de précipitation. Les gouttelettes d’un brouillard ou d’un stratus sont trop petites pour lui : la destination peut être bouchée sans aucun écho. Conclure à un ciel dégagé, ou à l’absence de nuages, confond le radar avec l’image satellite. Loin d’un radar ou derrière un relief, une pluie pourrait aussi lui échapper. La visibilité et le plafond se lisent dans le METAR et le TAF.
 
-![Un cumulonimbus observé par un satellite, un radar au sol, une radiosonde et un avion](/illustrations/pro-050-129.svg)', 'Ground radar responds to precipitation drops. The droplets of fog or stratus are too small for it: the destination may be closed in without any echo. Concluding that the sky is clear, or that there is no cloud, confuses radar with a satellite image. Visibility and ceiling are read in the METAR and TAF.
+![Un cumulonimbus observé par un satellite, un radar au sol, une radiosonde et un avion](/illustrations/pro-050-129.svg)', 'Ground radar responds to precipitation drops. The droplets of fog or stratus are too small for it: the destination may be closed in without any echo. Concluding that the sky is clear, or that there is no cloud, confuses radar with a satellite image. Far from a radar or behind high ground, rain could also escape it. Visibility and ceiling are read in the METAR and TAF.
 
 ![A cumulonimbus observed by a satellite, a ground radar, a radiosonde and an aeroplane](/illustrations/en/pro-050-129.svg)', '["IR", "exam-mcq", "exam-subject:050", "exam-topic:10"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
@@ -52640,7 +52640,7 @@ Un **SIGMET** signale un phénomène observé ou prévu qui menace tout aéronef
 Il est valable **4 h** au plus, ou **6 h** pour les cendres volcaniques et les cyclones tropicaux.
 
 ### AIRMET : le danger à basse altitude
-Un **AIRMET** vise les vols sous le **FL 100** (FL 150 en montagne), pour des phénomènes moins violents : givrage, turbulence ou ondes **modérés**, orages isolés ou occasionnels, vent de surface de plus de 30 kt, visibilité sous 5 000 m, plafond sous 1 000 ft, montagnes masquées, Cb ou TCU. Il est valable 4 h au plus. En **France**, ces dangers ne font pas l’objet d’un message AIRMET : ils figurent sur la carte TEMSI France.
+Un **AIRMET** vise les vols sous le **FL 100** (FL 150 en montagne), pour des phénomènes moins violents : givrage ou turbulence **modérés** en dehors des nuages convectifs, ondes **modérées**, orages isolés ou occasionnels, vent de surface de plus de 30 kt, visibilité sous 5 000 m, plafond sous 1 000 ft, montagnes masquées, Cb ou TCU. Il est valable 4 h au plus. En **France**, ces dangers ne font pas l’objet d’un message AIRMET : ils figurent sur la carte TEMSI France.
 
 ### Décoder
 
@@ -52853,7 +52853,7 @@ A **SIGMET** reports an observed or forecast phenomenon that threatens any aircr
 It is valid for **4 h** at most, or **6 h** for volcanic ash and tropical cyclones.
 
 ### AIRMET: a danger at low level
-An **AIRMET** is meant for flights below **FL 100** (FL 150 in mountains), for less violent phenomena: **moderate** icing, turbulence or waves, isolated or occasional thunderstorms, surface wind above 30 kt, visibility below 5,000 m, ceiling below 1,000 ft, mountains obscured, CB or TCU. It is valid for 4 h at most. In **France**, these dangers are not issued as an AIRMET message: they appear on the TEMSI France chart.
+An **AIRMET** is meant for flights below **FL 100** (FL 150 in mountains), for less violent phenomena: **moderate** icing or turbulence outside convective clouds, **moderate** waves, isolated or occasional thunderstorms, surface wind above 30 kt, visibility below 5,000 m, ceiling below 1,000 ft, mountains obscured, CB or TCU. It is valid for 4 h at most. In **France**, these dangers are not issued as an AIRMET message: they appear on the TEMSI France chart.
 
 ### Decoding
 
@@ -53709,9 +53709,9 @@ INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, diffic
 
 ![Annexe : carte de temps significatif de basse altitude à quatre zones, hauteurs en centaines de pieds au-dessus du niveau de la mer](/illustrations/quiz-pro-050-131-f7.svg)', 'The four areas in the appendix lie in the same flight information region, over a plain. For which one must the meteorological watch office (MWO) issue a SIGMET rather than an AIRMET?
 
-![Appendix: low-level significant weather chart with four areas, heights in hundreds of feet above sea level](/illustrations/en/quiz-pro-050-131-f7.svg)', '["La zone 1", "La zone 3", "La zone 2", "La zone 4"]', '["Area 1", "Area 3", "Area 2", "Area 4"]', 'La zone 3', 'La zone 3 cache des orages noyés (EMBD TS) dans un nimbostratus : ils menacent tout aéronef et relèvent du SIGMET, quelle que soit leur étendue. La zone 1 a un plafond de 500 ft et une visibilité réduite, la zone 2 un givrage modéré, la zone 4 une turbulence modérée : ces phénomènes gênent les vols sous le FL 100 et relèvent de l’AIRMET. Un givrage ou une turbulence forts passeraient en SIGMET.
+![Appendix: low-level significant weather chart with four areas, heights in hundreds of feet above sea level](/illustrations/en/quiz-pro-050-131-f7.svg)', '["La zone 1", "La zone 3", "La zone 2", "La zone 4"]', '["Area 1", "Area 3", "Area 2", "Area 4"]', 'La zone 3', 'La zone 3 cache des orages noyés (EMBD TS) dans un nimbostratus : ils menacent tout aéronef et relèvent du SIGMET, quelle que soit leur étendue. La zone 1 a un plafond de 500 ft et une visibilité réduite, la zone 2 un givrage modéré : ces phénomènes gênent les vols sous le FL 100 et relèvent de l’AIRMET. En zone 4, la turbulence est modérée, donc sans SIGMET ; comme elle vient de cumulus, elle ne fait pas non plus l’objet d’un AIRMET. Un givrage ou une turbulence forts passeraient en SIGMET.
 
-![Deux cartes superposées de la même région, l’une de surface et l’autre de temps significatif](/illustrations/pro-050-131.svg)', 'Area 3 hides embedded thunderstorms (EMBD TS) in a nimbostratus: they threaten any aircraft and call for a SIGMET, whatever their extent. Area 1 has a 500 ft ceiling and reduced visibility, area 2 moderate icing, area 4 moderate turbulence: these phenomena hinder flights below FL 100 and call for an AIRMET. Severe icing or turbulence would call for a SIGMET.
+![Deux cartes superposées de la même région, l’une de surface et l’autre de temps significatif](/illustrations/pro-050-131.svg)', 'Area 3 hides embedded thunderstorms (EMBD TS) in a nimbostratus: they threaten any aircraft and call for a SIGMET, whatever their extent. Area 1 has a 500 ft ceiling and reduced visibility, area 2 moderate icing: these phenomena hinder flights below FL 100 and call for an AIRMET. In area 4 the turbulence is moderate, so there is no SIGMET; as it comes from cumulus, it does not call for an AIRMET either. Severe icing or turbulence would call for a SIGMET.
 
 ![Two stacked charts of the same region, one surface chart and one significant weather chart](/illustrations/en/pro-050-131.svg)', '["IR", "exam-mcq", "exam-subject:050", "exam-topic:10"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
@@ -54291,8 +54291,8 @@ Une onde pure ne dit rien : elle prouve qu’un émetteur fonctionne. Pour trans
 - **Modulation** : procédé qui imprime l’information sur la porteuse pour la transporter. À la réception, la **démodulation** fait l’inverse : elle extrait l’information.
 
 ### Trois façons d’imprimer l’information
-- **Modulation d’amplitude** (AM) : l’information fait varier la **hauteur** de la porteuse. La fréquence reste la même. Emploi : communications VHF, qui utilisent l’AM et non la FM des radios de loisir.
-- **Modulation de fréquence** (FM) : l’information fait varier la **fréquence** de la porteuse. L’amplitude reste constante : sur un dessin, les cycles se resserrent puis s’écartent.
+- **Modulation d’amplitude** (AM) : l’information fait varier la **hauteur** de la porteuse. La fréquence reste la même. Emploi : communications VHF, qui utilisent l’AM et non la FM des radios de loisir. Image : une lampe dont on fait varier la luminosité, sans changer sa couleur.
+- **Modulation de fréquence** (FM) : l’information fait varier la **fréquence** de la porteuse. L’amplitude reste constante : sur un dessin, les cycles se resserrent puis s’écartent. Image : une lampe dont on fait varier la couleur, sans changer sa luminosité.
 - **Modulation de phase** : la phase de la porteuse est **inversée**, c’est-à-dire décalée de 180°, quand le message binaire change de valeur. Emploi : GPS. L’amplitude et la fréquence ne portent pas l’information.
 
 ### Pourquoi l’AM craint les parasites
@@ -54476,8 +54476,8 @@ A pure wave says nothing: it only proves that a transmitter is working. To send 
 - **Modulation**: the process of impressing information on the carrier in order to transport it. In the receiver, **demodulation** does the opposite: it extracts the information.
 
 ### Three ways to impress information
-- **Amplitude modulation** (AM): the information alters the **height** of the carrier. The frequency stays the same. Use: VHF communications, which use AM and not the FM of leisure radio.
-- **Frequency modulation** (FM): the information alters the **frequency** of the carrier. The amplitude stays constant: on a drawing, the cycles close up and then spread out.
+- **Amplitude modulation** (AM): the information alters the **height** of the carrier. The frequency stays the same. Use: VHF communications, which use AM and not the FM of leisure radio. Picture a lamp whose brightness is varied while its colour stays the same.
+- **Frequency modulation** (FM): the information alters the **frequency** of the carrier. The amplitude stays constant: on a drawing, the cycles close up and then spread out. Picture a lamp whose colour is varied while its brightness stays the same.
 - **Phase modulation**: the phase of the carrier is **reversed**, that is shifted by 180°, when the binary message changes value. Use: GPS. Amplitude and frequency do not carry the information.
 
 ### Why AM suffers from static
@@ -54866,7 +54866,7 @@ Pour trancher entre réfraction et diffraction : changement de **milieu** pour l
 Il y a **multitrajet** (multipath) quand le signal parvient au récepteur par plus d’un chemin : directement, et après réflexion sur des surfaces proches du récepteur. Les deux arrivent décalés et interfèrent. Effets : aiguille VOR qui ondule, erreur de distance pour le GPS.
 
 ### L’effet Doppler
-L’**effet Doppler** est la variation de la fréquence reçue quand l’émetteur et le récepteur se déplacent l’un par rapport à l’autre.
+L’**effet Doppler** est la variation de la fréquence reçue quand l’émetteur et le récepteur se déplacent l’un par rapport à l’autre. La sirène d’une ambulance le fait entendre : le son est plus aigu quand elle approche, plus grave quand elle s’éloigne.
 - Ils se **rapprochent** : fréquence reçue **plus haute**.
 - Ils s’**éloignent** : fréquence reçue **plus basse**.
 - La distance ne change pas, même un instant : aucun décalage. C’est le cas quand l’avion passe au plus près d’une station.
@@ -55055,7 +55055,7 @@ To decide between refraction and diffraction: a change of **medium** for the fir
 There is **multipath** when the signal reaches the receiver via more than one path: directly, and after reflection from surfaces near the receiver. The two arrive shifted and interfere. Effects: a VOR needle that wavers, a distance error for GPS.
 
 ### The Doppler effect
-The **Doppler effect** is the change in received frequency when the transmitter and receiver move relative to each other.
+The **Doppler effect** is the change in received frequency when the transmitter and receiver move relative to each other. The siren of an ambulance makes it audible: the sound is higher as it approaches and lower as it moves away.
 - They **approach** each other: received frequency **higher**.
 - They **move apart**: received frequency **lower**.
 - The distance does not change, even for an instant: no shift. This is the case when the aircraft passes closest to a station.
@@ -55782,7 +55782,7 @@ Exemple : relèvement compas de la station 200°, déviation 3° W, déclinaison
 Garder l’aiguille devant soi mène à la station, mais pas par la route prévue. Suivre un axe demande de tenir compte du vent.
 
 ### Homing ou tracking
-- **Homing** : on garde le gisement à 000°. Avec un vent de travers, l’avion est déporté sous le vent, et il faut tourner sans cesse vers le vent pour garder la station devant. La trajectoire au sol est **courbe**. Le cap change du côté d’où vient le vent : s’il augmente, le vent vient de la droite.
+- **Homing** : on garde le gisement à 000°. Avec un vent de travers, l’avion est déporté sous le vent, et il faut tourner sans cesse vers le vent pour garder la station devant. La trajectoire au sol est **courbe**. Le cap change du côté d’où vient le vent : s’il augmente, le vent vient de la droite. Cette courbe est celle d’un nageur qui vise sans cesse le même point de l’autre rive pendant que le courant le déporte.
 - **Tracking** : on garde un **QDM constant** avec une correction de dérive. La trajectoire est droite.
 
 ### Le gisement attendu sur l’axe
@@ -55855,7 +55855,7 @@ Exemple : rapprochement au QDM 062°. L’avion est établi pour un QDM compris 
 Piège : la tolérance porte sur le **relèvement**, pas sur le cap ni sur le gisement. Avec 12° de correction de dérive, le nez n’est pas dans l’axe et l’avion peut pourtant être établi.
 
 ### Aucune alarme de panne
-Un VOR ou un ILS montre un drapeau quand le signal manque. L’ADF classique n’a **aucun avertissement** en cas de panne du NDB. L’aiguille peut rester là où elle était, ou tourner lentement : rien n’attire l’attention.
+Un VOR ou un ILS montre un drapeau quand le signal manque. L’ADF classique n’a **aucun avertissement** en cas de panne du NDB. L’aiguille peut rester là où elle était, ou tourner lentement : rien n’attire l’attention. Le drapeau d’un VOR ou d’un ILS est une petite étiquette, souvent rouge, qui apparaît sur l’instrument pour dire de ne plus s’y fier.
 
 L’indice fiable est l’**indicatif Morse** : si la balise s’arrête, il disparaît. On laisse donc l’écoute ouverte, à faible volume, pendant toute l’approche. S’il se tait, on interrompt l’usage du NDB ; en finale, sans autre guidage permis, on remet les gaz.
 
@@ -55869,7 +55869,7 @@ L’indice fiable est l’**indicatif Morse** : si la balise s’arrête, il dis
 L’aiguille d’un ADF suit l’onde la plus forte, d’où qu’elle vienne. Chaque erreur a une cause, un moment et un remède.
 
 ### La réfraction côtière
-Une onde de sol va plus vite sur l’eau que sur la terre. Quand elle franchit la côte **en oblique**, le front d’onde **accélère sur l’eau** et tourne : la direction de l’onde se rapproche de la côte. L’aiguille montre une direction fausse. Si l’on trace ce relèvement depuis la balise, la position obtenue est **plus près de la côte** que la vraie position.
+Une onde de sol va plus vite sur l’eau que sur la terre. Quand elle franchit la côte **en oblique**, le front d’onde **accélère sur l’eau** et tourne : la direction de l’onde se rapproche de la côte. L’aiguille montre une direction fausse. Si l’on trace ce relèvement depuis la balise, la position obtenue est **plus près de la côte** que la vraie position. L’onde tourne comme un chariot qui passe en oblique du sable à un sol dur : la première roue sur le sol dur roule plus vite, et le chariot change de direction.
 
 L’erreur est faible si l’onde coupe la côte à 90°, si le NDB est proche du rivage ou si l’avion vole haut.
 
@@ -55983,7 +55983,7 @@ Example: compass bearing of the station 200°, deviation 3° W, variation 7° E.
 Keeping the needle ahead leads to the station, but not along the planned track. Following a course requires allowing for the wind.
 
 ### Homing or tracking
-- **Homing**: keep the relative bearing at 000°. With a crosswind the aircraft is carried downwind, and you must keep turning towards the wind to keep the station ahead. The ground track is **curved**. The heading changes towards the side the wind comes from: if it increases, the wind is from the right.
+- **Homing**: keep the relative bearing at 000°. With a crosswind the aircraft is carried downwind, and you must keep turning towards the wind to keep the station ahead. The ground track is **curved**. The heading changes towards the side the wind comes from: if it increases, the wind is from the right. This curve is that of a swimmer who keeps aiming at the same point on the far bank while the current carries them along.
 - **Tracking**: keep a **constant QDM** with a drift correction. The track is straight.
 
 ### Expected relative bearing on the axis
@@ -56056,7 +56056,7 @@ Example: inbound on QDM 062°. The aircraft is established for a QDM between 057
 Trap: the tolerance applies to the **bearing**, not to the heading or to the relative bearing. With 12° of drift correction the nose is not on the axis, yet the aircraft may be established.
 
 ### No failure warning
-A VOR or an ILS shows a flag when the signal is missing. The conventional ADF gives **no warning** if the NDB fails. The needle may stay where it was, or turn slowly: nothing attracts attention.
+A VOR or an ILS shows a flag when the signal is missing. The conventional ADF gives **no warning** if the NDB fails. The needle may stay where it was, or turn slowly: nothing attracts attention. The flag of a VOR or an ILS is a small label, often red, that appears on the instrument to say that it must no longer be trusted.
 
 The reliable clue is the **Morse identifier**: if the beacon stops, it disappears. So the audio is left on, at low volume, throughout the approach. If it goes silent, stop using the NDB; on final, with no other permitted guidance, go around.
 
@@ -56070,7 +56070,7 @@ The reliable clue is the **Morse identifier**: if the beacon stops, it disappear
 An ADF needle follows the strongest wave, wherever it comes from. Each error has a cause, a time and a remedy.
 
 ### Coastal refraction
-A ground wave travels faster over water than over land. When it crosses the coast **at an oblique angle**, the wave front **speeds up over the water** and turns: the direction of the wave moves closer to the coast. The needle shows a wrong direction. If this bearing is drawn from the beacon, the position obtained is **closer to the coast** than the actual position.
+A ground wave travels faster over water than over land. When it crosses the coast **at an oblique angle**, the wave front **speeds up over the water** and turns: the direction of the wave moves closer to the coast. The needle shows a wrong direction. If this bearing is drawn from the beacon, the position obtained is **closer to the coast** than the actual position. The wave turns like a cart moving obliquely from sand onto hard ground: the first wheel on the hard ground runs faster, and the cart changes direction.
 
 The error is small if the wave crosses the coast at 90°, if the NDB is close to the shore or if the aircraft is high.
 
@@ -56298,7 +56298,7 @@ La station émet deux signaux de 30 Hz :
 - la **phase de référence**, identique dans toutes les directions ;
 - la **phase variable**, décalée d’un angle qui dépend de la direction d’émission.
 
-La **phase** est la position d’un signal dans son cycle, exprimée en degrés. Les deux signaux sont en phase au nord magnétique de la station. Ailleurs, leur **différence de phase** est égale au radial. Exemple : le récepteur mesure 135° de différence ; l’avion est sur le radial 135°, au sud-est de la station. L’avion ne fait qu’écouter : le nombre d’utilisateurs est donc illimité.
+La **phase** est la position d’un signal dans son cycle, exprimée en degrés. Les deux signaux sont en phase au nord magnétique de la station. Ailleurs, leur **différence de phase** est égale au radial. Exemple : le récepteur mesure 135° de différence ; l’avion est sur le radial 135°, au sud-est de la station. L’avion ne fait qu’écouter : le nombre d’utilisateurs est donc illimité. Le principe se compare à un phare dont le faisceau tourne régulièrement et qui lance un éclair dans toutes les directions quand le faisceau passe au nord ; le temps écoulé entre l’éclair et le passage du faisceau donne la direction de l’observateur.
 
 ### Les fréquences
 Le VOR travaille en **VHF** (very high frequency, très haute fréquence), entre 108,0 et 117,975 MHz. La portée est limitée à peu près à la ligne de vue : elle augmente avec la hauteur de l’avion.
@@ -56425,7 +56425,7 @@ Lire l’instrument ne suffit pas : il faut rejoindre l’axe, y rester malgré 
 3. Choisissez un angle d’interception, par exemple 30° ou 45°, du côté qui mène à l’axe.
 4. Virez sur la route avant que l’aiguille soit centrée ; plus la station est proche, plus l’aiguille va vite.
 
-Exemple : vous êtes sur le radial 100° et vous voulez rejoindre le radial 070° en rapprochement, avec 30° d’interception. La route est 070 + 180 = 250°. Vous êtes au sud de l’axe ; en volant vers 250°, l’axe est à votre droite. Cap : 250 + 30 = 280°.
+Exemple : vous êtes sur le radial 085° et vous voulez rejoindre le radial 070° en rapprochement, avec 30° d’interception. L’angle d’interception doit dépasser l’écart entre les deux radials, ici 15°, sinon l’avion passe la station sans avoir coupé l’axe. La route est 070 + 180 = 250°. Vous êtes au sud de l’axe ; en volant vers 250°, l’axe est à votre droite. Cap : 250 + 30 = 280°.
 
 Pour changer de radial, la méthode est la même : afficher la nouvelle route, prendre un cap d’interception, puis suivre.
 
@@ -56481,7 +56481,7 @@ The station transmits two 30 Hz signals:
 - the **reference phase**, identical in all directions;
 - the **variable phase**, shifted by an angle that depends on the direction of transmission.
 
-**Phase** is the position of a signal within its cycle, expressed in degrees. The two signals are in phase at magnetic north of the station. Elsewhere, their **phase difference** equals the radial. Example: the receiver measures a difference of 135°; the aircraft is on radial 135°, south-east of the station. The aircraft only listens, so the number of users is unlimited.
+**Phase** is the position of a signal within its cycle, expressed in degrees. The two signals are in phase at magnetic north of the station. Elsewhere, their **phase difference** equals the radial. Example: the receiver measures a difference of 135°; the aircraft is on radial 135°, south-east of the station. The aircraft only listens, so the number of users is unlimited. The principle can be compared to a lighthouse with a steadily rotating beam that also flashes in all directions when the beam passes north: the time between the flash and the passage of the beam gives the direction of the observer.
 
 ### Frequencies
 The VOR works in **VHF** (very high frequency), between 108.0 and 117.975 MHz. Range is limited roughly to line of sight: it increases with aircraft height.
@@ -56608,7 +56608,7 @@ Reading the instrument is not enough: you must join the course, stay on it despi
 3. Choose an intercept angle, for example 30° or 45°, on the side that leads to the course.
 4. Turn onto the course before the needle is centred; the closer the station, the faster the needle moves.
 
-Example: you are on radial 100° and want to join radial 070° inbound, with a 30° intercept. The course is 070 + 180 = 250°. You are south of the centre line; flying towards 250°, it is on your right. Heading: 250 + 30 = 280°.
+Example: you are on radial 085° and want to join radial 070° inbound, with a 30° intercept. The intercept angle must be greater than the difference between the two radials, here 15°, otherwise the aircraft passes the station without having crossed the centre line. The course is 070 + 180 = 250°. You are south of the centre line; flying towards 250°, it is on your right. Heading: 250 + 30 = 280°.
 
 To change from one radial to another, the method is the same: set the new course, take an intercept heading, then track.
 
@@ -56877,7 +56877,7 @@ Le DME travaille en **UHF** (ultra high frequency, ultra haute fréquence), entr
 
 ### Le calcul
 1. L’interrogateur émet une paire d’impulsions et lance un chronomètre.
-2. Le transpondeur répond après un retard fixe, en général de 50 μs (microsecondes).
+2. Le transpondeur répond après un retard fixe, en général de 50 μs (microsecondes). Image : une balle lancée à un partenaire qui la renvoie toujours après la même pause ; une fois la pause retirée, la durée totale donne la distance.
 3. L’équipement de bord retire ce retard, puis divise par deux le temps restant, car l’onde fait un aller et un retour.
 
 Une onde parcourt 1 NM (mille marin) aller et retour en 12,36 μs. Donc :
@@ -57027,7 +57027,7 @@ The DME works in **UHF** (ultra high frequency), between 960 and 1,215 MHz. The 
 
 ### The calculation
 1. The interrogator transmits a pair of pulses and starts a timer.
-2. The transponder replies after a fixed delay, generally 50 μs (microseconds).
+2. The transponder replies after a fixed delay, generally 50 μs (microseconds). Picture a ball thrown to a partner who always throws it back after the same pause: once the pause is subtracted, the total time gives the distance.
 3. The airborne equipment removes this delay, then divides the remaining time by two, because the wave travels out and back.
 
 A wave travels 1 NM (nautical mile) out and back in 12.36 μs. Therefore:
@@ -57359,7 +57359,7 @@ Quand l’ILS n’est pas disponible pour l’exploitation, par exemple pendant 
 Comprendre comment l’aiguille est commandée aide à reconnaître un faux signal.
 
 ### Deux tonalités comparées
-Le LOC et le GP rayonnent chacun deux lobes (zones de rayonnement) qui se recouvrent. L’un porte une tonalité de **90 Hz**, l’autre de **150 Hz**. Le récepteur compare la **profondeur de modulation** des deux, c’est-à-dire leur force relative sur la porteuse.
+Le LOC et le GP rayonnent chacun deux lobes (zones de rayonnement) qui se recouvrent. L’un porte une tonalité de **90 Hz**, l’autre de **150 Hz**. Le récepteur compare la **profondeur de modulation** des deux, c’est-à-dire leur force relative sur la porteuse. Image : deux lampes de couleurs différentes, qui éclairent chacune surtout un côté de l’axe ; sur l’axe, les deux couleurs ont la même force.
 
 | Tonalité la plus forte | LOC, avion en approche | GP |
 |---|---|---|
@@ -57532,7 +57532,7 @@ When the ILS is not available for operational use, for example during maintenanc
 Understanding how the needle is driven helps you recognise a false signal.
 
 ### Two tones compared
-The LOC and the GP each radiate two overlapping lobes (radiation zones). One carries a **90 Hz** tone, the other **150 Hz**. The receiver compares the **depth of modulation** of the two, that is, their relative strength on the carrier.
+The LOC and the GP each radiate two overlapping lobes (radiation zones). One carries a **90 Hz** tone, the other **150 Hz**. The receiver compares the **depth of modulation** of the two, that is, their relative strength on the carrier. Picture two lamps of different colours, each lighting mainly one side of the centre line: on the centre line, both colours are equally strong.
 
 | Stronger tone | LOC, aircraft on approach | GP |
 |---|---|---|
@@ -57986,7 +57986,7 @@ Le **MLS** (microwave landing system, système d’atterrissage hyperfréquences
 - des **données** sur le système et les conditions d’approche.
 
 ### Comment il mesure un angle
-Une antenne balaie l’espace avec un faisceau très étroit, dans un sens (aller) puis dans l’autre (retour). L’avion est éclairé deux fois. Le récepteur mesure le **temps entre les deux passages** et en déduit l’angle. Une antenne balaie à l’horizontale pour l’azimut, une autre à la verticale pour le site.
+Une antenne balaie l’espace avec un faisceau très étroit, dans un sens (aller) puis dans l’autre (retour). L’avion est éclairé deux fois. Le récepteur mesure le **temps entre les deux passages** et en déduit l’angle. Une antenne balaie à l’horizontale pour l’azimut, une autre à la verticale pour le site. Le temps entre deux passages se comprend avec un essuie-glace : près d’un bord du pare-brise, il repasse presque aussitôt ; près de l’autre bord, il met plus longtemps à revenir au même point.
 
 ### Fréquences
 Le MLS travaille en **SHF** (super high frequency, supra-haute fréquence), entre 5 031 et 5 090,7 MHz, sur l’un de **200 canaux**. L’ILS n’en a que 40 : le MLS réduit donc les conflits de fréquences.
@@ -58168,7 +58168,7 @@ The **MLS** (microwave landing system) is a precision guidance system designed t
 - **data** on the system and the approach conditions.
 
 ### How it measures an angle
-An antenna sweeps the space with a very narrow beam, one way (to) and then the other (fro). The aircraft is illuminated twice. The receiver measures the **time between the two passages** and derives the angle. One antenna scans horizontally for azimuth, another vertically for elevation.
+An antenna sweeps the space with a very narrow beam, one way (to) and then the other (fro). The aircraft is illuminated twice. The receiver measures the **time between the two passages** and derives the angle. One antenna scans horizontally for azimuth, another vertically for elevation. The time between two passes can be understood with a windscreen wiper: near one edge of the windscreen it passes again almost at once; near the other edge it takes longer to come back to the same point.
 
 ### Frequencies
 The MLS works in **SHF** (super high frequency), between 5,031 and 5,090.7 MHz, on one of **200 channels**. The ILS has only 40: the MLS therefore reduces frequency conflicts.
@@ -58564,7 +58564,7 @@ Le faisceau est étroit et puissant. À quelques mètres devant le nez :
 On n’émet donc pas au parking, ni face à des personnes, à un bâtiment ou à un avitaillement. On met le radar en marche à l’alignement, ou dans une zone dégagée, antenne vers le haut, selon les procédures de l’exploitant. Beaucoup de radars offrent un test qui vérifie l’affichage.
 
 ### En vol : la zone d’ombre
-La pluie très forte absorbe et réfléchit presque toute l’énergie. L’onde ne ressort pas de l’autre côté, ou l’écho ne revient pas. C’est l’**atténuation** : derrière la cellule, l’écran devient noir.
+La pluie très forte absorbe et réfléchit presque toute l’énergie. L’onde ne ressort pas de l’autre côté, ou l’écho ne revient pas. C’est l’**atténuation** : derrière la cellule, l’écran devient noir. De même, une lampe de poche dans un brouillard épais n’éclaire pas ce qui se trouve derrière.
 
 Cette **zone d’ombre** (shadow area) est un trou d’information, pas un ciel clair :
 - la cellule peut être bien plus **épaisse** que la bande colorée ;
@@ -58766,7 +58766,7 @@ The beam is narrow and powerful. A few metres in front of the nose:
 So the radar does not transmit on the stand, nor towards people, a building or a refuelling operation. It is switched on at line-up, or in a clear area, antenna up, in accordance with the operator’s procedures. Many radars have a test function that checks the display.
 
 ### In flight: the shadow area
-Very heavy rain absorbs and reflects almost all the energy. The wave does not come out on the other side, or the echo does not come back. This is **attenuation**: behind the cell, the screen turns black.
+Very heavy rain absorbs and reflects almost all the energy. The wave does not come out on the other side, or the echo does not come back. This is **attenuation**: behind the cell, the screen turns black. In the same way, a torch in thick fog does not light up what lies behind it.
 
 This **shadow area** is a gap in information, not a clear sky:
 - the cell may be much **thicker** than the coloured band;
@@ -58853,7 +58853,7 @@ INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, diffic
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('092b9f1e-0000-4000-8000-0000092b9f1e', '28faa460-0000-4000-8000-000028faa460', 'IR', 'navigation', 'navigation', 'Le radar météorologique de bord : principe', 2, 2, 'Un radar météorologique de bord émet sur 9 375 MHz. Quelle est sa longueur d’onde, et quel hydrométéore lui renvoie l’écho le plus fort ?', 'An airborne weather radar transmits on 9,375 MHz. What is its wavelength, and which hydrometeor returns the strongest echo?', '["Environ 3 cm ; les cristaux de glace", "Environ 30 cm ; la grêle mouillée", "Environ 30 cm ; les cristaux de glace", "Environ 3 cm ; la grêle mouillée"]', '["About 3 cm; ice crystals", "About 30 cm; wet hail", "About 30 cm; ice crystals", "About 3 cm; wet hail"]', 'Environ 3 cm ; la grêle mouillée', '300 ÷ 9 375 = 0,032 m, soit environ 3 cm ; trouver 30 cm vient d’une erreur d’un facteur dix. La grêle mouillée, grosse et couverte d’eau, réfléchit le mieux cette onde. Les cristaux de glace la réfléchissent très mal : c’est pourquoi le sommet d’un orage paraît faible à l’écran.
+('092b9f1e-0000-4000-8000-0000092b9f1e', '28faa460-0000-4000-8000-000028faa460', 'IR', 'navigation', 'navigation', 'Le radar météorologique de bord : principe', 2, 2, 'Un radar météorologique de bord émet sur 9 375 MHz. Quelle est sa longueur d’onde, et quel hydrométéore (particule d’eau ou de glace dans l’air) lui renvoie l’écho le plus fort ?', 'An airborne weather radar transmits on 9,375 MHz. What is its wavelength, and which hydrometeor (particle of water or ice in the air) returns the strongest echo?', '["Environ 3 cm ; les cristaux de glace", "Environ 30 cm ; la grêle mouillée", "Environ 30 cm ; les cristaux de glace", "Environ 3 cm ; la grêle mouillée"]', '["About 3 cm; ice crystals", "About 30 cm; wet hail", "About 30 cm; ice crystals", "About 3 cm; wet hail"]', 'Environ 3 cm ; la grêle mouillée', '300 ÷ 9 375 = 0,032 m, soit environ 3 cm ; trouver 30 cm vient d’une erreur d’un facteur dix. La grêle mouillée, grosse et couverte d’eau, réfléchit le mieux cette onde. Les cristaux de glace la réfléchissent très mal : c’est pourquoi le sommet d’un orage paraît faible à l’écran.
 
 ![Avion en croisière dont le faisceau radar est dirigé vers un cumulonimbus, avec une partie humide et un sommet glacé.](/illustrations/pro-062-109.svg)', '300 ÷ 9,375 = 0.032 m, or about 3 cm; finding 30 cm comes from a factor-of-ten error. Wet hail, large and coated with water, reflects this wave best. Ice crystals reflect it very poorly: that is why the top of a thunderstorm looks weak on the screen.
 
@@ -59096,7 +59096,7 @@ En pratique, **12,36 µs** (microsecondes) d’aller-retour valent **1 NM**. Exe
 Un écho ne dit pas qui vous êtes. Le contrôle a besoin de votre identité et de votre altitude : il doit donc poser la question.
 
 ### Le principe
-Le **radar secondaire de surveillance** (SSR, secondary surveillance radar) est un **interrogateur** au sol. Il émet une question codée. Le **transpondeur** de l’avion la reçoit et **répond** par ses propres impulsions codées. L’avion participe activement : sans transpondeur en marche, il n’existe pas pour le radar secondaire.
+Le **radar secondaire de surveillance** (SSR, secondary surveillance radar) est un **interrogateur** au sol. Il émet une question codée. Le **transpondeur** de l’avion la reçoit et **répond** par ses propres impulsions codées. L’avion participe activement : sans transpondeur en marche, il n’existe pas pour le radar secondaire. Le radar primaire éclaire une personne avec une lampe ; le radar secondaire lui demande qui elle est, et elle répond.
 
 Deux sortes d’appareils interrogent un transpondeur :
 - les radars secondaires au sol ;
@@ -59272,7 +59272,7 @@ In practice, **12.36 µs** (microseconds) out and back are worth **1 NM**. Examp
 An echo does not say who you are. Air traffic control needs your identity and your altitude: so it has to ask the question.
 
 ### The principle
-The **secondary surveillance radar** (SSR) is an **interrogator** on the ground. It transmits a coded question. The aircraft’s **transponder** receives it and **replies** with its own coded pulses. The aircraft takes an active part: without an operating transponder, it does not exist for the secondary radar.
+The **secondary surveillance radar** (SSR) is an **interrogator** on the ground. It transmits a coded question. The aircraft’s **transponder** receives it and **replies** with its own coded pulses. The aircraft takes an active part: without an operating transponder, it does not exist for the secondary radar. A primary radar shines a lamp on a person; a secondary radar asks who they are, and they answer.
 
 Two kinds of equipment interrogate a transponder:
 - secondary radars on the ground;
@@ -59698,7 +59698,7 @@ EGNOS en Europe et WAAS aux États-Unis ne sont **pas** des constellations mondi
 
 ## Trois segments
 
-Quand un NOTAM annonce un satellite hors service, c’est le sol qui l’a décidé. Le système ne se réduit donc pas aux satellites.
+Quand un NOTAM (avis officiel aux équipages) annonce un satellite hors service, c’est le sol qui l’a décidé. Le système ne se réduit donc pas aux satellites.
 
 ### Les trois segments
 - **Segment spatial** : les satellites.
@@ -59776,7 +59776,7 @@ Les satellites récents diffusent aussi un signal civil sur une troisième fréq
 Tous les satellites GPS émettent sur la même fréquence. Le récepteur les distingue pourtant sans effort, grâce au code.
 
 ### Un signal codé, quatre usages
-Chaque satellite répète un **code pseudo-aléatoire** (PRN, pseudo-random noise) : une suite de 0 et de 1 qui paraît due au hasard, mais que le récepteur connaît d’avance. Chaque satellite a **son propre code PRN**.
+Chaque satellite répète un **code pseudo-aléatoire** (PRN, pseudo-random noise) : une suite de 0 et de 1 qui paraît due au hasard, mais que le récepteur connaît d’avance. Chaque satellite a **son propre code PRN**. Le récepteur reconnaît ce code comme on reconnaît une voix familière parmi plusieurs personnes qui parlent en même temps.
 
 Le signal codé sert à :
 - la **mesure de distance** : le récepteur compare le code reçu à sa copie et mesure le décalage de temps ;
@@ -59877,7 +59877,7 @@ EGNOS in Europe and WAAS in the United States are **not** global constellations.
 
 ## Three segments
 
-When a NOTAM announces a satellite out of service, it was the ground that decided so. The system is therefore not limited to satellites.
+When a NOTAM (official notice to flight crews) announces a satellite out of service, it was the ground that decided so. The system is therefore not limited to satellites.
 
 ### The three segments
 - **Space segment**: the satellites.
@@ -59955,7 +59955,7 @@ Recent satellites also broadcast a civilian signal on a third frequency, **L5** 
 All GPS satellites transmit on the same frequency. Yet the receiver tells them apart without effort, thanks to the code.
 
 ### One coded signal, four uses
-Each satellite repeats a **pseudo-random code** (PRN, pseudo-random noise): a sequence of 0s and 1s that looks random but that the receiver knows in advance. Each satellite has **its own PRN code**.
+Each satellite repeats a **pseudo-random code** (PRN, pseudo-random noise): a sequence of 0s and 1s that looks random but that the receiver knows in advance. Each satellite has **its own PRN code**. The receiver recognises this code as a familiar voice is recognised among several people speaking at once.
 
 The coded signal is used for:
 - **ranging**: the receiver compares the received code with its copy and measures the time shift;
@@ -60317,7 +60317,7 @@ Le récepteur reçoit plus de satellites que nécessaire. Il compare les distanc
 | **5** | **détecter** une anomalie, sans savoir quel satellite est en cause |
 | **6** | détecter, **isoler** le satellite fautif et l’écarter du calcul |
 
-Pourquoi six ? Avec cinq, on voit que les mesures se contredisent, mais plusieurs explications restent possibles. Il en faut une de plus pour désigner le coupable.
+Pourquoi six ? Avec cinq, on voit que les mesures se contredisent, mais plusieurs explications restent possibles. Il en faut une de plus pour désigner le coupable. De même, deux montres en désaccord ne disent pas laquelle se trompe ; avec une troisième, on soupçonne celle qui s’écarte des deux autres.
 
 Sur certains récepteurs, l’altitude de l’altimètre remplace une mesure de distance : c’est l’**aide barométrique** (baro-aiding). Il faut alors un satellite de moins.
 
@@ -60411,7 +60411,7 @@ Exemple : 8 m, 4 m et 1 m. √(64 + 16 + 1) = √81 = 9 m, et non 13 m.
 ### L’effet de la géométrie : GDOP
 Le **GDOP** (geometric dilution of precision, dilution géométrique de la précision) dépend du **nombre** de satellites reçus et de leur **répartition** dans le ciel. C’est un nombre sans unité.
 - Satellites **bien écartés** : les sphères se coupent franchement. GDOP **faible**, bonne précision.
-- Satellites **groupés** : les sphères se coupent en biais. GDOP **élevé**, mauvaise précision.
+- Satellites **groupés** : les sphères se coupent en biais. GDOP **élevé**, mauvaise précision. De même, deux traits épais presque parallèles se croisent sur une longue zone floue, alors qu’à angle droit leur croisement est net.
 
 La meilleure disposition de quatre satellites : un près de la verticale, trois assez bas sur l’horizon et bien répartis en azimut.
 
@@ -60529,7 +60529,7 @@ The receiver receives more satellites than necessary. It compares the ranges wit
 | **5** | **detect** an anomaly, without knowing which satellite is at fault |
 | **6** | detect, **isolate** the faulty satellite and remove it from the computation |
 
-Why six? With five, you can see that the measurements contradict each other, but several explanations remain possible. One more is needed to name the culprit.
+Why six? With five, you can see that the measurements contradict each other, but several explanations remain possible. One more is needed to name the culprit. In the same way, two watches that disagree do not say which one is wrong; with a third, the suspect is the one that differs from the other two.
 
 On some receivers, the altimeter altitude replaces one range measurement: this is **baro-aiding**. One satellite fewer is then needed.
 
@@ -60623,7 +60623,7 @@ Example: 8 m, 4 m and 1 m. √(64 + 16 + 1) = √81 = 9 m, and not 13 m.
 ### The effect of geometry: GDOP
 The **GDOP** (geometric dilution of precision) depends on the **number** of satellites received and on their **distribution** across the sky. It is a number without a unit.
 - Satellites **well spread**: the spheres intersect cleanly. **Low** GDOP, good accuracy.
-- Satellites **bunched together**: the spheres intersect at a shallow angle. **High** GDOP, poor accuracy.
+- Satellites **bunched together**: the spheres intersect at a shallow angle. **High** GDOP, poor accuracy. In the same way, two thick lines that are almost parallel cross over a long blurred area, whereas at right angles their crossing is sharp.
 
 The best arrangement of four satellites: one near the vertical, three fairly low on the horizon and well distributed in azimuth.
 
@@ -60877,7 +60877,7 @@ Une **station de référence** est installée en un point dont les coordonnées 
 Cela marche parce que l’avion et la station voient presque la même erreur : horloge du satellite, orbite annoncée, retard du signal dans l’ionosphère (couche électrisée de la haute atmosphère) et dans la troposphère. Loin de la station, la correction convient moins bien : les signaux y traversent une autre partie de l’atmosphère, et leur retard n’est plus le même. L’erreur d’horloge du satellite, elle, reste la même pour tous. En revanche, une erreur propre à l’avion n’est pas corrigée : signal réfléchi par sa cellule (**trajets multiples**) ou bruit de son récepteur.
 
 ### Exemple
-Pour un satellite, la distance calculée est de 20 500 000 m et la distance mesurée de 20 500 025 m. La mesure est trop longue de 25 m, donc la correction vaut −25 m. Un avion proche mesure 20 498 125 m : il utilise 20 498 125 − 25 = 20 498 100 m.
+Pour un satellite, la distance calculée est de 20 500 000 m et la distance mesurée de 20 500 025 m. La mesure est trop longue de 25 m, donc la correction vaut −25 m. Un avion proche mesure 20 498 125 m : il utilise 20 498 125 − 25 = 20 498 100 m. De même, si une balance affiche 1 kg à vide, on retire 1 kg à chaque pesée.
 
 ### Trois familles
 
@@ -61054,7 +61054,7 @@ A **reference station** is installed at a point whose coordinates are known very
 This works because the aircraft and the station see almost the same error: satellite clock, broadcast orbit, signal delay in the ionosphere (electrically charged layer of the upper atmosphere) and in the troposphere. Far from the station, the correction is less suitable: the signals cross another part of the atmosphere there, and their delay is no longer the same. The satellite clock error, however, stays the same for everyone. By contrast, an error that belongs to the aircraft is not corrected: signal reflected by its airframe (**multipath**) or noise in its receiver.
 
 ### Example
-For one satellite, the calculated distance is 20,500,000 m and the measured distance 20,500,025 m. The measurement is 25 m too long, so the correction is −25 m. A nearby aircraft measures 20,498,125 m: it uses 20,498,125 − 25 = 20,498,100 m.
+For one satellite, the calculated distance is 20,500,000 m and the measured distance 20,500,025 m. The measurement is 25 m too long, so the correction is −25 m. A nearby aircraft measures 20,498,125 m: it uses 20,498,125 − 25 = 20,498,100 m. In the same way, if a scale shows 1 kg when empty, 1 kg is subtracted from every weighing.
 
 ### Three families
 
@@ -61550,7 +61550,7 @@ Une aiguille à mi-échelle ne représente pas la même distance selon le type d
 - **Océanique et éloignée, en route, région terminale** : la PBN se limite à des opérations à exigence latérale **linéaire** et à des contraintes de **temps** (passer un point à une heure donnée).
 - **Approche** : la PBN admet le guidage latéral **linéaire et angulaire**.
 
-En approche, le segment final est linéaire pour les minimums LNAV et LNAV/VNAV. Il est angulaire pour les minimums LPV (minimums avec guidage vertical par satellite), dont la performance latérale équivaut à celle d’un LOC.
+En approche, le segment final est linéaire pour les minimums LNAV et LNAV/VNAV. Il est angulaire pour les minimums LPV (minimums avec guidage vertical par satellite), dont la performance latérale équivaut à celle d’un LOC. LNAV désigne un guidage latéral seul ; LNAV/VNAV, un guidage latéral et vertical.
 
 ### Exemple
 La pleine échelle angulaire vaut 2° de chaque côté. À mi-échelle, l’angle est de 1°. À 3 NM de l’origine du faisceau, l’écart est 3 × 6 076 × tan 1° ≈ 320 ft. À 6 NM, il serait double, environ 640 ft. En guidage linéaire de 0,3 NM, la mi-échelle vaut 0,15 NM, soit environ 910 ft, aux deux endroits.
@@ -61679,7 +61679,7 @@ A needle at half scale does not represent the same distance according to the typ
 - **Oceanic and remote, en route, terminal area**: PBN is limited to operations with **linear** lateral requirements and **time** constraints (crossing a point at a given time).
 - **Approach**: PBN accommodates **linear and angular** lateral guidance.
 
-On approach, the final segment is linear for LNAV and LNAV/VNAV minima. It is angular for LPV (minima with satellite vertical guidance) minima, whose lateral performance is equivalent to that of a LOC.
+On approach, the final segment is linear for LNAV and LNAV/VNAV minima. It is angular for LPV (minima with satellite vertical guidance) minima, whose lateral performance is equivalent to that of a LOC. LNAV means lateral guidance only; LNAV/VNAV means lateral and vertical guidance.
 
 ### Example
 The angular full scale is 2° on each side. At half scale, the angle is 1°. At 3 NM from the origin of the beam, the deviation is 3 × 6,076 × tan 1° ≈ 320 ft. At 6 NM it would be double, about 640 ft. With linear guidance of 0.3 NM, half scale is 0.15 NM, about 910 ft, in both places.
@@ -61846,7 +61846,7 @@ Deux arrivées portent la même précision, l’une « RNAV 1 », l’autre « R
 Une **spécification de navigation** est l’ensemble des exigences imposées à l’avion et à l’équipage. Il en existe deux familles :
 
 - **RNAV** (area navigation, navigation de surface) : pas d’obligation de surveillance ni d’alerte à bord ;
-- **RNP** (required navigation performance, qualité de navigation requise) : **surveillance des performances et alerte à bord obligatoires**. Le sigle anglais est OBPMA (on-board performance monitoring and alerting).
+- **RNP** (required navigation performance, qualité de navigation requise) : **surveillance des performances et alerte à bord obligatoires**. Le sigle anglais est OBPMA (on-board performance monitoring and alerting). De même, une voiture munie d’un témoin de pression des pneus surveille son propre état et prévient le conducteur.
 
 ### Ce que cela change
 Le système RNP estime sa propre erreur, la compare à la valeur exigée et prévient l’équipage si elle devient trop grande. Avec un système RNAV, cette garantie manque : le contrôle radar et l’espacement des routes peuvent la compenser.
@@ -61974,7 +61974,7 @@ Two arrivals carry the same accuracy, one “RNAV 1”, the other “RNP 1”. T
 A **navigation specification** is the set of requirements placed on the aircraft and the crew. There are two families:
 
 - **RNAV** (area navigation): no requirement for on-board monitoring or alerting;
-- **RNP** (required navigation performance): **on-board performance monitoring and alerting is mandatory**. The abbreviation is OBPMA (on-board performance monitoring and alerting).
+- **RNP** (required navigation performance): **on-board performance monitoring and alerting is mandatory**. The abbreviation is OBPMA (on-board performance monitoring and alerting). In the same way, a car with a tyre-pressure warning light monitors its own condition and warns the driver.
 
 ### What it changes
 The RNP system estimates its own error, compares it with the required value and warns the crew if it becomes too large. With an RNAV system, this guarantee is missing: radar control and route spacing can compensate for it.
@@ -62242,7 +62242,7 @@ INSERT INTO lessons (id, license, category, theme, title_fr, title_en, content_f
 Deux avions qui virent au même point peuvent suivre deux traces différentes. Près du relief ou d’un autre trafic, cet écart compte : la procédure précise donc le type de virage.
 
 - **Point par le travers** (fly-by) : l’avion **anticipe** et commence le virage avant le point, pour rejoindre le tronçon suivant par la tangente. Il ne passe pas à la verticale.
-- **Point à survoler** (fly-over) : l’avion passe d’abord à la verticale du point, puis vire et rejoint la suite. Il déborde donc vers l’extérieur.
+- **Point à survoler** (fly-over) : l’avion passe d’abord à la verticale du point, puis vire et rejoint la suite. Il déborde donc vers l’extérieur. Un cycliste qui coupe l’angle d’un carrefour vire par le travers ; un marcheur qui va jusqu’au poteau du coin avant de tourner le « survole ».
 - **Tronçon RF** (radius to fix, arc jusqu’à un repère) : arc de **rayon constant** autour d’un centre publié. Il commence à un point de route et finit à un autre.
 - **FRT** (fixed radius transition, transition à rayon fixe) : virage de rayon publié entre deux tronçons d’une **route en croisière**. Le calculateur place lui-même le centre de l’arc.
 
@@ -62392,7 +62392,7 @@ Une arrivée exige 1 NM. L’erreur estimée passe de 0,3 à 1,6 NM : la capacit
 Two aircraft turning at the same waypoint may follow two different tracks. Close to terrain or other traffic, this difference matters: the procedure therefore specifies the type of turn.
 
 - **Fly-by waypoint**: the aircraft **anticipates** and starts the turn before the waypoint, to join the next segment at a tangent. It does not pass overhead.
-- **Fly-over waypoint**: the aircraft first passes overhead the waypoint, then turns and joins the next segment. It therefore swings wide.
+- **Fly-over waypoint**: the aircraft first passes overhead the waypoint, then turns and joins the next segment. It therefore swings wide. A cyclist who cuts the corner of a junction makes a fly-by turn; a walker who goes right up to the corner post before turning makes a fly-over turn.
 - **RF leg** (radius to fix): an arc of **constant radius** around a published centre. It starts at one waypoint and ends at another.
 - **FRT** (fixed radius transition): a turn of published radius between two segments of an **en-route airway**. The computer itself places the centre of the arc.
 
@@ -62810,7 +62810,7 @@ Avion équipé du GNSS et d’une Baro-VNAV certifiée, sans SBAS : la ligne LPV
 La **Baro-VNAV** construit une pente avec l’altitude barométrique. L’aiguille peut être centrée et la pente fausse : tout dépend de la température et du calage de l’altimètre.
 
 ### Le froid
-Dans l’air froid, les couches de pression sont plus serrées. À une même altitude indiquée, l’avion est donc **plus bas** qu’en atmosphère standard. La pente réelle devient **plus basse et plus faible**. Pour une pente publiée de 3,0° près du niveau de la mer :
+Dans l’air froid, les couches de pression sont plus serrées, comme une pile de coussins que l’on presse : chaque étage descend, et le plus haut descend le plus. À une même altitude indiquée, l’avion est donc **plus bas** qu’en atmosphère standard. La pente réelle devient **plus basse et plus faible**. Pour une pente publiée de 3,0° près du niveau de la mer :
 
 | Température | Pente réelle |
 |---|---|
@@ -62989,7 +62989,7 @@ Aircraft equipped with GNSS and certified Baro-VNAV, without SBAS: the LPV line 
 **Baro-VNAV** builds a path from barometric altitude. The pointer may be centred and the path wrong: everything depends on the temperature and the altimeter setting.
 
 ### Cold
-In cold air, the pressure layers are closer together. At the same indicated altitude, the aircraft is therefore **lower** than in the standard atmosphere. The true path becomes **lower and shallower**. For a published path of 3.0° near sea level:
+In cold air, the pressure layers are closer together, like a stack of cushions being pressed: every layer moves down, and the top one moves down the most. At the same indicated altitude, the aircraft is therefore **lower** than in the standard atmosphere. The true path becomes **lower and shallower**. For a published path of 3.0° near sea level:
 
 | Temperature | True path |
 |---|---|
