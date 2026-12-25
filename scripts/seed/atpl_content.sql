@@ -79752,7 +79752,7 @@ Elle donne des thermiques, de la turbulence et des nuages cumuliformes.
 L’**advection** est un transport **horizontal** : le vent apporte un air plus chaud ou plus froid. Exemples : l’air doux de l’océan qui arrive sur un continent froid, l’air polaire qui descend vers le sud derrière un front froid, l’air marin poussé vers la terre par la brise. L’advection d’air chaud sur une surface froide refroidit cet air par la base et peut former du brouillard.
 
 ### La chaleur latente
-Pour s’évaporer, l’eau absorbe de la chaleur sans changer de température : c’est la **chaleur latente**, « cachée » dans la vapeur. Quand la vapeur se condense, cette chaleur est **rendue à l’air**. L’évaporation, la fusion de la glace et la sublimation refroidissent donc le milieu ; la condensation, la congélation et la condensation solide le réchauffent.
+Pour s’évaporer, l’eau absorbe de la chaleur sans changer de température : c’est la **chaleur latente**, « cachée » dans la vapeur. Quand la vapeur se condense, cette chaleur est **rendue à l’air**. L’évaporation, la fusion de la glace et la sublimation refroidissent donc le milieu ; la condensation, la congélation et la condensation solide le réchauffent. En sortant de la douche, on a froid pour cette raison : l’eau qui s’évapore prend sa chaleur à la peau.
 
 Exemple : la mer tropicale s’évapore et se refroidit un peu ; la vapeur monte et se condense à plusieurs milliers de pieds, où elle chauffe l’air du nuage. La chaleur a changé d’altitude sans qu’aucun thermomètre ne la voie passer. C’est le principal moteur des orages.
 
@@ -79907,7 +79907,7 @@ It gives thermals, turbulence and cumuliform clouds.
 **Advection** is a **horizontal** transport: the wind brings warmer or colder air. Examples: mild ocean air arriving over a cold continent, polar air moving south behind a cold front, sea air pushed inland by the breeze. Advection of warm air over a cold surface cools this air from below and may form fog.
 
 ### Latent heat
-To evaporate, water absorbs heat without changing temperature: this is **latent heat**, “hidden” in the vapour. When the vapour condenses, this heat is **returned to the air**. Evaporation, melting of ice and sublimation therefore cool the surroundings; condensation, freezing and deposition warm them.
+To evaporate, water absorbs heat without changing temperature: this is **latent heat**, “hidden” in the vapour. When the vapour condenses, this heat is **returned to the air**. Evaporation, melting of ice and sublimation therefore cool the surroundings; condensation, freezing and deposition warm them. This is why you feel cold when you step out of the shower: the evaporating water takes its heat from your skin.
 
 Example: the tropical sea evaporates and cools slightly; the vapour rises and condenses at several thousand feet, where it warms the air of the cloud. The heat has changed altitude without any thermometer seeing it pass. It is the main engine of thunderstorms.
 
@@ -81134,7 +81134,7 @@ Le **gradient horizontal de pression** est la variation de pression par unité d
 La **force de pression** pousse l’air des **hautes vers les basses pressions**, perpendiculairement aux isobares. Elle est la cause première du vent, et elle est d’autant plus forte que le gradient est fort.
 
 ### La force de Coriolis
-La Terre tourne sous l’air en mouvement. Pour un observateur au sol, tout se passe comme si une force déviait cet air : la **force de Coriolis**.
+La Terre tourne sous l’air en mouvement. Pour un observateur au sol, tout se passe comme si une force déviait cet air : la **force de Coriolis**. Image : une balle lancée tout droit sur un manège qui tourne semble tourner, pour ceux qui sont sur le manège.
 - Elle agit **perpendiculairement au vent** : à sa **droite dans l’hémisphère nord**, à sa **gauche dans l’hémisphère sud**.
 - Elle augmente avec la **vitesse du vent** et avec la **latitude** : nulle à l’équateur, maximale aux pôles.
 - Elle change la direction de l’air, pas sa vitesse. Sans vent, elle n’existe pas.
@@ -81165,7 +81165,7 @@ Exemple : 40 kt à 50° (sinus 0,77) deviennent à 35° (sinus 0,57), avec le m�
 À écartement égal des isobares, le vent n’est pas le même autour d’une dépression et autour d’un anticyclone. Le vent géostrophique, prévu pour des lignes droites, doit être corrigé.
 
 ### Une troisième force
-Quand les isobares sont courbes, l’air tourne. Il subit alors une **force centrifuge**, dirigée vers l’extérieur du virage. Le vent qui équilibre la force de pression, la force de Coriolis et la force centrifuge est le **vent du gradient**. Il reste parallèle aux isobares.
+Quand les isobares sont courbes, l’air tourne. Il subit alors une **force centrifuge**, dirigée vers l’extérieur du virage. Le vent qui équilibre la force de pression, la force de Coriolis et la force centrifuge est le **vent du gradient**. Il reste parallèle aux isobares. La force centrifuge est celle que l’on ressent en voiture, quand un virage semble vous pousser vers la portière.
 
 ### Autour d’une dépression
 La force de pression est dirigée vers le centre. La force centrifuge s’y **oppose** : il reste moins de force à équilibrer par Coriolis. Le vent est **plus faible** que le vent géostrophique.
@@ -81321,7 +81321,7 @@ The **horizontal pressure gradient** is the change of pressure per unit of horiz
 The **pressure gradient force** pushes the air from **high towards low pressure**, at right angles to the isobars. It is the primary cause of wind, and the stronger the gradient, the stronger the force.
 
 ### The Coriolis force
-The Earth turns beneath the moving air. For an observer on the ground, everything happens as if a force were deflecting this air: the **Coriolis force**.
+The Earth turns beneath the moving air. For an observer on the ground, everything happens as if a force were deflecting this air: the **Coriolis force**. Picture a ball thrown straight across a spinning merry-go-round: to the people riding on it, the ball seems to curve.
 - It acts **at right angles to the wind**: to its **right in the northern hemisphere**, to its **left in the southern hemisphere**.
 - It increases with **wind speed** and with **latitude**: zero at the equator, greatest at the poles.
 - It changes the direction of the air, not its speed. Without wind, it does not exist.
@@ -81352,7 +81352,7 @@ Example: 40 kt at 50° (sine 0.77) becomes at 35° (sine 0.57), with the same gr
 For equal spacing of the isobars, the wind is not the same around a depression and around an anticyclone. The geostrophic wind, designed for straight lines, must be corrected.
 
 ### A third force
-When the isobars are curved, the air turns. It then undergoes a **centrifugal force**, directed towards the outside of the turn. The wind that balances the pressure gradient force, the Coriolis force and the centrifugal force is the **gradient wind**. It remains parallel to the isobars.
+When the isobars are curved, the air turns. It then undergoes a **centrifugal force**, directed towards the outside of the turn. The wind that balances the pressure gradient force, the Coriolis force and the centrifugal force is the **gradient wind**. It remains parallel to the isobars. Centrifugal force is what you feel in a car, when a bend seems to push you against the door.
 
 ### Around a depression
 The pressure gradient force is directed towards the centre. The centrifugal force **opposes** it: less force remains to be balanced by Coriolis. The wind is **weaker** than the geostrophic wind.
@@ -82144,7 +82144,7 @@ INSERT INTO lessons (id, license, category, theme, title_fr, title_en, content_f
 Une chaîne de montagnes peut secouer un avion à 100 NM sous le vent et à 40 000 ft. Tout dépend du vent et de la stabilité au niveau des crêtes.
 
 ### Le mécanisme
-Une **onde orographique** (onde de relief, onde stationnaire) est une oscillation verticale de l’air, sous le vent d’un relief.
+Une **onde orographique** (onde de relief, onde stationnaire) est une oscillation verticale de l’air, sous le vent d’un relief. Image : un gros caillou dans un ruisseau. L’eau court, mais les vagues restent au même endroit, en aval du caillou.
 
 Un air **stable** (un air qui, déplacé verticalement, tend à revenir à son niveau) est soulevé par la montagne. Plus froid et plus dense que l’air qui l’entoure à cette hauteur, il redescend derrière la crête. Emporté par son élan, il dépasse son niveau d’équilibre, devient plus chaud que ses voisins, remonte, puis recommence. Pendant ce temps, le vent l’entraîne : sa trajectoire dessine une suite de vagues.
 
@@ -82289,7 +82289,7 @@ Les **comptes rendus d’équipage** (PIREP, AIREP) sont donc une source très p
 A mountain range can shake an aeroplane 100 NM downwind and at 40,000 ft. Everything depends on the wind and the stability at crest level.
 
 ### The mechanism
-A **mountain wave** (lee wave, standing wave) is a vertical oscillation of the air, downwind of high ground.
+A **mountain wave** (lee wave, standing wave) is a vertical oscillation of the air, downwind of high ground. Picture a large stone in a stream. The water runs on, but the waves stay in the same place, downstream of the stone.
 
 **Stable** air (air that tends to return to its level when displaced vertically) is lifted by the mountain. Colder and denser than the air around it at that height, it sinks again behind the crest. Carried by its momentum, it passes its level of equilibrium, becomes warmer than its neighbours, rises again, and starts over. Meanwhile, the wind carries it along: its path traces a series of waves.
 
@@ -82675,7 +82675,7 @@ Il court presque parallèlement aux fronts. Il coupe la **perturbation occluse**
 La **turbulence en air clair** (CAT) naît là où le vent varie le plus sur une courte distance :
 - du **côté froid** du cœur : l’air froid s’y trouve à **gauche** quand on regarde dans le sens du vent dans l’hémisphère nord, à droite dans l’hémisphère sud ;
 - au niveau du cœur ou un peu au-dessous, dans la zone frontale, et au-dessus, près de la tropopause ;
-- dans les courbures : **thalweg** étroit (creux de basses pressions), confluence ou séparation de deux jets, sortie rapide d’un jet.
+- dans les courbures : **thalweg** étroit (creux de basses pressions), confluence ou séparation de deux jets, sortie rapide d’un jet. La confluence est l’endroit où deux courants se rejoignent ; la sortie d’un jet est la zone où le vent ralentit, après son maximum.
 
 Du côté chaud, la vitesse diminue plus lentement : la CAT y est moins fréquente. Le cœur lui-même est souvent assez calme.
 
@@ -82706,7 +82706,7 @@ L’Organisation de l’aviation civile internationale (OACI) emploie trois mots
 | **Modérée** | changements modérés d’assiette ou d’altitude, avion toujours sous contrôle, faibles variations de vitesse | variations de **0,5 à 1,0 g** | marche difficile, tension sur les ceintures, objets non arrimés déplacés |
 | **Forte** | changements brusques d’assiette ou d’altitude, perte de contrôle possible pendant de courts instants, fortes variations de vitesse | variations **supérieures à 1,0 g** | occupants projetés contre leur ceinture, objets non arrimés projetés |
 
-En dessous de la turbulence modérée, elle est dite légère.
+En dessous de la turbulence modérée, elle est dite légère. Pour se représenter ces chiffres : 1 g est le poids habituel. Une variation de 0,5 g fait peser une personne de 80 kg comme si elle en faisait 40, puis 120.
 
 ### Effets sur le vol
 - **Structure** : une rafale verticale change l’incidence, donc la portance. Le **facteur de charge** (portance ÷ poids) qui en résulte augmente avec la vitesse. Trop vite, on dépasse les limites de la structure.
@@ -82853,7 +82853,7 @@ It runs almost parallel to the fronts. It crosses an **occluded system** near th
 **Clear-air turbulence** (CAT) forms where the wind changes most over a short distance:
 - on the **cold side** of the core: cold air is on the **left** when looking in the direction of the wind in the northern hemisphere, on the right in the southern hemisphere;
 - at the level of the core or a little below it, in the frontal zone, and above it, near the tropopause;
-- in curves: sharp **trough** (elongated area of low pressure), two jets merging or splitting, rapid exit from a jet.
+- in curves: sharp **trough** (elongated area of low pressure), two jets merging or splitting, rapid exit from a jet. The exit of a jet is the area where the wind slows down, past its maximum.
 
 On the warm side, the speed decreases more slowly: CAT is less frequent there. The core itself is often fairly smooth.
 
@@ -82884,7 +82884,7 @@ The International Civil Aviation Organization (ICAO) uses three words: **light, 
 | **Moderate** | moderate changes in attitude or altitude, aircraft in positive control at all times, small variations in airspeed | changes of **0.5 to 1.0 g** | difficulty in walking, strain against seat belts, loose objects move about |
 | **Severe** | abrupt changes in attitude or altitude, aircraft may be out of control for short periods, large variations in airspeed | changes **greater than 1.0 g** | occupants forced violently against seat belts, loose objects tossed about |
 
-Below moderate, turbulence is called light.
+Below moderate, turbulence is called light. To picture these figures: 1 g is your usual weight. A change of 0.5 g makes an 80 kg person feel as if they weighed 40 kg, then 120 kg.
 
 ### Effects on flight
 - **Structure**: a vertical gust changes the angle of attack, and therefore the lift. The resulting **load factor** (lift ÷ weight) increases with speed. Too fast, and the structural limits are exceeded.
@@ -83131,7 +83131,7 @@ On sature un air de deux façons : en le **refroidissant**, ou en lui **ajoutant
 Deux nombres du METAR, température et point de rosée, suffisent pour voir venir le brouillard.
 
 ### Définitions
-- **Point de rosée** (Td, dew point) : température à laquelle il faut **refroidir** l’air, à **pression constante** et sans changer sa teneur en vapeur, pour qu’il soit **saturé**.
+- **Point de rosée** (Td, dew point) : température à laquelle il faut **refroidir** l’air, à **pression constante** et sans changer sa teneur en vapeur, pour qu’il soit **saturé**. Une bouteille sortie du réfrigérateur le montre : elle refroidit l’air qui la touche au-dessous de son point de rosée, et se couvre d’eau.
 - **Humidité relative** (HR) : vapeur **présente** ÷ vapeur **maximale à la même température**, en pour cent.
 
 Exemple avec le tableau de la notion précédente : un air à 20 °C contient 8 g de vapeur par kg. Le maximum à 20 °C est de 15 g : HR = 8 ÷ 15 ≈ 53 %. Il serait saturé avec ces 8 g à 10 °C : son point de rosée est de 10 °C.
@@ -83318,7 +83318,7 @@ Air is saturated in two ways: by **cooling it**, or by **adding vapour** to it.
 Two numbers of the METAR, temperature and dew point, are enough to see fog coming.
 
 ### Definitions
-- **Dew point** (Td): temperature to which air must be **cooled**, at **constant pressure** and without changing its vapour content, to become **saturated**.
+- **Dew point** (Td): temperature to which air must be **cooled**, at **constant pressure** and without changing its vapour content, to become **saturated**. A bottle taken out of the refrigerator shows this: it cools the air touching it below its dew point, and becomes covered with water.
 - **Relative humidity** (RH): vapour **present** ÷ **maximum** vapour **at the same temperature**, in per cent.
 
 Example with the table of the previous section: air at 20 °C contains 8 g of vapour per kg. The maximum at 20 °C is 15 g: RH = 8 ÷ 15 ≈ 53 %. It would be saturated with these 8 g at 10 °C: its dew point is 10 °C.
@@ -86167,7 +86167,7 @@ Juste en avant du front, plafond et visibilité sont au plus bas : l’eau évap
 Le front froid laisse peu de temps : entre le premier signe et la rafale, il se passe parfois moins d’une heure.
 
 ### Définition
-Un **front froid** est un front qui se déplace de telle façon que **l’air froid remplace l’air chaud** au sol. L’air froid, plus dense, **s’enfonce comme un coin sous l’air chaud** et le soulève brusquement.
+Un **front froid** est un front qui se déplace de telle façon que **l’air froid remplace l’air chaud** au sol. L’air froid, plus dense, **s’enfonce comme un coin sous l’air chaud** et le soulève brusquement. C’est l’effet d’une pelle glissée sous un tas de sable.
 
 ### Structure et dimensions
 - **Pente** : plus forte, environ **1/50** (entre 1/50 et 1/100), avec un nez encore plus raide près du sol, où le frottement retient l’air. La surface frontale s’incline **vers l’arrière**, au-dessus de l’air froid.
@@ -86342,7 +86342,7 @@ Just ahead of the front, ceiling and visibility are at their lowest: the evapora
 The cold front leaves little time: between the first sign and the gust, there is sometimes less than an hour.
 
 ### Definition
-A **cold front** is a front moving in such a way that **cold air replaces warm air** at the ground. The cold air, denser, **drives like a wedge under the warm air** and lifts it abruptly.
+A **cold front** is a front moving in such a way that **cold air replaces warm air** at the ground. The cold air, denser, **drives like a wedge under the warm air** and lifts it abruptly. It acts like a shovel pushed under a pile of sand.
 
 ### Structure and dimensions
 - **Slope**: steeper, about **1/50** (between 1/50 and 1/100), with an even steeper nose near the ground, where friction holds the air back. The frontal surface slopes **backwards**, above the cold air.
@@ -86617,7 +86617,7 @@ Une occlusion mélange la pluie étendue du front chaud et les cumulonimbus du f
 ### Définitions
 Le front froid avance plus vite que le front chaud. L’**occlusion** est le phénomène par lequel le front froid rattrape le front chaud et **rejette l’air chaud en altitude**. Le **front occlus** est la limite qui reste au sol, entre l’air froid **antérieur** (devant) et l’air froid **postérieur** (derrière).
 
-Le **point d’occlusion**, ou point triple, est l’endroit où se rejoignent les trois fronts. Le rattrapage commence près du centre, où les fronts sont les plus proches, puis gagne vers l’extérieur : le point d’occlusion **s’éloigne du centre** le long des fronts. L’air chaud y touche encore le sol : le temps y est souvent le plus actif, et une dépression secondaire peut y naître.
+Le **point d’occlusion**, ou point triple, est l’endroit où se rejoignent les trois fronts. Le rattrapage commence près du centre, où les fronts sont les plus proches, puis gagne vers l’extérieur : le point d’occlusion **s’éloigne du centre** le long des fronts. L’air chaud y touche encore le sol : le temps y est souvent le plus actif, et une dépression secondaire peut y naître. Image : une fermeture éclair qui se ferme en partant du centre de la dépression.
 
 ### Deux types : comparer les deux airs froids
 
@@ -86796,7 +86796,7 @@ An occlusion mixes the widespread rain of the warm front with the cumulonimbus o
 ### Definitions
 The cold front moves faster than the warm front. **Occlusion** is the process by which the cold front catches up with the warm front and **lifts the warm air off the ground**. The **occluded front** is the boundary left at the surface, between the cold air **ahead** and the cold air **behind**.
 
-The **occlusion point**, or triple point, is where the three fronts meet. The process starts near the centre, where the fronts are closest, then spreads outwards: the occlusion point **moves away from the centre** along the fronts. There the warm air still touches the ground: the weather is often the most active, and a secondary depression may form.
+The **occlusion point**, or triple point, is where the three fronts meet. The process starts near the centre, where the fronts are closest, then spreads outwards: the occlusion point **moves away from the centre** along the fronts. There the warm air still touches the ground: the weather is often the most active, and a secondary depression may form. Picture a zip closing from the centre of the depression outwards.
 
 ### Two types: compare the two cold air masses
 
@@ -87052,7 +87052,7 @@ INSERT INTO lessons (id, license, category, theme, title_fr, title_en, content_f
 Pourquoi une dépression se creuse-t-elle ici plutôt qu’ailleurs ? La réponse se lit à 30 000 ft, pas au sol.
 
 ### Un compte d’entrées et de sorties
-La pression au sol est le poids de la colonne d’air située au-dessus. Elle change quand de l’air entre dans la colonne ou en sort.
+La pression au sol est le poids de la colonne d’air située au-dessus. Elle change quand de l’air entre dans la colonne ou en sort. Image : une salle à plusieurs portes. S’il entre plus de monde qu’il n’en sort, la salle se remplit.
 
 - **Convergence** : il entre plus d’air qu’il n’en sort, l’air s’accumule.
 - **Divergence** : il sort plus d’air qu’il n’en entre, l’air se raréfie.
@@ -87216,7 +87216,7 @@ Un **thalweg** est un axe de basses pressions qui prolonge une dépression ; les
 Why does a depression deepen here rather than elsewhere? The answer is read at 30,000 ft, not at the surface.
 
 ### An account of inflow and outflow
-Surface pressure is the weight of the column of air above. It changes when air enters or leaves the column.
+Surface pressure is the weight of the column of air above. It changes when air enters or leaves the column. Picture a room with several doors. If more people come in than go out, the room fills up.
 
 - **Convergence**: more air enters than leaves, air accumulates.
 - **Divergence**: more air leaves than enters, air is removed.
@@ -87693,7 +87693,7 @@ Un avion à réaction passe souvent la tropopause en croisière, surtout aux lat
 Exemple : à −57 °C constants, la pression passe de 262 à 197 hPa. Le rapport vaut 197 ÷ 262 = 0,75 : l’air est 25 % moins dense.
 
 ### Les contreparties
-**Ozone** et **rayonnement cosmique** plus élevés, air très sec en cabine, temps utile de conscience très court en cas de dépressurisation.
+**Ozone** et **rayonnement cosmique** plus élevés, air très sec en cabine, temps utile de conscience très court en cas de dépressurisation. Le temps utile de conscience est la durée pendant laquelle, sans oxygène, on reste capable d’agir : environ 30 à 60 secondes à 35 000 ft.
 
 **À retenir**
 
@@ -87884,7 +87884,7 @@ A jet often crosses the tropopause in cruise, especially at high latitudes, wher
 Example: at a constant −57 °C, pressure falls from 262 to 197 hPa. The ratio is 197 ÷ 262 = 0.75: the air is 25 % less dense.
 
 ### The drawbacks
-Higher **ozone** and **cosmic radiation**, very dry cabin air, very short time of useful consciousness after a depressurisation.
+Higher **ozone** and **cosmic radiation**, very dry cabin air, very short time of useful consciousness after a depressurisation. The time of useful consciousness is how long you remain able to act without oxygen: about 30 to 60 seconds at 35,000 ft.
 
 **Key points**
 
@@ -88171,7 +88171,7 @@ Trois vents se partagent les tropiques. Les reconnaître sur une carte donne le 
 ### Les alizés
 Les **alizés** (trade winds, ou vents d’est tropicaux) soufflent toute l’année sur les océans, entre 30° et la zone de convergence : **nord-est** au nord, **sud-est** au sud, 10 à 20 kt, très réguliers.
 
-L’air descendant de l’anticyclone forme une **inversion des alizés**. Elle est basse et forte à l’est des océans, plus haute et faible à l’ouest.
+L’air descendant de l’anticyclone forme une **inversion des alizés**. Elle est basse et forte à l’est des océans, plus haute et faible à l’ouest. Dans cette couche, l’air est plus chaud en haut qu’en bas : elle arrête les nuages comme un couvercle.
 - **À l’est des océans** (Canaries, Namibie, Californie) : l’alizé longe la côte ou s’en éloigne ; mer froide, stratocumulus, brouillard, presque pas de pluie.
 - **Au large** : cumulus aplatis, sommets vers 3 000 à 8 000 ft, courtes averses, bon temps de vol.
 - **À l’ouest des océans** (Antilles, Brésil, Madagascar) : l’alizé a parcouru des milliers de milles sur une mer chaude ; l’inversion cède, averses et orages.
@@ -88360,7 +88360,7 @@ Three winds share the tropics. Recognising them on a map gives the surface wind 
 ### The trade winds
 The **trade winds**, or tropical easterlies, blow all year over the oceans, between 30° and the convergence zone: **north-east** in the north, **south-east** in the south, 10 to 20 kt, very steady.
 
-The sinking air of the high forms a **trade-wind inversion**. It is low and strong in the east of the oceans, higher and weak in the west.
+The sinking air of the high forms a **trade-wind inversion**. It is low and strong in the east of the oceans, higher and weak in the west. In this layer the air is warmer at the top than at the bottom: it stops the clouds like a lid.
 - **Eastern side of the oceans** (Canaries, Namibia, California): the trade wind blows along the coast or away from it; cold sea, stratocumulus, fog, almost no rain.
 - **Open sea**: flattened cumulus, tops near 3,000 to 8,000 ft, short showers, good flying weather.
 - **Western side of the oceans** (West Indies, Brazil, Madagascar): the trade wind has covered thousands of miles over a warm sea; the inversion gives way, showers and thunderstorms.
@@ -89217,7 +89217,7 @@ Une **goutte froide** (cold-air drop, ou cut-off low) est un volume **isolé d�
 ### Formation
 1. Le courant d’ouest ondule de plus en plus fort : un **thalweg d’altitude** s’allonge vers l’équateur et fait descendre de l’air polaire.
 2. Son « col » se resserre entre deux dorsales, qui finissent par se rejoindre.
-3. Le fond du thalweg est **coupé** du courant d’ouest : il reste une poche d’air froid qui tourne sur elle-même.
+3. Le fond du thalweg est **coupé** du courant d’ouest : il reste une poche d’air froid qui tourne sur elle-même. Une rivière fait de même quand un méandre trop serré se détache et devient un petit lac isolé.
 
 ### La repérer
 - **Carte à 500 hPa** (environ 18 000 ft) : isohypses **fermées** autour d’un **minimum de hauteur**, avec un minimum de température au centre. C’est la carte à consulter.
@@ -89374,7 +89374,7 @@ A **cold-air drop** (or cut-off low) is an **isolated volume of cold air** in th
 ### Formation
 1. The westerly flow develops larger and larger waves: an **upper trough** extends towards the equator and brings polar air down.
 2. Its neck narrows between two ridges, which finally join.
-3. The bottom of the trough is **cut off** from the westerly flow: a pocket of cold air remains, rotating on itself.
+3. The bottom of the trough is **cut off** from the westerly flow: a pocket of cold air remains, rotating on itself. A river does the same when a bend that is too tight breaks off and becomes a small isolated lake.
 
 ### Identifying it
 - **500 hPa chart** (about 18,000 ft): **closed** contour lines around a **height minimum**, with a temperature minimum at the centre. This is the chart to consult.
@@ -89650,7 +89650,7 @@ La température de l’air est donc en général entre 0 et −40 °C, le plus s
 Il existe un cas sans eau liquide : la **condensation solide**, passage direct de la vapeur en glace sur une surface froide. Le programme l’appelle « sublimation ».
 
 ### Pourquoi l’eau reste liquide
-Pour geler, une gouttelette a besoin d’un **noyau de congélation**, une particule solide dont la forme rappelle celle de la glace. Ils sont rares, surtout près de 0 °C. Le choc sur l’avion déclenche le gel.
+Pour geler, une gouttelette a besoin d’un **noyau de congélation**, une particule solide dont la forme rappelle celle de la glace. Ils sont rares, surtout près de 0 °C. Le choc sur l’avion déclenche le gel. On peut l’observer avec une bouteille d’eau très pure laissée au congélateur : elle reste parfois liquide au-dessous de 0 °C, puis gèle d’un coup quand on la cogne.
 
 - **Dans un nuage** : l’air qui monte se refroidit au-dessous de 0 °C, les gouttelettes restent liquides.
 - **Pluie surfondue** : de la neige fond dans une **couche chaude**, puis les gouttes traversent une couche d’air négative près du sol. C’est le cas devant un front chaud d’hiver.
@@ -89699,7 +89699,7 @@ Un décollage n’est autorisé que si l’avion est débarrassé de tout dépô
 - **Hors nuages et précipitations** : un avion froid descend dans un **air plus chaud et humide**. La vapeur se dépose en gelée blanche, sur le pare-brise notamment. Le dépôt est mince et disparaît quand la cellule se réchauffe.
 
 ### Dans un carburateur à venturi
-L’air se détend dans le rétrécissement et le carburant s’évapore : la température peut chuter d’une trentaine de degrés. La vapeur d’eau de l’air condense et gèle sur le papillon.
+L’air se détend dans le rétrécissement et le carburant s’évapore : la température peut chuter d’une trentaine de degrés. La vapeur d’eau de l’air condense et gèle sur le papillon. L’évaporation refroidit de la même façon la peau quand on y passe de l’alcool.
 
 Ce givrage est **indépendant du givrage de la cellule**. Il apparaît par température extérieure d’environ **−5 à +25 °C** (parfois 30 °C), avec une **humidité élevée**, y compris en ciel clair. Le risque est maximal à puissance réduite, en descente. Par grand froid, l’air est trop sec.
 
@@ -89849,7 +89849,7 @@ The air temperature is therefore generally between 0 and −40 °C, most often b
 There is one case without liquid water: **deposition**, the direct change of vapour into ice on a cold surface. The syllabus calls it “sublimation”.
 
 ### Why the water stays liquid
-To freeze, a droplet needs a **freezing nucleus**, a solid particle whose shape resembles that of ice. They are scarce, especially near 0 °C. The impact on the aircraft triggers freezing.
+To freeze, a droplet needs a **freezing nucleus**, a solid particle whose shape resembles that of ice. They are scarce, especially near 0 °C. The impact on the aircraft triggers freezing. You can see this with a bottle of very pure water left in a freezer: it sometimes stays liquid below 0 °C, then freezes at once when you knock it.
 
 - **In cloud**: rising air cools below 0 °C, the droplets stay liquid.
 - **Supercooled rain**: snow melts in a **warm layer**, then the drops cross a sub-zero layer near the ground. This is the case ahead of a winter warm front.
@@ -89898,7 +89898,7 @@ Take-off is permitted only if the aircraft is clear of any deposit that would ha
 - **Outside cloud and precipitation**: a cold aircraft descends into **warmer, moist air**. Vapour is deposited as hoar frost, notably on the windscreen. The deposit is thin and disappears when the airframe warms up.
 
 ### In a venturi carburettor
-Air expands in the constriction and the fuel evaporates: the temperature may drop by some thirty degrees. The water vapour of the air condenses and freezes on the throttle valve.
+Air expands in the constriction and the fuel evaporates: the temperature may drop by some thirty degrees. The water vapour of the air condenses and freezes on the throttle valve. Evaporation cools your skin in the same way when you rub alcohol on it.
 
 This icing is **independent of airframe icing**. It occurs at outside temperatures of about **−5 to +25 °C** (sometimes 30 °C), with **high humidity**, including in clear sky. The risk is highest at reduced power, in the descent. In very cold weather, the air is too dry.
 
@@ -90631,7 +90631,7 @@ Attendre vingt minutes au parking suffit parfois ; devant une supercellule, il f
 Une **cellule** est une colonne d’ascendance avec son propre cycle. La vie complète dure environ **30 à 60 min**.
 
 - **Stade de formation** (cumulus) : 10 à 20 min environ. Il n’y a que des **courants ascendants**, déjà plus de 3 000 ft/min. Aucune pluie au sol.
-- **Stade de maturité** : 15 à 30 min environ. Il commence quand les **précipitations atteignent le sol**. Elles entraînent l’air vers le bas : ascendances et descendances violentes se côtoient. C’est le stade le plus dangereux : grêle, foudre, turbulence, rafales. L’air froid s’étale au sol ; son bord est le **front de rafales**.
+- **Stade de maturité** : 15 à 30 min environ. Il commence quand les **précipitations atteignent le sol**. Elles entraînent l’air vers le bas : ascendances et descendances violentes se côtoient. C’est le stade le plus dangereux : grêle, foudre, turbulence, rafales. L’air froid s’étale au sol ; son bord est le **front de rafales**. Image : un seau d’eau renversé sur un carrelage. L’eau file au ras du sol, bien plus loin que l’endroit où elle est tombée.
 - **Stade de dissipation** : l’air froid coupe l’alimentation. Il ne reste que des **courants descendants**, la pluie faiblit, l’enclume subsiste.
 
 ### L’orage multicellulaire
@@ -90742,7 +90742,7 @@ Sous un CB, un cumulus congestus, et parfois une simple averse : l’orage n’a
 ### Comment
 1. Au stade de maturité, pluie et grêle entraînent l’air vers le bas par frottement.
 2. La pluie s’**évapore**, la glace fond : ces changements d’état prennent de la chaleur. L’air se **refroidit**, devient plus dense et accélère, jusqu’à 6 000 ft/min.
-3. Il heurte le sol et s’étale dans toutes les directions, sur environ 1 000 ft d’épaisseur, avec un tourbillon en anneau au bord.
+3. Il heurte le sol et s’étale dans toutes les directions, sur environ 1 000 ft d’épaisseur, avec un tourbillon en anneau au bord. Le jet d’un robinet qui frappe le fond d’un évier s’étale de la même façon.
 
 ### Effets en approche ou au décollage
 L’avion rencontre dans l’ordre :
@@ -90858,7 +90858,7 @@ Waiting twenty minutes on the stand is sometimes enough; with a supercell, the p
 A **cell** is a column of rising air with its own cycle. Its whole life lasts about **30 to 60 min**.
 
 - **Developing stage** (cumulus): about 10 to 20 min. There are only **updraughts**, already more than 3,000 ft/min. No rain at the surface.
-- **Mature stage**: about 15 to 30 min. It begins when **precipitation reaches the ground**. The precipitation drags air downwards: violent updraughts and downdraughts exist side by side. It is the most dangerous stage: hail, lightning, turbulence, gusts. The cold air spreads along the ground; its edge is the **gust front**.
+- **Mature stage**: about 15 to 30 min. It begins when **precipitation reaches the ground**. The precipitation drags air downwards: violent updraughts and downdraughts exist side by side. It is the most dangerous stage: hail, lightning, turbulence, gusts. The cold air spreads along the ground; its edge is the **gust front**. Picture a bucket of water emptied on a tiled floor. The water rushes along the ground, well beyond the place where it fell.
 - **Dissipating stage**: the cold air cuts off the supply. Only **downdraughts** remain, the rain weakens, the anvil persists.
 
 ### The multicell thunderstorm
@@ -90969,7 +90969,7 @@ Under a CB, a towering cumulus, and sometimes a mere shower: the storm does not 
 ### How
 1. In the mature stage, rain and hail drag the air downwards by friction.
 2. The rain **evaporates**, the ice melts: these changes of state take heat. The air **cools**, becomes denser and accelerates, up to 6,000 ft/min.
-3. It hits the ground and spreads in all directions, over a depth of about 1,000 ft, with a ring-shaped vortex at the edge.
+3. It hits the ground and spreads in all directions, over a depth of about 1,000 ft, with a ring-shaped vortex at the edge. The jet from a tap hitting the bottom of a sink spreads in the same way.
 
 ### Effects on approach or take-off
 The aeroplane meets in turn:
@@ -91296,7 +91296,7 @@ Le cisaillement est rarement visible, mais ses causes le sont. Les connaître pe
 À 135 kt, un avion de ligne ne rattrape pas 30 kt en trois secondes. Tout repose sur la reconnaissance immédiate.
 
 ### Le mécanisme
-L’avion a une grande inertie : pendant quelques secondes, sa **vitesse sol** (Vs, GS) ne change presque pas. La **vitesse indiquée** (Vi, IAS) varie donc d’autant que la composante de vent.
+L’avion a une grande inertie : pendant quelques secondes, sa **vitesse sol** (Vs, GS) ne change presque pas. La **vitesse indiquée** (Vi, IAS) varie donc d’autant que la composante de vent. À vélo face au vent, si le vent tombe d’un coup, l’air sur votre visage faiblit aussitôt, alors que le vélo roule toujours à la même vitesse.
 
 - **Le vent de face augmente, ou le vent arrière diminue** : la vitesse indiquée monte, la portance aussi ; l’avion passe **au-dessus** du plan.
 - **Le vent de face diminue, ou le vent arrière augmente** : la vitesse indiquée baisse, la portance aussi ; l’avion passe **au-dessous** du plan.
@@ -91498,7 +91498,7 @@ Wind shear is rarely visible, but its causes are. Knowing them makes it possible
 At 135 kt, an airliner cannot recover 30 kt in three seconds. Everything depends on immediate recognition.
 
 ### The mechanism
-The aeroplane has great inertia: for a few seconds its **ground speed** (GS) hardly changes. The **indicated airspeed** (IAS) therefore varies by as much as the wind component.
+The aeroplane has great inertia: for a few seconds its **ground speed** (GS) hardly changes. The **indicated airspeed** (IAS) therefore varies by as much as the wind component. Cycling into the wind, if the wind suddenly drops, the air on your face weakens at once, although the bicycle is still moving at the same speed.
 
 - **The headwind increases, or the tailwind decreases**: the indicated airspeed rises, and so does lift; the aeroplane goes **above** the glide path.
 - **The headwind decreases, or the tailwind increases**: the indicated airspeed falls, and so does lift; the aeroplane goes **below** the glide path.
@@ -91791,7 +91791,7 @@ Ce qui efface un objet est la quantité de particules traversée. Au-dessus d’
 **Dans** la couche, on ne profite plus de l’air clair : la vue vers l’avant devient voisine de la visibilité au sol, et la vue vers le bas s’améliore quand on descend, car l’épaisseur restante diminue. En entrant dans le brouillard, le paysage s’efface d’un coup. L’impression de cabrer qui en résulte pousse à piquer.
 
 ### Exemple
-Couche de brume sèche épaisse de 600 m, visibilité de 1 500 m dans la couche. Le sol est visible tant que le trajet dans la couche ne dépasse pas 1 500 m : sinus de l’angle = 600 ÷ 1 500 = 0,4, soit environ 24° sous l’horizon. Un point vu sous un angle plus faible est caché. À 1 000 m de hauteur, le sol n’est visible que jusqu’à 1 000 ÷ tan 24° ≈ 2 200 m autour de la verticale.
+Couche de brume sèche épaisse de 600 m, visibilité de 1 500 m dans la couche. Le sol est visible tant que le trajet dans la couche ne dépasse pas 1 500 m : sinus de l’angle = 600 ÷ 1 500 = 0,4, soit environ 23,6° sous l’horizon. Un point vu sous un angle plus faible est caché. À 1 000 m de hauteur, le sol n’est visible que jusqu’à 1 000 ÷ tan 23,6° ≈ 2 300 m autour de la verticale.
 
 Autre cas : l’œil est **dans** le brouillard, sur un plan à 3°, visibilité oblique 400 m. Le seuil apparaît quand il est à 400 m, à une hauteur de 400 × sin 3° ≈ 21 m.
 
@@ -91906,7 +91906,7 @@ Autre cas : descente rapide de l’air froid d’altitude vers un air chaud et h
 Parades : réchauffage de pare-brise mis en marche **à l’avance**, désembuage, sortie de la zone givrante. En dernier recours, la vitre latérale et une légère glissade permettent de garder la piste en vue.
 
 ### Face au soleil
-Les particules de brume sèche ou de brouillard **diffusent surtout la lumière vers l’avant**, c’est-à-dire dans le prolongement des rayons. Quand vous regardez **vers le soleil**, cette lumière arrive droit dans vos yeux : un voile brillant efface le contraste. Dos au soleil, le même air paraît bien plus clair.
+Les particules de brume sèche ou de brouillard **diffusent surtout la lumière vers l’avant**, c’est-à-dire dans le prolongement des rayons. Quand vous regardez **vers le soleil**, cette lumière arrive droit dans vos yeux : un voile brillant efface le contraste. Dos au soleil, le même air paraît bien plus clair. Ce voile rappelle un pare-brise sale quand on conduit face au soleil.
 
 - L’effet est maximal quand le soleil est **bas** : début et fin de journée, hiver.
 - En finale face au soleil couchant, la piste peut disparaître alors que la visibilité est de 5 km.
@@ -91957,7 +91957,7 @@ What erases an object is the quantity of particles crossed. Above a layer of haz
 **Inside** the layer, the clear air no longer helps: the forward view becomes close to the ground visibility, and the downward view improves during the descent, because the remaining thickness decreases. On entering the fog, the scenery vanishes at once. The resulting impression of pitching up tempts the pilot to push the nose down.
 
 ### Example
-Haze layer 600 m thick, visibility of 1,500 m in the layer. The ground is visible as long as the path in the layer does not exceed 1,500 m: sine of the angle = 600 ÷ 1,500 = 0.4, that is about 24° below the horizon. A point seen at a smaller angle is hidden. At a height of 1,000 m, the ground is visible only as far as 1,000 ÷ tan 24° ≈ 2,200 m around the vertical.
+Haze layer 600 m thick, visibility of 1,500 m in the layer. The ground is visible as long as the path in the layer does not exceed 1,500 m: sine of the angle = 600 ÷ 1,500 = 0.4, that is about 23.6° below the horizon. A point seen at a smaller angle is hidden. At a height of 1,000 m, the ground is visible only as far as 1,000 ÷ tan 23.6° ≈ 2,300 m around the vertical.
 
 Another case: the eye is **inside** the fog, on a 3° path, slant visibility 400 m. The threshold appears when it is 400 m away, at a height of 400 × sin 3° ≈ 21 m.
 
@@ -92072,7 +92072,7 @@ Another case: a rapid descent from cold air aloft into warm, moist air. The cold
 Countermeasures: windshield heating switched on **in advance**, demisting, leaving the icing zone. As a last resort, the side window and a slight sideslip make it possible to keep the runway in sight.
 
 ### Into the sun
-Haze or fog particles **scatter light mostly forwards**, that is in the direction in which the rays were travelling. When you look **towards the sun**, this light comes straight into your eyes: a bright veil erases contrast. With the sun behind you, the same air looks much clearer.
+Haze or fog particles **scatter light mostly forwards**, that is in the direction in which the rays were travelling. When you look **towards the sun**, this light comes straight into your eyes: a bright veil erases contrast. With the sun behind you, the same air looks much clearer. This veil is like a dirty windscreen when driving into the sun.
 
 - The effect is greatest when the sun is **low**: early and late in the day, in winter.
 - On final into the setting sun, the runway may disappear although visibility is 5 km.
@@ -92333,7 +92333,7 @@ Personne ne se tient sur l’axe. Trois données entrent dans le calcul :
 - la **luminance de fond**, c’est-à-dire la clarté ambiante ;
 - l’**intensité des feux** de piste.
 
-Des feux intenses se voient de plus loin, surtout quand le fond est sombre : la RVR dépasse alors souvent la visibilité.
+Des feux intenses se voient de plus loin, surtout quand le fond est sombre : la RVR dépasse alors souvent la visibilité. Une lampe de poche se voit de même de très loin la nuit, et à peine en plein soleil.
 
 ### Où sont les capteurs
 Ils sont **le long de la piste**, à environ 2,5 m de hauteur et, en France, à une distance de 120 à 170 m de l’axe : assez près pour la représenter, assez loin pour ne pas être un obstacle. Le premier est à environ 300 m du seuil, à hauteur de la **zone de toucher des roues**. Le deuxième est vers **mi-piste**, le troisième à environ 300 m de l’autre bout, vers l’**extrémité d’arrêt**. La catégorie I demande la première position, la catégorie II les deux premières, la catégorie III les trois.
@@ -92502,7 +92502,7 @@ Nobody stands on the centre line. Three inputs enter the calculation:
 - the **background luminance**, that is, the ambient brightness;
 - the **intensity of the runway lights**.
 
-Intense lights can be seen from further away, especially against a dark background: the RVR is then often greater than the visibility.
+Intense lights can be seen from further away, especially against a dark background: the RVR is then often greater than the visibility. In the same way, a torch can be seen from far away at night, and hardly at all in full sunlight.
 
 ### Where the sensors are
 They are **along the runway**, at a height of about 2.5 m and, in France, at a distance of 120 to 170 m from the centre line: close enough to represent it, far enough not to be an obstacle. The first is about 300 m from the threshold, abeam the **touchdown zone**. The second is near the **mid-point**, the third about 300 m from the other end, towards the **stop end**. Category I requires the first position, category II the first two, category III all three.
@@ -93248,7 +93248,7 @@ Le radar émet de courtes impulsions et reçoit l’écho des **gouttes, flocons
 - Le **temps** de retour donne la distance.
 - La direction de l’antenne donne l’azimut et la hauteur.
 - La **force** de l’écho, ou réflectivité, augmente avec le nombre et surtout la taille des gouttes : elle donne l’**intensité**.
-- L’effet **Doppler** donne la vitesse des gouttes vers le radar ou à l’opposé.
+- L’effet **Doppler** donne la vitesse des gouttes vers le radar ou à l’opposé. C’est l’effet qui rend une sirène plus aiguë quand elle s’approche, plus grave quand elle s’éloigne.
 
 Les gouttelettes d’un nuage ou d’un brouillard sont trop petites pour donner un écho utile.
 
@@ -93469,7 +93469,7 @@ The radar transmits short pulses and receives the echo from **drops, flakes and 
 - The return **time** gives the distance.
 - The antenna direction gives azimuth and height.
 - The **strength** of the echo, or reflectivity, increases with the number and above all the size of the drops: it gives the **intensity**.
-- The **Doppler** effect gives the speed of the drops towards or away from the radar.
+- The **Doppler** effect gives the speed of the drops towards or away from the radar. It is the effect that makes a siren sound higher as it approaches and lower as it moves away.
 
 The droplets of a cloud or fog are too small to give a useful echo.
 
@@ -94934,7 +94934,7 @@ INSERT INTO lessons (id, license, category, theme, title_fr, title_en, content_f
 Sur une carte d’altitude, la pression est la même partout. Alors, que dessinent les lignes ? La hauteur du sol imaginaire sur lequel vous volez.
 
 ### La carte à pression constante
-Une **carte à pression constante** décrit l’atmosphère sur une surface où la pression garde une seule valeur, par exemple 300 hPa. Cette surface n’est pas plate : elle est haute dans l’air chaud et basse dans l’air froid. En croisière au calage 1013, l’avion **suit cette surface**.
+Une **carte à pression constante** décrit l’atmosphère sur une surface où la pression garde une seule valeur, par exemple 300 hPa. Cette surface n’est pas plate : elle est haute dans l’air chaud et basse dans l’air froid. En croisière au calage 1013, l’avion **suit cette surface**. Imaginez un drap tendu dans le ciel, avec des bosses et des creux.
 
 | Pression | Niveau de vol proche |
 |---|---|
@@ -95136,7 +95136,7 @@ Le service n’existe pas partout. En France, l’AIP indique qu’aucun VOLMET 
 On an upper-air chart the pressure is the same everywhere. So what do the lines draw? The height of the imaginary ground on which you are flying.
 
 ### The constant-pressure chart
-A **constant-pressure chart** describes the atmosphere on a surface where the pressure keeps a single value, for example 300 hPa. This surface is not flat: it is high in warm air and low in cold air. In cruise with 1013 set, the aeroplane **follows this surface**.
+A **constant-pressure chart** describes the atmosphere on a surface where the pressure keeps a single value, for example 300 hPa. This surface is not flat: it is high in warm air and low in cold air. In cruise with 1013 set, the aeroplane **follows this surface**. Imagine a sheet stretched across the sky, with bumps and hollows.
 
 | Pressure | Nearby flight level |
 |---|---|
@@ -124428,7 +124428,7 @@ Un chiffre du manuel de vol n’est pas une promesse. Il dit ce que l’avion fa
 - **Performance nette** (net) : la performance brute **dégradée d’une marge** pour les aléas que l’exploitation ne peut pas chiffrer : technique de pilotage, usure passagère, dispersion d’un avion à l’autre.
 
 ### Une question de probabilité
-La performance brute est une moyenne : environ **une fois sur deux**, l’avion fait un peu moins bien. Personne n’accepterait qu’un décollage sur deux dépasse la piste. La performance nette est choisie pour qu’il soit **très improbable** de faire moins bien. L’exploitant compare donc la valeur nette à la piste ou à l’obstacle.
+La performance brute est une moyenne : environ **une fois sur deux**, l’avion fait un peu moins bien. Personne n’accepterait qu’un décollage sur deux dépasse la piste. La performance nette est choisie pour qu’il soit **très improbable** de faire moins bien. L’exploitant compare donc la valeur nette à la piste ou à l’obstacle. Vous faites de même avant de prendre un train : le trajet jusqu’à la gare dure 30 minutes en moyenne, mais vous partez 45 minutes avant.
 
 ### Ce qui fixe la taille de la marge
 Deux questions décident du **facteur de sécurité** :
@@ -124573,7 +124573,7 @@ A flight manual figure is not a promise. It tells what the aeroplane does on ave
 - **Net performance**: gross performance **reduced by a margin** for contingencies that operations cannot quantify: piloting technique, temporary wear, scatter from one aeroplane to another.
 
 ### A matter of probability
-Gross performance is an average: about **one time in two**, the aeroplane does slightly worse. Nobody would accept every second take-off overrunning the runway. Net performance is chosen so that doing worse is **very unlikely**. The operator therefore compares the net value with the runway or the obstacle.
+Gross performance is an average: about **one time in two**, the aeroplane does slightly worse. Nobody would accept every second take-off overrunning the runway. Net performance is chosen so that doing worse is **very unlikely**. The operator therefore compares the net value with the runway or the obstacle. You do the same before catching a train: the trip to the station takes 30 minutes on average, but you leave 45 minutes ahead.
 
 ### What sets the size of the margin
 Two questions determine the **safety factor**:
@@ -124770,7 +124770,7 @@ INSERT INTO lessons (id, license, category, theme, title_fr, title_en, content_f
 Une carte de départ demande une pente ; le variomètre donne un taux. Passer de l’un à l’autre sans se tromper de référence évite de se croire au-dessus d’un obstacle.
 
 ### Dans l’air ou par rapport au sol
-- **Angle de montée** (climb angle) : angle entre l’horizontale et la trajectoire de l’avion **dans la masse d’air**. La **pente de montée** (climb gradient) est le rapport de la hauteur gagnée à la distance horizontale parcourue **dans l’air**, en pour cent.
+- **Angle de montée** (climb angle) : angle entre l’horizontale et la trajectoire de l’avion **dans la masse d’air**. La **pente de montée** (climb gradient) est le rapport de la hauteur gagnée à la distance horizontale parcourue **dans l’air**, en pour cent. Une pente de 5 % fait gagner 5 m de hauteur pour 100 m parcourus.
 - **Angle et pente de descente** (descent angle, descent gradient) : même définition, avec la hauteur perdue.
 - **Angle de trajectoire** (flight-path angle) et **pente de trajectoire** (flight-path gradient) : angle et rapport mesurés **par rapport au sol**. La distance horizontale est celle parcourue au sol.
 
@@ -124842,7 +124842,7 @@ Aller loin ou rester longtemps : ces deux objectifs ne demandent pas la même vi
 ### Quatre définitions
 - **Rayon d’action** (range) : la **distance** que l’avion peut parcourir avec une quantité donnée de carburant.
 - **Autonomie** (endurance) : le **temps** pendant lequel il peut voler avec cette quantité.
-- **Distance spécifique** (specific range, SR) : distance parcourue **dans l’air** par unité de carburant, en milles nautiques air (NAM) par kilogramme. **SR = TAS ÷ débit**.
+- **Distance spécifique** (specific range, SR) : distance parcourue **dans l’air** par unité de carburant, en milles nautiques air (NAM) par kilogramme. **SR = TAS ÷ débit**. C’est l’équivalent, pour une voiture, du nombre de kilomètres par litre.
 - **Distance spécifique au sol** (SRG) : distance parcourue **au sol** par unité de carburant, en milles nautiques sol (NGM) par kilogramme. **SRG = GS ÷ débit**.
 
 Le vent ne change ni la SR ni l’autonomie : à même TAS et même débit, le réservoir se vide au même rythme. Il change la GS, donc la SRG et la distance au sol.
@@ -124867,7 +124867,7 @@ Toutes les performances se lisent dans un écart : ce que le moteur peut donner,
 
 ### Les définitions
 - **Poussée nécessaire** : en palier stabilisé, elle est égale à la **traînée**.
-- **Puissance nécessaire** (power required) : **traînée × TAS**. C’est le travail à fournir chaque seconde pour tenir le palier.
+- **Puissance nécessaire** (power required) : **traînée × TAS**. C’est le travail à fournir chaque seconde pour tenir le palier. Tirer une valise demande à peu près la même force en marchant ou en courant ; en courant, il faut pourtant plus de puissance, car le même travail est fait plus vite.
 - **Puissance disponible** (power available) : **poussée disponible × TAS**. Pour une hélice, c’est la puissance sur l’arbre multipliée par le rendement de l’hélice.
 
 La puissance se calcule avec la **vitesse propre**, jamais avec la vitesse indiquée (Vi, IAS).
@@ -124947,7 +124947,7 @@ Pour distinguer les cas sur un graphique tracé en IAS, regardez où se déplace
 A departure chart requires a gradient; the vertical speed indicator gives a rate. Converting one into the other with the right reference stops you from believing you are above an obstacle.
 
 ### Relative to the air or to the ground
-- **Climb angle**: angle between the horizontal and the path of the aeroplane **in the air mass**. The **climb gradient** is the ratio of height gained to horizontal distance covered **through the air**, in per cent.
+- **Climb angle**: angle between the horizontal and the path of the aeroplane **in the air mass**. The **climb gradient** is the ratio of height gained to horizontal distance covered **through the air**, in per cent. A 5 % gradient gains 5 m of height for every 100 m travelled.
 - **Descent angle and descent gradient**: same definition, with the height lost.
 - **Flight-path angle** and **flight-path gradient**: angle and ratio measured **relative to the ground**. The horizontal distance is the distance covered over the ground.
 
@@ -125019,7 +125019,7 @@ Going far or staying up for a long time: these two aims do not call for the same
 ### Four definitions
 - **Range**: the **distance** the aeroplane can cover with a given quantity of fuel.
 - **Endurance**: the **time** it can fly with that quantity.
-- **Specific range** (SR): distance covered **through the air** per unit of fuel, in nautical air miles (NAM) per kilogram. **SR = TAS ÷ fuel flow**.
+- **Specific range** (SR): distance covered **through the air** per unit of fuel, in nautical air miles (NAM) per kilogram. **SR = TAS ÷ fuel flow**. It is the equivalent, for a car, of the number of kilometres per litre.
 - **Specific range over the ground** (SRG): distance covered **over the ground** per unit of fuel, in nautical ground miles (NGM) per kilogram. **SRG = GS ÷ fuel flow**.
 
 Wind changes neither SR nor endurance: at the same TAS and fuel flow, the tanks empty at the same rate. It changes the GS, and therefore SRG and the ground distance.
@@ -125044,7 +125044,7 @@ All performance can be read in a difference: what the engine can give, minus wha
 
 ### Definitions
 - **Thrust required**: in steady level flight, it equals the **drag**.
-- **Power required**: **drag × TAS**. It is the work to be supplied every second to hold level flight.
+- **Power required**: **drag × TAS**. It is the work to be supplied every second to hold level flight. Pulling a suitcase takes about the same force walking or running; yet running takes more power, because the same work is done faster.
 - **Power available**: **thrust available × TAS**. For a propeller, it is the shaft power multiplied by the propeller efficiency.
 
 Power is calculated with **true airspeed**, never with indicated airspeed (IAS).
@@ -125286,12 +125286,12 @@ Leur somme passe par un minimum à la **vitesse de traînée minimale** (VMD). L
 
 La **puissance nécessaire** est la traînée multipliée par la vitesse propre (TAS). Son minimum se trouve à la **vitesse de puissance minimale** (VMP), **plus faible** que la VMD : environ 0,76 × VMD en théorie. Entre les deux, ralentir augmente la traînée mais réduit encore la puissance.
 
-Sur la courbe de puissance, la droite issue de l’origine et tangente à la courbe la touche à la VMD : c’est là que le rapport puissance ÷ TAS, c’est-à-dire la traînée, est le plus petit.
+Sur la courbe de puissance, la droite issue de l’origine et tangente à la courbe la touche à la VMD : c’est là que le rapport puissance ÷ TAS, c’est-à-dire la traînée, est le plus petit. Une tangente est une droite qui effleure une courbe en un point, sans la traverser.
 
 ### Excédent de poussée et équilibre
 L’**excédent de poussée** est la poussée disponible moins la traînée. En palier, il ne sert pas à monter : il **accélère** l’avion. L’accélération cesse quand la traînée a rejoint la poussée. La vitesse maximale en palier est donc l’intersection de **droite** des deux courbes.
 
-À poussée fixée, il existe souvent une seconde intersection, à **gauche** de la VMD. Elle est **instable** : si la vitesse baisse un peu, la traînée dépasse la poussée et la vitesse continue de baisser. On parle de second régime. À droite de la VMD, au contraire, l’avion revient seul à sa vitesse.
+À poussée fixée, il existe souvent une seconde intersection, à **gauche** de la VMD. Elle est **instable** : si la vitesse baisse un peu, la traînée dépasse la poussée et la vitesse continue de baisser. On parle de second régime. À droite de la VMD, au contraire, l’avion revient seul à sa vitesse. Image : à droite de la VMD, une bille au fond d’un bol, qui revient toujours au milieu ; à gauche, une bille posée sur un bol retourné, qui s’écarte de plus en plus.
 
 **Exemple.** Un avion reçoit une poussée constante de 50 kN. Sa traînée vaut 46 kN à 230 kt, 50 kN à 270 kt et 56 kN à 300 kt. À 230 kt, l’excédent est de 4 kN : il accélère jusqu’à 270 kt et s’y stabilise.
 
@@ -125410,7 +125410,7 @@ La SR se calcule avec la TAS, la SRG avec la vitesse sol (GS).
 - La vitesse qui donne la meilleure SRG n’est plus celle qui donne la meilleure SR :
   avec un vent de **face**, il faut voler **un peu plus vite** ; avec un vent **arrière**, **un peu moins vite**.
 
-Pourquoi ? Face au vent, chaque heure passée en l’air coûte des milles : réduire le temps d’exposition rapporte plus que le carburant dépensé en plus. Avec un vent arrière, rester plus longtemps fait profiter du vent.
+Pourquoi ? Face au vent, chaque heure passée en l’air coûte des milles : réduire le temps d’exposition rapporte plus que le carburant dépensé en plus. Avec un vent arrière, rester plus longtemps fait profiter du vent. C’est comme un tapis roulant : à contresens, on a intérêt à presser le pas ; dans le bon sens, on peut se laisser porter.
 
 ### Sur le graphique
 La meilleure SRG est encore donnée par une **tangente**, mais elle ne part plus de l’origine. Sur l’axe des TAS, on place le point de départ :
@@ -125492,12 +125492,12 @@ Their sum has a minimum at the **minimum drag speed** (VMD). The lift-to-drag ra
 
 The **power required** is drag multiplied by true airspeed (TAS). Its minimum lies at the **minimum power speed** (VMP), **lower** than VMD: about 0.76 × VMD in theory. Between the two, slowing down increases drag but still reduces power.
 
-On the power curve, the straight line from the origin tangent to the curve touches it at VMD: this is where the ratio power ÷ TAS, that is drag, is smallest.
+On the power curve, the straight line from the origin tangent to the curve touches it at VMD: this is where the ratio power ÷ TAS, that is drag, is smallest. A tangent is a straight line that just touches a curve at one point, without crossing it.
 
 ### Excess thrust and equilibrium
 **Excess thrust** is thrust available minus drag. In level flight it is not used to climb: it **accelerates** the aeroplane. The acceleration stops when drag has caught up with thrust. The maximum level speed is therefore the **right-hand** intersection of the two curves.
 
-At a fixed thrust, there is often a second intersection, to the **left** of VMD. It is **unstable**: if speed drops slightly, drag exceeds thrust and speed keeps falling. This is the back side of the drag curve. To the right of VMD, on the contrary, the aeroplane returns to its speed by itself.
+At a fixed thrust, there is often a second intersection, to the **left** of VMD. It is **unstable**: if speed drops slightly, drag exceeds thrust and speed keeps falling. This is the back side of the drag curve. To the right of VMD, on the contrary, the aeroplane returns to its speed by itself. Picture this: to the right of VMD, a marble at the bottom of a bowl, which always comes back to the middle; to the left, a marble on an upside-down bowl, which rolls further and further away.
 
 **Example.** An aeroplane receives a constant thrust of 50 kN. Its drag is 46 kN at 230 kt, 50 kN at 270 kt and 56 kN at 300 kt. At 230 kt, the excess is 4 kN: it accelerates to 270 kt and stabilises there.
 
@@ -125616,7 +125616,7 @@ SR is calculated with TAS, SRG with ground speed (GS).
 - The speed that gives the best SRG is no longer the one that gives the best SR:
   with a **headwind**, fly **slightly faster**; with a **tailwind**, **slightly slower**.
 
-Why? Into the wind, every hour in the air costs miles: reducing the exposure time gains more than the extra fuel spent. With a tailwind, staying longer takes advantage of the wind.
+Why? Into the wind, every hour in the air costs miles: reducing the exposure time gains more than the extra fuel spent. With a tailwind, staying longer takes advantage of the wind. It is like a moving walkway: against it, you had better walk faster; with it, you can let yourself be carried.
 
 ### On the graph
 The best SRG is still given by a **tangent**, but it no longer starts at the origin. On the TAS axis, place the starting point:
@@ -125981,7 +125981,7 @@ On peut aussi tracer le taux de montée en fonction de la TAS. **VY** est au **s
 
 ### Le moteur critique
 Le **moteur critique** (critical engine) est celui dont la panne **dégrade le plus les performances ou les qualités de vol** (CS-Definitions).
-- Sur un bimoteur dont les deux hélices tournent à droite, vues de l’arrière, c’est le moteur **gauche** : la pale descendante du moteur droit tire plus loin du fuselage, avec un plus grand bras de levier.
+- Sur un bimoteur dont les deux hélices tournent à droite, vues de l’arrière, c’est le moteur **gauche** : la pale descendante du moteur droit tire plus loin du fuselage, avec un plus grand bras de levier. Une porte montre cet effet : plus on pousse loin des gonds, plus elle tourne facilement.
 - Sur un avion à réaction, les moteurs sont symétriques ; un moteur extérieur est plus critique qu’un moteur intérieur, et le vent de travers désigne celui du côté **au vent**.
 
 **À retenir**
@@ -126041,7 +126041,7 @@ En descente stabilisée :
 - perpendiculairement à la trajectoire : portance = poids × cosinus de l’angle, donc un peu **inférieure** au poids ;
 - le long de la trajectoire : **traînée = poussée + poids × sinus de l’angle**. La composante du poids vers l’avant complète la poussée.
 
-En **plané**, la poussée est nulle : cette composante du poids équilibre **seule** la traînée.
+En **plané**, la poussée est nulle : cette composante du poids équilibre **seule** la traînée. C’est un vélo en roue libre dans une descente : la pente remplace le pédalage.
 
 ### Ce qui manque fixe la descente
 - L’**excédent de poussée nécessaire** (excess thrust required, ou excédent de traînée) est la traînée moins la poussée disponible. Il fixe l’**angle** : pente ≈ (traînée − poussée) ÷ poids.
@@ -126165,7 +126165,7 @@ The rate of climb can also be plotted against TAS. **VY** is at the **top**. **V
 
 ### The critical engine
 The **critical engine** is the one whose failure would **most adversely affect the performance or handling qualities** (CS-Definitions).
-- On a twin whose propellers both turn clockwise, seen from behind, it is the **left** engine: the descending blade of the right engine pulls farther from the fuselage, with a longer moment arm.
+- On a twin whose propellers both turn clockwise, seen from behind, it is the **left** engine: the descending blade of the right engine pulls farther from the fuselage, with a longer moment arm. A door shows this effect: the further from the hinges you push, the more easily it turns.
 - On a jet, the engines are symmetrical; an outboard engine is more critical than an inboard one, and a crosswind singles out the one on the **upwind** side.
 
 **Key points**
@@ -126225,7 +126225,7 @@ In a steady descent:
 - perpendicular to the path: lift = weight × cosine of the angle, hence slightly **less** than weight;
 - along the path: **drag = thrust + weight × sine of the angle**. The forward component of weight completes the thrust.
 
-In the **glide**, thrust is zero: this component of weight **alone** balances drag.
+In the **glide**, thrust is zero: this component of weight **alone** balances drag. It is a bicycle freewheeling downhill: the slope replaces the pedalling.
 
 ### What is missing sets the descent
 - **Excess thrust required** (or excess drag) is drag minus thrust available. It sets the **angle**: gradient ≈ (drag − thrust) ÷ weight.
@@ -126552,7 +126552,7 @@ Après la panne :
 
 La montée dépend de l’excédent, disponible moins nécessaire : il est attaqué des deux côtés.
 
-**Exemple.** Puissance utile 2 × 140 = 280 kW, puissance nécessaire 120 kW : excédent 160 kW. Un moteur en panne, il faut 130 kW : excédent 140 − 130 = 10 kW. Il reste 6 % du taux de montée. Mettre l’hélice en **drapeau** et rentrer le train sont donc des gestes de performance.
+**Exemple.** Puissance utile 2 × 140 = 280 kW, puissance nécessaire 120 kW : excédent 160 kW. Un moteur en panne, il faut 130 kW : excédent 140 − 130 = 10 kW. Il reste 6 % du taux de montée. Mettre l’hélice en **drapeau** et rentrer le train sont donc des gestes de performance. En drapeau, les pales sont tournées dans le lit du vent, comme une feuille présentée par la tranche : elles freinent très peu.
 
 ### La VMC dépend de l’air
 La **VMC** est la vitesse conventionnelle à laquelle on peut garder le contrôle après la panne soudaine du moteur critique, puis tenir un vol rectiligne avec 5° d’inclinaison au plus. Elle traduit un équilibre : le lacet créé par le moteur vivant contre l’effet de la gouverne.
@@ -126738,7 +126738,7 @@ After the failure:
 
 The climb depends on the excess, available minus required: it is attacked from both sides.
 
-**Example.** Useful power 2 × 140 = 280 kW, power required 120 kW: excess 160 kW. With one engine out, 130 kW are needed: excess 140 − 130 = 10 kW. Only 6 % of the rate of climb is left. **Feathering** the propeller and retracting the gear are therefore performance actions.
+**Example.** Useful power 2 × 140 = 280 kW, power required 120 kW: excess 160 kW. With one engine out, 130 kW are needed: excess 140 − 130 = 10 kW. Only 6 % of the rate of climb is left. **Feathering** the propeller and retracting the gear are therefore performance actions. When feathered, the blades are turned edge-on to the airflow, like a sheet of card held by its edge: they cause very little drag.
 
 ### VMC depends on the air
 **VMC** is the calibrated airspeed at which control can be kept after the sudden failure of the critical engine, and straight flight then maintained with no more than 5° of bank. It reflects a balance: the yaw created by the live engine against the effect of the rudder.
@@ -127009,8 +127009,8 @@ Piste courte et dégagée : volets de décollage. Obstacle plus loin : un braqua
 
 ### L’hélice pendant le roulement
 La **poussée** d’une hélice est maximale à l’arrêt et **diminue quand la vitesse augmente**, car l’angle d’attaque des pales se réduit. La manière diffère :
-- **Hélice à calage fixe** (fixed pitch) : calée pour la croisière, elle a un angle d’attaque trop fort à basse vitesse. Le moteur est freiné et n’atteint pas son régime maximal, donc pas sa pleine puissance. Le régime monte avec la vitesse, sans compenser la baisse de poussée.
-- **Hélice à vitesse constante** (constant speed) : le régulateur part au petit pas, le moteur donne tout de suite son régime de décollage. La poussée est **plus forte au début** et le pas augmente ensuite avec la vitesse. À puissance égale, le roulement est plus court.
+- **Hélice à calage fixe** (fixed pitch) : calée pour la croisière, elle a un angle d’attaque trop fort à basse vitesse. Le moteur est freiné et n’atteint pas son régime maximal, donc pas sa pleine puissance. Le régime monte avec la vitesse, sans compenser la baisse de poussée. Cette hélice ressemble à un vélo à une seule vitesse, choisie pour rouler vite : le démarrage est pénible.
+- **Hélice à vitesse constante** (constant speed) : le régulateur part au petit pas, le moteur donne tout de suite son régime de décollage. La poussée est **plus forte au début** et le pas augmente ensuite avec la vitesse. À puissance égale, le roulement est plus court. Cette hélice ressemble à un vélo à plusieurs vitesses, qui en changerait tout seul.
 
 Dans les deux cas, l’accélération est la plus forte au début du roulement.
 
@@ -127174,8 +127174,8 @@ On **landing**, more flap gives a **lower VREF**, a steeper approach and more dr
 
 ### The propeller during the ground roll
 The **thrust** of a propeller is greatest at standstill and **decreases as speed increases**, because the angle of attack of the blades is reduced. The way it does so differs:
-- **Fixed-pitch propeller**: pitched for the cruise, its angle of attack is too large at low speed. The engine is held back and does not reach its maximum speed (rpm), hence not its full power. The rpm rises with airspeed, without making up for the fall in thrust.
-- **Constant-speed propeller**: the governor starts in fine pitch, and the engine gives its take-off rpm at once. Thrust is **greater at the start**, and the pitch then increases with speed. For equal power, the ground roll is shorter.
+- **Fixed-pitch propeller**: pitched for the cruise, its angle of attack is too large at low speed. The engine is held back and does not reach its maximum speed (rpm), hence not its full power. The rpm rises with airspeed, without making up for the fall in thrust. This propeller is like a bicycle with a single gear chosen for going fast: starting off is hard work.
+- **Constant-speed propeller**: the governor starts in fine pitch, and the engine gives its take-off rpm at once. Thrust is **greater at the start**, and the pitch then increases with speed. For equal power, the ground roll is shorter. This propeller is like a bicycle with several gears that changes them by itself.
 
 In both cases, acceleration is greatest at the start of the ground roll.
 
@@ -127462,7 +127462,7 @@ Sur une pente de 3°, soit 5,2 %, chaque pied de trop se paie en distance : **ha
 ### Trop vite
 Deux effets s’ajoutent :
 - l’avion **flotte** à l’arrondi : dans l’effet de sol, la traînée est faible et la vitesse en trop se perd lentement ;
-- l’**énergie** à dissiper augmente avec le **carré de la vitesse**. À freinage égal, le roulement aussi.
+- l’**énergie** à dissiper augmente avec le **carré de la vitesse**. À freinage égal, le roulement aussi. En voiture aussi, à freinage égal, il faut quatre fois plus de distance pour s’arrêter quand on roule deux fois plus vite.
 
 **Exemple.** Toucher à une vitesse supérieure de 5 % : roulement × 1,05² = 1,10, soit + 10 %. Avec 10 % de vitesse en trop, le roulement prend 21 % au moins.
 
@@ -127636,7 +127636,7 @@ On a 3° slope, that is 5.2 %, each extra foot is paid for in distance: **extra 
 ### Too fast
 Two effects add up:
 - the aeroplane **floats** in the flare: in ground effect, drag is low and the extra speed is lost slowly;
-- the **energy** to be dissipated increases with the **square of the speed**. For equal braking, so does the ground roll.
+- the **energy** to be dissipated increases with the **square of the speed**. For equal braking, so does the ground roll. In a car too, for the same braking, stopping takes four times the distance when you drive twice as fast.
 
 **Example.** Touchdown at a speed 5 % higher: ground roll × 1.05² = 1.10, that is + 10 %. With 10 % of extra speed, the ground roll grows by at least 21 %.
 
@@ -127931,7 +127931,7 @@ INSERT INTO lessons (id, license, category, theme, title_fr, title_en, content_f
 
 ![Abaque à trois panneaux avec le trajet de lecture en surbrillance](/illustrations/pro-032-108.svg)
 
-Un abaque de performances remplace des dizaines d’essais. Il ne pardonne qu’à ceux qui suivent ses lignes : une erreur de panneau donne un résultat plausible, donc dangereux.
+Un abaque de performances remplace des dizaines d’essais. Il ne pardonne qu’à ceux qui suivent ses lignes : une erreur de panneau donne un résultat plausible, donc dangereux. Un abaque est un graphique de calcul : on y suit des lignes au lieu de poser des opérations.
 
 ### Avant de lire
 Lisez le **titre** et la **note** : volets, surface, pente, vent, et surtout si la distance est **brute** ou déjà majorée. La **distance de décollage** va jusqu’à **50 ft** ; le **roulement** (ground roll) s’arrête à l’envol.
@@ -128108,7 +128108,7 @@ Réduire la masse, attendre un air plus frais ou plus de vent de face, choisir l
 
 ![Three-panel chart with the reading path highlighted](/illustrations/en/pro-032-108.svg)
 
-A performance chart replaces dozens of tests. It is kind only to those who follow its lines: a mistake in one panel gives a plausible, and therefore dangerous, result.
+A performance chart replaces dozens of tests. It is kind only to those who follow its lines: a mistake in one panel gives a plausible, and therefore dangerous, result. A performance chart is a calculating graph: you follow lines instead of doing sums.
 
 ### Before reading
 Read the **title** and the **note**: flaps, surface, slope, wind, and above all whether the distance is **gross** or already factored. The **take-off distance** runs to **50 ft**; the **ground roll** stops at lift-off.
@@ -130257,7 +130257,7 @@ En transport commercial, l’équipage refait le calcul à l’arrivée avec le 
 L’hydroplanage (hydroplaning, aquaplaning) est la perte de contact du pneu avec la piste. Le freinage et le guidage par les roues disparaissent presque.
 
 ### Trois types
-- **Dynamique** : à grande vitesse, sur une couche d’eau assez épaisse, la pression de l’eau **soulève** le pneu.
+- **Dynamique** : à grande vitesse, sur une couche d’eau assez épaisse, la pression de l’eau **soulève** le pneu. C’est l’effet du ski nautique : avec assez de vitesse, l’eau porte.
 - **Visqueux** : un **film très mince** suffit si la piste est lisse, par exemple sur des dépôts de caoutchouc. Il apparaît à vitesse bien plus faible.
 - **Par dévulcanisation** (reverted rubber) : une roue **bloquée** glisse longtemps. La chaleur change l’eau en vapeur et ramollit la gomme, qui flotte sur ce coussin. Il peut durer jusqu’à basse vitesse.
 
@@ -130485,7 +130485,7 @@ In commercial air transport, the crew repeats the calculation on arrival with th
 Hydroplaning (aquaplaning) is the loss of contact between the tyre and the runway. Braking and directional control through the wheels almost disappear.
 
 ### Three types
-- **Dynamic**: at high speed, on a fairly deep layer of water, the pressure of the water **lifts** the tyre.
+- **Dynamic**: at high speed, on a fairly deep layer of water, the pressure of the water **lifts** the tyre. It is the water-skiing effect: with enough speed, water holds you up.
 - **Viscous**: a **very thin film** is enough if the runway is smooth, for example on rubber deposits. It appears at a much lower speed.
 - **Reverted rubber**: a **locked** wheel slides for a long time. The heat turns the water into steam and softens the rubber, which floats on this cushion. It may last down to low speed.
 
@@ -132095,7 +132095,7 @@ Avant d’accepter un niveau plus haut, l’équipage vérifie trois plafonds. L
 - **L’altitude certifiée** : structure, pressurisation, descente d’urgence. Elle est fixe.
 
 ### La limite de début de tremblement
-La **limite de début de tremblement** (BOB, buffet onset boundary) donne, pour chaque Mach, le niveau ou le facteur de charge où l’air commence à décoller.
+La **limite de début de tremblement** (BOB, buffet onset boundary) donne, pour chaque Mach, le niveau ou le facteur de charge où l’air commence à décoller. Le tremblement est une secousse de tout l’avion : l’air qui ne suit plus la surface de l’aile devient agité et vient battre la cellule.
 - À gauche, le **tremblement de basse vitesse** : l’angle d’attaque est trop fort.
 - À droite, le **tremblement de haute vitesse** : l’onde de choc décolle l’écoulement.
 
@@ -132302,7 +132302,7 @@ Before accepting a higher level, the crew checks three ceilings. The lowest one 
 - **Certified altitude**: structure, pressurisation, emergency descent. It is fixed.
 
 ### The buffet onset boundary
-The **buffet onset boundary** (BOB) gives, for each Mach number, the level or the load factor at which the airflow begins to separate.
+The **buffet onset boundary** (BOB) gives, for each Mach number, the level or the load factor at which the airflow begins to separate. Buffet is a shaking of the whole aeroplane: air that no longer follows the wing surface becomes unsteady and beats against the airframe.
 - On the left, the **low-speed buffet**: the angle of attack is too great.
 - On the right, the **high-speed buffet**: the shock wave separates the flow.
 
@@ -132716,7 +132716,7 @@ En croisière, l’avion vole plus vite que cette vitesse. Après la panne :
 2. **garder le niveau** pendant que la vitesse diminue ;
 3. commencer à descendre à la vitesse de descente progressive.
 
-Pendant l’étape 2, la vitesse perdue compense la poussée manquante. L’avion parcourt ainsi plusieurs milles **sans perdre d’altitude**, et tout le profil est décalé vers l’avant. Descendre aussitôt, à la vitesse de croisière, gaspille cette énergie.
+Pendant l’étape 2, la vitesse perdue compense la poussée manquante. L’avion parcourt ainsi plusieurs milles **sans perdre d’altitude**, et tout le profil est décalé vers l’avant. Descendre aussitôt, à la vitesse de croisière, gaspille cette énergie. Pensez à l’élan d’un vélo lancé qui aborde une côte : il continue un moment sans que l’on pédale plus fort.
 
 ### Ce qui abaisse le profil
 - **Masse** plus forte : pente plus forte, altitude de stabilisation plus basse.
@@ -132910,7 +132910,7 @@ In cruise, the aeroplane flies faster than this speed. After the failure:
 2. **hold the level** while the speed decreases;
 3. begin to descend at the drift-down speed.
 
-During step 2, the speed lost makes up for the missing thrust. The aeroplane thus covers several miles **without losing altitude**, and the whole profile is shifted forward. Descending at once, at cruise speed, wastes this energy.
+During step 2, the speed lost makes up for the missing thrust. The aeroplane thus covers several miles **without losing altitude**, and the whole profile is shifted forward. Descending at once, at cruise speed, wastes this energy. Think of the momentum of a fast bicycle reaching a hill: it carries on for a while without harder pedalling.
 
 ### What lowers the profile
 - Greater **mass**: steeper gradient, lower level-off altitude.
@@ -133418,7 +133418,7 @@ Un atterrissage lourd et rapide charge les freins de chaleur. Celle-ci passe len
 - un **bouchon fusible** fond et dégonfle le pneu, parfois au roulage ou au décollage suivant ;
 - les freins n’ont plus la réserve voulue pour un **décollage interrompu**.
 
-Le manuel donne donc une **masse maximale de rotation rapide** (quick turnaround limit), selon l’altitude-pression, la température, le vent et la pente. Au-dessous, on repart sans délai. **Au-dessus**, on attend une durée fixée, de l’ordre d’une heure, puis on **vérifie** les bouchons fusibles et les pneus. Avec un indicateur de température des freins ou des ventilateurs, le manuel donne une autre procédure.
+Le manuel donne donc une **masse maximale de rotation rapide** (quick turnaround limit), selon l’altitude-pression, la température, le vent et la pente. Au-dessous, on repart sans délai. **Au-dessus**, on attend une durée fixée, de l’ordre d’une heure, puis on **vérifie** les bouchons fusibles et les pneus. Avec un indicateur de température des freins ou des ventilateurs, le manuel donne une autre procédure. Un bouchon fusible fond exprès quand la roue est trop chaude, pour que le pneu se vide au lieu d’éclater.
 
 **À retenir**
 
@@ -133584,7 +133584,7 @@ A heavy, fast landing loads the brakes with heat. It passes slowly from the disc
 - a **fusible plug** melts and deflates the tyre, sometimes while taxiing or during the next take-off;
 - the brakes no longer have the reserve needed for a **rejected take-off**.
 
-The manual therefore gives a **quick turnaround limit** mass, depending on pressure altitude, temperature, wind and slope. Below it, the aeroplane may leave without delay. **Above it**, the crew waits for a fixed time, of the order of one hour, then has the fusible plugs and tyres **checked**. With a brake temperature indicator or fans, the manual gives another procedure.
+The manual therefore gives a **quick turnaround limit** mass, depending on pressure altitude, temperature, wind and slope. Below it, the aeroplane may leave without delay. **Above it**, the crew waits for a fixed time, of the order of one hour, then has the fusible plugs and tyres **checked**. With a brake temperature indicator or fans, the manual gives another procedure. A fusible plug melts on purpose when the wheel is too hot, so that the tyre deflates instead of bursting.
 
 **Key points**
 
@@ -133928,7 +133928,7 @@ Pour la température fictive, on travaille à l’envers : on **ajoute** à la m
 Un arrêt au décollage met presque toute l’énergie de l’avion dans les freins. Avant une nouvelle tentative, il faut leur laisser le temps de refroidir.
 
 ### Pourquoi attendre
-Des freins déjà chauds ont moins de réserve : un second arrêt pourrait dépasser leur capacité. Leur température continue même de monter pendant plusieurs minutes, car la chaleur passe des disques à la roue. Au-dessus d’une certaine énergie, les **bouchons fusibles** peuvent fondre et dégonfler les pneus : on ne roule pas, et on dégage les abords des roues.
+Des freins déjà chauds ont moins de réserve : un second arrêt pourrait dépasser leur capacité. Leur température continue même de monter pendant plusieurs minutes, car la chaleur passe des disques à la roue. Au-dessus d’une certaine énergie, les **bouchons fusibles** peuvent fondre et dégonfler les pneus : on ne roule pas, et on dégage les abords des roues. Ces petites pièces des roues fondent exprès, pour que le pneu se vide au lieu d’éclater.
 
 ### Lire l’abaque
 1. Entrer avec la **vitesse sol** au début du freinage. Avec un vent arrière, elle est plus grande que la vitesse propre ; avec un vent de face, plus petite.
@@ -134127,7 +134127,7 @@ For the assumed temperature, work backwards: **add** to the actual mass what the
 A rejected take-off puts almost all the energy of the aeroplane into the brakes. Before another attempt, they must be given time to cool.
 
 ### Why wait
-Brakes that are already hot have less reserve: a second stop could exceed their capacity. Their temperature even keeps rising for several minutes, because heat passes from the discs to the wheel. Above a certain energy, the **fusible plugs** may melt and deflate the tyres: do not taxi, and keep people clear of the wheels.
+Brakes that are already hot have less reserve: a second stop could exceed their capacity. Their temperature even keeps rising for several minutes, because heat passes from the discs to the wheel. Above a certain energy, the **fusible plugs** may melt and deflate the tyres: do not taxi, and keep people clear of the wheels. These small parts of the wheels melt on purpose, so that the tyre deflates instead of bursting.
 
 ### Reading the chart
 1. Enter with the **ground speed** when braking begins. With a tailwind, it is greater than the true airspeed; with a headwind, smaller.

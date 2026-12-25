@@ -40206,7 +40206,7 @@ Elle donne des thermiques, de la turbulence et des nuages cumuliformes.
 L’**advection** est un transport **horizontal** : le vent apporte un air plus chaud ou plus froid. Exemples : l’air doux de l’océan qui arrive sur un continent froid, l’air polaire qui descend vers le sud derrière un front froid, l’air marin poussé vers la terre par la brise. L’advection d’air chaud sur une surface froide refroidit cet air par la base et peut former du brouillard.
 
 ### La chaleur latente
-Pour s’évaporer, l’eau absorbe de la chaleur sans changer de température : c’est la **chaleur latente**, « cachée » dans la vapeur. Quand la vapeur se condense, cette chaleur est **rendue à l’air**. L’évaporation, la fusion de la glace et la sublimation refroidissent donc le milieu ; la condensation, la congélation et la condensation solide le réchauffent.
+Pour s’évaporer, l’eau absorbe de la chaleur sans changer de température : c’est la **chaleur latente**, « cachée » dans la vapeur. Quand la vapeur se condense, cette chaleur est **rendue à l’air**. L’évaporation, la fusion de la glace et la sublimation refroidissent donc le milieu ; la condensation, la congélation et la condensation solide le réchauffent. En sortant de la douche, on a froid pour cette raison : l’eau qui s’évapore prend sa chaleur à la peau.
 
 Exemple : la mer tropicale s’évapore et se refroidit un peu ; la vapeur monte et se condense à plusieurs milliers de pieds, où elle chauffe l’air du nuage. La chaleur a changé d’altitude sans qu’aucun thermomètre ne la voie passer. C’est le principal moteur des orages.
 
@@ -40361,7 +40361,7 @@ It gives thermals, turbulence and cumuliform clouds.
 **Advection** is a **horizontal** transport: the wind brings warmer or colder air. Examples: mild ocean air arriving over a cold continent, polar air moving south behind a cold front, sea air pushed inland by the breeze. Advection of warm air over a cold surface cools this air from below and may form fog.
 
 ### Latent heat
-To evaporate, water absorbs heat without changing temperature: this is **latent heat**, “hidden” in the vapour. When the vapour condenses, this heat is **returned to the air**. Evaporation, melting of ice and sublimation therefore cool the surroundings; condensation, freezing and deposition warm them.
+To evaporate, water absorbs heat without changing temperature: this is **latent heat**, “hidden” in the vapour. When the vapour condenses, this heat is **returned to the air**. Evaporation, melting of ice and sublimation therefore cool the surroundings; condensation, freezing and deposition warm them. This is why you feel cold when you step out of the shower: the evaporating water takes its heat from your skin.
 
 Example: the tropical sea evaporates and cools slightly; the vapour rises and condenses at several thousand feet, where it warms the air of the cloud. The heat has changed altitude without any thermometer seeing it pass. It is the main engine of thunderstorms.
 
@@ -41588,7 +41588,7 @@ Le **gradient horizontal de pression** est la variation de pression par unité d
 La **force de pression** pousse l’air des **hautes vers les basses pressions**, perpendiculairement aux isobares. Elle est la cause première du vent, et elle est d’autant plus forte que le gradient est fort.
 
 ### La force de Coriolis
-La Terre tourne sous l’air en mouvement. Pour un observateur au sol, tout se passe comme si une force déviait cet air : la **force de Coriolis**.
+La Terre tourne sous l’air en mouvement. Pour un observateur au sol, tout se passe comme si une force déviait cet air : la **force de Coriolis**. Image : une balle lancée tout droit sur un manège qui tourne semble tourner, pour ceux qui sont sur le manège.
 - Elle agit **perpendiculairement au vent** : à sa **droite dans l’hémisphère nord**, à sa **gauche dans l’hémisphère sud**.
 - Elle augmente avec la **vitesse du vent** et avec la **latitude** : nulle à l’équateur, maximale aux pôles.
 - Elle change la direction de l’air, pas sa vitesse. Sans vent, elle n’existe pas.
@@ -41619,7 +41619,7 @@ Exemple : 40 kt à 50° (sinus 0,77) deviennent à 35° (sinus 0,57), avec le m�
 À écartement égal des isobares, le vent n’est pas le même autour d’une dépression et autour d’un anticyclone. Le vent géostrophique, prévu pour des lignes droites, doit être corrigé.
 
 ### Une troisième force
-Quand les isobares sont courbes, l’air tourne. Il subit alors une **force centrifuge**, dirigée vers l’extérieur du virage. Le vent qui équilibre la force de pression, la force de Coriolis et la force centrifuge est le **vent du gradient**. Il reste parallèle aux isobares.
+Quand les isobares sont courbes, l’air tourne. Il subit alors une **force centrifuge**, dirigée vers l’extérieur du virage. Le vent qui équilibre la force de pression, la force de Coriolis et la force centrifuge est le **vent du gradient**. Il reste parallèle aux isobares. La force centrifuge est celle que l’on ressent en voiture, quand un virage semble vous pousser vers la portière.
 
 ### Autour d’une dépression
 La force de pression est dirigée vers le centre. La force centrifuge s’y **oppose** : il reste moins de force à équilibrer par Coriolis. Le vent est **plus faible** que le vent géostrophique.
@@ -41775,7 +41775,7 @@ The **horizontal pressure gradient** is the change of pressure per unit of horiz
 The **pressure gradient force** pushes the air from **high towards low pressure**, at right angles to the isobars. It is the primary cause of wind, and the stronger the gradient, the stronger the force.
 
 ### The Coriolis force
-The Earth turns beneath the moving air. For an observer on the ground, everything happens as if a force were deflecting this air: the **Coriolis force**.
+The Earth turns beneath the moving air. For an observer on the ground, everything happens as if a force were deflecting this air: the **Coriolis force**. Picture a ball thrown straight across a spinning merry-go-round: to the people riding on it, the ball seems to curve.
 - It acts **at right angles to the wind**: to its **right in the northern hemisphere**, to its **left in the southern hemisphere**.
 - It increases with **wind speed** and with **latitude**: zero at the equator, greatest at the poles.
 - It changes the direction of the air, not its speed. Without wind, it does not exist.
@@ -41806,7 +41806,7 @@ Example: 40 kt at 50° (sine 0.77) becomes at 35° (sine 0.57), with the same gr
 For equal spacing of the isobars, the wind is not the same around a depression and around an anticyclone. The geostrophic wind, designed for straight lines, must be corrected.
 
 ### A third force
-When the isobars are curved, the air turns. It then undergoes a **centrifugal force**, directed towards the outside of the turn. The wind that balances the pressure gradient force, the Coriolis force and the centrifugal force is the **gradient wind**. It remains parallel to the isobars.
+When the isobars are curved, the air turns. It then undergoes a **centrifugal force**, directed towards the outside of the turn. The wind that balances the pressure gradient force, the Coriolis force and the centrifugal force is the **gradient wind**. It remains parallel to the isobars. Centrifugal force is what you feel in a car, when a bend seems to push you against the door.
 
 ### Around a depression
 The pressure gradient force is directed towards the centre. The centrifugal force **opposes** it: less force remains to be balanced by Coriolis. The wind is **weaker** than the geostrophic wind.
@@ -42598,7 +42598,7 @@ INSERT INTO lessons (id, license, category, theme, title_fr, title_en, content_f
 Une chaîne de montagnes peut secouer un avion à 100 NM sous le vent et à 40 000 ft. Tout dépend du vent et de la stabilité au niveau des crêtes.
 
 ### Le mécanisme
-Une **onde orographique** (onde de relief, onde stationnaire) est une oscillation verticale de l’air, sous le vent d’un relief.
+Une **onde orographique** (onde de relief, onde stationnaire) est une oscillation verticale de l’air, sous le vent d’un relief. Image : un gros caillou dans un ruisseau. L’eau court, mais les vagues restent au même endroit, en aval du caillou.
 
 Un air **stable** (un air qui, déplacé verticalement, tend à revenir à son niveau) est soulevé par la montagne. Plus froid et plus dense que l’air qui l’entoure à cette hauteur, il redescend derrière la crête. Emporté par son élan, il dépasse son niveau d’équilibre, devient plus chaud que ses voisins, remonte, puis recommence. Pendant ce temps, le vent l’entraîne : sa trajectoire dessine une suite de vagues.
 
@@ -42743,7 +42743,7 @@ Les **comptes rendus d’équipage** (PIREP, AIREP) sont donc une source très p
 A mountain range can shake an aeroplane 100 NM downwind and at 40,000 ft. Everything depends on the wind and the stability at crest level.
 
 ### The mechanism
-A **mountain wave** (lee wave, standing wave) is a vertical oscillation of the air, downwind of high ground.
+A **mountain wave** (lee wave, standing wave) is a vertical oscillation of the air, downwind of high ground. Picture a large stone in a stream. The water runs on, but the waves stay in the same place, downstream of the stone.
 
 **Stable** air (air that tends to return to its level when displaced vertically) is lifted by the mountain. Colder and denser than the air around it at that height, it sinks again behind the crest. Carried by its momentum, it passes its level of equilibrium, becomes warmer than its neighbours, rises again, and starts over. Meanwhile, the wind carries it along: its path traces a series of waves.
 
@@ -43129,7 +43129,7 @@ Il court presque parallèlement aux fronts. Il coupe la **perturbation occluse**
 La **turbulence en air clair** (CAT) naît là où le vent varie le plus sur une courte distance :
 - du **côté froid** du cœur : l’air froid s’y trouve à **gauche** quand on regarde dans le sens du vent dans l’hémisphère nord, à droite dans l’hémisphère sud ;
 - au niveau du cœur ou un peu au-dessous, dans la zone frontale, et au-dessus, près de la tropopause ;
-- dans les courbures : **thalweg** étroit (creux de basses pressions), confluence ou séparation de deux jets, sortie rapide d’un jet.
+- dans les courbures : **thalweg** étroit (creux de basses pressions), confluence ou séparation de deux jets, sortie rapide d’un jet. La confluence est l’endroit où deux courants se rejoignent ; la sortie d’un jet est la zone où le vent ralentit, après son maximum.
 
 Du côté chaud, la vitesse diminue plus lentement : la CAT y est moins fréquente. Le cœur lui-même est souvent assez calme.
 
@@ -43160,7 +43160,7 @@ L’Organisation de l’aviation civile internationale (OACI) emploie trois mots
 | **Modérée** | changements modérés d’assiette ou d’altitude, avion toujours sous contrôle, faibles variations de vitesse | variations de **0,5 à 1,0 g** | marche difficile, tension sur les ceintures, objets non arrimés déplacés |
 | **Forte** | changements brusques d’assiette ou d’altitude, perte de contrôle possible pendant de courts instants, fortes variations de vitesse | variations **supérieures à 1,0 g** | occupants projetés contre leur ceinture, objets non arrimés projetés |
 
-En dessous de la turbulence modérée, elle est dite légère.
+En dessous de la turbulence modérée, elle est dite légère. Pour se représenter ces chiffres : 1 g est le poids habituel. Une variation de 0,5 g fait peser une personne de 80 kg comme si elle en faisait 40, puis 120.
 
 ### Effets sur le vol
 - **Structure** : une rafale verticale change l’incidence, donc la portance. Le **facteur de charge** (portance ÷ poids) qui en résulte augmente avec la vitesse. Trop vite, on dépasse les limites de la structure.
@@ -43307,7 +43307,7 @@ It runs almost parallel to the fronts. It crosses an **occluded system** near th
 **Clear-air turbulence** (CAT) forms where the wind changes most over a short distance:
 - on the **cold side** of the core: cold air is on the **left** when looking in the direction of the wind in the northern hemisphere, on the right in the southern hemisphere;
 - at the level of the core or a little below it, in the frontal zone, and above it, near the tropopause;
-- in curves: sharp **trough** (elongated area of low pressure), two jets merging or splitting, rapid exit from a jet.
+- in curves: sharp **trough** (elongated area of low pressure), two jets merging or splitting, rapid exit from a jet. The exit of a jet is the area where the wind slows down, past its maximum.
 
 On the warm side, the speed decreases more slowly: CAT is less frequent there. The core itself is often fairly smooth.
 
@@ -43338,7 +43338,7 @@ The International Civil Aviation Organization (ICAO) uses three words: **light, 
 | **Moderate** | moderate changes in attitude or altitude, aircraft in positive control at all times, small variations in airspeed | changes of **0.5 to 1.0 g** | difficulty in walking, strain against seat belts, loose objects move about |
 | **Severe** | abrupt changes in attitude or altitude, aircraft may be out of control for short periods, large variations in airspeed | changes **greater than 1.0 g** | occupants forced violently against seat belts, loose objects tossed about |
 
-Below moderate, turbulence is called light.
+Below moderate, turbulence is called light. To picture these figures: 1 g is your usual weight. A change of 0.5 g makes an 80 kg person feel as if they weighed 40 kg, then 120 kg.
 
 ### Effects on flight
 - **Structure**: a vertical gust changes the angle of attack, and therefore the lift. The resulting **load factor** (lift ÷ weight) increases with speed. Too fast, and the structural limits are exceeded.
@@ -43585,7 +43585,7 @@ On sature un air de deux façons : en le **refroidissant**, ou en lui **ajoutant
 Deux nombres du METAR, température et point de rosée, suffisent pour voir venir le brouillard.
 
 ### Définitions
-- **Point de rosée** (Td, dew point) : température à laquelle il faut **refroidir** l’air, à **pression constante** et sans changer sa teneur en vapeur, pour qu’il soit **saturé**.
+- **Point de rosée** (Td, dew point) : température à laquelle il faut **refroidir** l’air, à **pression constante** et sans changer sa teneur en vapeur, pour qu’il soit **saturé**. Une bouteille sortie du réfrigérateur le montre : elle refroidit l’air qui la touche au-dessous de son point de rosée, et se couvre d’eau.
 - **Humidité relative** (HR) : vapeur **présente** ÷ vapeur **maximale à la même température**, en pour cent.
 
 Exemple avec le tableau de la notion précédente : un air à 20 °C contient 8 g de vapeur par kg. Le maximum à 20 °C est de 15 g : HR = 8 ÷ 15 ≈ 53 %. Il serait saturé avec ces 8 g à 10 °C : son point de rosée est de 10 °C.
@@ -43772,7 +43772,7 @@ Air is saturated in two ways: by **cooling it**, or by **adding vapour** to it.
 Two numbers of the METAR, temperature and dew point, are enough to see fog coming.
 
 ### Definitions
-- **Dew point** (Td): temperature to which air must be **cooled**, at **constant pressure** and without changing its vapour content, to become **saturated**.
+- **Dew point** (Td): temperature to which air must be **cooled**, at **constant pressure** and without changing its vapour content, to become **saturated**. A bottle taken out of the refrigerator shows this: it cools the air touching it below its dew point, and becomes covered with water.
 - **Relative humidity** (RH): vapour **present** ÷ **maximum** vapour **at the same temperature**, in per cent.
 
 Example with the table of the previous section: air at 20 °C contains 8 g of vapour per kg. The maximum at 20 °C is 15 g: RH = 8 ÷ 15 ≈ 53 %. It would be saturated with these 8 g at 10 °C: its dew point is 10 °C.
@@ -46621,7 +46621,7 @@ Juste en avant du front, plafond et visibilité sont au plus bas : l’eau évap
 Le front froid laisse peu de temps : entre le premier signe et la rafale, il se passe parfois moins d’une heure.
 
 ### Définition
-Un **front froid** est un front qui se déplace de telle façon que **l’air froid remplace l’air chaud** au sol. L’air froid, plus dense, **s’enfonce comme un coin sous l’air chaud** et le soulève brusquement.
+Un **front froid** est un front qui se déplace de telle façon que **l’air froid remplace l’air chaud** au sol. L’air froid, plus dense, **s’enfonce comme un coin sous l’air chaud** et le soulève brusquement. C’est l’effet d’une pelle glissée sous un tas de sable.
 
 ### Structure et dimensions
 - **Pente** : plus forte, environ **1/50** (entre 1/50 et 1/100), avec un nez encore plus raide près du sol, où le frottement retient l’air. La surface frontale s’incline **vers l’arrière**, au-dessus de l’air froid.
@@ -46796,7 +46796,7 @@ Just ahead of the front, ceiling and visibility are at their lowest: the evapora
 The cold front leaves little time: between the first sign and the gust, there is sometimes less than an hour.
 
 ### Definition
-A **cold front** is a front moving in such a way that **cold air replaces warm air** at the ground. The cold air, denser, **drives like a wedge under the warm air** and lifts it abruptly.
+A **cold front** is a front moving in such a way that **cold air replaces warm air** at the ground. The cold air, denser, **drives like a wedge under the warm air** and lifts it abruptly. It acts like a shovel pushed under a pile of sand.
 
 ### Structure and dimensions
 - **Slope**: steeper, about **1/50** (between 1/50 and 1/100), with an even steeper nose near the ground, where friction holds the air back. The frontal surface slopes **backwards**, above the cold air.
@@ -47071,7 +47071,7 @@ Une occlusion mélange la pluie étendue du front chaud et les cumulonimbus du f
 ### Définitions
 Le front froid avance plus vite que le front chaud. L’**occlusion** est le phénomène par lequel le front froid rattrape le front chaud et **rejette l’air chaud en altitude**. Le **front occlus** est la limite qui reste au sol, entre l’air froid **antérieur** (devant) et l’air froid **postérieur** (derrière).
 
-Le **point d’occlusion**, ou point triple, est l’endroit où se rejoignent les trois fronts. Le rattrapage commence près du centre, où les fronts sont les plus proches, puis gagne vers l’extérieur : le point d’occlusion **s’éloigne du centre** le long des fronts. L’air chaud y touche encore le sol : le temps y est souvent le plus actif, et une dépression secondaire peut y naître.
+Le **point d’occlusion**, ou point triple, est l’endroit où se rejoignent les trois fronts. Le rattrapage commence près du centre, où les fronts sont les plus proches, puis gagne vers l’extérieur : le point d’occlusion **s’éloigne du centre** le long des fronts. L’air chaud y touche encore le sol : le temps y est souvent le plus actif, et une dépression secondaire peut y naître. Image : une fermeture éclair qui se ferme en partant du centre de la dépression.
 
 ### Deux types : comparer les deux airs froids
 
@@ -47250,7 +47250,7 @@ An occlusion mixes the widespread rain of the warm front with the cumulonimbus o
 ### Definitions
 The cold front moves faster than the warm front. **Occlusion** is the process by which the cold front catches up with the warm front and **lifts the warm air off the ground**. The **occluded front** is the boundary left at the surface, between the cold air **ahead** and the cold air **behind**.
 
-The **occlusion point**, or triple point, is where the three fronts meet. The process starts near the centre, where the fronts are closest, then spreads outwards: the occlusion point **moves away from the centre** along the fronts. There the warm air still touches the ground: the weather is often the most active, and a secondary depression may form.
+The **occlusion point**, or triple point, is where the three fronts meet. The process starts near the centre, where the fronts are closest, then spreads outwards: the occlusion point **moves away from the centre** along the fronts. There the warm air still touches the ground: the weather is often the most active, and a secondary depression may form. Picture a zip closing from the centre of the depression outwards.
 
 ### Two types: compare the two cold air masses
 
@@ -47506,7 +47506,7 @@ INSERT INTO lessons (id, license, category, theme, title_fr, title_en, content_f
 Pourquoi une dépression se creuse-t-elle ici plutôt qu’ailleurs ? La réponse se lit à 30 000 ft, pas au sol.
 
 ### Un compte d’entrées et de sorties
-La pression au sol est le poids de la colonne d’air située au-dessus. Elle change quand de l’air entre dans la colonne ou en sort.
+La pression au sol est le poids de la colonne d’air située au-dessus. Elle change quand de l’air entre dans la colonne ou en sort. Image : une salle à plusieurs portes. S’il entre plus de monde qu’il n’en sort, la salle se remplit.
 
 - **Convergence** : il entre plus d’air qu’il n’en sort, l’air s’accumule.
 - **Divergence** : il sort plus d’air qu’il n’en entre, l’air se raréfie.
@@ -47670,7 +47670,7 @@ Un **thalweg** est un axe de basses pressions qui prolonge une dépression ; les
 Why does a depression deepen here rather than elsewhere? The answer is read at 30,000 ft, not at the surface.
 
 ### An account of inflow and outflow
-Surface pressure is the weight of the column of air above. It changes when air enters or leaves the column.
+Surface pressure is the weight of the column of air above. It changes when air enters or leaves the column. Picture a room with several doors. If more people come in than go out, the room fills up.
 
 - **Convergence**: more air enters than leaves, air accumulates.
 - **Divergence**: more air leaves than enters, air is removed.
@@ -48017,7 +48017,7 @@ Une **goutte froide** (cold-air drop, ou cut-off low) est un volume **isolé d�
 ### Formation
 1. Le courant d’ouest ondule de plus en plus fort : un **thalweg d’altitude** s’allonge vers l’équateur et fait descendre de l’air polaire.
 2. Son « col » se resserre entre deux dorsales, qui finissent par se rejoindre.
-3. Le fond du thalweg est **coupé** du courant d’ouest : il reste une poche d’air froid qui tourne sur elle-même.
+3. Le fond du thalweg est **coupé** du courant d’ouest : il reste une poche d’air froid qui tourne sur elle-même. Une rivière fait de même quand un méandre trop serré se détache et devient un petit lac isolé.
 
 ### La repérer
 - **Carte à 500 hPa** (environ 18 000 ft) : isohypses **fermées** autour d’un **minimum de hauteur**, avec un minimum de température au centre. C’est la carte à consulter.
@@ -48174,7 +48174,7 @@ A **cold-air drop** (or cut-off low) is an **isolated volume of cold air** in th
 ### Formation
 1. The westerly flow develops larger and larger waves: an **upper trough** extends towards the equator and brings polar air down.
 2. Its neck narrows between two ridges, which finally join.
-3. The bottom of the trough is **cut off** from the westerly flow: a pocket of cold air remains, rotating on itself.
+3. The bottom of the trough is **cut off** from the westerly flow: a pocket of cold air remains, rotating on itself. A river does the same when a bend that is too tight breaks off and becomes a small isolated lake.
 
 ### Identifying it
 - **500 hPa chart** (about 18,000 ft): **closed** contour lines around a **height minimum**, with a temperature minimum at the centre. This is the chart to consult.
@@ -48450,7 +48450,7 @@ La température de l’air est donc en général entre 0 et −40 °C, le plus s
 Il existe un cas sans eau liquide : la **condensation solide**, passage direct de la vapeur en glace sur une surface froide. Le programme l’appelle « sublimation ».
 
 ### Pourquoi l’eau reste liquide
-Pour geler, une gouttelette a besoin d’un **noyau de congélation**, une particule solide dont la forme rappelle celle de la glace. Ils sont rares, surtout près de 0 °C. Le choc sur l’avion déclenche le gel.
+Pour geler, une gouttelette a besoin d’un **noyau de congélation**, une particule solide dont la forme rappelle celle de la glace. Ils sont rares, surtout près de 0 °C. Le choc sur l’avion déclenche le gel. On peut l’observer avec une bouteille d’eau très pure laissée au congélateur : elle reste parfois liquide au-dessous de 0 °C, puis gèle d’un coup quand on la cogne.
 
 - **Dans un nuage** : l’air qui monte se refroidit au-dessous de 0 °C, les gouttelettes restent liquides.
 - **Pluie surfondue** : de la neige fond dans une **couche chaude**, puis les gouttes traversent une couche d’air négative près du sol. C’est le cas devant un front chaud d’hiver.
@@ -48499,7 +48499,7 @@ Un décollage n’est autorisé que si l’avion est débarrassé de tout dépô
 - **Hors nuages et précipitations** : un avion froid descend dans un **air plus chaud et humide**. La vapeur se dépose en gelée blanche, sur le pare-brise notamment. Le dépôt est mince et disparaît quand la cellule se réchauffe.
 
 ### Dans un carburateur à venturi
-L’air se détend dans le rétrécissement et le carburant s’évapore : la température peut chuter d’une trentaine de degrés. La vapeur d’eau de l’air condense et gèle sur le papillon.
+L’air se détend dans le rétrécissement et le carburant s’évapore : la température peut chuter d’une trentaine de degrés. La vapeur d’eau de l’air condense et gèle sur le papillon. L’évaporation refroidit de la même façon la peau quand on y passe de l’alcool.
 
 Ce givrage est **indépendant du givrage de la cellule**. Il apparaît par température extérieure d’environ **−5 à +25 °C** (parfois 30 °C), avec une **humidité élevée**, y compris en ciel clair. Le risque est maximal à puissance réduite, en descente. Par grand froid, l’air est trop sec.
 
@@ -48649,7 +48649,7 @@ The air temperature is therefore generally between 0 and −40 °C, most often b
 There is one case without liquid water: **deposition**, the direct change of vapour into ice on a cold surface. The syllabus calls it “sublimation”.
 
 ### Why the water stays liquid
-To freeze, a droplet needs a **freezing nucleus**, a solid particle whose shape resembles that of ice. They are scarce, especially near 0 °C. The impact on the aircraft triggers freezing.
+To freeze, a droplet needs a **freezing nucleus**, a solid particle whose shape resembles that of ice. They are scarce, especially near 0 °C. The impact on the aircraft triggers freezing. You can see this with a bottle of very pure water left in a freezer: it sometimes stays liquid below 0 °C, then freezes at once when you knock it.
 
 - **In cloud**: rising air cools below 0 °C, the droplets stay liquid.
 - **Supercooled rain**: snow melts in a **warm layer**, then the drops cross a sub-zero layer near the ground. This is the case ahead of a winter warm front.
@@ -48698,7 +48698,7 @@ Take-off is permitted only if the aircraft is clear of any deposit that would ha
 - **Outside cloud and precipitation**: a cold aircraft descends into **warmer, moist air**. Vapour is deposited as hoar frost, notably on the windscreen. The deposit is thin and disappears when the airframe warms up.
 
 ### In a venturi carburettor
-Air expands in the constriction and the fuel evaporates: the temperature may drop by some thirty degrees. The water vapour of the air condenses and freezes on the throttle valve.
+Air expands in the constriction and the fuel evaporates: the temperature may drop by some thirty degrees. The water vapour of the air condenses and freezes on the throttle valve. Evaporation cools your skin in the same way when you rub alcohol on it.
 
 This icing is **independent of airframe icing**. It occurs at outside temperatures of about **−5 to +25 °C** (sometimes 30 °C), with **high humidity**, including in clear sky. The risk is highest at reduced power, in the descent. In very cold weather, the air is too dry.
 
@@ -49431,7 +49431,7 @@ Attendre vingt minutes au parking suffit parfois ; devant une supercellule, il f
 Une **cellule** est une colonne d’ascendance avec son propre cycle. La vie complète dure environ **30 à 60 min**.
 
 - **Stade de formation** (cumulus) : 10 à 20 min environ. Il n’y a que des **courants ascendants**, déjà plus de 3 000 ft/min. Aucune pluie au sol.
-- **Stade de maturité** : 15 à 30 min environ. Il commence quand les **précipitations atteignent le sol**. Elles entraînent l’air vers le bas : ascendances et descendances violentes se côtoient. C’est le stade le plus dangereux : grêle, foudre, turbulence, rafales. L’air froid s’étale au sol ; son bord est le **front de rafales**.
+- **Stade de maturité** : 15 à 30 min environ. Il commence quand les **précipitations atteignent le sol**. Elles entraînent l’air vers le bas : ascendances et descendances violentes se côtoient. C’est le stade le plus dangereux : grêle, foudre, turbulence, rafales. L’air froid s’étale au sol ; son bord est le **front de rafales**. Image : un seau d’eau renversé sur un carrelage. L’eau file au ras du sol, bien plus loin que l’endroit où elle est tombée.
 - **Stade de dissipation** : l’air froid coupe l’alimentation. Il ne reste que des **courants descendants**, la pluie faiblit, l’enclume subsiste.
 
 ### L’orage multicellulaire
@@ -49542,7 +49542,7 @@ Sous un CB, un cumulus congestus, et parfois une simple averse : l’orage n’a
 ### Comment
 1. Au stade de maturité, pluie et grêle entraînent l’air vers le bas par frottement.
 2. La pluie s’**évapore**, la glace fond : ces changements d’état prennent de la chaleur. L’air se **refroidit**, devient plus dense et accélère, jusqu’à 6 000 ft/min.
-3. Il heurte le sol et s’étale dans toutes les directions, sur environ 1 000 ft d’épaisseur, avec un tourbillon en anneau au bord.
+3. Il heurte le sol et s’étale dans toutes les directions, sur environ 1 000 ft d’épaisseur, avec un tourbillon en anneau au bord. Le jet d’un robinet qui frappe le fond d’un évier s’étale de la même façon.
 
 ### Effets en approche ou au décollage
 L’avion rencontre dans l’ordre :
@@ -49658,7 +49658,7 @@ Waiting twenty minutes on the stand is sometimes enough; with a supercell, the p
 A **cell** is a column of rising air with its own cycle. Its whole life lasts about **30 to 60 min**.
 
 - **Developing stage** (cumulus): about 10 to 20 min. There are only **updraughts**, already more than 3,000 ft/min. No rain at the surface.
-- **Mature stage**: about 15 to 30 min. It begins when **precipitation reaches the ground**. The precipitation drags air downwards: violent updraughts and downdraughts exist side by side. It is the most dangerous stage: hail, lightning, turbulence, gusts. The cold air spreads along the ground; its edge is the **gust front**.
+- **Mature stage**: about 15 to 30 min. It begins when **precipitation reaches the ground**. The precipitation drags air downwards: violent updraughts and downdraughts exist side by side. It is the most dangerous stage: hail, lightning, turbulence, gusts. The cold air spreads along the ground; its edge is the **gust front**. Picture a bucket of water emptied on a tiled floor. The water rushes along the ground, well beyond the place where it fell.
 - **Dissipating stage**: the cold air cuts off the supply. Only **downdraughts** remain, the rain weakens, the anvil persists.
 
 ### The multicell thunderstorm
@@ -49769,7 +49769,7 @@ Under a CB, a towering cumulus, and sometimes a mere shower: the storm does not 
 ### How
 1. In the mature stage, rain and hail drag the air downwards by friction.
 2. The rain **evaporates**, the ice melts: these changes of state take heat. The air **cools**, becomes denser and accelerates, up to 6,000 ft/min.
-3. It hits the ground and spreads in all directions, over a depth of about 1,000 ft, with a ring-shaped vortex at the edge.
+3. It hits the ground and spreads in all directions, over a depth of about 1,000 ft, with a ring-shaped vortex at the edge. The jet from a tap hitting the bottom of a sink spreads in the same way.
 
 ### Effects on approach or take-off
 The aeroplane meets in turn:
@@ -50096,7 +50096,7 @@ Le cisaillement est rarement visible, mais ses causes le sont. Les connaître pe
 À 135 kt, un avion de ligne ne rattrape pas 30 kt en trois secondes. Tout repose sur la reconnaissance immédiate.
 
 ### Le mécanisme
-L’avion a une grande inertie : pendant quelques secondes, sa **vitesse sol** (Vs, GS) ne change presque pas. La **vitesse indiquée** (Vi, IAS) varie donc d’autant que la composante de vent.
+L’avion a une grande inertie : pendant quelques secondes, sa **vitesse sol** (Vs, GS) ne change presque pas. La **vitesse indiquée** (Vi, IAS) varie donc d’autant que la composante de vent. À vélo face au vent, si le vent tombe d’un coup, l’air sur votre visage faiblit aussitôt, alors que le vélo roule toujours à la même vitesse.
 
 - **Le vent de face augmente, ou le vent arrière diminue** : la vitesse indiquée monte, la portance aussi ; l’avion passe **au-dessus** du plan.
 - **Le vent de face diminue, ou le vent arrière augmente** : la vitesse indiquée baisse, la portance aussi ; l’avion passe **au-dessous** du plan.
@@ -50298,7 +50298,7 @@ Wind shear is rarely visible, but its causes are. Knowing them makes it possible
 At 135 kt, an airliner cannot recover 30 kt in three seconds. Everything depends on immediate recognition.
 
 ### The mechanism
-The aeroplane has great inertia: for a few seconds its **ground speed** (GS) hardly changes. The **indicated airspeed** (IAS) therefore varies by as much as the wind component.
+The aeroplane has great inertia: for a few seconds its **ground speed** (GS) hardly changes. The **indicated airspeed** (IAS) therefore varies by as much as the wind component. Cycling into the wind, if the wind suddenly drops, the air on your face weakens at once, although the bicycle is still moving at the same speed.
 
 - **The headwind increases, or the tailwind decreases**: the indicated airspeed rises, and so does lift; the aeroplane goes **above** the glide path.
 - **The headwind decreases, or the tailwind increases**: the indicated airspeed falls, and so does lift; the aeroplane goes **below** the glide path.
@@ -50591,7 +50591,7 @@ Ce qui efface un objet est la quantité de particules traversée. Au-dessus d’
 **Dans** la couche, on ne profite plus de l’air clair : la vue vers l’avant devient voisine de la visibilité au sol, et la vue vers le bas s’améliore quand on descend, car l’épaisseur restante diminue. En entrant dans le brouillard, le paysage s’efface d’un coup. L’impression de cabrer qui en résulte pousse à piquer.
 
 ### Exemple
-Couche de brume sèche épaisse de 600 m, visibilité de 1 500 m dans la couche. Le sol est visible tant que le trajet dans la couche ne dépasse pas 1 500 m : sinus de l’angle = 600 ÷ 1 500 = 0,4, soit environ 24° sous l’horizon. Un point vu sous un angle plus faible est caché. À 1 000 m de hauteur, le sol n’est visible que jusqu’à 1 000 ÷ tan 24° ≈ 2 200 m autour de la verticale.
+Couche de brume sèche épaisse de 600 m, visibilité de 1 500 m dans la couche. Le sol est visible tant que le trajet dans la couche ne dépasse pas 1 500 m : sinus de l’angle = 600 ÷ 1 500 = 0,4, soit environ 23,6° sous l’horizon. Un point vu sous un angle plus faible est caché. À 1 000 m de hauteur, le sol n’est visible que jusqu’à 1 000 ÷ tan 23,6° ≈ 2 300 m autour de la verticale.
 
 Autre cas : l’œil est **dans** le brouillard, sur un plan à 3°, visibilité oblique 400 m. Le seuil apparaît quand il est à 400 m, à une hauteur de 400 × sin 3° ≈ 21 m.
 
@@ -50706,7 +50706,7 @@ Autre cas : descente rapide de l’air froid d’altitude vers un air chaud et h
 Parades : réchauffage de pare-brise mis en marche **à l’avance**, désembuage, sortie de la zone givrante. En dernier recours, la vitre latérale et une légère glissade permettent de garder la piste en vue.
 
 ### Face au soleil
-Les particules de brume sèche ou de brouillard **diffusent surtout la lumière vers l’avant**, c’est-à-dire dans le prolongement des rayons. Quand vous regardez **vers le soleil**, cette lumière arrive droit dans vos yeux : un voile brillant efface le contraste. Dos au soleil, le même air paraît bien plus clair.
+Les particules de brume sèche ou de brouillard **diffusent surtout la lumière vers l’avant**, c’est-à-dire dans le prolongement des rayons. Quand vous regardez **vers le soleil**, cette lumière arrive droit dans vos yeux : un voile brillant efface le contraste. Dos au soleil, le même air paraît bien plus clair. Ce voile rappelle un pare-brise sale quand on conduit face au soleil.
 
 - L’effet est maximal quand le soleil est **bas** : début et fin de journée, hiver.
 - En finale face au soleil couchant, la piste peut disparaître alors que la visibilité est de 5 km.
@@ -50757,7 +50757,7 @@ What erases an object is the quantity of particles crossed. Above a layer of haz
 **Inside** the layer, the clear air no longer helps: the forward view becomes close to the ground visibility, and the downward view improves during the descent, because the remaining thickness decreases. On entering the fog, the scenery vanishes at once. The resulting impression of pitching up tempts the pilot to push the nose down.
 
 ### Example
-Haze layer 600 m thick, visibility of 1,500 m in the layer. The ground is visible as long as the path in the layer does not exceed 1,500 m: sine of the angle = 600 ÷ 1,500 = 0.4, that is about 24° below the horizon. A point seen at a smaller angle is hidden. At a height of 1,000 m, the ground is visible only as far as 1,000 ÷ tan 24° ≈ 2,200 m around the vertical.
+Haze layer 600 m thick, visibility of 1,500 m in the layer. The ground is visible as long as the path in the layer does not exceed 1,500 m: sine of the angle = 600 ÷ 1,500 = 0.4, that is about 23.6° below the horizon. A point seen at a smaller angle is hidden. At a height of 1,000 m, the ground is visible only as far as 1,000 ÷ tan 23.6° ≈ 2,300 m around the vertical.
 
 Another case: the eye is **inside** the fog, on a 3° path, slant visibility 400 m. The threshold appears when it is 400 m away, at a height of 400 × sin 3° ≈ 21 m.
 
@@ -50872,7 +50872,7 @@ Another case: a rapid descent from cold air aloft into warm, moist air. The cold
 Countermeasures: windshield heating switched on **in advance**, demisting, leaving the icing zone. As a last resort, the side window and a slight sideslip make it possible to keep the runway in sight.
 
 ### Into the sun
-Haze or fog particles **scatter light mostly forwards**, that is in the direction in which the rays were travelling. When you look **towards the sun**, this light comes straight into your eyes: a bright veil erases contrast. With the sun behind you, the same air looks much clearer.
+Haze or fog particles **scatter light mostly forwards**, that is in the direction in which the rays were travelling. When you look **towards the sun**, this light comes straight into your eyes: a bright veil erases contrast. With the sun behind you, the same air looks much clearer. This veil is like a dirty windscreen when driving into the sun.
 
 - The effect is greatest when the sun is **low**: early and late in the day, in winter.
 - On final into the setting sun, the runway may disappear although visibility is 5 km.
@@ -51133,7 +51133,7 @@ Personne ne se tient sur l’axe. Trois données entrent dans le calcul :
 - la **luminance de fond**, c’est-à-dire la clarté ambiante ;
 - l’**intensité des feux** de piste.
 
-Des feux intenses se voient de plus loin, surtout quand le fond est sombre : la RVR dépasse alors souvent la visibilité.
+Des feux intenses se voient de plus loin, surtout quand le fond est sombre : la RVR dépasse alors souvent la visibilité. Une lampe de poche se voit de même de très loin la nuit, et à peine en plein soleil.
 
 ### Où sont les capteurs
 Ils sont **le long de la piste**, à environ 2,5 m de hauteur et, en France, à une distance de 120 à 170 m de l’axe : assez près pour la représenter, assez loin pour ne pas être un obstacle. Le premier est à environ 300 m du seuil, à hauteur de la **zone de toucher des roues**. Le deuxième est vers **mi-piste**, le troisième à environ 300 m de l’autre bout, vers l’**extrémité d’arrêt**. La catégorie I demande la première position, la catégorie II les deux premières, la catégorie III les trois.
@@ -51302,7 +51302,7 @@ Nobody stands on the centre line. Three inputs enter the calculation:
 - the **background luminance**, that is, the ambient brightness;
 - the **intensity of the runway lights**.
 
-Intense lights can be seen from further away, especially against a dark background: the RVR is then often greater than the visibility.
+Intense lights can be seen from further away, especially against a dark background: the RVR is then often greater than the visibility. In the same way, a torch can be seen from far away at night, and hardly at all in full sunlight.
 
 ### Where the sensors are
 They are **along the runway**, at a height of about 2.5 m and, in France, at a distance of 120 to 170 m from the centre line: close enough to represent it, far enough not to be an obstacle. The first is about 300 m from the threshold, abeam the **touchdown zone**. The second is near the **mid-point**, the third about 300 m from the other end, towards the **stop end**. Category I requires the first position, category II the first two, category III all three.
@@ -52048,7 +52048,7 @@ Le radar émet de courtes impulsions et reçoit l’écho des **gouttes, flocons
 - Le **temps** de retour donne la distance.
 - La direction de l’antenne donne l’azimut et la hauteur.
 - La **force** de l’écho, ou réflectivité, augmente avec le nombre et surtout la taille des gouttes : elle donne l’**intensité**.
-- L’effet **Doppler** donne la vitesse des gouttes vers le radar ou à l’opposé.
+- L’effet **Doppler** donne la vitesse des gouttes vers le radar ou à l’opposé. C’est l’effet qui rend une sirène plus aiguë quand elle s’approche, plus grave quand elle s’éloigne.
 
 Les gouttelettes d’un nuage ou d’un brouillard sont trop petites pour donner un écho utile.
 
@@ -52269,7 +52269,7 @@ The radar transmits short pulses and receives the echo from **drops, flakes and 
 - The return **time** gives the distance.
 - The antenna direction gives azimuth and height.
 - The **strength** of the echo, or reflectivity, increases with the number and above all the size of the drops: it gives the **intensity**.
-- The **Doppler** effect gives the speed of the drops towards or away from the radar.
+- The **Doppler** effect gives the speed of the drops towards or away from the radar. It is the effect that makes a siren sound higher as it approaches and lower as it moves away.
 
 The droplets of a cloud or fog are too small to give a useful echo.
 
