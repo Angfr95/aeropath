@@ -402,7 +402,7 @@ def build():
                     'options_en': ['Too short: the two west longitudes should be added',
                                    'Too long: the great circle is shorter than the parallel',
                                    'Too long: the cosine of the mean latitude is smaller',
-                                   'Too short: the difference of latitude is not counted'],
+                                   'Too short: the latitude difference from A to C is left out'],
                     'correct_answer': 'Trop court : l’écart de latitude entre A et C n’est pas compté',
                     'explanation': 'La formule ne mesure que la partie est–ouest, le long d’un parallèle. Or C '
                                    'est aussi 50 NM plus au nord que A : la distance directe est plus longue. '

@@ -247,7 +247,7 @@ class TranslationTest(unittest.TestCase):
 
     def test_the_words_of_the_pictures_are_sound(self):
         for lang in LANGUAGES:
-            for module, name, en, fr in [row for licence in ('PPL', 'IR', 'CPL') for row in cli.picture_words(f'PICTURES_{licence}')]:
+            for module, name, en, fr in [row for licence in ('PPL', 'IR', 'CPL', 'ATPL') for row in cli.picture_words(f'PICTURES_{licence}')]:
                 self.assertEqual(t.mistakes(fr or en, en, pictures.known(lang, module, en, fr), lang), [], f'{lang}, {name}: {en}')
 
 

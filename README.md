@@ -106,7 +106,7 @@ make ci            # tidy, vet, fmt, test, build
 
 ## 🌍 Langues et unités
 
-L'interface existe en français, anglais, espagnol, chinois, allemand et italien. Le PPL, le LAPL, l'IR et le CPL se lisent en entier (cours, quiz, examens blancs, dessins) en français, anglais, espagnol et chinois ; ailleurs, l'anglais s'affiche avec un avis. Chaque lecteur garde les unités de l'examen, suivies de leur équivalent dans les siennes.
+L'interface existe en français, anglais, espagnol, chinois, allemand et italien. Toutes les licences (PPL, LAPL, IR, CPL et ATPL) se lisent en entier (cours, quiz, examens blancs, dessins) en français, anglais, espagnol et chinois ; en allemand et en italien, les cours s'affichent en anglais avec un avis. Chaque lecteur garde les unités de l'examen, suivies de leur équivalent dans les siennes.
 
 ```bash
 psql "$DATABASE_URL" -f scripts/migrations/008_content_translations.sql   # une fois, sur une base existante

@@ -492,7 +492,7 @@ def build():
                     'correct_answer': 'Il augmente, car la vitesse du son diminue',
                     'explanation': 'Mach = TAS/vitesse du son. La vitesse du son varie comme la racine de la '
                                    'température : elle diminue dans l’air froid. À TAS constante, le Mach '
-                                   'augmente donc, et l’avion se rapproche de MMO. L’air froid est bien plus '
+                                   'augmente donc, et l’avion se rapproche de MMO. L’air froid est certes plus '
                                    'dense, à pression égale, mais la densité n’intervient pas dans ce rapport : '
                                    'elle relie l’EAS à la TAS.',
                     'explanation_en': 'Mach = TAS/speed of sound. The speed of sound varies as the square root '

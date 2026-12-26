@@ -64553,9 +64553,9 @@ INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, diffic
 | Aerodrome | Unstabilised approaches | Flights |
 |---|---|---|
 | P | 12 | 300 |
-| Q | 20 | 1 000 |
+| Q | 20 | 1,000 |
 | R | 9 | 150 |
-| S | 25 | 2 500 |', '["l’aérodrome P", "l’aérodrome R", "l’aérodrome Q", "l’aérodrome S"]', '["aerodrome P", "aerodrome R", "aerodrome Q", "aerodrome S"]', 'l’aérodrome R', 'On compare des taux : R donne 9 ÷ 150 = 6 %, P 4 %, Q 2 % et S 1 %. L’aérodrome S a le plus grand nombre d’événements, mais aussi le plus grand nombre de vols : le choisir confond nombre et fréquence. R a le moins d’événements et pourtant le risque le plus élevé par vol. C’est ce genre de tendance que le FDM fait apparaître.
+| S | 25 | 2,500 |', '["l’aérodrome P", "l’aérodrome R", "l’aérodrome Q", "l’aérodrome S"]', '["aerodrome P", "aerodrome R", "aerodrome Q", "aerodrome S"]', 'l’aérodrome R', 'On compare des taux : R donne 9 ÷ 150 = 6 %, P 4 %, Q 2 % et S 1 %. L’aérodrome S a le plus grand nombre d’événements, mais aussi le plus grand nombre de vols : le choisir confond nombre et fréquence. R a le moins d’événements et pourtant le risque le plus élevé par vol. C’est ce genre de tendance que le FDM fait apparaître.
 
 ![Un avion de transport en coupe. À l’arrière, deux boîtiers orange, le CVR pour les sons et le FDR pour les valeurs, mènent à l’enquête. À l’avant, un boîtier gris, l’ACMS, mène à la maintenance et à l’entraînement](/illustrations/pro-022-126.svg)', 'Rates are compared: R gives 9 ÷ 150 = 6 %, P 4 %, Q 2 % and S 1 %. Aerodrome S has the largest number of events, but also the largest number of flights: choosing it confuses number with frequency. R has the fewest events and yet the highest risk per flight. This is the kind of trend that FDM brings out.
 
