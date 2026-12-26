@@ -4,20 +4,20 @@ import { useEffect, useState } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import { questionsApi } from "@/api/questions";
 import { useQuizStore } from "@/store/quizStore";
-import { LICENSES, CATEGORIES } from "@/constants/licenses";
+import { LICENSES, CATEGORIES, categoryName } from "@/constants/licenses";
 import type { Question } from "@/types";
 import Navbar from "@/components/Navbar";
 
 /** renderQuestionsByCategory + loadQuestionsByCategory */
 export default function QuestionsByCategory() {
-  const { text, label } = useLearningLocale();
+  const { statement, label, name } = useLearningLocale();
   const { license: licenseId, category: catId } = useParams<{ license: string; category: string }>();
   const navigate = useNavigate();
   const startByCategory = useQuizStore((s) => s.startByCategory);
   const [questions, setQuestions] = useState<Question[]>([]);
   const [loading, setLoading] = useState(true);
 
-  const license = LICENSES.find((l) => l.id === licenseId) ?? { id: licenseId ?? "?", label: licenseId ?? "?", icon: "📋", desc: "" };
+  const license = LICENSES.find((l) => l.id === licenseId) ?? { id: licenseId ?? "?", label: licenseId ?? "?", icon: "📋", desc: "Licences" as const };
   const cat = CATEGORIES.find((c) => c.id === catId) ?? { id: catId ?? "?", label: catId ?? "?", icon: "📋" };
 
   useEffect(() => {
@@ -37,12 +37,12 @@ export default function QuestionsByCategory() {
       <Navbar />
       <div className="max-w-6xl mx-auto p-4">
         <Link to={`/questions/${licenseId}`} className="text-slate-400 hover:text-white mb-4 flex items-center gap-1">
-          {label("← Retour à")} {license.label}
+          {label("← Retour à {licence}", { licence: license.label })}
         </Link>
         <div className="flex items-center gap-3 mb-6">
           <span className="text-4xl">{cat.icon}</span>
           <div>
-            <h1 className="text-2xl font-bold text-white">{label(cat.label)}</h1>
+            <h1 className="text-2xl font-bold text-white">{name(cat.label)}</h1>
             <p className="text-slate-400">{license.icon} {license.label}</p>
           </div>
         </div>
@@ -63,10 +63,10 @@ export default function QuestionsByCategory() {
               >
                 <div className="flex justify-between items-start">
                   <div className="flex-1">
-                    <p className="text-white font-medium">{questionPreview(text(q.question_fr, q.question_en, q.question_es))}</p>
+                    <p className="text-white font-medium">{questionPreview(statement(q))}</p>
                     <div className="flex gap-2 mt-2 flex-wrap">
-                      <span className="text-xs bg-amber-900 text-amber-300 px-2 py-0.5 rounded">{label("Niv.")} {q.difficulty}</span>
-                      <span className="text-xs bg-green-900 text-green-300 px-2 py-0.5 rounded">{q.theme}</span>
+                      <span className="text-xs bg-amber-900 text-amber-300 px-2 py-0.5 rounded">{label("Niv. {n}", { n: q.difficulty })}</span>
+                      <span className="text-xs bg-green-900 text-green-300 px-2 py-0.5 rounded">{name(categoryName(q.theme))}</span>
                     </div>
                   </div>
                   <span className="text-slate-500 ml-2">→</span>

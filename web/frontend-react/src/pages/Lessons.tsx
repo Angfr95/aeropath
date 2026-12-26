@@ -2,13 +2,13 @@ import { useLearningLocale } from "@/utils/useLearningLocale";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { lessonsApi } from "@/api/lessons";
-import { LICENSES } from "@/constants/licenses";
+import { LICENSES, categoryName } from "@/constants/licenses";
 import type { Lesson } from "@/types";
 import Navbar from "@/components/Navbar";
 
 /** renderLessons + loadLessons */
 export default function Lessons() {
-  const { text, label } = useLearningLocale();
+  const { title, label, name } = useLearningLocale();
   const [recent, setRecent] = useState<Lesson[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -51,11 +51,11 @@ export default function Lessons() {
                 to={`/lessons/${l.license}/${l.category}/${l.id}`}
                 className="block bg-slate-800 rounded-xl p-4 hover:bg-slate-750 transition"
               >
-                <h3 className="text-white font-medium">{text(l.title_fr, l.title_en, l.title_es)}</h3>
+                <h3 className="text-white font-medium">{title(l)}</h3>
                 <div className="flex gap-2 mt-2">
                   <span className="text-xs bg-blue-900 text-blue-300 px-2 py-0.5 rounded">{l.license}</span>
-                  <span className="text-xs bg-purple-900 text-purple-300 px-2 py-0.5 rounded">{l.category}</span>
-                  <span className="text-xs bg-amber-900 text-amber-300 px-2 py-0.5 rounded">{label("Niv.")} {l.difficulty}</span>
+                  <span className="text-xs bg-purple-900 text-purple-300 px-2 py-0.5 rounded">{name(categoryName(l.category))}</span>
+                  <span className="text-xs bg-amber-900 text-amber-300 px-2 py-0.5 rounded">{label("Niv. {n}", { n: l.difficulty })}</span>
                 </div>
               </Link>
             ))}

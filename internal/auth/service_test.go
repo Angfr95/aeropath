@@ -168,7 +168,7 @@ func TestUpdateLang(t *testing.T) {
 	})
 
 	t.Run("langue invalide", func(t *testing.T) {
-		err := svc.UpdateLang(student.ID, "de")
+		err := svc.UpdateLang(student.ID, "allemand")
 		if err == nil {
 			t.Fatal("devrait retourner une erreur pour langue invalide")
 		}

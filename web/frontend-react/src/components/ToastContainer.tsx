@@ -1,4 +1,5 @@
 import { useUIStore } from "@/store/uiStore";
+import { useLearningLocale } from "@/utils/useLearningLocale";
 import { X } from "lucide-react";
 
 const colorMap = {
@@ -8,6 +9,7 @@ const colorMap = {
 };
 
 export default function ToastContainer() {
+  const { label } = useLearningLocale();
   const toasts = useUIStore((s) => s.toasts);
   const dismiss = useUIStore((s) => s.dismissToast);
 
@@ -24,7 +26,7 @@ export default function ToastContainer() {
           <button
             onClick={() => dismiss(t.id)}
             className="text-white/70 hover:text-white transition"
-            aria-label="Fermer"
+            aria-label={label("Fermer")}
           >
             <X className="w-4 h-4" />
           </button>

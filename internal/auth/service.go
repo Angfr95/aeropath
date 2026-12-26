@@ -51,8 +51,8 @@ func (s *Service) Login(email, password string) (string, error) {
 }
 
 func (s *Service) UpdateLang(studentID, lang string) error {
-    if lang != "fr" && lang != "en" {
-        return fmt.Errorf("langue non supportée (fr ou en)")
+    if !domain.ValidLang(lang) {
+        return fmt.Errorf("langue invalide (exemples : fr, en-GB, zh)")
     }
     return s.repo.UpdateLang(studentID, lang)
 }

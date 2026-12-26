@@ -4,10 +4,11 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuthStore } from "@/store/authStore";
 import { useUIStore } from "@/store/uiStore";
 import LanguageSelector from "./LanguageSelector";
+import type { UiText } from "@/i18n";
 import { Plane, LogOut, Menu, X } from "lucide-react";
 import { useState } from "react";
 
-const NAV_ITEMS = [
+const NAV_ITEMS: { path: string; label: UiText }[] = [
   { path: "/dashboard", label: "Accueil" },
   { path: "/questions", label: "Questions" },
   { path: "/lessons", label: "Leçons" },
@@ -20,7 +21,7 @@ const NAV_ITEMS = [
 export default function Navbar() {
   const { label } = useLearningLocale();
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
-  const navItems = isAuthenticated ? NAV_ITEMS : [
+  const navItems: typeof NAV_ITEMS = isAuthenticated ? NAV_ITEMS : [
     { path: "/", label: "Accueil" },
     ...NAV_ITEMS.filter((item) => ["/questions", "/lessons", "/quiz"].includes(item.path)),
   ];
@@ -83,7 +84,7 @@ export default function Navbar() {
           <button
             className="xl:hidden p-2 text-slate-300"
             onClick={() => setMobileOpen((o) => !o)}
-            aria-label="Menu"
+            aria-label={label("Menu")}
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>

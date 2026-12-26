@@ -1,11 +1,14 @@
+import { useLearningLocale } from "@/utils/useLearningLocale";
 import { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuthStore } from "@/store/authStore";
 import { returnPath } from "@/router/routeAccess";
 import { useUIStore } from "@/store/uiStore";
+import LanguageSelector from "@/components/LanguageSelector";
 
 /** Page de connexion / inscription (renderLogin) */
 export default function LoginPage() {
+  const { label, lang } = useLearningLocale();
   const navigate = useNavigate();
   const location = useLocation();
   const login = useAuthStore((s) => s.login);
@@ -30,21 +33,21 @@ export default function LoginPage() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!email || !password) {
-      addToast("Veuillez remplir tous les champs", "error");
+      addToast(label("Veuillez remplir tous les champs"), "error");
       return;
     }
     setLoading(true);
     try {
       if (tab === "login") {
         await login({ email, password });
-        addToast("Connecté !", "success");
+        addToast(label("Connecté !"), "success");
       } else {
-        await register({ email, password });
-        addToast("Compte créé !", "success");
+        await register({ email, password, lang });
+        addToast(label("Compte créé !"), "success");
       }
       navigate(returnPath(location.state), { replace: true });
     } catch {
-      addToast(tab === "login" ? "Erreur de connexion" : "Erreur d'inscription", "error");
+      addToast(label(tab === "login" ? "Erreur de connexion" : "Erreur d'inscription"), "error");
     } finally {
       setLoading(false);
     }
@@ -53,10 +56,11 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen bg-slate-900 flex items-center justify-center p-4">
       <div className="w-full max-w-md">
+        <div className="flex justify-end mb-4"><LanguageSelector /></div>
         <div className="text-center mb-8">
           <div className="text-5xl mb-4">🛩️</div>
           <h1 className="text-3xl font-bold text-white">AeroPath</h1>
-          <p className="text-slate-400 mt-2">Formation aéronautique</p>
+          <p className="text-slate-400 mt-2">{label("Formation aéronautique")}</p>
         </div>
 
         <div className="bg-slate-800 rounded-xl p-6 shadow-xl">
@@ -69,7 +73,7 @@ export default function LoginPage() {
                   : "bg-slate-700 text-slate-300"
               }`}
             >
-              Connexion
+              {label("Connexion")}
             </button>
             <button
               onClick={() => setTab("register")}
@@ -79,13 +83,13 @@ export default function LoginPage() {
                   : "bg-slate-700 text-slate-300"
               }`}
             >
-              Inscription
+              {label("Inscription")}
             </button>
           </div>
 
           <form onSubmit={handleSubmit}>
             <div className="mb-4">
-              <label className="block text-sm text-slate-400 mb-1">Email</label>
+              <label className="block text-sm text-slate-400 mb-1">{label("Email")}</label>
               <input
                 type="email"
                 value={email}
@@ -96,7 +100,7 @@ export default function LoginPage() {
               />
             </div>
             <div className="mb-6">
-              <label className="block text-sm text-slate-400 mb-1">Mot de passe</label>
+              <label className="block text-sm text-slate-400 mb-1">{label("Mot de passe")}</label>
               <input
                 type="password"
                 value={password}
@@ -113,16 +117,16 @@ export default function LoginPage() {
               className="w-full bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-medium py-2 rounded-lg transition"
             >
               {loading
-                ? "Chargement..."
+                ? label("Chargement...")
                 : tab === "login"
-                ? "Se connecter"
-                : "Créer un compte"}
+                ? label("Se connecter")
+                : label("Créer un compte")}
             </button>
           </form>
         </div>
 
         <p className="text-center text-slate-500 text-sm mt-4">
-          🛩️ Apprenez où que vous soyez, même sans connexion
+          {label("🛩️ Apprenez où que vous soyez, même sans connexion")}
         </p>
       </div>
     </div>

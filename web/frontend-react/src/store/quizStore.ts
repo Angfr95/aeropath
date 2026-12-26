@@ -1,7 +1,8 @@
-﻿import { create } from "zustand";
+import { create } from "zustand";
 import type { Question, QuizFeedback, QuizPhase } from "@/types";
 import { questionsApi } from "@/api/questions";
 import { lessonsApi } from "@/api/lessons";
+import type { UiText } from "@/i18n";
 
 interface QuizState {
   phase: QuizPhase;
@@ -12,7 +13,7 @@ interface QuizState {
   lessonId: string | null;
   loading: boolean;
   submitting: boolean;
-  error: string | null;
+  error: UiText | null;
   startRandom: (limit?: number) => Promise<void>;
   startByCategory: (license: string, category: string) => Promise<void>;
   startByLesson: (lessonId: string) => Promise<void>;
@@ -66,7 +67,6 @@ export const useQuizStore = create<QuizState>()((set, get) => {
           selected_answer: answer,
           explanation_fr: data.explanation_fr,
           explanation_en: data.explanation_en,
-          explanation_es: data.explanation_es,
         };
         set((s) => ({ phase: "feedback", submitting: false, feedback,
           score: s.score + (feedback.correct ? 1 : 0) }));

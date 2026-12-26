@@ -85,8 +85,8 @@ func UpdateStudentHandler(repo domain.StudentRepository) gin.HandlerFunc {
 		}
 
 		if updates.Lang != nil {
-			if *updates.Lang != "fr" && *updates.Lang != "en" {
-				c.JSON(http.StatusBadRequest, gin.H{"error": "langue non supportée (fr ou en)"})
+			if !domain.ValidLang(*updates.Lang) {
+				c.JSON(http.StatusBadRequest, gin.H{"error": "langue invalide (exemples : fr, en-GB, zh)"})
 				return
 			}
 			if err := repo.UpdateLang(id, *updates.Lang); err != nil {

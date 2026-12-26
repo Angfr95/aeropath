@@ -6,6 +6,7 @@ import (
 	"github.com/gin-gonic/gin"
 
 	"aeropath/internal/auth"
+	"aeropath/internal/domain"
 )
 
 // 📖 DDIA Chapitre 11 : "Stream Processing"
@@ -18,7 +19,7 @@ import (
 type registerRequest struct {
 	Email    string `json:"email"    binding:"required,email" example:"pilote@example.com"`
 	Password string `json:"password" binding:"required,min=8" example:"monmotdepasse"`
-	Lang     string `json:"lang"     binding:"omitempty,oneof=fr en" example:"fr"`
+	Lang     string `json:"lang"     example:"fr"`
 }
 
 type loginRequest struct {
@@ -47,6 +48,10 @@ func RegisterHandler(svc *auth.Service) gin.HandlerFunc {
 		}
 		if req.Lang == "" {
 			req.Lang = "fr"
+		}
+		if !domain.ValidLang(req.Lang) {
+			c.JSON(http.StatusBadRequest, gin.H{"error": "langue invalide (exemples : fr, en-GB, zh)"})
+			return
 		}
 		token, err := svc.Register(req.Email, req.Password, req.Lang)
 		if err != nil {
@@ -90,7 +95,7 @@ func LoginHandler(svc *auth.Service) gin.HandlerFunc {
 }
 
 type updateLangRequest struct {
-	Lang string `json:"lang" binding:"required,oneof=fr en" example:"en"`
+	Lang string `json:"lang" binding:"required" example:"en-GB"`
 }
 
 // UpdateLangHandler
@@ -101,7 +106,7 @@ type updateLangRequest struct {
 //	@Security		BearerAuth
 //	@Accept			json
 //	@Produce		json
-//	@Param			body	body		updateLangRequest	true	"Nouvelle langue (fr ou en)"
+//	@Param			body	body		updateLangRequest	true	"Nouvelle langue (fr, en-GB, zh...)"
 //	@Success		200		{object}	map[string]string	"langue mise à jour"
 //	@Failure		400		{object}	map[string]string	"erreur de validation"
 //	@Router			/api/me/lang [patch]

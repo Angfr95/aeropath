@@ -3,11 +3,12 @@ import { useAuthStore } from "@/store/authStore";
 import { useQuizStore } from "@/store/quizStore";
 import { useNavigate } from "react-router-dom";
 import Navbar from "@/components/Navbar";
+import { UntranslatedNotice } from "@/components/ReadingNotice";
 import { renderMarkdown } from "@/utils/renderMarkdown";
 
 /** renderQuiz + submitQuizAnswer + nextQuizQuestion + renderQuizResult */
 export default function Quiz() {
-  const { text, label, choices } = useLearningLocale();
+  const { statement, explanation, label, choices } = useLearningLocale();
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
   const phase = useQuizStore((s) => s.phase);
   const questions = useQuizStore((s) => s.questions);
@@ -60,9 +61,9 @@ export default function Quiz() {
             <div className="text-6xl mb-4">{pct >= 80 ? "🎉" : pct >= 50 ? "👍" : "📚"}</div>
             <h2 className="text-2xl font-bold text-white mb-2">{label("Quiz terminé !")}</h2>
             <p className="text-4xl font-bold text-blue-400 mb-2">{pct}%</p>
-            <p className="text-slate-400 mb-6">{score}/{questions.length} {label("bonnes réponses")}</p>
+            <p className="text-slate-400 mb-6">{label("{score}/{total} bonnes réponses", { score, total: questions.length })}</p>
             {!isAuthenticated && (
-              <p className="text-slate-400 mb-6">{label("Résultat non enregistré.")} <a href="/login" className="text-blue-400 underline">{label("Connectez-vous")}</a> {label("pour suivre vos prochains quiz.")}</p>
+              <p className="text-slate-400 mb-6">{label("Résultat non enregistré.")} <a href="/login" className="text-blue-400 underline">{label("Connectez-vous pour suivre vos prochains quiz.")}</a></p>
             )}
             <div className="flex flex-wrap gap-3 justify-center">
               <button
@@ -92,8 +93,8 @@ export default function Quiz() {
       <div className="max-w-2xl mx-auto p-4">
         <div className="mb-4">
           <div className="flex justify-between text-sm text-slate-400 mb-2">
-            <span>Question {currentIndex + 1}/{questions.length}</span>
-            <span>Score : {score}/{currentIndex + (feedback ? 1 : 0)}</span>
+            <span>{label("Question {n}/{total}", { n: currentIndex + 1, total: questions.length })}</span>
+            <span>{label("Score : {score}/{total}", { score, total: currentIndex + (feedback ? 1 : 0) })}</span>
           </div>
           <div className="w-full bg-slate-700 rounded-full h-2">
             <div className="bg-blue-500 rounded-full h-2" style={{ width: `${((currentIndex + (feedback ? 1 : 0)) / questions.length) * 100}%` }} />
@@ -102,7 +103,8 @@ export default function Quiz() {
 
         <div className="bg-slate-800 rounded-xl p-6">
           {lessonPath && <button onClick={() => navigate(lessonPath)} className="text-blue-400 underline mb-4">{label("Revoir la leçon")}</button>}
-          <div className="text-white text-lg mb-6" dangerouslySetInnerHTML={{ __html: renderMarkdown(text(q.question_fr, q.question_en, q.question_es)) }} />
+          <UntranslatedNotice id={q.id} part="question" />
+          <div className="text-white text-lg mb-6" dangerouslySetInnerHTML={{ __html: renderMarkdown(statement(q)) }} />
           {error && <p role="alert" className="text-red-400 mb-4">{label(error)}</p>}
           {submitting && <p role="status" className="text-slate-400 mb-4">{label("Vérification de la réponse…")}</p>}
           <div className="space-y-3 mb-6">
@@ -132,8 +134,8 @@ export default function Quiz() {
                 <p className={`font-bold text-lg mb-2 ${feedback.correct ? "text-green-400" : "text-red-400"}`}>
                   {feedback.correct ? label("✅ Correct !") : label("❌ Faux")}
                 </p>
-                <p className="text-green-400 font-medium mb-2">{label("Réponse correcte :")} {feedback.correct_answer}{options[feedback.correct_answer.charCodeAt(0) - 65] ? `. ${options[feedback.correct_answer.charCodeAt(0) - 65]}` : ""}</p>
-                <div className="text-slate-300 mt-2" dangerouslySetInnerHTML={{ __html: renderMarkdown(text(feedback.explanation_fr, feedback.explanation_en, feedback.explanation_es) || "") }} />
+                <p className="text-green-400 font-medium mb-2">{label("Réponse correcte : {answer}", { answer: [feedback.correct_answer, options[feedback.correct_answer.charCodeAt(0) - 65]].filter(Boolean).join(". ") })}</p>
+                <div className="text-slate-300 mt-2" dangerouslySetInnerHTML={{ __html: renderMarkdown(explanation(q.id, feedback)) }} />
               </div>
               <button onClick={next} className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 rounded-lg transition text-lg">
                 {currentIndex + 1 >= questions.length ? label("📊 Voir les résultats") : label("➡️ Question suivante")}

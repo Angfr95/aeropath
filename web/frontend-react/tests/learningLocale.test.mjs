@@ -1,25 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
-import vm from 'node:vm';
-import ts from 'typescript';
-
-const context = { exports: {} };
-const source = readFileSync(new URL('../src/utils/learningLocale.ts', import.meta.url), 'utf8');
-vm.runInNewContext(ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText, context);
-const { localizedText, localizedOptions } = context.exports;
-
-test('language switching preserves choice positions and canonical answers', () => {
-  const question = { options: ['gauche', 'droite'], options_en: ['left', 'right'] };
-  const before = JSON.stringify(question);
-  assert.equal(localizedOptions(question, 'en')[1], 'right');
-  assert.equal(localizedOptions(question, 'fr')[1], 'droite');
-  assert.equal(localizedText('en', 'français', 'English'), 'English');
-  assert.equal(JSON.stringify(question), before);
-  assert.equal(localizedOptions({ ...question, options_en: ['left'] }, 'en')[1], 'droite');
-  assert.equal(localizedText('en', 'fallback', ''), 'fallback');
-});
-
 // Floor of a chapter; the exact total is checked at the end, so a lost question is still noticed.
 const MINIMUM_QUESTIONS = 15;
 

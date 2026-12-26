@@ -36,6 +36,7 @@ func main() {
 	questionRepo := postgres.NewQuestionRepo(pool)
 	historyRepo := postgres.NewHistoryRepo(pool)
 	lessonRepo := postgres.NewLessonRepo(pool)
+	translationRepo := postgres.NewTranslationRepo(pool)
 
 	// Un secret vide ou court permettrait de forger des jetons : refuser de démarrer.
 	jwtSecret := os.Getenv("JWT_SECRET")
@@ -123,6 +124,9 @@ func main() {
 		protected.POST("/lessons", adminOnly, httptransport.CreateLessonHandler(lessonRepo))
 		protected.PUT("/lessons/:id", adminOnly, httptransport.UpdateLessonHandler(lessonRepo))
 		protected.DELETE("/lessons/:id", adminOnly, httptransport.DeleteLessonHandler(lessonRepo))
+
+		// Leçons et questions dans les autres langues que le français et l’anglais
+		public.POST("/translations/:lang", httptransport.TranslationsHandler(translationRepo))
 
 		// Quiz de leçon (3 questions pour vérifier la compréhension)
 		public.GET("/lessons/:id/quiz", httptransport.LessonQuizHandler(engine))

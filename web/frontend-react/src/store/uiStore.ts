@@ -1,7 +1,7 @@
 import { validMeasurementSystem, type MeasurementSystem } from "@/utils/measurementSystem";
 import { create } from "zustand";
 import type { Toast, ToastType } from "@/types";
-import { DEFAULT_LANGUAGE } from "@/constants/languages";
+import { resolveLanguage, startingPreferences } from "@/constants/languages";
 
 // ---------------------------------------------------------------------------
 // Types internes
@@ -34,9 +34,14 @@ function generateToastId(): string {
 // ---------------------------------------------------------------------------
 // Store
 // ---------------------------------------------------------------------------
-export const useUIStore = create<UIState>()((set, get) => ({
-  currentLang: localStorage.getItem("aeropath_lang") || DEFAULT_LANGUAGE,
-  measurementSystem: validMeasurementSystem(localStorage.getItem("aeropath_units")),
+const start = startingPreferences(
+  { lang: localStorage.getItem("aeropath_lang"), units: localStorage.getItem("aeropath_units") },
+  navigator.languages ?? [],
+);
+
+export const useUIStore = create<UIState>()((set) => ({
+  currentLang: start.lang,
+  measurementSystem: start.units,
   setMeasurementSystem: (system) => {
     localStorage.setItem("aeropath_units", system);
     set({ measurementSystem: system });
@@ -46,7 +51,9 @@ export const useUIStore = create<UIState>()((set, get) => ({
   // ---- setLang -------------------------------------------------------------
   setLang: (lang) => {
     localStorage.setItem("aeropath_lang", lang);
-    set({ currentLang: lang });
+    // Units follow the language until the reader picks some.
+    const units = validMeasurementSystem(localStorage.getItem("aeropath_units")) ? undefined : resolveLanguage(lang)?.units;
+    set({ currentLang: lang, ...(units && { measurementSystem: units }) });
   },
 
   // ---- addToast ------------------------------------------------------------

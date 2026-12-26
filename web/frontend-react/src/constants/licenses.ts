@@ -24,3 +24,6 @@ export const CATEGORIES: CategoryInfo[] = [
   { id: "mass_and_balance",       label: "Masse & Centrage",      icon: "📋" },
   { id: "radio_procedure",        label: "Procédures Radio",      icon: "📡" },
 ];
+
+/** The French name of a category, which names its translations too; an unknown one keeps its identifier. */
+export const categoryName = (id: string): string => CATEGORIES.find((category) => category.id === id)?.label ?? id;

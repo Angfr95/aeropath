@@ -5,10 +5,12 @@ import { useParams, useNavigate } from "react-router-dom";
 import { questionsApi } from "@/api/questions";
 import type { Question, AnswerResult } from "@/types";
 import Navbar from "@/components/Navbar";
+import { UntranslatedNotice } from "@/components/ReadingNotice";
+import { categoryName } from "@/constants/licenses";
 
 /** renderQuestionDetail + loadQuestionDetail + selectOption */
 export default function QuestionDetail() {
-  const { text, label, choices } = useLearningLocale();
+  const { statement, explanation, label, name, choices } = useLearningLocale();
   const { questionId } = useParams<{ license: string; category: string; questionId: string }>();
   const navigate = useNavigate();
   const [question, setQuestion] = useState<Question | null>(null);
@@ -59,9 +61,10 @@ export default function QuestionDetail() {
         ) : question ? (
           <div className="bg-slate-800 rounded-xl p-6">
             <div className="flex justify-between items-start mb-4">
-              <h3 className="text-lg font-bold text-white">Question</h3>
+              <h3 className="text-lg font-bold text-white">{label("Question")}</h3>
             </div>
-            <div className="text-white text-lg mb-6" dangerouslySetInnerHTML={{ __html: renderMarkdown(text(question.question_fr, question.question_en, question.question_es)) }} />
+            <UntranslatedNotice id={question.id} part="question" />
+            <div className="text-white text-lg mb-6" dangerouslySetInnerHTML={{ __html: renderMarkdown(statement(question)) }} />
             <div className="space-y-3 mb-6">
               {options.map((opt, i) => {
                 const letter = String.fromCharCode(65 + i);
@@ -80,17 +83,17 @@ export default function QuestionDetail() {
             </div>
             <div className="flex gap-2 flex-wrap mb-6">
               <span className="text-xs bg-blue-900 text-blue-300 px-2 py-0.5 rounded">{question.license}</span>
-              <span className="text-xs bg-purple-900 text-purple-300 px-2 py-0.5 rounded">{question.category}</span>
-              <span className="text-xs bg-amber-900 text-amber-300 px-2 py-0.5 rounded">{label("Niv.")} {question.difficulty}</span>
-              <span className="text-xs bg-green-900 text-green-300 px-2 py-0.5 rounded">{question.theme}</span>
+              <span className="text-xs bg-purple-900 text-purple-300 px-2 py-0.5 rounded">{name(categoryName(question.category))}</span>
+              <span className="text-xs bg-amber-900 text-amber-300 px-2 py-0.5 rounded">{label("Niv. {n}", { n: question.difficulty })}</span>
+              <span className="text-xs bg-green-900 text-green-300 px-2 py-0.5 rounded">{name(categoryName(question.theme))}</span>
             </div>
             {result && (
               <div className={`mt-4 p-4 rounded-lg ${result.correct ? "bg-green-900/30" : "bg-red-900/30"}`}>
                 <p className={`font-bold text-lg mb-2 ${result.correct ? "text-green-400" : "text-red-400"}`}>
                   {result.correct ? label("✅ Correct !") : label("❌ Faux")}
                 </p>
-                <p className="text-green-400 font-medium mb-2">{label("Réponse correcte :")} {correctLetter}. {correctText}</p>
-                <div className="text-slate-300 mt-2" dangerouslySetInnerHTML={{ __html: renderMarkdown(text(result.explanation_fr, result.explanation_en, result.explanation_es)) }} />
+                <p className="text-green-400 font-medium mb-2">{label("Réponse correcte : {answer}", { answer: `${correctLetter}. ${correctText}` })}</p>
+                <div className="text-slate-300 mt-2" dangerouslySetInnerHTML={{ __html: renderMarkdown(explanation(question.id, result)) }} />
               </div>
             )}
           </div>

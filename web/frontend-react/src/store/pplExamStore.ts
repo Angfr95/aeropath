@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { apiClient } from "@/api/client";
 import { questionsApi } from "@/api/questions";
+import type { UiText } from "@/i18n";
 import type { Question, AnswerResult } from "@/types";
 
 export interface PPLPaper { id: string; title_fr: string; title_en: string; count: number; minutes: number }
@@ -18,7 +19,7 @@ interface ExamState {
   completed: Record<string, { correct: number; total: number; passed: boolean }>;
   deadline: number;
   busy: boolean;
-  error: string | null;
+  error: UiText | null;
   setLicense: (license: ExamLicense) => void;
   start: (id: string) => Promise<void>;
   choose: (id: string, letter: string) => void;

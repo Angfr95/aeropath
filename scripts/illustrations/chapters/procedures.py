@@ -279,7 +279,7 @@ def ppl_emg_001(b, t):
         b.line(field - 40, y, field + 40, y, DARK, 4, '14 10')
         middle = (x + side * 74 + field - side * 58) / 2
         b.text(middle, y - 40, f'{miles} NM', 42, color, weight=700)
-        b.text(middle, y + 62, f'{wind}{t(" :", ":")} {speed} kt', 34, INK, weight=600)
-        b.text(middle, y + 146, f'{minutes} min', 84, color, weight=700)
+        b.lines(middle, y + 56, (wind, t(f'vitesse sol {speed} kt', f'ground speed {speed} kt')), 30, INK, weight=600)
+        b.text(middle, y + 186, f'{minutes} min', 84, color, weight=700)
     b.aeroplane(x, y, .8, 0, INK)
     b.text(600, 664, t('temps = 60 × distance ÷ vitesse sol', 'time = 60 × distance ÷ ground speed'), 34, MUTED, weight=600)

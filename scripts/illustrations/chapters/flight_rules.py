@@ -131,7 +131,7 @@ def ppl_airlaw_005(b, t):
     b.text(right + wide / 2, high + 136, t('sauf VFR spécial en CTR', 'except special VFR in a CTR'), 31, INK, weight=600)
     b.arrow(left + 34, low - 6, left + 34, high + tall + 6, CYAN, 7, size=26)
     b.arrow(left + 82, high + tall + 6, left + 82, low - 6, AMBER, 7, size=26)
-    b.text(left + 116, high + tall + 34, t('« ANNULONS IFR »', '“CANCELING MY IFR FLIGHT”'), 32, CYAN, 'start', 700)
+    b.text(left + 116, high + tall + 34, t('« ANNULONS IFR »', '“CANCELLING MY IFR FLIGHT”'), 32, CYAN, 'start', 700)
     b.text(left + 116, low - 36, t('plan de vol + clairance', 'flight plan + clearance'), 32, AMBER, 'start', 700)
 
 

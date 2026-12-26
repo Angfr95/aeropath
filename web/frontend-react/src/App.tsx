@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useAuthStore } from "@/store/authStore";
+import { useUIStore } from "@/store/uiStore";
 import AppRouter from "@/router";
 import ToastContainer from "@/components/ToastContainer";
 
@@ -20,6 +21,10 @@ export default function App() {
       loadUser();
     }
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Screen readers and the browser choose their voice, hyphens and glyphs from it.
+  const lang = useUIStore((s) => s.currentLang);
+  useEffect(() => { document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang; }, [lang]);
 
   return (
     <div className="min-h-screen bg-slate-900 text-slate-100">

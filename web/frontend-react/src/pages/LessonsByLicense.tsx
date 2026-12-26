@@ -2,15 +2,15 @@ import { useLearningLocale } from "@/utils/useLearningLocale";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { lessonsApi } from "@/api/lessons";
-import { LICENSES, CATEGORIES } from "@/constants/licenses";
+import { LICENSES, CATEGORIES, categoryName } from "@/constants/licenses";
 import type { Lesson } from "@/types";
 import Navbar from "@/components/Navbar";
 
 /** renderLessonsByLicense + loadLessonsByLicense */
 export default function LessonsByLicense() {
-  const { text, label } = useLearningLocale();
+  const { title, label, name } = useLearningLocale();
   const { license: licenseId } = useParams<{ license: string }>();
-  const license = LICENSES.find((l) => l.id === licenseId) ?? { id: licenseId ?? "?", label: licenseId ?? "?", icon: "📋", desc: "" };
+  const license = LICENSES.find((l) => l.id === licenseId) ?? { id: licenseId ?? "?", label: licenseId ?? "?", icon: "📋", desc: "Licences" as const };
   const [lessons, setLessons] = useState<Lesson[]>([]);
   const [loading, setLoading] = useState(true);
   const [catCounts, setCatCounts] = useState<Record<string, number>>({});
@@ -54,13 +54,13 @@ export default function LessonsByLicense() {
                 <span className="text-2xl">{c.icon}</span>
                 <div>
                   <div className="text-white font-medium">{label(c.label)}</div>
-                  <div className="text-xs text-slate-500">{loading ? label("Chargement...") : `${catCounts[c.id] ?? 0} ${text("leçons", "lessons")}`}</div>
+                  <div className="text-xs text-slate-500">{loading ? label("Chargement...") : label("{n} leçons", { n: catCounts[c.id] ?? 0 })}</div>
                 </div>
               </div>
             </Link>
           ))}
         </div>
-        <h2 className="text-lg font-semibold text-slate-300 mb-3">{label("Toutes les leçons")} {license.label}</h2>
+        <h2 className="text-lg font-semibold text-slate-300 mb-3">{label("Toutes les leçons {licence}", { licence: license.label })}</h2>
         {loading ? (
           <div className="space-y-3">{[1, 2].map((i) => <div key={i} className="skeleton h-20 rounded-xl" />)}</div>
         ) : lessons.length === 0 ? (
@@ -69,10 +69,10 @@ export default function LessonsByLicense() {
           <div className="space-y-3">
             {lessons.map((l) => (
               <Link key={l.id} to={`/lessons/${l.license}/${l.category}/${l.id}`} className="block bg-slate-800 rounded-xl p-4 hover:bg-slate-750 transition">
-                <h3 className="text-white font-medium">{text(l.title_fr, l.title_en, l.title_es)}</h3>
+                <h3 className="text-white font-medium">{title(l)}</h3>
                 <div className="flex gap-2 mt-2">
-                  <span className="text-xs bg-purple-900 text-purple-300 px-2 py-0.5 rounded">{l.category}</span>
-                  <span className="text-xs bg-amber-900 text-amber-300 px-2 py-0.5 rounded">{label("Niv.")} {l.difficulty}</span>
+                  <span className="text-xs bg-purple-900 text-purple-300 px-2 py-0.5 rounded">{name(categoryName(l.category))}</span>
+                  <span className="text-xs bg-amber-900 text-amber-300 px-2 py-0.5 rounded">{label("Niv. {n}", { n: l.difficulty })}</span>
                 </div>
               </Link>
             ))}

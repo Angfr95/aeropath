@@ -62,7 +62,7 @@ def ppl_nav_010(b, t):
     b.text(x + 26, y - 30, t('pôle Nord', 'North Pole'), 26, INK, 'start', 600, halo=DARK)
     b.curve(around(x, y, 336, 140, 60), GREEN, 8, 32)
     b.lines(1066, 424, t(('15°', 'par heure'), ('15°', 'per hour')), 40, GREEN, weight=700)
-    b.lines(x + 240, y + 72, t(('changement', 'de date'), ('date line',)), 26, RED, weight=700)
+    b.lines(x + 240, y + 72, t(('changement', 'de date'), ('International', 'date line')), 26, RED, weight=700)
 
 
 @diagram('PPL_NAV_011')

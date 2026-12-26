@@ -104,6 +104,20 @@ make ci            # tidy, vet, fmt, test, build
 
 ---
 
+## 🌍 Langues et unités
+
+L'interface existe en français, anglais, espagnol, chinois, allemand et italien. Le PPL et le LAPL se lisent en entier (cours, quiz, examens blancs, dessins) en français, anglais, espagnol et chinois ; ailleurs, l'anglais s'affiche avec un avis. Chaque lecteur garde les unités de l'examen, suivies de leur équivalent dans les siennes.
+
+```bash
+psql "$DATABASE_URL" -f scripts/migrations/008_content_translations.sql   # une fois, sur une base existante
+psql "$DATABASE_URL" -f scripts/seed/ppl_content.sql                      # contenu français et anglais
+psql "$DATABASE_URL" -f scripts/seed/ppl_es.sql                           # puis une langue (ppl_zh.sql, lapl_es.sql…)
+```
+
+Les traductions sont dans `content/i18n/<langue>` ; `python scripts/seed/translations.py` explique comment en ajouter une.
+
+---
+
 ## 🐳 Docker Compose
 
 `docker-compose.yml` décrit la production : **nginx**, **api-gateway** (image `ghcr.io/angfr95/aeropath-api`) et **postgres**. `compose.local.yml` ne lance que PostgreSQL pour le développement.

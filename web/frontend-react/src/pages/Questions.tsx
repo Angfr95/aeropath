@@ -4,14 +4,14 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { questionsApi } from "@/api/questions";
 import { useQuizStore } from "@/store/quizStore";
-import { LICENSES } from "@/constants/licenses";
+import { LICENSES, categoryName } from "@/constants/licenses";
 import type { Question } from "@/types";
 import Navbar from "@/components/Navbar";
 import { EXAM_LICENSES } from "@/store/pplExamStore";
 
 /** renderQuestions + loadQuestions */
 export default function Questions() {
-  const { text, label } = useLearningLocale();
+  const { statement, label, name } = useLearningLocale();
   const navigate = useNavigate();
   const startRandom = useQuizStore((s) => s.startRandom);
   const [recent, setRecent] = useState<Question[]>([]);
@@ -33,13 +33,13 @@ export default function Questions() {
       <Navbar />
       <div className="max-w-6xl mx-auto p-4">
         <div className="flex justify-between items-center mb-6">
-          <h1 className="text-2xl font-bold text-white">Questions</h1>
+          <h1 className="text-2xl font-bold text-white">{label("Questions")}</h1>
           <button onClick={handleRandom} className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm">
             {label("🧠 Question aléatoire")}
           </button>
         </div>
 
-        <Link to="/ppl-exam" className="block bg-blue-800 rounded-xl p-4 mb-6">{text(`Examens blancs ${EXAM_LICENSES.join(", ")} (avion) — format officiel, matière par matière`, `${EXAM_LICENSES.join(", ")} practice exams (aeroplane) — official format, subject by subject`)}</Link>
+        <Link to="/ppl-exam" className="block bg-blue-800 rounded-xl p-4 mb-6">{label("Examens blancs {licences} (avion) — format officiel, matière par matière", { licences: EXAM_LICENSES.join(", ") })}</Link>
         <h2 className="text-lg font-semibold text-slate-300 mb-3">{label("Choisis une licence")}</h2>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 mb-8">
           {LICENSES.map((l) => (
@@ -70,12 +70,12 @@ export default function Questions() {
               >
                 <div className="flex justify-between items-start">
                   <div className="flex-1">
-                    <p className="text-white font-medium">{questionPreview(text(q.question_fr, q.question_en, q.question_es))}</p>
+                    <p className="text-white font-medium">{questionPreview(statement(q))}</p>
                     <div className="flex gap-2 mt-2 flex-wrap">
                       <span className="text-xs bg-blue-900 text-blue-300 px-2 py-0.5 rounded">{q.license}</span>
-                      <span className="text-xs bg-purple-900 text-purple-300 px-2 py-0.5 rounded">{q.category}</span>
-                      <span className="text-xs bg-amber-900 text-amber-300 px-2 py-0.5 rounded">{label("Niv.")} {q.difficulty}</span>
-                      <span className="text-xs bg-green-900 text-green-300 px-2 py-0.5 rounded">{q.theme}</span>
+                      <span className="text-xs bg-purple-900 text-purple-300 px-2 py-0.5 rounded">{name(categoryName(q.category))}</span>
+                      <span className="text-xs bg-amber-900 text-amber-300 px-2 py-0.5 rounded">{label("Niv. {n}", { n: q.difficulty })}</span>
+                      <span className="text-xs bg-green-900 text-green-300 px-2 py-0.5 rounded">{name(categoryName(q.theme))}</span>
                     </div>
                   </div>
                   <span className="text-slate-500 ml-2">→</span>

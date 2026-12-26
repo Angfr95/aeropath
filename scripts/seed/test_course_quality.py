@@ -49,8 +49,9 @@ class CourseQuality(unittest.TestCase):
 
     def test_shared_table_does_not_impose_a_conflicting_target(self):
         # Two questions share this table: it shows the published distances, never the point to calculate.
-        paths = list((ROOT/'web/frontend-react/public/illustrations').rglob('cpl-032-001-table.svg'))
-        self.assertEqual(len(paths), 6)
+        drawings = ROOT/'web/frontend-react/public/illustrations'
+        paths = list(drawings.rglob('cpl-032-001-table.svg'))
+        self.assertEqual(len(paths), 2 * (1 + len(list((drawings/'units').iterdir()))))  # French and English, plain and in each system of units
         for p in paths:
             text = ' '.join(ET.parse(p).getroot().itertext())
             self.assertNotIn('Point à calculer', text)

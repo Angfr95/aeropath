@@ -8,9 +8,9 @@ import Navbar from "@/components/Navbar";
 
 /** renderLessonsByCategory + loadLessonsByCategory */
 export default function LessonsByCategory() {
-  const { text, label } = useLearningLocale();
+  const { title, label, name } = useLearningLocale();
   const { license: licenseId, category: catId } = useParams<{ license: string; category: string }>();
-  const license = LICENSES.find((l) => l.id === licenseId) ?? { id: licenseId ?? "?", label: licenseId ?? "?", icon: "📋", desc: "" };
+  const license = LICENSES.find((l) => l.id === licenseId) ?? { id: licenseId ?? "?", label: licenseId ?? "?", icon: "📋", desc: "Licences" as const };
   const cat = CATEGORIES.find((c) => c.id === catId) ?? { id: catId ?? "?", label: catId ?? "?", icon: "📋" };
   const [lessons, setLessons] = useState<Lesson[]>([]);
   const [loading, setLoading] = useState(true);
@@ -28,12 +28,12 @@ export default function LessonsByCategory() {
       <Navbar />
       <div className="max-w-6xl mx-auto p-4">
         <Link to={`/lessons/${licenseId}`} className="text-slate-400 hover:text-white mb-4 flex items-center gap-1">
-          {label("← Retour à")} {license.label}
+          {label("← Retour à {licence}", { licence: license.label })}
         </Link>
         <div className="flex items-center gap-3 mb-6">
           <span className="text-4xl">{cat.icon}</span>
           <div>
-            <h1 className="text-2xl font-bold text-white">{label(cat.label)}</h1>
+            <h1 className="text-2xl font-bold text-white">{name(cat.label)}</h1>
             <p className="text-slate-400">{license.icon} {license.label}</p>
           </div>
         </div>
@@ -45,9 +45,9 @@ export default function LessonsByCategory() {
           <div className="space-y-3">
             {lessons.map((l) => (
               <Link key={l.id} to={`/lessons/${l.license}/${l.category}/${l.id}`} className="block bg-slate-800 rounded-xl p-4 hover:bg-slate-750 transition">
-                <h3 className="text-white font-medium">{text(l.title_fr, l.title_en, l.title_es)}</h3>
+                <h3 className="text-white font-medium">{title(l)}</h3>
                 <div className="flex gap-2 mt-2">
-                  <span className="text-xs bg-amber-900 text-amber-300 px-2 py-0.5 rounded">{label("Niv.")} {l.difficulty}</span>
+                  <span className="text-xs bg-amber-900 text-amber-300 px-2 py-0.5 rounded">{label("Niv. {n}", { n: l.difficulty })}</span>
                 </div>
               </Link>
             ))}

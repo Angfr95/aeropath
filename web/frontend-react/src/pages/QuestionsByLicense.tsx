@@ -4,20 +4,15 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { questionsApi } from "@/api/questions";
 import { useQuizStore } from "@/store/quizStore";
-import { LICENSES, CATEGORIES } from "@/constants/licenses";
+import { LICENSES, CATEGORIES, categoryName } from "@/constants/licenses";
 import type { Question } from "@/types";
 import Navbar from "@/components/Navbar";
 
 /** renderQuestionsByLicense + loadQuestionsByLicense */
 export default function QuestionsByLicense() {
-  const { text, label } = useLearningLocale();
+  const { statement, label, name } = useLearningLocale();
   const { license: licenseId } = useParams<{ license: string }>();
-  const license = LICENSES.find((l) => l.id === licenseId) ?? {
-    id: licenseId ?? "?",
-    label: licenseId ?? "?",
-    icon: "📋",
-    desc: "",
-  };
+  const license = LICENSES.find((l) => l.id === licenseId) ?? { id: licenseId ?? "?", label: licenseId ?? "?", icon: "📋", desc: "Licences" as const };
   const startByCategory = useQuizStore((s) => s.startByCategory);
   const [questions, setQuestions] = useState<Question[]>([]);
   const [loading, setLoading] = useState(true);
@@ -64,7 +59,7 @@ export default function QuestionsByLicense() {
                 <div>
                   <div className="text-white font-medium">{label(c.label)}</div>
                   <div className="text-xs text-slate-500">
-                    {loading ? label("Chargement...") : `${catCounts[c.id] ?? 0} questions`}
+                    {loading ? label("Chargement...") : label("{n} questions", { n: catCounts[c.id] ?? 0 })}
                   </div>
                 </div>
               </div>
@@ -72,7 +67,7 @@ export default function QuestionsByLicense() {
           ))}
         </div>
 
-        <h2 className="text-lg font-semibold text-slate-300 mb-3">{label("Toutes les questions")} {license.label}</h2>
+        <h2 className="text-lg font-semibold text-slate-300 mb-3">{label("Toutes les questions {licence}", { licence: license.label })}</h2>
         {loading ? (
           <div className="space-y-3">{[1, 2, 3].map((i) => <div key={i} className="skeleton h-20 rounded-xl" />)}</div>
         ) : questions.length === 0 ? (
@@ -87,11 +82,11 @@ export default function QuestionsByLicense() {
               >
                 <div className="flex justify-between items-start">
                   <div className="flex-1">
-                    <p className="text-white font-medium">{questionPreview(text(q.question_fr, q.question_en, q.question_es))}</p>
+                    <p className="text-white font-medium">{questionPreview(statement(q))}</p>
                     <div className="flex gap-2 mt-2 flex-wrap">
-                      <span className="text-xs bg-purple-900 text-purple-300 px-2 py-0.5 rounded">{q.category}</span>
-                      <span className="text-xs bg-amber-900 text-amber-300 px-2 py-0.5 rounded">{label("Niv.")} {q.difficulty}</span>
-                      <span className="text-xs bg-green-900 text-green-300 px-2 py-0.5 rounded">{q.theme}</span>
+                      <span className="text-xs bg-purple-900 text-purple-300 px-2 py-0.5 rounded">{name(categoryName(q.category))}</span>
+                      <span className="text-xs bg-amber-900 text-amber-300 px-2 py-0.5 rounded">{label("Niv. {n}", { n: q.difficulty })}</span>
+                      <span className="text-xs bg-green-900 text-green-300 px-2 py-0.5 rounded">{name(categoryName(q.theme))}</span>
                     </div>
                   </div>
                   <span className="text-slate-500 ml-2">→</span>
