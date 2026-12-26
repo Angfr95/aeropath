@@ -106,12 +106,12 @@ make ci            # tidy, vet, fmt, test, build
 
 ## 🌍 Langues et unités
 
-L'interface existe en français, anglais, espagnol, chinois, allemand et italien. Le PPL, le LAPL et l'IR se lisent en entier (cours, quiz, examens blancs, dessins) en français, anglais, espagnol et chinois ; ailleurs, l'anglais s'affiche avec un avis. Chaque lecteur garde les unités de l'examen, suivies de leur équivalent dans les siennes.
+L'interface existe en français, anglais, espagnol, chinois, allemand et italien. Le PPL, le LAPL, l'IR et le CPL se lisent en entier (cours, quiz, examens blancs, dessins) en français, anglais, espagnol et chinois ; ailleurs, l'anglais s'affiche avec un avis. Chaque lecteur garde les unités de l'examen, suivies de leur équivalent dans les siennes.
 
 ```bash
 psql "$DATABASE_URL" -f scripts/migrations/008_content_translations.sql   # une fois, sur une base existante
 psql "$DATABASE_URL" -f scripts/seed/ppl_content.sql                      # contenu français et anglais
-psql "$DATABASE_URL" -f scripts/seed/ppl_es.sql                           # puis une langue (ppl_zh.sql, lapl_es.sql, ir_es.sql…)
+psql "$DATABASE_URL" -f scripts/seed/ppl_es.sql                           # puis une langue (ppl_zh.sql, lapl_es.sql, cpl_es.sql…)
 ```
 
 Les traductions sont dans `content/i18n/<langue>` ; `python scripts/seed/translations.py` explique comment en ajouter une.

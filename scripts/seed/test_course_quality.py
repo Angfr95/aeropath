@@ -51,7 +51,7 @@ class CourseQuality(unittest.TestCase):
         # Two questions share this table: it shows the published distances, never the point to calculate.
         drawings = ROOT/'web/frontend-react/public/illustrations'
         paths = list(drawings.rglob('cpl-032-001-table.svg'))
-        self.assertEqual(len(paths), 2 * (1 + len(list((drawings/'units').iterdir()))))  # French and English, plain and in each system of units
+        self.assertEqual({p.relative_to(drawings).parent.as_posix() for p in paths}, {(Path(units)/lang).as_posix() for units in ('', 'units/aviation_metric', 'units/imperial', 'units/us') for lang in ('', 'en', 'es', 'zh')})  # each language, plain and in each system of units
         for p in paths:
             text = ' '.join(ET.parse(p).getroot().itertext())
             self.assertNotIn('Point à calculer', text)

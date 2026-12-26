@@ -56,6 +56,7 @@ class TranslationTest(unittest.TestCase):
     def test_a_word_of_three_letters_is_asked(self):
         self.assertFalse(t.without_words('Air', 'Air'))
         self.assertTrue(t.without_words('3 kt', '3 kt'))
+        self.assertTrue(t.without_words('8,4 psi', '8.4 psi'))
         self.assertFalse(t.without_words('CORRECTION (CORRECTION)', 'CORRECTION (CORRECTION)'))  # a radio word, French then English
         self.assertTrue(t.without_words('MAYDAY FUEL', 'MAYDAY FUEL'))
 
@@ -205,6 +206,7 @@ class TranslationTest(unittest.TestCase):
         self.assertEqual(pictures._numbers('es', '10', pairs['10']), '10')
         self.assertEqual(pairs['CLIMB'], '')
         self.assertEqual(pictures._pairs('pro-040-108.svg')['12:00'], '12 h')  # an hour is not a shift
+        self.assertEqual(pictures._pairs('quiz-pro-022-101-f1.svg')['R'], '')  # the point R of both pictures is not at the same rank
 
     def test_a_finished_group_of_pictures_owns_its_words(self):
         with tempfile.TemporaryDirectory() as folder, mock.patch.object(t, 'FOLDER', Path(folder)), \
@@ -223,9 +225,29 @@ class TranslationTest(unittest.TestCase):
         pictures.shared.cache_clear()
         pictures._senses.cache_clear()
 
+    def test_a_chapter_of_two_licences_keeps_the_same_words(self):
+        # IR, CPL and ATPL share their chapters: "L" is a low there, whatever a later chapter of the PPL calls left
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(t, 'FOLDER', Path(folder)):
+            (Path(folder) / 'xx').mkdir()
+            for module, picture, lesson in (('IR_050_103', 'low', 'fit'), ('PPL_POF_010', 'left', 'usual')):
+                pictures.keep('xx', module, {'L': picture})
+                cli.keep('xx', module, {t.fingerprint('Normal'): lesson})
+            self.assertEqual(pictures.known('xx', 'CPL_050_103', 'L', 'D'), 'low')
+            self.assertEqual(t.memory('xx', 'CPL_050_103')[t.fingerprint('Normal')], 'fit')
+            self.assertEqual(pictures.known('xx', 'CPL_050_104', 'L', 'D'), 'left')  # another lesson: the last word known
+            pictures.keep('xx', 'CPL_050_103', {'L': 'LOW'})
+            self.assertEqual(pictures.known('xx', 'CPL_050_103', 'L', 'D'), 'LOW')  # its own words come first
+            self.assertEqual(pictures.known('xx', 'IR_050_103', 'L', 'D'), 'low')
+        for cached in (pictures.shared, pictures._senses, t.memory):
+            cached.cache_clear()
+
+    def test_a_word_of_two_letters_is_asked_with_its_capital(self):
+        self.assertIn('To 50 ft', pictures.words_of('quiz-pro-032-108-f2.svg'))
+        self.assertNotIn('Cb', pictures.words_of('ppl-met-005.svg'))
+
     def test_the_words_of_the_pictures_are_sound(self):
         for lang in LANGUAGES:
-            for module, name, en, fr in cli.picture_words('PICTURES_PPL') + cli.picture_words('PICTURES_IR'):
+            for module, name, en, fr in [row for licence in ('PPL', 'IR', 'CPL') for row in cli.picture_words(f'PICTURES_{licence}')]:
                 self.assertEqual(t.mistakes(fr or en, en, pictures.known(lang, module, en, fr), lang), [], f'{lang}, {name}: {en}')
 
 

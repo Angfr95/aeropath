@@ -15,8 +15,8 @@ ENGLISH = t.ILLUSTRATIONS / 'illustrations/en'
 FRENCH = t.ILLUSTRATIONS / 'illustrations'
 TEXT = re.compile(r'(<(text|tspan|title|desc)\b[^>]*>)([^<]*[^<\s][^<]*)(?=<)')  # up to the end of the text, or to a part of it in bold
 SIZE = re.compile(r'(font-size=")([\d.]+)(")')
-# Several short words of a scale are universal: N, E, V1... a word of three letters is not, nor "to" in "to 3,600 m".
-WORDS = re.compile(r'[A-Za-zÀ-ÿ]{3,}|(?<![A-Za-z/])(?!(?:' + t.UNITS + r')\b)[a-z]{2}(?![A-Za-z/])')
+# Several short words of a scale are universal: N, E, V1... a word of three letters is not, nor "to" in "to 3,600 m" or "To 50 ft".
+WORDS = re.compile(r'[A-Za-zÀ-ÿ]{3,}|(?<![A-Za-z/])(?!(?:' + t.UNITS + r')\b)[a-z]{2}(?![A-Za-z/])|\bTo (?=\d)')
 CODE = re.compile(r'(?:PPL|LAPL|CPL|IR|ATPL) [A-Z]+ \d{3}')  # the number of a drawing
 LOCAL = {'MN', 'VIOLATION'}  # they look like a symbol, or like French, but change with the language
 
@@ -41,11 +41,13 @@ def shown(program):
 def _pairs(name):
     """Every English text → its French text, '' when the texts of the two pictures do not follow each other.
 
-    They do when they are as many and when each number alone, hours excepted, meets the same digits.
+    They do when they are as many, when each number alone, hours excepted, meets the same digits,
+    and when each letter that names a point in both pictures meets itself.
     """
     english, french = ([html.unescape(raw).strip() for _, _, raw in TEXT.findall((folder / name).read_text(encoding='utf-8'))] for folder in (ENGLISH, FRENCH))
     aligned = len(english) == len(french) and all(
-        re.findall(r'\d', en) == re.findall(r'\d', fr) for en, fr in zip(english, french) if re.fullmatch(r'[\d\s.,+−-]+', en))
+        re.findall(r'\d', en) == re.findall(r'\d', fr) for en, fr in zip(english, french) if re.fullmatch(r'[\d\s.,+−-]+', en)) and all(
+        en == fr for en, fr in zip(english, french) if re.fullmatch('[A-Z]', en) and en in french)
     return {en: french[i] if aligned else '' for i, en in enumerate(english)}
 
 
@@ -77,8 +79,11 @@ def shared(lang):
 @lru_cache(maxsize=8)
 def _senses(lang, module):
     """What this chapter calls things: in its pictures by English text, in its lesson by fingerprint of the French one."""
-    source = t.origin(module)
-    return own(lang, source) | own(lang, module), t.own(lang, source) | t.own(lang, module)
+    drawings, lessons = {}, {}
+    for name in t.kin(module):
+        drawings |= own(lang, name)
+        lessons |= t.own(lang, name)
+    return drawings, lessons
 
 
 def known(lang, module, en, fr):

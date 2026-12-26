@@ -51,7 +51,7 @@ def without_words(fr, en):
     if re.fullmatch(r'(\w+) \(\1\)', fr):  # a radio word given in French, then in English
         return False
     symbols = [re.sub(r'[\d\s.,:;]+', ' ', _international(text)).strip() for text in (fr, en)]
-    return symbols[0] == symbols[1] and not WORD.search(re.sub(r'\b(?:min|rad|bar)\b', '', fr + ' ' + en))
+    return symbols[0] == symbols[1] and not WORD.search(re.sub(r'\b(?:min|rad|bar|psi)\b', '', fr + ' ' + en))
 
 
 def in_numbers_of(lang, fr, en):
@@ -140,6 +140,14 @@ def origin(module):
     return _origins().get(module, module)
 
 
+def kin(module):
+    """The chapters that teach the same lesson, the one whose words come first last: IR, CPL and ATPL share theirs under one number."""
+    licence, _, number = module.partition('_')
+    shared = ('ATPL', 'CPL', 'IR')
+    same = [f'{other}_{number}' for other in shared if other != licence] if licence in shared else []
+    return list(dict.fromkeys([*same, origin(module), module]))
+
+
 @functools.lru_cache(maxsize=8)  # a chapter's memory is a whole copy: keeping 123 of them fills a small computer
 def memory(lang, module=None):
     """Every translation written in this language, by fingerprint; for a word of several senses, the one of this chapter."""
@@ -147,7 +155,7 @@ def memory(lang, module=None):
         paths = sorted((FOLDER / lang).glob('[!_]*.json'))
         return {key: text for path in paths for key, text in json.loads(path.read_text(encoding='utf-8')).items()}
     texts = memory(lang)
-    for name in (origin(module), module):
+    for name in kin(module):
         texts = texts | own(lang, name)
     return texts
 
