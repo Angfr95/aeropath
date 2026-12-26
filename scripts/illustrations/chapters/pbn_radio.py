@@ -84,7 +84,7 @@ def pro_062_113(b, t):
     link(b, relay, (left + 166, plane_y), AMBER, 9, 28, (42, 20))
     satellite(b, *relay, .84)
     b.lines(left + 24, 228, t(('Satellite', 'géostationnaire'), ('Geostationary', 'satellite')), 26, AMBER, 'start', 700, 1.15)
-    b.lines(left + 254, 412, t(('Bande', 'GPS'), ('GPS', 'band')), 28, AMBER, weight=700, gap=1.15)
+    b.lines(left + 254, 412, t(('Bande', 'GPS'), ('Band of', 'GPS')), 28, AMBER, weight=700, gap=1.15)
     b.text(left + 24, ground + 23, t('Réseau au sol', 'Ground network'), 28, INK, 'start', 700)
 
     left = 798

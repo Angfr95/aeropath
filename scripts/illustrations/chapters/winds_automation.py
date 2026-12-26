@@ -160,7 +160,7 @@ def pro_050_109(b, t):
     b.text(ice[0], ice[1] + 56, t('Glace', 'Ice'), 32, INK, weight=700)
     b.text(water[0], water[1] + 38, t('Eau liquide', 'Liquid water'), 28, INK, weight=700)
     b.text(vapour[0], vapour[1] + 24, t('Vapeur', 'Vapour'), 32, INK, weight=700)
-    for x, y, anchor, name in ((340, 362, 'end', 'Sublimation'), (398, 456, 'start', 'Sublimation'), (860, 362, 'start', 'Condensation'),
+    for x, y, anchor, name in ((340, 362, 'end', 'Sublimation'), (398, 456, 'start', t('Dépôt', 'Deposition')), (860, 362, 'start', 'Condensation'),
                                (802, 456, 'end', t('Évaporation', 'Evaporation')), (600, 535, 'middle', t('Fusion', 'Melting')), (600, 650, 'middle', t('Congélation', 'Freezing'))):
         b.text(x, y, name, 32, AMBER, anchor, 700)
 

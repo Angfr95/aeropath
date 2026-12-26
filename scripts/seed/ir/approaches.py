@@ -681,11 +681,11 @@ def build():
                     'options': ['Vous descendez dans l’axe jusqu’aux minima du localizer',
                                 'Vous descendez dans l’axe jusqu’aux minima de l’ILS',
                                 'Vous montez dans l’axe, puis suivez la procédure publiée',
-                                'Vous montez en virant aussitôt vers le point d’attente'],
+                                'Vous montez en virant aussitôt vers le repère d’attente'],
                     'options_en': ['You descend on the centre line to the localizer minima',
                                    'You descend on the centre line to the ILS minima',
                                    'You climb on the centre line, then follow the published procedure',
-                                   'You climb while turning at once towards the holding point'],
+                                   'You climb while turning at once towards the holding fix'],
                     'correct_answer': 'Vous montez dans l’axe, puis suivez la procédure publiée',
                     'explanation': 'Sans glide, l’ILS n’est plus complet et ses minima ne s’appliquent plus. '
                                    'L’approche au localizer seul a ses propres minima ; elle doit être préparée '

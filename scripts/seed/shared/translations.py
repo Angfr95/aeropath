@@ -57,9 +57,12 @@ def without_words(fr, en):
 def in_numbers_of(lang, fr, en):
     """A text without words, with the decimal mark, the thousands and the durations of the language."""
     if words(lang)['decimal'] == '.':
-        text = re.sub(r'(?<=\d),(?=\d{3}(?!\d))', '', en)
+        text = re.sub(r'(?<=\d),(?=\d{3}(?!\d))|(?<=\d)\s+(?=%)', '', en)
     else:
         text = re.sub(r'\s+(?=[:;])', '', _international(fr) if ':' in en else fr)
+    marks = words(lang).get('marks')  # a language with punctuation of its own; "1." stays the number of a line
+    if marks and not re.fullmatch(r'\d+\.', text):
+        text = re.sub(r'([,;:]) |(\.)$', lambda mark: marks[mark[1] or mark[2]], text)
     return re.sub(r'(?<=\d) h (\d\d)\b(?! min)', r' h \1 min', text)
 
 
@@ -188,8 +191,9 @@ def _plain(number):
 def _large(text):
     """3 millions, 3 million and 300万 as the same number."""
     names = (('mil+i?[oó]n', 10**6), ('milliard|billion', 10**9), ('万', 10**4), ('亿', 10**8))
+    text = re.sub(r'\d+ (?:millioni[èe]me|millionth|millonésima)s?', '', text)  # Chinese writes the fraction in words
     for name, size in names:
-        text = re.sub(rf'(\d+(?:[.,]\d+)?)\s*(?:{name})\w*' if name.isascii() or 'ó' in name else rf'(\d+(?:\.\d+)?)\s*{name}',
+        text = re.sub(rf'(\d+(?:[.,]\d+)?)\s*(?:{name})\w*' if name.isascii() or 'ó' in name else rf'(\d+(?:\.\d+)?)\s*[多余]?{name}',
                       lambda match: str(round(float(match[1].replace(',', '.')) * size)), text)
     return text
 

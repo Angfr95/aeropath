@@ -13,7 +13,7 @@ from shared.content import chapters
 
 ENGLISH = t.ILLUSTRATIONS / 'illustrations/en'
 FRENCH = t.ILLUSTRATIONS / 'illustrations'
-TEXT = re.compile(r'(<(text|tspan|title|desc)\b[^>]*>)([^<]+)(?=</)')
+TEXT = re.compile(r'(<(text|tspan|title|desc)\b[^>]*>)([^<]*[^<\s][^<]*)(?=<)')  # up to the end of the text, or to a part of it in bold
 SIZE = re.compile(r'(font-size=")([\d.]+)(")')
 # Several short words of a scale are universal: N, E, V1... a word of three letters is not, nor "to" in "to 3,600 m".
 WORDS = re.compile(r'[A-Za-zÀ-ÿ]{3,}|(?<![A-Za-z/])(?!(?:' + t.UNITS + r')\b)[a-z]{2}(?![A-Za-z/])')
@@ -39,10 +39,14 @@ def shown(program):
 
 
 def _pairs(name):
-    """Every English text → its French text, '' when the two pictures have not the same number of texts."""
-    english, french = (TEXT.findall((folder / name).read_text(encoding='utf-8')) for folder in (ENGLISH, FRENCH))
-    aligned = len(english) == len(french)
-    return {html.unescape(en[2]).strip(): html.unescape(french[i][2]).strip() if aligned else '' for i, en in enumerate(english)}
+    """Every English text → its French text, '' when the texts of the two pictures do not follow each other.
+
+    They do when they are as many and when each number alone, hours excepted, meets the same digits.
+    """
+    english, french = ([html.unescape(raw).strip() for _, _, raw in TEXT.findall((folder / name).read_text(encoding='utf-8'))] for folder in (ENGLISH, FRENCH))
+    aligned = len(english) == len(french) and all(
+        re.findall(r'\d', en) == re.findall(r'\d', fr) for en, fr in zip(english, french) if re.fullmatch(r'[\d\s.,+−-]+', en))
+    return {en: french[i] if aligned else '' for i, en in enumerate(english)}
 
 
 def words_of(name):

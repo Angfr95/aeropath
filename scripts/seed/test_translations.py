@@ -102,6 +102,18 @@ class TranslationTest(unittest.TestCase):
                     cli.store('xx', 'PPL_COM_006', given)
                 self.assertEqual(t.translate('Carburant', 'Fuel', 'xx', 'PPL_COM_006'), kept)
 
+    def test_a_percentage_is_written_as_in_the_language(self):
+        self.assertEqual(t.in_numbers_of('zh', '80 %', '80 %'), '80%')
+        self.assertEqual(t.in_numbers_of('es', '80 %', '80%'), '80 %')
+
+    def test_the_punctuation_between_codes_is_that_of_the_language(self):
+        self.assertEqual(t.in_numbers_of('zh', 'R 45, 1 500 ft', 'R 45, 1,500 ft'), 'R 45，1500 ft')
+        self.assertEqual(t.in_numbers_of('es', 'R 45, 1 500 ft', 'R 45, 1,500 ft'), 'R 45, 1 500 ft')
+        self.assertEqual(t.in_numbers_of('zh', 'GS = 350 kt.', 'GS = 350 kt.'), 'GS = 350 kt。')
+        self.assertEqual(t.in_numbers_of('zh', 'IAS : 90 kt ; 1.', 'IAS: 90 kt; 1.'), 'IAS：90 kt；1。')
+        self.assertEqual(t.in_numbers_of('zh', '12.', '12.'), '12.')  # the number of a line in a list
+        self.assertEqual(t.in_numbers_of('zh', '14:12', '14:12'), '14:12')
+
     def test_wrong_translations_are_refused(self):
         fr, en = 'Montez de **1 500 ft** à 3,5 m/s', 'Climb **1,500 ft** at 3.5 m/s'
         self.assertEqual(t.mistakes(fr, en, '以 3.5 m/s 爬升 **1500 ft**', 'zh'), [])
@@ -110,6 +122,11 @@ class TranslationTest(unittest.TestCase):
         self.assertTrue(t.mistakes('Visibilité de 900 m', 'Visibility of 900 m', '能见度900 ft', 'zh'))
         self.assertEqual(t.mistakes('Au moins 3 millions d’euros', 'At least 3 million euros', '至少300万欧元', 'zh'), [])
         self.assertTrue(t.mistakes('Au moins 3 millions d’euros', 'At least 3 million euros', '至少30万欧元', 'zh'))
+        self.assertEqual(t.mistakes('Plus de 16 millions', 'More than 16 million', '有1600多万种', 'zh'), [])
+        self.assertTrue(t.mistakes('Plus de 16 millions', 'More than 16 million', '有160多万种', 'zh'))
+        self.assertEqual(t.mistakes('2 µs (2 millionièmes de seconde)', '2 µs (2 millionths of a second)', '2 µs（即百万分之二秒）', 'zh'), [])
+        self.assertEqual(t.mistakes('La NSE', 'NSE', 'NSE', 'zh'), [])  # a choice that is only an abbreviation
+        self.assertTrue(t.mistakes('Le seuil', 'Threshold', 'Threshold', 'zh'))
         said = '« cap zéro zéro sept, cap zéro sept »'  # a French phrase that English quotes too
         self.assertEqual(t.mistakes(said, said, said, 'zh'), [])
         for wrong in ('以 3.5 m/s 爬升 **1000 ft**', '以 3.5 m/s 爬升 **1500 m**', '以 3.5 m/s 爬升 1500 ft', '以 3.5 m/s 爬升 **1500 ft**，共 90 次',
@@ -164,7 +181,8 @@ class TranslationTest(unittest.TestCase):
         pictures._senses.cache_clear()
 
     def test_every_word_of_a_picture_is_asked(self):
-        for name, texts in (('ppl-airlaw-019.svg', ['to 3,600 m']), ('ppl-ins-001.svg', ['at 5,000 ft']), ('ppl-nav-013.svg', ['MN']), ('ppl-hp-007.svg', ['VIOLATION'])):
+        for name, texts in (('ppl-airlaw-019.svg', ['to 3,600 m']), ('ppl-ins-001.svg', ['at 5,000 ft']), ('ppl-nav-013.svg', ['MN']), ('ppl-hp-007.svg', ['VIOLATION']),
+                            ('ir-090-001.svg', ['heading 270, maintain', 'negative, I say again:'])):
             for text in texts:
                 self.assertIn(text, pictures.words_of(name))
         for name, text in (('ppl-ins-001.svg', '90 kt'), ('ppl-ins-001.svg', 'GS'), ('ppl-pof-009-f2.svg', 'VS1'), ('ppl-airlaw-019.svg', '3,600 m'), ('lapl-airlaw-019.svg', 'LAPL AIRLAW 019')):
@@ -180,6 +198,13 @@ class TranslationTest(unittest.TestCase):
         self.assertIn('O₂ 21 %', texts('ppl-hp-001.svg', 'es'))  # here French and English have not the same number of texts
         self.assertIn('10 000 ft', texts('ppl-hp-001.svg', 'es'))
         self.assertIn('10000 ft', texts('ppl-hp-001.svg', 'zh'))
+
+    def test_a_number_never_takes_the_place_of_another(self):
+        # its French texts are as many as the English ones, but one row further: 0 would become 5 on the dials
+        pairs = pictures._pairs('pro-022-104-f2.svg')
+        self.assertEqual(pictures._numbers('es', '10', pairs['10']), '10')
+        self.assertEqual(pairs['CLIMB'], '')
+        self.assertEqual(pictures._pairs('pro-040-108.svg')['12:00'], '12 h')  # an hour is not a shift
 
     def test_a_finished_group_of_pictures_owns_its_words(self):
         with tempfile.TemporaryDirectory() as folder, mock.patch.object(t, 'FOLDER', Path(folder)), \
@@ -200,7 +225,7 @@ class TranslationTest(unittest.TestCase):
 
     def test_the_words_of_the_pictures_are_sound(self):
         for lang in LANGUAGES:
-            for module, name, en, fr in cli.picture_words('PICTURES_PPL'):
+            for module, name, en, fr in cli.picture_words('PICTURES_PPL') + cli.picture_words('PICTURES_IR'):
                 self.assertEqual(t.mistakes(fr or en, en, pictures.known(lang, module, en, fr), lang), [], f'{lang}, {name}: {en}')
 
 

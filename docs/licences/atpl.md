@@ -1108,7 +1108,7 @@ Objectifs : Ce qu’est un cisaillement de vent, Où et quand il se forme, Effet
 
 `ATPL_050_126` — 15 questions, dont 15 à quatre choix.
 
-Objectifs : Au sol, en vol, à la verticale, en oblique, Bruine, pluie, neige et neige soulevée, Brouillard, brume, fumée et cendres, Poussière et sable (CPL et ATPL), Pare-brise givré, soleil bas et reflets.
+Objectifs : Au sol, en vol, à la verticale, en oblique, Bruine, pluie, neige et neige soulevée, Brouillard, brume, brume sèche, fumée et cendres, Poussière et sable (CPL et ATPL), Pare-brise givré, soleil bas et reflets.
 
 ### [Observer le vent, la visibilité et la portée visuelle de piste](http://localhost:3000/lessons/ATPL/meteorology/16ded23b-0000-4000-8000-000016ded23b)
 
